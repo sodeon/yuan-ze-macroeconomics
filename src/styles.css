@@ -1,0 +1,119 @@
+:root {
+  --bg-paper: #f8f7f4;
+  --dot-color: #d4d0c8;
+  --ink: #1a1a1a;
+  --accent-red: #e53935;
+  --muted-gray: #757575;
+  --white: #ffffff;
+  --accent-blue: #1e64d8;
+  --accent-green: #1b8a5a;
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-paper);
+  font-family: var(--font-sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+/* 點狀網格鋪滿整個視窗（任何非 16:9 螢幕皆無黑邊，並相容手機／平板動態網址列 100dvh） */
+.viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-paper);
+  background-image: radial-gradient(
+    var(--dot-color) var(--dot-r, 1.5px),
+    transparent var(--dot-r, 1.5px)
+  );
+  background-size: var(--dot-size, 28px) var(--dot-size, 28px);
+  background-position: var(--dot-pan-x, 0px) 0px;
+}
+
+/* 絕對鎖定 1920x1080 座標畫布（嚴禁 RWD；透明底板無邊框陰影，融入整片無限白板） */
+.stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  flex-shrink: 0;
+  transform-origin: center center;
+  overflow: visible;
+  background: transparent;
+}
+
+.slides-root {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+}
+
+/* 非當前投影片嚴禁使用 display: none，確保 getTotalLength() / getBBox() 正常計算 */
+.slide-container {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slide-container.is-active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.slide-container.is-transitioning {
+  visibility: visible;
+  pointer-events: none;
+}
+
+.morph-overlay {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+  z-index: 25;
+  overflow: visible;
+}
+
+.slide-svg {
+  display: block;
+  width: 1920px;
+  height: 1080px;
+}
+
+.interactive-layer {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  pointer-events: none;
+}
+
+.interactive-layer [data-interactive="true"] {
+  pointer-events: auto;
+}
