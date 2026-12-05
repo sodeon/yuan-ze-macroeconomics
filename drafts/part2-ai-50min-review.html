@@ -1,0 +1,2177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>元智總經 Ch12｜AI 如何影響未來經濟（50 分鐘內容審閱版）</title>
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --sidebar-bg: #F1EFEA;
+      --border: #E2DED5;
+      --ink: #1A1A1A;
+      --muted: #66635C;
+      --blue: #1E64D8;
+      --blue-soft: #EAF1FC;
+      --red: #E53935;
+      --red-soft: #FDECEC;
+      --green: #1B8A5A;
+      --green-soft: #E7F5EE;
+      --yellow: #C98A00;
+      --yellow-soft: #FEF7E0;
+      --font: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* App Shell */
+    .app {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      grid-template-rows: 54px 1fr;
+      height: 100vh;
+      width: 100vw;
+    }
+    .app.sidebar-hidden {
+      grid-template-columns: 0px 1fr;
+    }
+    .app.sidebar-hidden .sidebar {
+      overflow: hidden;
+      border-right: none;
+      padding: 0;
+    }
+
+    /* Top Bar */
+    .topbar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      background: #1A1A1A;
+      color: #FFFFFF;
+      gap: 12px;
+      z-index: 20;
+    }
+    .topbar-left, .topbar-center, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .brand span {
+      color: #86EFAC;
+      font-weight: 500;
+      margin-left: 6px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #FFFFFF;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: var(--font);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: rgba(255,255,255,0.18); }
+    .btn.active {
+      background: var(--green);
+      border-color: var(--green);
+    }
+    .progress-pill {
+      font-size: 13px;
+      color: #E5E7EB;
+      background: rgba(255,255,255,0.1);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .progress-pill strong { color: #FFFFFF; }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 12px 10px 24px;
+      transition: width 0.2s ease;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 10px 10px 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .nav-item {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: start;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .nav-item:hover {
+      background: rgba(255,255,255,0.75);
+    }
+    .nav-item.active {
+      background: #FFFFFF;
+      border-color: var(--green);
+      box-shadow: 0 2px 6px rgba(27,138,90,0.12);
+    }
+    .nav-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      padding-top: 1px;
+    }
+    .nav-item.active .nav-num { color: var(--green); }
+    .nav-title {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .nav-time {
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(0,0,0,0.05);
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Main Content Area */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 54px);
+      overflow: hidden;
+      position: relative;
+    }
+    .stage-wrap {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Slide Card */
+    .slide-card {
+      width: 100%;
+      max-width: 1120px;
+      min-height: 540px;
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      padding: 28px 38px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); }
+    .pill-red { background: var(--red-soft); color: var(--red); }
+    .pill-green { background: var(--green-soft); color: var(--green); }
+    .pill-yellow { background: var(--yellow-soft); color: #8A5D00; }
+    .pill-gray { background: #F0EFEA; color: var(--muted); }
+
+    .slide-title {
+      margin: 0;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.3px;
+    }
+    .slide-subtitle {
+      margin: -6px 0 0;
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Layout Helpers */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .grid-1-2 { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; }
+    .grid-2-1 { display: grid; grid-template-columns: 1.55fr 1fr; gap: 16px; }
+
+    @media (max-width: 960px) {
+      .grid-2, .grid-3, .grid-4, .grid-1-2, .grid-2-1 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+    }
+    .box-white {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 17px;
+    }
+    .box-blue { background: var(--blue-soft); border: 1px solid #C5DCFA; border-radius: 12px; padding: 15px 17px; }
+    .box-red { background: var(--red-soft); border: 1px solid #F7C5C4; border-radius: 12px; padding: 15px 17px; }
+    .box-green { background: var(--green-soft); border: 1px solid #BFE5D3; border-radius: 12px; padding: 15px 17px; }
+    .box-yellow { background: var(--yellow-soft); border: 1px solid #F3DC96; border-radius: 12px; padding: 15px 17px; }
+
+    .box h3, .box-white h3, .box-blue h3, .box-red h3, .box-green h3, .box-yellow h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .box-blue h3 { color: var(--blue); }
+    .box-red h3 { color: var(--red); }
+    .box-green h3 { color: var(--green); }
+    .box-yellow h3 { color: #8A5D00; }
+
+    .big-num {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 4px 0 6px;
+      letter-spacing: -1px;
+    }
+    .text-blue { color: var(--blue); }
+    .text-red { color: var(--red); }
+    .text-green { color: var(--green); }
+    .text-yellow { color: #9A6700; }
+    .text-muted { color: var(--muted); }
+
+    ul.clean {
+      margin: 0;
+      padding-left: 19px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 1.52;
+    }
+    ul.clean li strong { color: var(--ink); }
+
+    /* Person Portrait Components */
+    .person-inline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .person-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 2px solid var(--border);
+      flex-shrink: 0;
+      background: #EAE7DF;
+    }
+    .person-avatar-lg {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 2px solid rgba(255,255,255,0.35);
+      flex-shrink: 0;
+      background: #EAE7DF;
+    }
+    .person-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .person-role {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 2px;
+    }
+    .person-strip {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .person-strip .person-inline {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    /* Brand Logo Badges & Case Study Cards */
+    .brand-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .brand-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px;
+      flex-shrink: 0;
+    }
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .brand-name {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .brand-ticker {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 1px;
+    }
+    .case-block {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .elab-row {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 0;
+    }
+    .elab-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 5px;
+    }
+    .elab-tag.before { background: #F0EFEA; color: #555; }
+    .elab-tag.after { background: var(--green-soft); color: var(--green); }
+    .chart-mini-wrap {
+      background: #FAF9F6;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px 6px;
+    }
+
+    /* Quote Hero */
+    .quote-hero {
+      background: #1A1A1A;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .quote-hero .quote-zh {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.45;
+      margin: 0 0 8px;
+    }
+    .quote-hero .quote-sub {
+      font-size: 13.5px;
+      color: #D1D5DB;
+      margin: 0 0 8px;
+      line-height: 1.5;
+    }
+    .quote-hero .quote-author {
+      font-size: 13px;
+      color: #86EFAC;
+      font-weight: 700;
+    }
+
+    /* Inequality Strip */
+    .ineq-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 12px 14px;
+      flex-wrap: wrap;
+    }
+    .ineq-chip {
+      flex: 1;
+      min-width: 155px;
+      text-align: center;
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: var(--bg);
+    }
+    .ineq-val { font-size: 17px; font-weight: 900; }
+    .ineq-lbl { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .ineq-op { font-size: 24px; font-weight: 900; padding: 0 3px; }
+
+    /* Timeline Bar */
+    .timeline-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .tl-node {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      text-align: center;
+    }
+    .tl-node.highlight {
+      background: var(--red-soft);
+      border: 2px solid var(--red);
+    }
+    .tl-year { font-size: 12.5px; font-weight: 800; color: var(--muted); }
+    .tl-node.highlight .tl-year { color: var(--red); }
+    .tl-label { font-size: 15px; font-weight: 800; margin-top: 4px; }
+    .tl-desc { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+    /* Ladder Diagram */
+    .ladder-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .ladder-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .ladder-step.broken {
+      background: var(--red-soft);
+      border: 2px dashed var(--red);
+      color: var(--red);
+    }
+
+    /* Interactive Cost Slider */
+    .sim-panel {
+      background: #1A1A1A;
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .sim-slider-wrap {
+      flex: 1;
+      min-width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sim-slider-wrap input[type="range"] {
+      width: 100%;
+      accent-color: #22C55E;
+      cursor: pointer;
+    }
+    .sim-status-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .sim-card {
+      border-radius: 12px;
+      padding: 15px 17px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #FFFFFF;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    table.data-table th {
+      background: #1A1A1A;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 9px 12px;
+      font-weight: 700;
+    }
+    table.data-table td {
+      padding: 9px 12px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.48;
+    }
+    table.data-table tr:nth-child(even) td {
+      background: #FAF9F6;
+    }
+
+    /* Prompt / Discussion Callout */
+    .ask-box {
+      background: var(--yellow-soft);
+      border: 1.5px dashed #D99B00;
+      border-radius: 11px;
+      padding: 11px 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #6B4700;
+    }
+    .ask-box strong { color: #523600; }
+
+    .takeaway-bar {
+      margin-top: auto;
+      padding: 11px 15px;
+      background: #F4F3EE;
+      border-left: 4px solid var(--ink);
+      border-radius: 0 8px 8px 0;
+      font-size: 13.8px;
+      line-height: 1.5;
+    }
+    .takeaway-bar strong { color: var(--ink); }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      background: #FFFDF7;
+      border-top: 2px solid #E5D9B6;
+      padding: 12px 28px 14px;
+      max-height: 200px;
+      overflow-y: auto;
+      display: block;
+    }
+    .notes-drawer.hidden { display: none; }
+    .notes-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 20px;
+    }
+    .notes-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #8A5D00;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 5px;
+    }
+    .notes-text {
+      font-size: 13.8px;
+      line-height: 1.58;
+      color: #2B2A27;
+      margin: 0;
+    }
+    .notes-ch10 {
+      background: var(--green-soft);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.8px;
+      line-height: 1.5;
+      color: #114D32;
+    }
+    .notes-ch10 strong { display: block; margin-bottom: 4px; color: var(--green); }
+
+    /* Footer Controls */
+    .slide-nav-bar {
+      width: 100%;
+      max-width: 1120px;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      gap: 12px;
+    }
+    .nav-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: var(--font);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--green);
+      color: var(--green);
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .kbd-hint { font-size: 12px; color: var(--muted); }
+    kbd {
+      background: #E8E5DD;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      color: #333;
+    }
+
+    /* Overview Grid Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 54px 0 0 0;
+      background: rgba(248, 247, 244, 0.97);
+      z-index: 50;
+      overflow-y: auto;
+      padding: 28px 36px 48px;
+      display: none;
+    }
+    .overview-modal.open { display: block; }
+    .overview-header {
+      max-width: 1280px;
+      margin: 0 auto 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .overview-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 15px;
+    }
+    .ov-card {
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .ov-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--green);
+      box-shadow: 0 8px 20px rgba(27,138,90,0.12);
+    }
+    .ov-card.active {
+      border-color: var(--green);
+      background: #F3FBF7;
+    }
+    .ov-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .ov-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .ov-desc {
+      font-size: 12.8px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Timeline progress strip */
+    .time-progress-track {
+      height: 3px;
+      width: 100%;
+      background: #E5E2DA;
+    }
+    .time-progress-fill {
+      height: 100%;
+      background: var(--green);
+      transition: width 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn active" id="btn-sidebar" title="切換左側目錄 (S)">☰ 目錄 (S)</button>
+        <div class="brand">元智總經 Ch12 <span>AI 如何影響未來經濟｜50 分鐘內容審閱版</span></div>
+      </div>
+      <div class="topbar-center">
+        <div class="progress-pill" id="progress-pill">Slide <strong>1 / 15</strong> · 累計 <strong>2 / 50 min</strong></div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn" id="btn-overview" title="所有投影片總覽跳頁 (G)">⊞ 總覽跳頁 (G)</button>
+        <button class="btn active" id="btn-notes" title="顯示/隱藏口說講稿與教學備註 (N)">✎ 講稿備註 (N)</button>
+        <button class="btn" id="btn-fullscreen" title="全螢幕檢視 (F)">⛶ 全螢幕 (F)</button>
+      </div>
+    </header>
+
+    <!-- Left Sidebar Navigator -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <!-- Main Stage -->
+    <main class="main-area">
+      <div class="time-progress-track">
+        <div class="time-progress-fill" id="time-progress-fill" style="width: 4%;"></div>
+      </div>
+      <div class="stage-wrap" id="stage-wrap">
+        <article class="slide-card" id="slide-card"></article>
+        <div class="slide-nav-bar">
+          <button class="nav-btn" id="btn-prev">← 上一頁</button>
+          <div class="kbd-hint">
+            快捷鍵：<kbd>←</kbd> <kbd>→</kbd> / <kbd>Space</kbd> 換頁 · <kbd>G</kbd> 總覽跳頁 · <kbd>N</kbd> 講稿 · <kbd>S</kbd> 目錄 · <kbd>F</kbd> 全螢幕
+          </div>
+          <button class="nav-btn" id="btn-next">下一頁 →</button>
+        </div>
+      </div>
+
+      <!-- Speaker Notes Drawer -->
+      <section class="notes-drawer" id="notes-drawer">
+        <div class="notes-grid">
+          <div>
+            <div class="notes-title">口說重點 &amp; 大二生引導提示</div>
+            <p class="notes-text" id="notes-text"></p>
+          </div>
+          <div class="notes-ch10" id="notes-ch10"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Overview Grid Modal -->
+  <div class="overview-modal" id="overview-modal">
+    <div class="overview-header">
+      <div>
+        <h2 style="margin:0; font-size:22px;">AI 經濟單元全部投影片總覽（點擊任一頁立即跳轉）</h2>
+        <p style="margin:4px 0 0; color:#666; font-size:14px;">共 15 頁｜14 頁主內容（合計 50 分鐘，一節完整大學課）＋ 1 頁原 Ch10 總經對照附錄</p>
+      </div>
+      <button class="nav-btn" id="btn-close-overview">✕ 關閉總覽 (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script>
+    const SLIDES = [
+      {
+        id: 1,
+        section: "Part A｜開場引爆（11 min）",
+        shortTitle: "開場：AI 經濟 50 分鐘路線圖",
+        minutes: 2,
+        tag: "單元定錨",
+        tagClass: "pill-green",
+        title: "AI 如何影響未來經濟：一場 50 分鐘的三層經濟拆解",
+        subtitle: "從前沿科學家的 1~5 年警鐘出發，用真實企業財報與股價走勢，一層層看懂 AI 重寫經濟的三個層次。",
+        summary: "50 分鐘四大段落配速：開場引爆（11m）→ 第一層取代（12m）→ 第二層成本門檻與真案例（14m）→ 第三層全新 Frontier（13m）。",
+        html: `
+          <div class="grid-4">
+            <div class="box">
+              <h3>開場引爆</h3>
+              <p class="text-muted" style="margin:0 0 8px; font-size:12.5px;">11 分鐘（Slides 1–3）</p>
+              <ul class="clean" style="font-size:13px;">
+                <li>Jascha：1~5 年 AGI &amp; Taste</li>
+                <li>寫程式第一個被革掉</li>
+                <li>大神從「看 Code」到「不看 Code」</li>
+              </ul>
+            </div>
+            <div class="box-red">
+              <h3>第一層｜取代既有</h3>
+              <p class="text-muted" style="margin:0 0 8px; font-size:12.5px;">12 分鐘（Slides 4–6）</p>
+              <ul class="clean" style="font-size:13px;">
+                <li>SF Fed × Indeed：資深 +20~25% vs 新手 -4%</li>
+                <li>職涯階梯底層斷裂</li>
+                <li>台灣金融業 20 年實證圖</li>
+              </ul>
+            </div>
+            <div class="box-blue">
+              <h3>第二層｜抹平門檻</h3>
+              <p class="text-muted" style="margin:0 0 8px; font-size:12.5px;">14 分鐘（Slides 7–10）</p>
+              <ul class="clean" style="font-size:13px;">
+                <li>Security 經濟不等式崩塌</li>
+                <li>Live 互動成本滑桿模擬</li>
+                <li>Palantir / AppLovin / Duolingo / Lovable 真實案例</li>
+              </ul>
+            </div>
+            <div class="box-green">
+              <h3>第三層｜全新 Frontier</h3>
+              <p class="text-muted" style="margin:0 0 8px; font-size:12.5px;">13 分鐘（Slides 11–14）</p>
+              <ul class="clean" style="font-size:13px;">
+                <li>自動化科研（Isomorphic / Discovery Loop）</li>
+                <li>A2A 寇斯奇點（Stripe / Cursor）</li>
+                <li>傑文斯悖論（台積電 / 美國核電股）</li>
+              </ul>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>這 50 分鐘貫穿全場的一句話：</strong>工業革命把「體力成本」壓到趨近於零；AI 革命把<strong>「認知與執行成本」</strong>壓到趨近於零。當執行不再稀缺，整個總體經濟的遊戲規則會如何重寫？
+          </div>
+        `,
+        notes: "這是一堂完整的 50 分鐘大課。開場先跟同學破題：今天不講空泛的科技口號，每一層都有央行實證、台灣 20 年官方統計，或是上市公司真實股價與估值佐證——第一層看工作衝擊，第二層用資安與四大知名公司看『成本牆倒塌如何引爆真實生意』，第三層看 2026 最前沿的經濟新物種。",
+        ch10: "對應原 Ch10《經濟成長理論》：課本把技術進步 A 當作外生常數，這 50 分鐘直接打開黑盒子，檢視 AI 如何同時改變勞動投入 L、交易成本與研發成長率本身。"
+      },
+      {
+        id: 2,
+        section: "Part A｜開場引爆（11 min）",
+        shortTitle: "Jascha Stanford 演講：1~5 年 AGI & Taste",
+        minutes: 5,
+        tag: "01 開場警鐘",
+        tagClass: "pill-red",
+        title: "Jascha 的 Stanford 警鐘：除了「Taste」，AI 其它都做得很好了",
+        subtitle: "當生成式 AI 先驅把 AGI 預測放在「1 到 5 年內」，元智大二生剛好站在時代交會的正中央。",
+        summary: "完整拆解 Jascha Sohl-Dickstein 演講三大震撼：1~5 年 AGI、年輕人 10 年計畫認知失調、以及什麼是 Taste。",
+        html: `
+          <div class="quote-hero">
+            <img class="person-avatar-lg" src="../public/images/people/jascha-sohl-dickstein.jpg" alt="Jascha Sohl-Dickstein" />
+            <div>
+              <p class="quote-zh">「除了研究品味（Taste）還不夠，AI 幾乎其他所有事都已經做得很好了——而 AGI 很可能在 1 到 5 年內發生。」</p>
+              <p class="quote-sub">他在 Stanford 點出年輕世代最大的<strong>認知失調</strong>：學生嘴上真誠地說「我相信 AGI 3 年內會來」，下一秒卻認真規劃一條 10 年的傳統安全路線（唸博班、做博後、排隊升遷），彷彿世界都不會變。</p>
+              <div class="quote-author">— Jascha Sohl-Dickstein｜Anthropic 研究科學家、Diffusion Model 共同開創者</div>
+            </div>
+          </div>
+
+          <div class="timeline-strip">
+            <div class="tl-node">
+              <div class="tl-year">2026（現在）</div>
+              <div class="tl-label">元智大二</div>
+              <div class="tl-desc">前沿算力十年成長千萬倍，AI 已能獨立寫碼、解數學與分析</div>
+            </div>
+            <div class="tl-node highlight">
+              <div class="tl-year">2028（+2 年）</div>
+              <div class="tl-label">你們畢業求職</div>
+              <div class="tl-desc"><strong>正中 1~5 年 AGI 視窗！</strong>初階白領職務定義全面改寫</div>
+            </div>
+            <div class="tl-node">
+              <div class="tl-year">2029–2031（+3~5 年）</div>
+              <div class="tl-label">AGI 臨界視窗</div>
+              <div class="tl-desc">「照標準流程把題目做完」的執行溢價趨近於零</div>
+            </div>
+            <div class="tl-node" style="background:var(--green-soft); border-color:#BFE5D3;">
+              <div class="tl-year" style="color:var(--green);">稀缺護城河</div>
+              <div class="tl-label" style="color:var(--green);">Taste（品味）</div>
+              <div class="tl-desc">判斷<strong>「什麼問題值得問、什麼突破才算真有價值」</strong></div>
+            </div>
+          </div>
+
+          <div class="takeaway-bar">
+            <strong>Jascha 給年輕人的三條行動準則：</strong>① 別把青春押在「下一代模型靠一行 Prompt 就能秒殺的題目」；② 立刻把 AI 融入每日工作流；③ <strong>不要外包思考（Writing is thinking）</strong>，守住自己的獨立判斷力。
+          </div>
+        `,
+        notes: "這頁可以從容講 5 分鐘。先介紹 Jascha 的份量——他是現代圖像生成核心技術 Diffusion Model 的奠基者，不是浮誇的網路名嘴。再特別花 1 分鐘講透什麼叫『Taste（品味）』：AI 很會解已經出好的考卷，甚至比人類快一百倍；但它不知道『這張考卷值不值得出』、『哪個商業痛點才真正致命』。最後指著 2028 紅框問全班：『你們兩年後畢業，現在心裡規劃的履歷路線，假設世界會變，還是假設世界不變？』",
+        ch10: "總經視角：傳統 Solow 模型假設技術進步 A 每年平緩成長 1%~2%；當算力十年成長千萬倍，經濟面對的是『結構斷裂（Structural Break）』而非線性外推。"
+      },
+      {
+        id: 3,
+        section: "Part A｜開場引爆（11 min）",
+        shortTitle: "寫程式先被革掉：大神不再看 Code",
+        minutes: 4,
+        tag: "02 典範翻轉",
+        tagClass: "pill-red",
+        title: "寫程式第一個被革掉：一年之間，頂尖大神從「看 Code」到「不看 Code」",
+        subtitle: "不要以為寫程式最難所以最安全——恰恰相反，因為它「驗證迴圈最短」，成了 AI 全面接管的第一張骨牌。",
+        summary: "對比 2025 vs 2026 軟體開發革命（Boris Cherny、Andrej Karpathy、Dark Software Factory）與驗證迴圈經濟學。",
+        html: `
+          <div class="grid-2">
+            <div class="box">
+              <h3>⏱️ 1 年前（2025）：AI 是「副駕駛」</h3>
+              <ul class="clean">
+                <li>工程師手寫 <strong>80% 程式碼</strong>，AI 幫忙自動補完 20%</li>
+                <li>大神依然會對 AI 產出的每一段 Code <strong>逐行 Code Review</strong></li>
+                <li>核心壁壘：語法熟練度、刷題速度、手寫除錯功力</li>
+              </ul>
+            </div>
+            <div class="box-red">
+              <h3>⚡ 今天（2026）：關燈軟體工廠（Dark Factory）</h3>
+              <ul class="clean">
+                <li>比例徹底倒轉：<strong>80%~100% 由多組 AI Agent 自主撰寫與修正</strong></li>
+                <li>大神<strong>不再逐行讀程式碼</strong>，改專注寫「規格、約束與自動化測試」</li>
+                <li>核心壁壘：<strong>意圖定義（Declarative Intent）＋ 系統驗收架構</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="person-strip">
+            <div class="person-inline">
+              <img class="person-avatar" src="../public/images/people/boris-cherny.jpg" alt="Boris Cherny" />
+              <div>
+                <div class="person-name">Boris Cherny｜Anthropic Claude Code 創造者</div>
+                <div class="person-role">公開表示已數個月<strong>未手寫一行程式碼</strong>，100% 由 AI Agent 產出，自己轉型為設計多代理協作與驗證迴圈的指揮官。</div>
+              </div>
+            </div>
+            <div class="person-inline">
+              <img class="person-avatar" src="../public/images/people/andrej-karpathy.jpg" alt="Andrej Karpathy" />
+              <div>
+                <div class="person-name">Andrej Karpathy｜前 Tesla AI 總監 / OpenAI 共同創辦人</div>
+                <div class="person-role">短短一年內從 <strong>80% 手寫翻轉為 80% Agent 執行</strong>，直言「自電腦發明以來一行行敲進編輯器的時代已經結束」。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="takeaway-bar">
+            <strong>帶走一個通用判別法則（驗證迴圈定律）：</strong>寫程式最先被革掉，是因為程式碼<strong> 1 秒編譯＋跑測試就知道對錯</strong>。凡是「純數位、規則清楚、驗證極快」的工作最先被 AI 接管；同時切記：<strong>沒做好驗證就不看 Code，只會累積沒人敢修的黑盒災難！</strong>
+          </div>
+        `,
+        notes: "用 5 分鐘把這個對比講立體。很多商管或經濟系同學以為『以後去轉碼就安全了』，其實恰恰相反——連發明 AI 的頂尖工程師，工作方式在短短 12 個月內都被徹底翻轉！重點幫學生提煉出『驗證迴圈（Verification Loop）』概念：為什麼寫程式比開刀或做企業併購先被自動化？因為程式可以一秒跑測試確認對錯，AI 就能自己一直重試到過關。這也讓同學學會判斷哪些產業會排在下一批。",
+        ch10: "對應原 Ch10.1 熊彼特（Schumpeter）：當舊的生產方法（人工逐行寫碼）在一年內被自動化代理取代，這正是『創造性破壞』最赤裸的現場直播。"
+      },
+      {
+        id: 4,
+        section: "Part B｜第一層：存量替代（12 min）",
+        shortTitle: "第一層實證：SF Fed × Indeed 數據震撼",
+        minutes: 4,
+        tag: "03 第一層數據",
+        tagClass: "pill-red",
+        title: "第一層：拿 AI 取代現有工作——舊金山聯準會 × Indeed 的震撼數據",
+        subtitle: "總體失業率看似沒暴增，是因為衝擊沒有發生在「全面裁員」，而是發生在「資深大增 vs. 中初階萎縮」的 K 型分化。",
+        summary: "舊金山聯準會與 Indeed 經濟研究團隊對談數據（資深軟體 +20~25% vs 中初階 -4%）＋ Erik Brynjolfsson 新鮮人招募邊際研究。",
+        html: `
+          <div class="box-blue" style="padding:14px 18px;">
+            <div style="font-size:13px; font-weight:800; color:var(--blue); letter-spacing:0.3px; margin-bottom:10px;">
+              🏛️ 最新央行級實證｜舊金山聯準會（SF Fed）會議 × Indeed 經濟研究團隊對談（軟體工程職缺變化）
+            </div>
+            <div class="grid-2">
+              <div style="background:#FFFFFF; border:2px solid #1B8A5A; border-radius:12px; padding:14px 18px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="pill pill-green">資深／有經驗（Experienced）</span>
+                  <span style="font-size:12px; color:var(--green); font-weight:700;">AI 槓桿放大器</span>
+                </div>
+                <div class="big-num text-green" style="margin-top:8px;">+20% ~ +25%</div>
+                <p style="font-size:13.5px; color:var(--ink); margin:0; line-height:1.5;">
+                  <strong>資深軟體職缺反而顯著增加！</strong>企業更急著搶能定義架構、駕馭多組 AI Agent 並對系統結果負責的高手。
+                </p>
+              </div>
+              <div style="background:#FFFFFF; border:2px solid #E53935; border-radius:12px; padding:14px 18px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="pill pill-red">中階與初階（Intermediate &amp; Beginner）</span>
+                  <span style="font-size:12px; color:var(--red); font-weight:700;">AI 替代重災區</span>
+                </div>
+                <div class="big-num text-red" style="margin-top:8px;">-4%</div>
+                <p style="font-size:13.5px; color:var(--ink); margin:0; line-height:1.5;">
+                  <strong>中階與初階軟體職缺逆勢下滑！</strong>過去丟給新人寫的常規功能、單元測試與標準除錯，如今直接交給 AI。
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="person-inline">
+            <img class="person-avatar" src="../public/images/people/erik-brynjolfsson.jpg" alt="Erik Brynjolfsson" />
+            <div>
+              <div class="person-name">Erik Brynjolfsson｜Stanford 數位經濟實驗室主任（與 ADP 薪資數據實證）</div>
+              <div class="person-role">跨產業追蹤全美真實薪資與招募紀錄發現相同規律：企業調整人力不是靠「大批解雇資深員工」，而是在<strong>招募邊際（Hiring Margin）</strong>悄悄關門——<strong>22–25 歲新鮮人</strong>在高度 AI 暴露職位（寫碼、初階分析、法務草擬、客服）的招募量明顯收縮。</div>
+            </div>
+          </div>
+
+          <div class="takeaway-bar">
+            <strong>看懂新聞盲點：</strong>為什麼新聞說「美國失業率維持低檔」，大學生找實習卻覺得變難？因為<strong>總數字把「資深 +20~25%」和「新手 -4%」平均掉了！</strong>
+          </div>
+        `,
+        notes: "這頁有完整 4 分鐘可以慢慢講透這組震撼數字！把舊金山聯準會跟 Indeed 經濟學家對談的數據當成『鐵證』拋出來：資深成長 20~25%，中初階下滑 4%。這打破兩種極端迷思——既不是『AI 讓軟體工程師全滅』，也不是『AI 完全不影響就業』，而是劇烈的結構兩極化。再結合 Brynjolfsson 的 22~25 歲數據，同學會瞬間明白這跟自己有多切身相關。",
+        ch10: "總經指標盲點：總體加總數據（Aggregate Unemployment）常掩蓋結構性的世代與技能重分配，這正是大二總經學員必須學會拆解次級指標的原因。"
+      },
+      {
+        id: 5,
+        section: "Part B｜第一層：存量替代（12 min）",
+        shortTitle: "職涯階梯斷裂 × 矽谷「自我蒸餾」悖論",
+        minutes: 4,
+        tag: "04 結構危機",
+        tagClass: "pill-red",
+        title: "職涯階梯斷裂危機：底層階梯被抽走，未來誰來當資深專家？",
+        subtitle: "不只大學新鮮人焦慮——連矽谷年薪千萬美元的頂尖 AI 研究員，都在面對「自我蒸餾」的淘汰悖論。",
+        summary: "拆解 Career Ladder Crisis（學徒制中斷）＋ 矽谷「自我蒸餾」現象 ＋ 課堂 1 分鐘現場舉手提問。",
+        html: `
+          <div class="grid-2-1">
+            <div class="box-white" style="display:flex; flex-direction:column; gap:10px;">
+              <h3 style="margin:0;">🪜 職涯階梯斷裂（Career Ladder Crisis）</h3>
+              <div class="ladder-wrap">
+                <div class="ladder-step" style="background:var(--green-soft); border-color:#BFE5D3;">
+                  <span>第 3 階｜資深專家 / 架構師（品味、系統把關、客戶信任）</span>
+                  <span class="pill pill-green">需求 +20~25% ↑</span>
+                </div>
+                <div class="ladder-step broken">
+                  <span>第 2 階｜中階執行人員（標準分析、常規開發、簡報彙整）</span>
+                  <span class="pill pill-red">職缺 -4% ↓（擠壓）</span>
+                </div>
+                <div class="ladder-step broken">
+                  <span>第 1 階｜實習生 / 新手學徒（過去用來「練功」的基礎工作）</span>
+                  <span class="pill pill-red">❌ 正被 AI 抽走</span>
+                </div>
+              </div>
+              <p style="font-size:13.5px; color:var(--muted); margin:4px 0 0; line-height:1.5;">
+                <strong>長期的產業悖論：</strong>資深專家不是天上掉下來的，而是從第 1 階做了 5 年基礎工作練出來的。如果所有企業都只搶第 3 階、不願培養第 1 階，5 年後整個產業將面臨「專家斷層」。
+              </p>
+            </div>
+
+            <div class="box-red" style="display:flex; flex-direction:column; gap:10px;">
+              <h3 style="margin:0;">🧪 矽谷高薪圈的「自我蒸餾」悖論</h3>
+              <ul class="clean">
+                <li><strong>極端薪資分化：</strong>海外頂尖 AI 研究員年薪飆破千萬美元，但一般初階白領求職艱難</li>
+                <li><strong>自己淘汰自己：</strong>高薪研究員每天的工作本質是「把自己的研究能力蒸餾進模型權重」——做得越成功，明年公司就越不需要自己</li>
+                <li><strong>短期心態浮現：</strong>因深知高薪不可持續，圈內出現「先賺夠再說」的博弈心態</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ask-box">
+            <strong>🙋 現場快問快答（1 分鐘舉手）：</strong>想一想你原本預計畢業後做的第一份工作（會計查帳、銀行分析、行銷文案、初階工程師）——裡面有多少比例屬於「規則明確、有標準範本的第 1 階工作」？如果 AI 已經能做掉 70%，你的差異化在哪裡？
+          </div>
+        `,
+        notes: "這頁設計一個 1 分鐘的課堂互動，把氣氛拉起來！讓兩三位同學隨口講自己原本想進的行業，你當場幫他們拆解哪一塊會被 AI 吃掉、哪一塊可以靠 AI 升級。接著分享『自我蒸餾』這個矽谷真實故事：連年薪千萬的頂尖人才都在怕自己被自己訓練出來的模型取代，同學就會意識到這不是『我不夠努力』，而是整個經濟結構正在換軌。",
+        ch10: "總經與人力資本視角（原 Ch10.3.1）：人力資本 H 的累積高度依賴『邊做邊學（Learning-by-Doing, 原 Ch10.3.2）』；當 AI 取代初階實作，社會必須重新設計新的學徒制與大學教育。"
+      },
+      {
+        id: 6,
+        section: "Part B｜第一層：存量替代（12 min）",
+        shortTitle: "總經分叉：勞動擴增 vs. 資本替代",
+        minutes: 4,
+        tag: "05 總經理論",
+        tagClass: "pill-yellow",
+        title: "總經靈魂提問：AI 會像「ATM 機」，還是像「汽車取代馬車夫」？",
+        subtitle: "把原 Ch10《經濟成長理論》最核心的技術進步分類，翻譯成大二生一聽就懂的歷史與分配抉擇。",
+        summary: "無痛轉譯原 Ch10.3.1 Harrod 擴增 vs Solow 替代，並以台灣金融業 2005–2024 實證圖證明總人數與經濟產值高度正相關（r=0.92）。",
+        html: `
+          <div style="display:grid; grid-template-columns:1fr 1.25fr; gap:14px; align-items:stretch;">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="box-green" style="padding:12px 14px; flex:1;">
+                <h3 style="font-size:15px; margin-bottom:6px;">✅ 路徑 A：勞動擴增（Harrod 中性｜ATM 機）</h3>
+                <ul class="clean" style="font-size:13px; gap:4px;">
+                  <li>ATM 取代「數鈔票」，大幅降低營運成本，銀行反而能提供更多<strong>財富管理與信貸服務</strong></li>
+                  <li>結果：<strong>把產值餅做大，總就業與薪資雙升</strong>（如同資深軟體職缺 +20~25%）</li>
+                </ul>
+              </div>
+              <div class="box-red" style="padding:12px 14px; flex:1;">
+                <h3 style="font-size:15px; margin-bottom:6px;">⚠️ 路徑 B：資本替代（Solow 偏向｜馬車夫）</h3>
+                <ul class="clean" style="font-size:13px; gap:4px;">
+                  <li>若企業把 AI 停在「第一層：單純砍初階人力」，成長果實全流向算力與資本擁有者</li>
+                  <li>結果：<strong>勞動份額萎縮、中產被擠壓、貧富差距急劇惡化</strong></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="box-white" style="padding:10px 14px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:2px;">
+                <h3 style="font-size:13.8px; margin:0; white-space:nowrap;">🇹🇼 台灣實證（2005–24）：金融人數緊跟產值</h3>
+                <span class="pill pill-green" style="font-size:11px; padding:2px 8px;">2010–24 r = 0.92</span>
+              </div>
+              <svg viewBox="0 0 560 212" style="width:100%; max-height:185px; height:auto; display:block;" role="img" aria-label="台灣金融及保險業就業人數與名目產值時間關係圖">
+                <!-- Background subtle grid -->
+                <line x1="56" y1="30" x2="504" y2="30" stroke="#ECE9E2" stroke-width="1"/>
+                <line x1="56" y1="70" x2="504" y2="70" stroke="#ECE9E2" stroke-width="1"/>
+                <line x1="56" y1="110" x2="504" y2="110" stroke="#ECE9E2" stroke-width="1"/>
+                <line x1="56" y1="150" x2="504" y2="150" stroke="#ECE9E2" stroke-width="1"/>
+                <line x1="56" y1="184" x2="504" y2="184" stroke="#B8B3A8" stroke-width="1.5"/>
+
+                <!-- Left Axis Labels: Employment (萬人: 34 to 46) -->
+                <text x="50" y="34" text-anchor="end" font-size="10.5" fill="#1B8A5A" font-weight="700">46萬</text>
+                <text x="50" y="74" text-anchor="end" font-size="10.5" fill="#1B8A5A" font-weight="700">42萬</text>
+                <text x="50" y="114" text-anchor="end" font-size="10.5" fill="#1B8A5A" font-weight="700">38萬</text>
+                <text x="50" y="154" text-anchor="end" font-size="10.5" fill="#1B8A5A" font-weight="700">34萬</text>
+                <text x="8" y="16" font-size="10.5" fill="#1B8A5A" font-weight="800">就業人數（萬人）</text>
+
+                <!-- Right Axis Labels: Financial GDP (兆元: 0.6 to 1.8) -->
+                <text x="510" y="34" text-anchor="start" font-size="10.5" fill="#1E64D8" font-weight="700">1.8兆</text>
+                <text x="510" y="74" text-anchor="start" font-size="10.5" fill="#1E64D8" font-weight="700">1.4兆</text>
+                <text x="510" y="114" text-anchor="start" font-size="10.5" fill="#1E64D8" font-weight="700">1.0兆</text>
+                <text x="510" y="154" text-anchor="start" font-size="10.5" fill="#1E64D8" font-weight="700">0.6兆</text>
+                <text x="554" y="16" text-anchor="end" font-size="10.5" fill="#1E64D8" font-weight="800">名目產值（兆元）</text>
+
+                <!-- Financial GDP Bars (Blue translucent) -->
+                <!-- Scale Y_gdp: 0.6 -> 150, 1.8 -> 30 => y = 150 - (val - 0.6)/1.2 * 120; base y=184 -->
+                <!-- 2005: 0.91 -> y=119; 2010: 0.87 -> y=123; 2015: 1.10 -> y=100; 2020: 1.30 -> y=80; 2023: 1.44 -> y=66; 2024: 1.65 -> y=45 -->
+                <rect x="74"  y="119" width="32" height="65" rx="4" fill="#1E64D8" opacity="0.22"/>
+                <rect x="154" y="123" width="32" height="61" rx="4" fill="#1E64D8" opacity="0.22"/>
+                <rect x="234" y="100" width="32" height="84" rx="4" fill="#1E64D8" opacity="0.26"/>
+                <rect x="314" y="80"  width="32" height="104" rx="4" fill="#1E64D8" opacity="0.30"/>
+                <rect x="394" y="66"  width="32" height="118" rx="4" fill="#1E64D8" opacity="0.34"/>
+                <rect x="466" y="45"  width="32" height="139" rx="4" fill="#1E64D8" opacity="0.40"/>
+
+                <!-- GDP Value Labels -->
+                <text x="90"  y="177" text-anchor="middle" font-size="10" fill="#16499E" font-weight="700">0.91</text>
+                <text x="170" y="177" text-anchor="middle" font-size="10" fill="#16499E" font-weight="700">0.87</text>
+                <text x="250" y="177" text-anchor="middle" font-size="10" fill="#16499E" font-weight="700">1.10</text>
+                <text x="330" y="177" text-anchor="middle" font-size="10" fill="#16499E" font-weight="700">1.30</text>
+                <text x="410" y="177" text-anchor="middle" font-size="10" fill="#16499E" font-weight="700">1.44</text>
+                <text x="482" y="177" text-anchor="middle" font-size="10" fill="#16499E" font-weight="800">1.65兆</text>
+
+                <!-- Employment Line (Green bold) -->
+                <!-- Scale Y_emp: 34 -> 150, 46 -> 30 => y = 150 - (val - 34)/12 * 120 -->
+                <!-- 2005: 37.7 -> y=113; 2010: 40.1 -> y=89; 2015: 42.2 -> y=68; 2020: 43.1 -> y=59; 2023: 43.3 -> y=57; 2024: 43.5 -> y=55 -->
+                <polyline points="90,113 170,89 250,68 330,59 410,57 482,55" fill="none" stroke="#1B8A5A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="90"  cy="113" r="4.5" fill="#1B8A5A" stroke="#FFFFFF" stroke-width="1.5"/>
+                <circle cx="170" cy="89"  r="4.5" fill="#1B8A5A" stroke="#FFFFFF" stroke-width="1.5"/>
+                <circle cx="250" cy="68"  r="4.5" fill="#1B8A5A" stroke="#FFFFFF" stroke-width="1.5"/>
+                <circle cx="330" cy="59"  r="4.5" fill="#1B8A5A" stroke="#FFFFFF" stroke-width="1.5"/>
+                <circle cx="410" cy="57"  r="4.5" fill="#1B8A5A" stroke="#FFFFFF" stroke-width="1.5"/>
+                <circle cx="482" cy="55"  r="5"   fill="#1B8A5A" stroke="#FFFFFF" stroke-width="1.8"/>
+
+                <!-- Employment Labels -->
+                <text x="90"  y="104" text-anchor="middle" font-size="10.5" fill="#11623F" font-weight="800">37.7萬</text>
+                <text x="170" y="80"  text-anchor="middle" font-size="10.5" fill="#11623F" font-weight="800">40.1萬</text>
+                <text x="250" y="59"  text-anchor="middle" font-size="10.5" fill="#11623F" font-weight="800">42.2萬</text>
+                <text x="330" y="50"  text-anchor="middle" font-size="10.5" fill="#11623F" font-weight="800">43.1萬</text>
+                <text x="410" y="48"  text-anchor="middle" font-size="10.5" fill="#11623F" font-weight="800">43.3萬</text>
+                <text x="478" y="39"  text-anchor="middle" font-size="10.5" fill="#11623F" font-weight="800">43.5萬</text>
+
+                <!-- X Axis Years -->
+                <text x="90"  y="200" text-anchor="middle" font-size="11" fill="#555" font-weight="700">2005</text>
+                <text x="170" y="200" text-anchor="middle" font-size="11" fill="#555" font-weight="700">2010</text>
+                <text x="250" y="200" text-anchor="middle" font-size="11" fill="#555" font-weight="700">2015</text>
+                <text x="330" y="200" text-anchor="middle" font-size="11" fill="#555" font-weight="700">2020</text>
+                <text x="410" y="200" text-anchor="middle" font-size="11" fill="#555" font-weight="700">2023</text>
+                <text x="482" y="200" text-anchor="middle" font-size="11" fill="#1A1A1A" font-weight="800">2024</text>
+
+                <!-- ATM Annotation Badge -->
+                <rect x="64" y="19" width="234" height="22" rx="11" fill="#FEF7E0" stroke="#E0A800" stroke-width="1"/>
+                <text x="181" y="33.5" text-anchor="middle" font-size="10.5" fill="#8A5D00" font-weight="800">同期 ATM：2.42萬 → 3.31萬台（+37%）</text>
+              </svg>
+              <div style="font-size:11.5px; color:var(--muted); line-height:1.4; margin-top:2px;">
+                <strong>關鍵證明：</strong>20 年間 ATM 與網銀大幅普及，金融業人數不但沒萎縮，反而隨產值（+82%）穩步增至 43.5 萬人——<strong>總人數跟「經濟產值」高度正相關，而非被自動化直接消滅！</strong>（資料：主計總處人力資源調查、金管會銀行局）
+              </div>
+            </div>
+          </div>
+
+          <div class="person-strip">
+            <div class="person-inline" style="padding:8px 12px;">
+              <img class="person-avatar" style="width:44px; height:44px;" src="../public/images/people/daron-acemoglu.jpg" alt="Daron Acemoglu" />
+              <div>
+                <div class="person-name" style="font-size:13.5px;">Daron Acemoglu｜MIT（2024 諾獎）</div>
+                <div class="person-role" style="font-size:12px;">技術走向不是宿命！盲目砍人力只會傷勞工，真正拉動 GDP 的是能創造新任務的「親勞工 AI」。</div>
+              </div>
+            </div>
+            <div class="person-inline" style="padding:8px 12px;">
+              <img class="person-avatar" style="width:44px; height:44px;" src="../public/images/people/robert-solow.jpg" alt="Robert Solow" />
+              <div>
+                <div class="person-name" style="font-size:13.5px;">Robert Solow（索羅）｜原 Ch10.2 &amp; 10.3</div>
+                <div class="person-role" style="font-size:12px;">課本的技術進步型態之爭，決定了未來十年究竟是「產值與就業共榮」還是「資本吃掉勞動份額」。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="takeaway-bar" style="padding:9px 14px; font-size:13.3px;">
+            <strong>過渡到第二層：</strong>台灣金融業證明了——只要新技術能<strong>把經濟產值的餅做大</strong>，就業就會跟著成長！那 AI 怎麼把餅做大？關鍵在<strong>第二層與第三層</strong>！
+          </div>
+        `,
+        notes: "這頁有台灣本土 20 年硬數據撐腰，說服力爆表！指著右邊的雙軸圖告訴大二生：2005 到 2024 年間，台灣 ATM 從 2.42 萬台狂增到 3.31 萬台（密度全球前幾名），網銀跟手機轉帳更是人手一機——如果單純自動化會消滅產業就業，台灣金融業早就該腰斬了。結果呢？主計總處與金管會數據證明，金融業總人數一路從 37.7 萬人爬升到 43.5 萬人，跟金融業名目產值（0.91 兆 → 1.65 兆）相關係數高達 0.92！結論超關鍵：就業總量取決於『產業能不能靠技術把產值的餅做大』，這也順理成章把大家帶進第二層（成本門檻倒塌如何解鎖全新產值）！",
+        ch10: "完美消化原 Ch10.3.1（Harrod 中性 vs. Solow 中性技術進步）：完全省去 Bernoulli 微分方程，改用 ATM 機與馬車夫讓大二生一輩子記住『技術偏向資本還是偏向勞動』的總經意義。"
+      },
+      {
+        id: 7,
+        section: "Part C｜第二層：成本牆倒塌與案例（14 min）",
+        shortTitle: "第二層起點：資安的經濟鐵律被抹平",
+        minutes: 3,
+        tag: "06 第二層切入",
+        tagClass: "pill-blue",
+        title: "第二層從 Security 切入：資安的原則不是「不可破」，而是經濟門檻",
+        subtitle: "世界上從來沒有絕對攻不破的保險箱；過去的安全，靠的是「破解成本遠大於帶來的經濟利益」。",
+        summary: "拆解資安古典經濟不等式、AI 壓平攻擊鏈三大途徑、2026 IBM 資安損失實證與熊彼特創造性破壞。",
+        html: `
+          <div class="grid-2">
+            <div class="box-green">
+              <h3>🛡️ 傳統時代（Pre-AI）：高成本保護了大多數人</h3>
+              <div class="ineq-box" style="border-color:var(--green); margin-bottom:10px;">
+                <div class="ineq-chip">
+                  <div class="ineq-val text-green">高昂破解成本</div>
+                  <div class="ineq-lbl">頂尖駭客＋數週偵察＋手寫攻擊碼</div>
+                </div>
+                <div class="ineq-op text-green">&gt;</div>
+                <div class="ineq-chip">
+                  <div class="ineq-val">目標經濟利益</div>
+                  <div class="ineq-lbl">中小企業／一般帳戶價值</div>
+                </div>
+              </div>
+              <ul class="clean">
+                <li>不是中小企業防禦多神，而是<strong>「駭你不划算」</strong></li>
+                <li>稀缺的人類腦力與時間，構成一道隱形的<strong>經濟護城河</strong></li>
+              </ul>
+            </div>
+
+            <div class="box-red">
+              <h3>🚨 AI 時代（2026）：邊際攻擊成本趨近於零</h3>
+              <div class="ineq-box" style="border-color:var(--red); margin-bottom:10px;">
+                <div class="ineq-chip" style="background:#FFF5F5;">
+                  <div class="ineq-val text-red">極低 AI 成本</div>
+                  <div class="ineq-lbl">自動找漏洞＋寫變形病毒＋AI 語音釣魚</div>
+                </div>
+                <div class="ineq-op text-red">&lt;</div>
+                <div class="ineq-chip">
+                  <div class="ineq-val">目標經濟利益</div>
+                  <div class="ineq-lbl">哪怕只有幾萬元也「有利可圖」</div>
+                </div>
+              </div>
+              <ul class="clean">
+                <li><strong>AI 抹平了這層經濟差異！</strong>原本安全的長尾目標全部暴露</li>
+                <li>2026 IBM 資安報告：<strong>每 4 起惡意入侵有 1 起為 AI 驅動</strong>，單次外洩平均損失突破 <strong>600 萬美元</strong></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="person-inline">
+            <img class="person-avatar" src="../public/images/people/joseph-schumpeter.jpg" alt="Joseph Schumpeter" />
+            <div>
+              <div class="person-name">Joseph Schumpeter（熊彼特）｜創造性破壞（原 Ch10.1）</div>
+              <div class="person-role">大技術革命最劇烈的衝擊，永遠是把舊世界習以為常的<strong>「相對成本假設」徹底炸平</strong>——凡是建立在「人力太貴所以沒人做」的防線或規則，都會瞬間失效。</div>
+            </div>
+          </div>
+
+          <div class="takeaway-bar">
+            <strong>神轉折提問：</strong>資安告訴我們「當 AI 把認知成本壓到零，原本不划算的攻擊全變得划算」。那把<strong>完全一樣的數學公式</strong>倒過來，套在<strong>商業與創業</strong>上呢？
+          </div>
+        `,
+        notes: "這頁是整堂課最精彩的轉折點，值得穩穩講 4 分鐘！先講一個生活比喻：你家門鎖其實鎖匠三分鐘就能開，但小偷不會花三小時研究開鎖只為了偷你書桌上的 500 元——這就是資安的經濟學。接著說明 AI 怎麼把這道成本牆炸平：AI 可以 24 小時同時對十萬家小診所、中小企業掃描漏洞並客製化發釣魚信。最後語氣一轉：『壞人用這個公式賺錢，那創業者跟經濟學家看到的是什麼？』切到下一頁拉滑桿！",
+        ch10: "對應原 Ch10.1 創造性破壞：技術進步透過劇烈壓縮特定要素的邊際成本，同時摧毀舊護城河並催生新市場均衡。"
+      },
+      {
+        id: 8,
+        section: "Part C｜第二層：成本牆倒塌與案例（14 min）",
+        shortTitle: "🔥 互動模擬：一把滑桿翻轉資安與商機",
+        minutes: 3,
+        tag: "07 Live 互動",
+        tagClass: "pill-blue",
+        title: "同一把滑桿翻轉兩件事：以前「經濟價值不夠」沒做的點子全活了！",
+        subtitle: "課堂實測：拖動「AI 認知執行成本」滑桿，親眼見證同一條成本曲線下移如何同時改寫攻防與長尾商機。",
+        summary: "互動體驗：拖曳邊際成本滑桿（100% → 5%），即時計算資安攻擊淨利與長尾客製化服務淨利如何雙雙跨越損益兩平線。",
+        html: `
+          <div class="sim-panel">
+            <div>
+              <div style="font-size:12px; color:#86EFAC; font-weight:700; letter-spacing:0.5px;">LIVE 互動模擬（可現場慢慢往左拖曳）</div>
+              <div style="font-size:18px; font-weight:800; margin-top:2px;">AI 認知執行成本：<span id="sim-cost-val" style="color:#86EFAC;">100%（傳統人力時代）</span></div>
+            </div>
+            <div class="sim-slider-wrap">
+              <input type="range" id="sim-cost-slider" min="5" max="100" value="100" step="5" />
+              <div style="display:flex; justify-content:space-between; font-size:11.5px; color:#9CA3AF;">
+                <span>← 5%（AI 邊際成本趨近於零）</span>
+                <span>50%</span>
+                <span>100%（傳統純人力） →</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="sim-card box-green" id="sim-sec-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <h3 style="margin:0;">🔒 視角 A：中小企業資安防線</h3>
+                <span class="sim-status-tag pill-green" id="sim-sec-badge">安全（駭了不划算）</span>
+              </div>
+              <p id="sim-sec-desc" style="font-size:14px; line-height:1.55; margin:0 0 10px;">
+                雇頂尖駭客攻擊成本 <strong>50 萬元</strong> &gt; 潛在得手利益 <strong>15 萬元</strong> → 淨利為負，攻擊者放棄。
+              </p>
+              <div style="font-size:13.5px; color:var(--muted);" id="sim-sec-math">攻擊預期淨利：<strong>-35 萬元</strong></div>
+            </div>
+
+            <div class="sim-card box" id="sim-biz-card">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <h3 style="margin:0;">💡 視角 B：沉睡的長尾商業點子</h3>
+                <span class="sim-status-tag pill-gray" id="sim-biz-badge">封存（做起來虧錢）</span>
+              </div>
+              <p id="sim-biz-desc" style="font-size:14px; line-height:1.55; margin:0 0 10px;">
+                幫 1 位普通人配專屬理財＋法務＋客製軟體成本 <strong>20 萬元/年</strong> &gt; 願付價格 <strong>2 萬元/年</strong> → 過去沒人做。
+              </p>
+              <div style="font-size:13.5px; color:var(--muted);" id="sim-biz-math">單客服務淨利：<strong>-18 萬元/年</strong></div>
+            </div>
+          </div>
+
+          <div class="takeaway-bar">
+            <strong>第二層的核心機會公式：</strong>不要急著苦思冥想「宇宙大發明」——先翻開過去十年商業史上<strong>「點子早就存在、人人都想要，但因為人力／客製化成本太貴而做不起來」</strong>的清單，AI 正把它們全部推過損益兩平線！
+          </div>
+        `,
+        notes: "有 4 分鐘時間，操作這頁滑桿效果會超好！建議分三步拉：先停在 100% 念出左右兩邊的帳；接著拉到 25%，全班會看到左邊資安『先破防（成本跌破 15 萬）』、右邊商機還在虧錢；最後一口氣拉到 5%，右邊瞬間從灰變綠『商業解鎖』！讓學生深刻體會：同一個技術力，在黑帽眼裡是攻擊套利，在創業者眼裡是巨大藍海。",
+        ch10: "微觀到總經的橋樑：當邊際成本曲線（MC）大幅下移，過去因『需求曲線全程低於平均成本曲線』而無法成立的市場（Missing Markets）大量誕生，成為實質 GDP 的新增量。"
+      },
+      {
+        id: 9,
+        section: "Part C｜第二層：成本牆倒塌與案例（14 min）",
+        shortTitle: "第二層真案例（上）：Palantir × AppLovin",
+        minutes: 4,
+        tag: "08 真實案例（上）",
+        tagClass: "pill-blue",
+        title: "第二層真實商業佐證（上）：把「大廠專屬團隊」賣給中小企業",
+        subtitle: "不講空話——看看兩家美股三年暴漲 10 倍以上的公司，如何把過去「人力太貴做不起來」的點子做成數十億美元生意。",
+        summary: "深度剖析 Palantir（PLTR 股價三年漲 10 倍）與 AppLovin（APP 股價三年漲 10 倍）如何用 AI 壓平企業客製與全球投放門檻。",
+        html: `
+          <div class="grid-2">
+            <!-- Palantir -->
+            <div class="case-block">
+              <div class="brand-hdr">
+                <div class="brand-id">
+                  <div class="brand-logo-box"><img src="../public/images/logos/palantir.svg" alt="Palantir" /></div>
+                  <div>
+                    <div class="brand-name">Palantir Technologies</div>
+                    <div class="brand-ticker">NASDAQ: PLTR｜企業數據決策客製化民主化</div>
+                  </div>
+                </div>
+                <span class="pill pill-green">3 年股價 ~10x</span>
+              </div>
+              <p class="elab-row"><span class="elab-tag before">以前為何不划算</span>導入企業決策系統要派頂尖工程師駐點半年、收費數百萬美元，只有美國國防部與超大巨頭付得起。</p>
+              <p class="elab-row"><span class="elab-tag after">AI 抹平成本後</span>推出 <strong>AIP 平台＋5 天 Bootcamp</strong>，用 LLM 串接企業資料本體論，半年客製壓縮成 5 天上線，中型商業客戶大爆發！</p>
+              <div class="chart-mini-wrap">
+                <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:2px;">
+                  <span>PLTR 年終股價走勢（美元）</span>
+                  <span style="color:var(--green);">年營收：22.2億 → 72.8億美元（2026 TTM）</span>
+                </div>
+                <svg viewBox="0 0 420 112" style="width:100%; height:auto; display:block;">
+                  <line x1="34" y1="18" x2="395" y2="18" stroke="#ECE9E2" stroke-width="1"/>
+                  <line x1="34" y1="54" x2="395" y2="54" stroke="#ECE9E2" stroke-width="1"/>
+                  <line x1="34" y1="90" x2="395" y2="90" stroke="#C7C2B8" stroke-width="1.2"/>
+                  <!-- Y: 0->90, 200->18 => y = 90 - val/200*72 -->
+                  <!-- 2023: 17.2 -> 83.8; 2024: 75.6 -> 62.8; 2025: 177.8 -> 26.0; 2026: 173 -> 27.7 -->
+                  <polygon points="62,90 62,84 166,63 270,26 374,28 374,90" fill="#1E64D8" opacity="0.12"/>
+                  <polyline points="62,84 166,63 270,26 374,28" fill="none" stroke="#1E64D8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="62"  cy="84" r="4" fill="#1E64D8"/><text x="62"  y="76" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E64D8">$17.2</text>
+                  <circle cx="166" cy="63" r="4" fill="#1E64D8"/><text x="166" y="55" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E64D8">$75.6</text>
+                  <circle cx="270" cy="26" r="4" fill="#1E64D8"/><text x="270" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E64D8">$177.8</text>
+                  <circle cx="374" cy="28" r="4.5" fill="#1B8A5A"/><text x="374" y="20" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1B8A5A">~$173</text>
+                  <text x="62"  y="104" text-anchor="middle" font-size="10.5" fill="#555" font-weight="700">2023底</text>
+                  <text x="166" y="104" text-anchor="middle" font-size="10.5" fill="#555" font-weight="700">2024底</text>
+                  <text x="270" y="104" text-anchor="middle" font-size="10.5" fill="#555" font-weight="700">2025底</text>
+                  <text x="374" y="104" text-anchor="middle" font-size="10.5" fill="#1A1A1A" font-weight="800">2026.12</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- AppLovin -->
+            <div class="case-block">
+              <div class="brand-hdr">
+                <div class="brand-id">
+                  <div class="brand-logo-box"><img src="../public/images/logos/applovin.png" alt="AppLovin" /></div>
+                  <div>
+                    <div class="brand-name">AppLovin</div>
+                    <div class="brand-ticker">NASDAQ: APP｜中小 App 與電商全球精準買量</div>
+                  </div>
+                </div>
+                <span class="pill pill-green">3 年股價 ~10x</span>
+              </div>
+              <p class="elab-row"><span class="elab-tag before">以前為何不划算</span>中小手遊與品牌出海根本養不起百人數據分析與全球投放團隊，盲目買廣告常虧到關門。</p>
+              <p class="elab-row"><span class="elab-tag after">AI 抹平成本後</span><strong>AXON 2 AI 廣告撮合引擎</strong>在全球數十億支手機即時預測轉化率並自動出價，讓 5 人小團隊也能精準收割全球流量！</p>
+              <div class="chart-mini-wrap">
+                <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:2px;">
+                  <span>APP 年終股價走勢（美元｜峰值 $733）</span>
+                  <span style="color:var(--green);">年營收：32.8億 → 76.0億美元（2026 TTM）</span>
+                </div>
+                <svg viewBox="0 0 420 112" style="width:100%; height:auto; display:block;">
+                  <line x1="34" y1="18" x2="395" y2="18" stroke="#ECE9E2" stroke-width="1"/>
+                  <line x1="34" y1="54" x2="395" y2="54" stroke="#ECE9E2" stroke-width="1"/>
+                  <line x1="34" y1="90" x2="395" y2="90" stroke="#C7C2B8" stroke-width="1.2"/>
+                  <!-- Y: 0->90, 750->18 => y = 90 - val/750*72 -->
+                  <!-- 2023: 39.9 -> 86.2; 2024: 323.8 -> 58.9; 2025: 673.8 -> 25.3; 2026: 400 -> 51.6 -->
+                  <polygon points="62,90 62,86 166,59 270,25 374,52 374,90" fill="#1B8A5A" opacity="0.12"/>
+                  <polyline points="62,86 166,59 270,25 374,52" fill="none" stroke="#1B8A5A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="62"  cy="86" r="4" fill="#1B8A5A"/><text x="62"  y="78" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1B8A5A">$39.9</text>
+                  <circle cx="166" cy="59" r="4" fill="#1B8A5A"/><text x="166" y="51" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1B8A5A">$323.8</text>
+                  <circle cx="270" cy="25" r="4" fill="#1B8A5A"/><text x="270" y="17" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1B8A5A">$673.8</text>
+                  <circle cx="374" cy="52" r="4.5" fill="#1E64D8"/><text x="374" y="44" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E64D8">~$400</text>
+                  <text x="62"  y="104" text-anchor="middle" font-size="10.5" fill="#555" font-weight="700">2023底</text>
+                  <text x="166" y="104" text-anchor="middle" font-size="10.5" fill="#555" font-weight="700">2024底</text>
+                  <text x="270" y="104" text-anchor="middle" font-size="10.5" fill="#555" font-weight="700">2025底</text>
+                  <text x="374" y="104" text-anchor="middle" font-size="10.5" fill="#1A1A1A" font-weight="800">2026.12</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="takeaway-bar">
+            <strong>資本市場給出的投票結果：</strong>這兩家公司並沒有發明什麼人類沒想過的概念——「幫企業做數據決策」與「精準投廣告」十年前就存在，但 AI 讓它們的<strong>邊際交付成本崩跌</strong>，股價與營收才出現 10 倍級爆發！
+          </div>
+        `,
+        notes: "這頁讓同學看到真金白銀的股價圖！Palantir 以前常被華爾街嘲笑『只是一家包裝成軟體的高級顧問公司』，因為要派一堆工程師去客戶現場寫客製化程式、擴張極慢；但 AIP 把導入時間從半年壓到 5 天 Bootcamp，股價三年從 17 塊飆破 170 塊！AppLovin 更直接：讓幾個人的中小遊戲與電商團隊，不用養百人廣告數據組就能精準收割全球用戶，股價從 40 塊一路衝破 670 塊（2026 雖有估值回檔仍在 400 附近，三年 10 倍）！",
+        ch10: "總經與企業成長視角：當 AI 消除客製化服務的邊際人力瓶頸，原本受限於線性人力擴張的服務業，開始具備近似軟體業的規模報酬遞增（原 Ch10.3.2）。"
+      },
+      {
+        id: 10,
+        section: "Part C｜第二層：成本牆倒塌與案例（14 min）",
+        shortTitle: "第二層真案例（下）：Duolingo × Lovable / Cursor",
+        minutes: 4,
+        tag: "09 真實案例（下）",
+        tagClass: "pill-blue",
+        title: "第二層真實商業佐證（下）：1 對 1 外師家教 × 人人做專屬軟體",
+        subtitle: "一個讓大二生每天都在用的 App，加上兩家打破人類史上營收增速紀錄的軟體獨角獸。",
+        summary: "深度剖析 Duolingo（AI 視訊外師下放至千萬訂戶）與 Lovable / Cursor（長尾專屬軟體爆發：6 億與 40 億美元 ARR）。",
+        html: `
+          <div class="grid-2">
+            <!-- Duolingo -->
+            <div class="case-block">
+              <div class="brand-hdr">
+                <div class="brand-id">
+                  <div class="brand-logo-box"><img src="../public/images/logos/duolingo.svg" alt="Duolingo" style="filter:invert(55%) sepia(92%) saturate(600%) hue-rotate(50deg);" /></div>
+                  <div>
+                    <div class="brand-name">Duolingo（多鄰國）</div>
+                    <div class="brand-ticker">NASDAQ: DUOL｜把富豪專屬 1 對 1 外師壓到幾分美金</div>
+                  </div>
+                </div>
+                <span class="pill pill-green">1,310 萬付費訂戶</span>
+              </div>
+              <p class="elab-row"><span class="elab-tag before">以前為何不划算</span>請真人外師 1 對 1 練口說每小時 500~1,500 元，95% 學生根本請不起，傳統 App 只能做死板選擇題。</p>
+              <p class="elab-row"><span class="elab-tag after">AI 抹平成本後</span>推出 AI 角色「Lily」24h 即時視訊練口說！因推論成本驟降至<strong>每次對話不到幾分美金</strong>，2026 年甚至把高價 Max 的 AI 家教直接下放進標準 Super 方案，全面普惠！</p>
+              <div class="chart-mini-wrap">
+                <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:4px;">
+                  <span>Duolingo 關鍵營運里程碑（2025–2026 Q3）</span>
+                  <span style="color:var(--green);">2025 淨利 4.14 億美元</span>
+                </div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center;">
+                  <div style="background:#FFFFFF; border:1px solid var(--border); border-radius:8px; padding:8px 6px;">
+                    <div style="font-size:20px; font-weight:900; color:var(--green);">$10.4億</div>
+                    <div style="font-size:11px; color:var(--muted); margin-top:2px;">2025 年營收破十億</div>
+                  </div>
+                  <div style="background:#FFFFFF; border:1px solid var(--border); border-radius:8px; padding:8px 6px;">
+                    <div style="font-size:20px; font-weight:900; color:var(--blue);">6,490萬</div>
+                    <div style="font-size:11px; color:var(--muted); margin-top:2px;">2026 Q3 日活躍用戶</div>
+                  </div>
+                  <div style="background:#FFFFFF; border:1px solid var(--border); border-radius:8px; padding:8px 6px;">
+                    <div style="font-size:20px; font-weight:900; color:var(--ink);">1,310萬</div>
+                    <div style="font-size:11px; color:var(--muted); margin-top:2px;">2026 Q3 付費訂戶</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lovable & Cursor -->
+            <div class="case-block">
+              <div class="brand-hdr">
+                <div class="brand-id">
+                  <div class="brand-logo-box"><img src="../public/images/logos/lovable.png" alt="Lovable" /></div>
+                  <div class="brand-logo-box" style="margin-left:-4px;"><img src="../public/images/logos/cursor.svg" alt="Cursor" /></div>
+                  <div>
+                    <div class="brand-name">Lovable &amp; Cursor</div>
+                    <div class="brand-ticker">私募超級獨角獸｜解鎖「為 1 人或 50 人寫專屬軟體」</div>
+                  </div>
+                </div>
+                <span class="pill pill-blue">估值 133 億 / 600 億</span>
+              </div>
+              <p class="elab-row"><span class="elab-tag before">以前為何不划算</span>小診所、彰化中小工廠或個人創業者想做一套客製內部軟體，養 3 個工程師一年燒數百萬，根本沒人接單。</p>
+              <p class="elab-row"><span class="elab-tag after">AI 抹平成本後</span><strong>Lovable</strong> 讓不會寫碼的人靠對話生出可上線 App；<strong>Cursor</strong> 讓 1 位工程師抵 10 人，徹底引爆全球長尾微軟體（Micro-SaaS）浪潮！</p>
+              <div class="chart-mini-wrap">
+                <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:2px;">
+                  <span>年化經常性營收 ARR 爆發軌跡（億美元）</span>
+                  <span style="color:var(--blue);">打破史上最快軟體成長紀錄</span>
+                </div>
+                <svg viewBox="0 0 420 96" style="width:100%; height:auto; display:block;">
+                  <!-- Lovable bar vs Cursor bar -->
+                  <text x="8" y="22" font-size="11" font-weight="800" fill="#1A1A1A">Lovable</text>
+                  <text x="8" y="34" font-size="9.5" fill="#666">估值 $133 億</text>
+                  <rect x="82" y="10" width="46" height="14" rx="4" fill="#F43F5E" opacity="0.35"/>
+                  <text x="133" y="21" font-size="9.5" fill="#666">2025底 $2億</text>
+                  <rect x="82" y="26" width="138" height="15" rx="4" fill="#E11D48"/>
+                  <text x="226" y="37" font-size="10.5" font-weight="800" fill="#BE123C">2026底 $6億 ARR（3x）</text>
+
+                  <line x1="8" y1="50" x2="412" y2="50" stroke="#E8E5DD" stroke-width="1"/>
+
+                  <text x="8" y="69" font-size="11" font-weight="800" fill="#1A1A1A">Cursor</text>
+                  <text x="8" y="81" font-size="9.5" fill="#666">併購 $600 億</text>
+                  <rect x="82" y="57" width="76" height="14" rx="4" fill="#1E64D8" opacity="0.35"/>
+                  <text x="163" y="68" font-size="9.5" fill="#666">2025底 $10億</text>
+                  <rect x="82" y="73" width="248" height="15" rx="4" fill="#1E64D8"/>
+                  <text x="335" y="84" font-size="10.5" font-weight="800" fill="#1E64D8">$40億（4x）</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="takeaway-bar">
+            <strong>第二層收尾（同步呼應 Part 1 高資產管理）：</strong>就像 Duolingo 把富豪專屬外師普及給 6,490 萬人、Lovable 讓小公司也能擁有客製軟體——這也正是金融業正在發生的事：原本資產破億才享有的私人銀行分析能力，正因 AI 抹平成本而開始向下普惠！
+          </div>
+        `,
+        notes: "這頁學生絕對超有感！先問全班『有誰手機裝了 Duolingo？』再解釋它的商業奇蹟：以前學口說一定要花大錢請外師，AI 讓每次視訊口說成本跌到幾分美金，它甚至在 2026 把原本高價 Max 的 AI 家教下放給一般訂戶，把日活推到 6,490 萬人！右邊的 Lovable（6 億美元 ARR、估值 133 億）與 Cursor（一年從 10 億衝到 40 億 ARR、600 億美元併入 SpaceX）更證明『讓不懂程式的人也能做專屬小軟體』絕不是空話，而是人類軟體史上最快變現的商業大浪。",
+        ch10: "呼應原 Ch10.3.1（知識經濟與人力資本 H）：當個人化語言家教與企業軟體開發門檻暴跌，原本只屬於高所得階層與大企業的生產力工具開始普惠全社會。"
+      },
+      {
+        id: 11,
+        section: "Part D｜第三層：全新 Frontier（13 min）",
+        shortTitle: "Frontier 1：自動化科研閉環（Isomorphic × Jeff Dean）",
+        minutes: 4,
+        tag: "10 全新物種 1",
+        tagClass: "pill-green",
+        title: "第三層 Frontier 1：AI 不只生產商品，開始「生產技術進步本身」",
+        subtitle: "過去 200 年機器只能照人類藍圖量產；2026 最前沿已讓 AI 接管「新藥設計、新材料合成與演算法發現」的研發閉環。",
+        summary: "結合 Isomorphic Labs（50 億美元 C 輪、Eli Lilly/Novartis 近 30 億大單）、Jeff Dean Discovery Loop 與 DeepMind A-Lab，顛覆 Paul Romer 研發上限。",
+        html: `
+          <div class="grid-2">
+            <!-- Isomorphic Labs + Wet Lab -->
+            <div class="case-block">
+              <div class="brand-hdr">
+                <div class="brand-id">
+                  <div class="brand-logo-box"><img src="../public/images/logos/isomorphic.png" alt="Isomorphic Labs" /></div>
+                  <div>
+                    <div class="brand-name">Isomorphic Labs（Alphabet 旗下）</div>
+                    <div class="brand-ticker">AI 從零設計新藥｜2026.11 完成 50 億美元 C 輪</div>
+                  </div>
+                </div>
+                <span class="pill pill-green">估值上看 $500 億</span>
+              </div>
+              <p class="elab-row"><span class="elab-tag before">過去做不到</span>研發一顆新藥平均燒 20 億美元、耗時 10 年，許多癌症靶點被視為「無法成藥（Undruggable）」。</p>
+              <p class="elab-row"><span class="elab-tag after">全新 Frontier</span>用 AlphaFold / IsoDDE 引擎從零生成全新小分子藥物！已獲 <strong>Eli Lilly、Novartis 近 30 億美元</strong>合作與 J&amp;J 青睞，累計募資 <strong>77 億美元</strong>直攻人體臨床。</p>
+              <div class="box-blue" style="padding:8px 11px; font-size:12.5px; line-height:1.45;">
+                <strong>🧪 物質世界閉環同步突破：</strong>DeepMind × 柏克萊 <strong>A-Lab</strong> 17 天內全自動完成 353 次實驗、合成 36 種全新材料（但實體驗證仍受限物理時間）。
+              </div>
+            </div>
+
+            <!-- Jeff Dean Discovery Loop -->
+            <div class="case-block">
+              <div class="brand-hdr">
+                <div class="brand-id">
+                  <img class="person-avatar" style="width:40px; height:40px;" src="../public/images/people/jeff-dean.jpg" alt="Jeff Dean" />
+                  <div>
+                    <div class="brand-name">Jeff Dean — Discovery Loop</div>
+                    <div class="brand-ticker">前 Google 首席科學家｜把「科學方法」軟體化</div>
+                  </div>
+                </div>
+                <span class="pill pill-blue">專家產出 20~50x</span>
+              </div>
+              <p class="elab-row"><span class="elab-tag before">大團隊研發瓶頸</span>過去頂尖實驗室靠人類開會拆解專案，實驗半夜 2 點跑完就停工等到隔天早上 8 點。</p>
+              <p class="elab-row"><span class="elab-tag after">全新 Frontier</span>研究員用自然語言定目標，AI 代理集群 24 小時同時跑<strong>數萬次自動化實驗</strong>並動態修正方向——先攻零物理延遲的「AI 優化 AI 演算法」與「自動晶片設計」，再外溢生醫與材料！</p>
+              <div class="person-inline" style="padding:8px 11px; margin-top:auto;">
+                <img class="person-avatar" style="width:40px; height:40px;" src="../public/images/people/paul-romer.jpg" alt="Paul Romer" />
+                <div>
+                  <div class="person-name" style="font-size:13px;">Paul Romer（羅默）｜2018 諾獎（原 Ch10.3.2）</div>
+                  <div class="person-role" style="font-size:11.8px;">R&amp;D 模型說成長受限於<strong>「人類科學家人數 × 效率」</strong>——AI 自動科研直接打破人口上限！</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="takeaway-bar">
+            <strong>為什麼這是「從未想過」的第三層？</strong>過去機器只能生產商品，如今透過 Isomorphic Labs 與 Discovery Loop，人類歷史上第一次出現<strong>「技術進步率本身可由算力與閉環自我加速」</strong>的經濟引擎。
+          </div>
+        `,
+        notes: "加上 Isomorphic Labs 的真金白銀數字後，這頁說服力完全不同！跟同學強調：這不是實驗室裡的玩具——禮來（Eli Lilly）、諾華（Novartis）這些百年藥廠砸近 30 億美元簽約，紅杉與創投更在 2026 年 11 月單輪砸 50 億美元給 Isomorphic Labs（估值逼近 500 億美元），賭的就是『AI 直接從零設計人類找不到的新藥』。再對接右邊的 Jeff Dean 與課本 Paul Romer 的 R&D 模型，同學會瞬間懂為什麼這能改寫國家長期經濟成長率！",
+        ch10: "整堂課最華麗的課本銜接（原 Ch10.3.2 Romer 研發模型）：直接把課本『平衡成長途徑取決於研發勞動比率、研發生產效率與人口』活生生演給學生看。"
+      },
+      {
+        id: 12,
+        section: "Part D｜第三層：全新 Frontier（13 min）",
+        shortTitle: "Frontier 2：A2A 機器經濟（Stripe × 超級人效）",
+        minutes: 3,
+        tag: "11 全新物種 2",
+        tagClass: "pill-green",
+        title: "第三層 Frontier 2：A2A 機器經濟 × 「寇斯奇點」的企業重組鐵證",
+        subtitle: "當 AI 代理擁有了獨立錢包與支付協議，交易成本趨近於零——傳統大公司的組織邏輯正被徹底改寫。",
+        summary: "以 Stripe（估值逼近 2,000 億美元、ACP 代理商務協議）與 Cursor 人均營收 1,330 萬美元（傳統巨頭 26 倍）佐證 Ronald Coase 寇斯奇點。",
+        html: `
+          <div class="grid-2">
+            <!-- Stripe Valuation & ACP -->
+            <div class="case-block">
+              <div class="brand-hdr">
+                <div class="brand-id">
+                  <div class="brand-logo-box"><img src="../public/images/logos/stripe.svg" alt="Stripe" style="filter:invert(36%) sepia(87%) saturate(2200%) hue-rotate(228deg);" /></div>
+                  <div>
+                    <div class="brand-name">Stripe</div>
+                    <div class="brand-ticker">全球金流巨頭｜打造 AI 代理人的金融底層</div>
+                  </div>
+                </div>
+                <span class="pill pill-blue">估值逼近 $2,000 億</span>
+              </div>
+              <p class="elab-row"><span class="elab-tag after">A2A 真實落地</span>與 OpenAI 共推 <strong>Agentic Commerce Protocol（ACP）</strong>，並收購穩定幣軌道 <strong>Bridge</strong> 與模型路由 <strong>OpenRouter</strong>——讓 AI 代理人擁有獨立錢包，0.3 秒自動比價、買算力、發包微任務與即時結算！</p>
+              <div class="chart-mini-wrap">
+                <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:700; color:var(--muted); margin-bottom:2px;">
+                  <span>Stripe 私募估值反彈軌跡（億美元）</span>
+                  <span style="color:var(--blue);">AI 金流＋穩定幣雙引擎</span>
+                </div>
+                <svg viewBox="0 0 420 96" style="width:100%; height:auto; display:block;">
+                  <line x1="30" y1="76" x2="395" y2="76" stroke="#C7C2B8" stroke-width="1.2"/>
+                  <!-- 2023: $50B -> y=60; 2025初: $91.5B -> y=47; 2026初: $159B -> y=26; 2026底: ~$200B -> y=14 -->
+                  <polygon points="62,76 62,60 166,47 270,26 374,14 374,76" fill="#635BFF" opacity="0.14"/>
+                  <polyline points="62,60 166,47 270,26 374,14" fill="none" stroke="#635BFF" stroke-width="3" stroke-linecap="round"/>
+                  <circle cx="62"  cy="60" r="4" fill="#635BFF"/><text x="62"  y="52" text-anchor="middle" font-size="10.5" font-weight="800" fill="#635BFF">$500億</text>
+                  <circle cx="166" cy="47" r="4" fill="#635BFF"/><text x="166" y="39" text-anchor="middle" font-size="10.5" font-weight="800" fill="#635BFF">$915億</text>
+                  <circle cx="270" cy="26" r="4" fill="#635BFF"/><text x="270" y="18" text-anchor="middle" font-size="10.5" font-weight="800" fill="#635BFF">$1,590億</text>
+                  <circle cx="374" cy="14" r="4.5" fill="#1B8A5A"/><text x="366" y="11" text-anchor="end" font-size="10.5" font-weight="800" fill="#1B8A5A">~$2,000億</text>
+                  <text x="62"  y="90" text-anchor="middle" font-size="10" fill="#555" font-weight="700">2023</text>
+                  <text x="166" y="90" text-anchor="middle" font-size="10" fill="#555" font-weight="700">2025初</text>
+                  <text x="270" y="90" text-anchor="middle" font-size="10" fill="#555" font-weight="700">2026初</text>
+                  <text x="374" y="90" text-anchor="middle" font-size="10" fill="#1A1A1A" font-weight="800">2026底</text>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Coasean Singularity + Revenue per employee proof -->
+            <div class="case-block">
+              <div class="brand-hdr">
+                <div class="brand-id">
+                  <img class="person-avatar" style="width:40px; height:40px;" src="../public/images/people/ronald-coase.jpg" alt="Ronald Coase" />
+                  <div>
+                    <div class="brand-name">寇斯奇點（Coasean Singularity）</div>
+                    <div class="brand-ticker">Ronald Coase（1991 諾獎）｜企業規模正在極端兩極化</div>
+                  </div>
+                </div>
+                <span class="pill pill-green">人均產值 26 倍</span>
+              </div>
+              <p class="elab-row">寇斯問：「為何需要公司？」答案是外部找人簽約的<strong>交易成本太高</strong>。當 AI 把交易成本歸零，中間臃腫組織被掏空，只剩<strong>超級巨頭 vs. 超精悍小團隊／一人獨角獸</strong>！</p>
+              <div class="chart-mini-wrap">
+                <div style="font-size:11px; font-weight:700; color:var(--muted); margin-bottom:6px;">真實鐵證：人均年產值比較（美元 / 每位員工）</div>
+                <div style="display:flex; flex-direction:column; gap:7px;">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700;"><span>傳統財星 500 強企業平均</span><span>~$50 萬美元</span></div>
+                    <div style="height:10px; background:#EAE7DF; border-radius:999px; overflow:hidden; margin-top:2px;"><div style="width:4%; height:100%; background:#9CA3AF;"></div></div>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:700;"><span>Lovable（約 146 人創 $4 億階段）</span><span style="color:var(--blue);">~$270 萬美元（5.4x）</span></div>
+                    <div style="height:10px; background:#EAE7DF; border-radius:999px; overflow:hidden; margin-top:2px;"><div style="width:21%; height:100%; background:#1E64D8;"></div></div>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:11.5px; font-weight:800;"><span>Cursor（~300 人創 $40 億 ARR）</span><span style="color:var(--green);">~$1,330 萬美元（26x！）</span></div>
+                    <div style="height:10px; background:#EAE7DF; border-radius:999px; overflow:hidden; margin-top:2px;"><div style="width:100%; height:100%; background:#1B8A5A;"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="takeaway-bar">
+            <strong>震撼連結：</strong>以前要做到 40 億美元年營收，傳統軟體公司得養 <strong>15,000 名員工</strong>；AI 時代 Cursor 只用 <strong>300 人</strong>就做到了——這就是寇斯交易成本崩塌的真實威力！
+          </div>
+        `,
+        notes: "這頁把抽象的『寇斯奇點』用兩個超硬核的商業事實直接釘死：左邊是 Stripe（估值三年從 500 億反彈逼近 2,000 億美元）正在鋪設『AI 代理金流＋穩定幣＋模型路由』的機器經濟鐵路；右邊是 Cursor 的人效神話——300 人創造 40 億美元 ARR，人均產值 1,330 萬美元，是傳統財星 500 強的 26 倍！學生看到那條 4% vs 100% 的橫條圖，一秒就懂為什麼未來的企業組織會徹底變形。",
+        ch10: "跨章節制度經濟學銜接：Ronald Coase《廠商的本質》交易成本理論 × 2026 實證人效爆發（AI 代理大幅降低內部管理與外部協作摩擦）。"
+      },
+      {
+        id: 13,
+        section: "Part D｜第三層：全新 Frontier（13 min）",
+        shortTitle: "Frontier 3：即時服務 × 傑文斯悖論（台積電 & 核電股）",
+        minutes: 3,
+        tag: "12 全新物種 3",
+        tagClass: "pill-green",
+        title: "第三層 Frontier 3：一次性產品 × 傑文斯悖論的股價鐵證",
+        subtitle: "AI 單次推論便宜了 100 倍，為什麼全球反而瘋狂搶晶片、甚至重啟三哩島核電廠？用兩張股價圖一秒看穿！",
+        summary: "拆解 Ephemeral Software / N-of-1 個人醫療，並以台積電（2330：593→2,250 元）與 Constellation Energy（CEG：重啟三哩島核電，股價最高翻 3 倍）佐證傑文斯悖論。",
+        html: `
+          <div style="display:grid; grid-template-columns:1fr 1.3fr; gap:14px; align-items:stretch;">
+            <!-- Left: Frontier 3 Ephemeral Software + Jevons explanation -->
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="box-green" style="padding:12px 14px; flex:1;">
+                <h3 style="font-size:15px; margin-bottom:6px;">✨ Frontier 3｜即時生成「一次性專屬產品」</h3>
+                <ul class="clean" style="font-size:13px; gap:5px;">
+                  <li><strong>用完即丟軟體（Ephemeral Software）：</strong>不再買固定介面的軟體，說出需求，AI 當場為你這一次任務生成專屬儀表板或工具，用完即丟</li>
+                  <li><strong>N-of-1 個人化醫療：</strong>針對單一病患基因量身設計療法，告別工業時代的「標準化量產」</li>
+                </ul>
+              </div>
+              <div class="box-yellow" style="padding:12px 14px; flex:1;">
+                <h3 style="font-size:15px; margin-bottom:6px;">⚡ 傑文斯悖論（Jevons Paradox）</h3>
+                <ul class="clean" style="font-size:13px; gap:5px;">
+                  <li>1865 年蒸汽機讓燒煤更省，英國煤炭總消耗反暴增</li>
+                  <li>2026 單次 Token 跌價 <strong>100 倍</strong>，但無數 Agent 24h 背景互叫與生成即時軟體，反讓<strong>總算力＋電力需求爆棚</strong>！</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Right: TSMC + Constellation Energy real stock evidence -->
+            <div class="case-block" style="padding:12px 14px; justify-content:space-between;">
+              <div style="font-size:12.5px; font-weight:800; color:var(--ink);">📈 資本市場鐵證：算力（台灣）× 核電（美國）同步暴漲</div>
+
+              <!-- TSMC -->
+              <div class="chart-mini-wrap" style="padding:7px 10px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2px;">
+                  <div style="display:flex; align-items:center; gap:7px;">
+                    <img src="../public/images/logos/tsmc.png" alt="TSMC" style="height:20px; width:auto;" />
+                    <strong style="font-size:13px;">台積電（2330.TW）</strong>
+                    <span style="font-size:11px; color:var(--muted);">全球 AI 晶片唯一心臟</span>
+                  </div>
+                  <span class="pill pill-red" style="font-size:10.5px; padding:1px 7px;">盤中新高 2,590 元（~4x）</span>
+                </div>
+                <svg viewBox="0 0 430 78" style="width:100%; height:auto; display:block;">
+                  <line x1="20" y1="62" x2="410" y2="62" stroke="#C7C2B8" stroke-width="1"/>
+                  <!-- 2023: 593 -> y=51; 2024: 1075 -> y=40; 2025: 1550 -> y=28; 2026.12: 2250 -> y=12 -->
+                  <polygon points="48,62 48,51 162,40 276,28 386,12 386,62" fill="#E53935" opacity="0.12"/>
+                  <polyline points="48,51 162,40 276,28 386,12" fill="none" stroke="#E53935" stroke-width="2.8" stroke-linecap="round"/>
+                  <circle cx="48"  cy="51" r="3.5" fill="#E53935"/><text x="48"  y="44" text-anchor="middle" font-size="10" font-weight="800" fill="#B91C1C">593元</text>
+                  <circle cx="162" cy="40" r="3.5" fill="#E53935"/><text x="162" y="33" text-anchor="middle" font-size="10" font-weight="800" fill="#B91C1C">1,075元</text>
+                  <circle cx="276" cy="28" r="3.5" fill="#E53935"/><text x="276" y="21" text-anchor="middle" font-size="10" font-weight="800" fill="#B91C1C">1,550元</text>
+                  <circle cx="386" cy="12" r="4"   fill="#E53935"/><text x="372" y="10" text-anchor="end" font-size="10" font-weight="800" fill="#B91C1C">~2,250元</text>
+                  <text x="48"  y="74" text-anchor="middle" font-size="9.5" fill="#555" font-weight="700">2023底</text>
+                  <text x="162" y="74" text-anchor="middle" font-size="9.5" fill="#555" font-weight="700">2024底</text>
+                  <text x="276" y="74" text-anchor="middle" font-size="9.5" fill="#555" font-weight="700">2025底</text>
+                  <text x="386" y="74" text-anchor="middle" font-size="9.5" fill="#1A1A1A" font-weight="800">2026.12</text>
+                </svg>
+              </div>
+
+              <!-- Constellation Energy -->
+              <div class="chart-mini-wrap" style="padding:7px 10px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2px;">
+                  <div style="display:flex; align-items:center; gap:7px;">
+                    <img src="../public/images/logos/constellation.png" alt="Constellation Energy" style="height:18px; width:auto;" />
+                    <strong style="font-size:13px;">Constellation Energy（CEG）</strong>
+                    <span style="font-size:11px; color:var(--muted);">微軟 20 年長約重啟三哩島核電</span>
+                  </div>
+                  <span class="pill pill-blue" style="font-size:10.5px; padding:1px 7px;">2025 翻 3 倍</span>
+                </div>
+                <svg viewBox="0 0 430 78" style="width:100%; height:auto; display:block;">
+                  <line x1="20" y1="62" x2="410" y2="62" stroke="#C7C2B8" stroke-width="1"/>
+                  <!-- 2023: 116.9 -> y=46; 2024: 223.7 -> y=31; 2025: 353.3 -> y=13; 2026.12: 255 -> y=27 -->
+                  <polygon points="48,62 48,46 162,31 276,13 386,27 386,62" fill="#1E64D8" opacity="0.12"/>
+                  <polyline points="48,46 162,31 276,13 386,27" fill="none" stroke="#1E64D8" stroke-width="2.8" stroke-linecap="round"/>
+                  <circle cx="48"  cy="46" r="3.5" fill="#1E64D8"/><text x="48"  y="39" text-anchor="middle" font-size="10" font-weight="800" fill="#1E64D8">$116.9</text>
+                  <circle cx="162" cy="31" r="3.5" fill="#1E64D8"/><text x="162" y="24" text-anchor="middle" font-size="10" font-weight="800" fill="#1E64D8">$223.7</text>
+                  <circle cx="276" cy="13" r="3.5" fill="#1E64D8"/><text x="276" y="10" text-anchor="end" font-size="10" font-weight="800" fill="#1E64D8">$353.3</text>
+                  <circle cx="386" cy="27" r="4"   fill="#1E64D8"/><text x="386" y="20" text-anchor="middle" font-size="10" font-weight="800" fill="#1E64D8">~$255</text>
+                  <text x="48"  y="74" text-anchor="middle" font-size="9.5" fill="#555" font-weight="700">2023底</text>
+                  <text x="162" y="74" text-anchor="middle" font-size="9.5" fill="#555" font-weight="700">2024底</text>
+                  <text x="276" y="74" text-anchor="middle" font-size="9.5" fill="#555" font-weight="700">2025底</text>
+                  <text x="386" y="74" text-anchor="middle" font-size="9.5" fill="#1A1A1A" font-weight="800">2026.12</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="takeaway-bar">
+            <strong>最直覺的台灣連結：</strong>當數位認知成本歸零，實體世界的<strong>先進製程晶片（台積電 593 → 2,250 元）</strong>與<strong>無碳基載電力（微軟包下三哩島核電廠 20 年）</strong>成為全人類最硬的瓶頸資產！
+          </div>
+        `,
+        notes: "這頁一放出來全班眼睛一定發亮！台灣學生對台積電股價（593 → 1,075 → 1,550 → 2026 飆破兩千元、盤中最高 2,590 元）超有感；右下方再配一張美國最大核電廠運營商 Constellation Energy（CEG）——微軟為了幫 AI 供電竟然簽 20 年合約重啟著名的三哩島核電廠，讓冷門公用事業股價翻三倍！這就是傑文斯悖論最活生生的教材。",
+        ch10: "總經價格彈性與傑文斯悖論：當 AI 推論單價大跌且需求彈性 > 1，總算力與電力支出（P × Q）呈指數級擴張，反而強化台灣半導體與全球能源的總經戰略價值。"
+      },
+      {
+        id: 14,
+        section: "Part D｜第三層：全新 Frontier（13 min）",
+        shortTitle: "總結：當執行歸零，什麼變得更貴？",
+        minutes: 3,
+        tag: "13 單元收束",
+        tagClass: "pill-yellow",
+        title: "50 分鐘總結：當「執行成本」趨近於零，什麼會變得更貴？",
+        subtitle: "首尾呼應 Jascha 的 Taste，並把 AI 經濟接回全課程核心命題——財富究竟會往哪裡流？",
+        summary: "歸納 AI 時代三大稀缺資產（品味、驗證責任、人際與實體瓶頸），並以 Solow → AK 飛輪串聯貧富差距與高資產管理。",
+        html: `
+          <div class="grid-3">
+            <div class="box-green">
+              <h3>1. 品味（Taste）</h3>
+              <p style="font-size:13.8px; line-height:1.55; margin:0;">AI 能一秒給出 100 個答案，但<strong>「哪個問題值得解決？什麼產品直擊人性？什麼研究有原創美感？」</strong>成為最稀缺的溢價來源。</p>
+            </div>
+            <div class="box-blue">
+              <h3>2. 驗證與背書責任</h3>
+              <p style="font-size:13.8px; line-height:1.55; margin:0;">AI 產出越多黑盒程式碼與分析，<strong>能設計驗收標準、抓出關鍵盲點、並簽字承擔法律與商業責任的人</strong>就越無可取代。</p>
+            </div>
+            <div class="box-yellow">
+              <h3>3. 人際信任 × 實體基建</h3>
+              <p style="font-size:13.8px; line-height:1.55; margin:0;">難以被模型蒸餾的護城河：<strong>與人建立真實信任、跨界談判整合</strong>；以及實體世界裡無法下載的<strong>電力、能源與算力資本</strong>。</p>
+            </div>
+          </div>
+
+          <div class="person-strip">
+            <div class="person-inline">
+              <img class="person-avatar" src="../public/images/people/jascha-sohl-dickstein.jpg" alt="Jascha Sohl-Dickstein" />
+              <div>
+                <div class="person-name">首尾呼應：Jascha Sohl-Dickstein</div>
+                <div class="person-role">把 AI 當成 24 小時待命的超級團隊來用，但<strong>絕不外包核心思考與品味</strong>——這是在 1~5 年巨變窗口中的最佳生存羅盤。</div>
+              </div>
+            </div>
+            <div class="person-inline">
+              <img class="person-avatar" src="../public/images/people/robert-solow.jpg" alt="Robert Solow" />
+              <div>
+                <div class="person-name">串聯全課主線：Solow 遞減 → AK 飛輪（Ch10.3.2）</div>
+                <div class="person-role">若 AI 算力與數據具備<strong>「報酬不遞減（AK 模型）」</strong>，資本與頂尖 Taste 擁有者將越跑越快——這直接把 AI、貧富差距與高資產管理扣成同一條主線！</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="takeaway-bar">
+            <strong>給元智大二生的最後一句話：</strong>不要跟 AI 比「誰背得多、寫得快、算得準」；從這學期開始，刻意練習當<strong>「定義問題的人（Taste）、驗收對錯的人（Verification）、以及駕馭 AI 解決真實經濟問題的人」</strong>。
+          </div>
+        `,
+        notes: "最後 3 分鐘放慢語速做情感與格局雙重收束。回顧今天走過的三層階梯（取代 → 抹平成本門檻與真實案例 → 全新 Frontier），落回這三個『執行歸零後反而更貴』的稀缺資產。最後用 AK 模型把整門課三大主題（高資產管理 × 貧富差距 × AI 經濟）收成一個完整閉環！",
+        ch10: "完美回扣原 Ch10.2（Solow 報酬遞減 → 收斂）與 Ch10.3.2（AK 模型報酬不遞減 → 不收斂）：AI 時代的算力與數據飛輪解釋了為何成長紅利與財富高度集中。"
+      },
+      {
+        id: 15,
+        section: "附錄｜審閱與課本對照",
+        shortTitle: "附錄：AI 50 分鐘 vs 原 Ch10 對照表",
+        minutes: 0,
+        tag: "附錄（審閱／考試對照用）",
+        tagClass: "pill-gray",
+        title: "附錄：這 50 分鐘如何無痛對接原 Ch10《經濟成長理論》？",
+        subtitle: "供老師審閱確認總體經濟學課綱完整度，也方便大二生將前沿 AI 現象對應回教科書核心概念。",
+        summary: "一頁對照本單元 50 分鐘所有 AI 實務主題與原 Ch10 / 總經核心理論的銜接點，以及刻意略去的微分方程。",
+        html: `
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:29%;">今日 50 分鐘 AI 實務主題</th>
+                <th style="width:27%;">對應原 Ch10 / 總經核心理論</th>
+                <th style="width:44%;">給大二生的一句話帶走（省去微積分）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>寫程式被革掉、大神不再看 Code</td>
+                <td><strong>Schumpeter 創造性破壞（10.1）</strong></td>
+                <td>驗證迴圈最短的白領工作最先洗牌，舊工作流迅速淘汰。</td>
+              </tr>
+              <tr>
+                <td>SF Fed × Indeed（+20~25% vs -4%）＆台灣金融業實證</td>
+                <td><strong>Harrod vs. Solow 中性技術（10.3.1）</strong></td>
+                <td>AI 對高手與產值擴張是勞動擴增，對中初階單純替代則傷及勞動份額。</td>
+              </tr>
+              <tr>
+                <td>職涯階梯斷裂與初階實作消失</td>
+                <td><strong>人力資本 H &amp; 邊做邊學（10.3.1 / 10.3.2）</strong></td>
+                <td>初階學徒實作減少，迫使大學與企業重塑人力資本累積路徑。</td>
+              </tr>
+              <tr>
+                <td>Security 倒塌 → Palantir / AppLovin / Duolingo / Lovable</td>
+                <td><strong>邊際成本下移（MC → 0）與 Missing Markets</strong></td>
+                <td>認知成本跌破門檻，同時改寫攻防平衡並引爆過去不划算的長尾生意。</td>
+              </tr>
+              <tr>
+                <td>Frontier 1：Isomorphic Labs &amp; Discovery Loop</td>
+                <td><strong>Romer 研發（R&amp;D）內生成長模型（10.3.2）</strong></td>
+                <td>AI 接管新藥與科研閉環，打破研發受限於「人類科學家總人數」的上限。</td>
+              </tr>
+              <tr>
+                <td>Frontier 2 &amp; 3：Stripe / Cursor 與台積電 / 核電股</td>
+                <td><strong>Coase 交易成本 &amp; Jevons 悖論 &amp; AK 模型</strong></td>
+                <td>交易成本歸零重組企業人效；效率提升反推升總算力與電力需求。</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="takeaway-bar">
+            <strong>刻意捨棄（留給課本自修）：</strong>Harrod-Domar 刃鋒均衡推導、Peacock/Sato 政府投資微分方程、Solow 中性技術的 Bernoulli 微分方程證明。
+          </div>
+        `,
+        notes: "這頁方便老師審閱：整套 50 分鐘全數由 2026 真實財報、股價走勢、央行對談與台灣主計總處數據支撐，同時每一頁都精準扣住總體經濟學與原 Ch10 課綱核心。",
+        ch10: "審閱確認後，只要在 docs/part2-ai-50min-script.md 修改定稿，即可直接轉入 script.md 與最終無縫互動向量簡報！"
+      }
+    ];
+
+    let currentIdx = 0;
+    let showNotes = true;
+    let showSidebar = true;
+    let overviewOpen = false;
+
+    const appEl = document.getElementById('app');
+    const sidebarEl = document.getElementById('sidebar');
+    const slideCardEl = document.getElementById('slide-card');
+    const progressPillEl = document.getElementById('progress-pill');
+    const timeFillEl = document.getElementById('time-progress-fill');
+    const notesDrawerEl = document.getElementById('notes-drawer');
+    const notesTextEl = document.getElementById('notes-text');
+    const notesCh10El = document.getElementById('notes-ch10');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnSidebar = document.getElementById('btn-sidebar');
+    const btnOverview = document.getElementById('btn-overview');
+    const btnNotes = document.getElementById('btn-notes');
+    const btnFullscreen = document.getElementById('btn-fullscreen');
+    const overviewModal = document.getElementById('overview-modal');
+    const overviewGrid = document.getElementById('overview-grid');
+    const btnCloseOverview = document.getElementById('btn-close-overview');
+    const stageWrap = document.getElementById('stage-wrap');
+
+    const totalMinutes = SLIDES.reduce((acc, s) => acc + s.minutes, 0);
+
+    function cumulativeMinutes(idx) {
+      let sum = 0;
+      for (let i = 0; i <= idx; i++) sum += SLIDES[i].minutes;
+      return sum;
+    }
+
+    function renderSidebar() {
+      let html = '';
+      let lastSection = '';
+      SLIDES.forEach((s, idx) => {
+        if (s.section !== lastSection) {
+          html += `<div class="section-label"><span>${s.section}</span></div>`;
+          lastSection = s.section;
+        }
+        html += `
+          <div class="nav-item ${idx === currentIdx ? 'active' : ''}" data-idx="${idx}">
+            <div class="nav-num">${String(s.id).padStart(2, '0')}</div>
+            <div class="nav-title">${s.shortTitle}</div>
+            <div class="nav-time">${s.minutes > 0 ? s.minutes + 'm' : '附錄'}</div>
+          </div>
+        `;
+      });
+      sidebarEl.innerHTML = html;
+      sidebarEl.querySelectorAll('.nav-item').forEach(el => {
+        el.addEventListener('click', () => goTo(Number(el.dataset.idx)));
+      });
+    }
+
+    function renderOverview() {
+      overviewGrid.innerHTML = SLIDES.map((s, idx) => `
+        <div class="ov-card ${idx === currentIdx ? 'active' : ''}" data-idx="${idx}">
+          <div class="ov-top">
+            <span class="pill ${s.tagClass}" style="padding:2px 8px; font-size:11px;">${String(s.id).padStart(2, '0')} · ${s.tag}</span>
+            <span>${s.minutes > 0 ? s.minutes + ' min' : '附錄'}</span>
+          </div>
+          <div class="ov-title">${s.shortTitle}</div>
+          <div class="ov-desc">${s.summary}</div>
+        </div>
+      `).join('');
+      overviewGrid.querySelectorAll('.ov-card').forEach(el => {
+        el.addEventListener('click', () => {
+          goTo(Number(el.dataset.idx));
+          toggleOverview(false);
+        });
+      });
+    }
+
+    function wireCostSimulator() {
+      const slider = document.getElementById('sim-cost-slider');
+      if (!slider) return;
+
+      const costVal = document.getElementById('sim-cost-val');
+      const secCard = document.getElementById('sim-sec-card');
+      const secBadge = document.getElementById('sim-sec-badge');
+      const secDesc = document.getElementById('sim-sec-desc');
+      const secMath = document.getElementById('sim-sec-math');
+
+      const bizCard = document.getElementById('sim-biz-card');
+      const bizBadge = document.getElementById('sim-biz-badge');
+      const bizDesc = document.getElementById('sim-biz-desc');
+      const bizMath = document.getElementById('sim-biz-math');
+
+      function update(pct) {
+        const ratio = pct / 100;
+        const atkCost = Math.round(50 * ratio * 10) / 10;
+        const atkBenefit = 15;
+        const atkNet = Math.round((atkBenefit - atkCost) * 10) / 10;
+
+        const bizCost = Math.round(20 * ratio * 10) / 10;
+        const bizWtp = 2;
+        const bizNet = Math.round((bizWtp - bizCost) * 10) / 10;
+
+        let eraLabel = '傳統人力時代';
+        if (pct <= 15) eraLabel = 'AI 邊際成本趨近於零';
+        else if (pct <= 45) eraLabel = 'AI 代理普及期';
+        else if (pct <= 80) eraLabel = 'AI 輔助過渡期';
+        costVal.textContent = `${pct}%（${eraLabel}）`;
+
+        if (atkNet > 0) {
+          secCard.className = 'sim-card box-red';
+          secBadge.className = 'sim-status-tag pill-red';
+          secBadge.textContent = '⚠️ 防線失守（攻擊有利可圖！）';
+          secDesc.innerHTML = `AI 自動化攻擊成本降至 <strong>${atkCost} 萬元</strong> &lt; 潛在得手利益 <strong>${atkBenefit} 萬元</strong> → 攻擊者大規模掃射長尾目標！`;
+          secMath.innerHTML = `攻擊預期淨利：<strong class="text-red">+${atkNet} 萬元（正報酬）</strong>`;
+        } else {
+          secCard.className = 'sim-card box-green';
+          secBadge.className = 'sim-status-tag pill-green';
+          secBadge.textContent = '🛡️ 安全（駭了不划算）';
+          secDesc.innerHTML = `攻擊所需人力與工具成本 <strong>${atkCost} 萬元</strong> ≥ 潛在得手利益 <strong>${atkBenefit} 萬元</strong> → 攻擊無利可圖。`;
+          secMath.innerHTML = `攻擊預期淨利：<strong>${atkNet} 萬元</strong>`;
+        }
+
+        if (bizNet > 0) {
+          bizCard.className = 'sim-card box-green';
+          bizBadge.className = 'sim-status-tag pill-green';
+          bizBadge.textContent = '🚀 商業解鎖（長尾點子變賺錢！）';
+          bizDesc.innerHTML = `提供 1 位普通人專屬理財＋法務＋客製軟體成本降至 <strong>${bizCost} 萬元/年</strong> &lt; 願付價格 <strong>${bizWtp} 萬元/年</strong> → 新市場瞬間爆發！`;
+          bizMath.innerHTML = `單客服務淨利：<strong class="text-green">+${bizNet} 萬元/年（正報酬）</strong>`;
+        } else {
+          bizCard.className = 'sim-card box';
+          bizBadge.className = 'sim-status-tag pill-gray';
+          bizBadge.textContent = '封存（做起來虧錢）';
+          bizDesc.innerHTML = `幫 1 位普通人配專屬理財＋法務＋客製軟體成本 <strong>${bizCost} 萬元/年</strong> ≥ 願付價格 <strong>${bizWtp} 萬元/年</strong> → 經濟價值不夠而沒做。`;
+          bizMath.innerHTML = `單客服務淨利：<strong>${bizNet} 萬元/年</strong>`;
+        }
+      }
+
+      slider.addEventListener('input', (e) => update(Number(e.target.value)));
+      slider.addEventListener('keydown', (e) => e.stopPropagation());
+      update(Number(slider.value));
+    }
+
+    function renderSlide() {
+      const s = SLIDES[currentIdx];
+      const cumMin = cumulativeMinutes(currentIdx);
+      const pct = Math.min(100, Math.round((cumMin / totalMinutes) * 100));
+
+      progressPillEl.innerHTML = `Slide <strong>${currentIdx + 1} / ${SLIDES.length}</strong> · 累計 <strong>${cumMin} / ${totalMinutes} min</strong>`;
+      timeFillEl.style.width = `${pct}%`;
+
+      slideCardEl.innerHTML = `
+        <div class="slide-meta">
+          <div class="badge-row">
+            <span class="pill ${s.tagClass}">${s.tag}</span>
+            <span class="pill pill-gray">${s.section}</span>
+          </div>
+          <span class="pill pill-gray">${s.minutes > 0 ? '預估 ' + s.minutes + ' 分鐘' : '附錄參考頁'}</span>
+        </div>
+        <h1 class="slide-title">${s.title}</h1>
+        <p class="slide-subtitle">${s.subtitle}</p>
+        <div class="slide-body">${s.html}</div>
+      `;
+
+      notesTextEl.textContent = s.notes;
+      notesCh10El.innerHTML = `<strong>📚 總經／原 Ch10 銜接</strong>${s.ch10}`;
+
+      btnPrev.disabled = currentIdx === 0;
+      btnNext.disabled = currentIdx === SLIDES.length - 1;
+
+      sidebarEl.querySelectorAll('.nav-item').forEach((el, idx) => {
+        el.classList.toggle('active', idx === currentIdx);
+        if (idx === currentIdx) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+
+      wireCostSimulator();
+      stageWrap.scrollTop = 0;
+      location.hash = `slide-${s.id}`;
+    }
+
+    function goTo(idx) {
+      currentIdx = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      renderSlide();
+    }
+
+    function toggleOverview(force) {
+      overviewOpen = typeof force === 'boolean' ? force : !overviewOpen;
+      overviewModal.classList.toggle('open', overviewOpen);
+      btnOverview.classList.toggle('active', overviewOpen);
+      if (overviewOpen) renderOverview();
+    }
+
+    function toggleNotes() {
+      showNotes = !showNotes;
+      notesDrawerEl.classList.toggle('hidden', !showNotes);
+      btnNotes.classList.toggle('active', showNotes);
+    }
+
+    function toggleSidebar() {
+      showSidebar = !showSidebar;
+      appEl.classList.toggle('sidebar-hidden', !showSidebar);
+      btnSidebar.classList.toggle('active', showSidebar);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    btnPrev.addEventListener('click', () => goTo(currentIdx - 1));
+    btnNext.addEventListener('click', () => goTo(currentIdx + 1));
+    btnSidebar.addEventListener('click', toggleSidebar);
+    btnOverview.addEventListener('click', () => toggleOverview());
+    btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+    btnNotes.addEventListener('click', toggleNotes);
+    btnFullscreen.addEventListener('click', toggleFullscreen);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key === 'Escape' && overviewOpen) {
+        toggleOverview(false);
+        return;
+      }
+      if (e.key === 'g' || e.key === 'G') { toggleOverview(); return; }
+      if (e.key === 'n' || e.key === 'N') { toggleNotes(); return; }
+      if (e.key === 's' || e.key === 'S') { toggleSidebar(); return; }
+      if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); return; }
+      if (overviewOpen) return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        goTo(currentIdx + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goTo(currentIdx - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goTo(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goTo(SLIDES.length - 1);
+      }
+    });
+
+    const hashMatch = location.hash.match(/slide-(\d+)/);
+    if (hashMatch) {
+      const targetId = Number(hashMatch[1]);
+      const found = SLIDES.findIndex(s => s.id === targetId);
+      if (found >= 0) currentIdx = found;
+    }
+
+    renderSidebar();
+    renderSlide();
+  </script>
+</body>
+</html>

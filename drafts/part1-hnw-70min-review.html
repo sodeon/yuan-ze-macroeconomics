@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>元智總經 Ch12｜高資產客戶市場與總經影響（70 分鐘內容審閱版）</title>
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --sidebar-bg: #F1EFEA;
+      --border: #E2DED5;
+      --ink: #1A1A1A;
+      --muted: #66635C;
+      --blue: #1E64D8;
+      --blue-soft: #EAF1FC;
+      --red: #E53935;
+      --red-soft: #FDECEC;
+      --green: #1B8A5A;
+      --green-soft: #E7F5EE;
+      --yellow: #C98A00;
+      --yellow-soft: #FEF7E0;
+      --font: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* App Shell */
+    .app {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      grid-template-rows: 54px 1fr;
+      height: 100vh;
+      width: 100vw;
+    }
+    .app.sidebar-hidden {
+      grid-template-columns: 0px 1fr;
+    }
+    .app.sidebar-hidden .sidebar {
+      overflow: hidden;
+      border-right: none;
+      padding: 0;
+    }
+
+    /* Top Bar */
+    .topbar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      background: #1A1A1A;
+      color: #FFFFFF;
+      gap: 12px;
+      z-index: 20;
+    }
+    .topbar-left, .topbar-center, .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .brand span {
+      color: #93C5FD;
+      font-weight: 500;
+      margin-left: 6px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #FFFFFF;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: var(--font);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: rgba(255,255,255,0.18); }
+    .btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+    }
+    .progress-pill {
+      font-size: 13px;
+      color: #E5E7EB;
+      background: rgba(255,255,255,0.1);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .progress-pill strong { color: #FFFFFF; }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 12px 10px 24px;
+      transition: width 0.2s ease;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 10px 10px 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .break-divider {
+      margin: 10px 8px;
+      padding: 6px 10px;
+      background: var(--yellow-soft);
+      border: 1px dashed #E0A800;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #8A5D00;
+      text-align: center;
+    }
+    .nav-item {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: start;
+      gap: 8px;
+      padding: 9px 10px;
+      margin-bottom: 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .nav-item:hover {
+      background: rgba(255,255,255,0.75);
+    }
+    .nav-item.active {
+      background: #FFFFFF;
+      border-color: var(--blue);
+      box-shadow: 0 2px 6px rgba(30,100,216,0.1);
+    }
+    .nav-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      padding-top: 1px;
+    }
+    .nav-item.active .nav-num { color: var(--blue); }
+    .nav-title {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .nav-time {
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(0,0,0,0.05);
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Main Content Area */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 54px);
+      overflow: hidden;
+      position: relative;
+    }
+    .stage-wrap {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Slide Card */
+    .slide-card {
+      width: 100%;
+      max-width: 1120px;
+      min-height: 600px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      padding: 36px 44px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: relative;
+    }
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); }
+    .pill-red { background: var(--red-soft); color: var(--red); }
+    .pill-green { background: var(--green-soft); color: var(--green); }
+    .pill-yellow { background: var(--yellow-soft); color: #8A5D00; }
+    .pill-gray { background: #F0EFEA; color: var(--muted); }
+
+    .slide-title {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.3px;
+    }
+    .slide-subtitle {
+      margin: -10px 0 0;
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* Layout Helpers inside Slides */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .grid-1-2 { display: grid; grid-template-columns: 1fr 1.6fr; gap: 18px; }
+    .grid-2-1 { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; }
+
+    @media (max-width: 960px) {
+      .grid-2, .grid-3, .grid-4, .grid-1-2, .grid-2-1 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .box-white {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+    .box-blue { background: var(--blue-soft); border: 1px solid #C5DCFA; border-radius: 12px; padding: 18px 20px; }
+    .box-red { background: var(--red-soft); border: 1px solid #F7C5C4; border-radius: 12px; padding: 18px 20px; }
+    .box-green { background: var(--green-soft); border: 1px solid #BFE5D3; border-radius: 12px; padding: 18px 20px; }
+    .box-yellow { background: var(--yellow-soft); border: 1px solid #F3DC96; border-radius: 12px; padding: 18px 20px; }
+
+    .box h3 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .box-blue h3 { color: var(--blue); }
+    .box-red h3 { color: var(--red); }
+    .box-green h3 { color: var(--green); }
+    .box-yellow h3 { color: #8A5D00; }
+
+    .big-num {
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 4px 0 6px;
+      letter-spacing: -1px;
+    }
+    .text-blue { color: var(--blue); }
+    .text-red { color: var(--red); }
+    .text-green { color: var(--green); }
+    .text-yellow { color: #9A6700; }
+    .text-muted { color: var(--muted); }
+
+    ul.clean {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    ul.clean li strong { color: var(--ink); }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      background: #FFFFFF;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    table.data-table th {
+      background: #1A1A1A;
+      color: #FFFFFF;
+      text-align: left;
+      padding: 11px 14px;
+      font-weight: 700;
+    }
+    table.data-table td {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.5;
+    }
+    table.data-table tr:nth-child(even) td {
+      background: #FAF9F6;
+    }
+
+    /* Quote Block */
+    .quote-hero {
+      background: #1A1A1A;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 28px 32px;
+      position: relative;
+    }
+    .quote-hero .quote-zh {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.45;
+      margin: 0 0 12px;
+    }
+    .quote-hero .quote-en {
+      font-size: 15px;
+      color: #D1D5DB;
+      font-style: italic;
+      margin: 0 0 12px;
+      line-height: 1.5;
+    }
+    .quote-hero .quote-author {
+      font-size: 14px;
+      color: #93C5FD;
+      font-weight: 700;
+    }
+
+    .takeaway-bar {
+      margin-top: auto;
+      padding: 12px 16px;
+      background: #F4F3EE;
+      border-left: 4px solid var(--ink);
+      border-radius: 0 8px 8px 0;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .takeaway-bar strong { color: var(--ink); }
+
+    /* Formula Strip */
+    .formula-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #FFFFFF;
+      border: 2px solid var(--blue);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .f-chip {
+      flex: 1;
+      min-width: 140px;
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg);
+    }
+    .f-chip .f-val { font-size: 22px; font-weight: 900; color: var(--ink); }
+    .f-chip .f-lbl { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .f-op { font-size: 22px; font-weight: 900; color: var(--blue); }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      background: #FFFDF7;
+      border-top: 2px solid #E5D9B6;
+      padding: 14px 28px 16px;
+      max-height: 220px;
+      overflow-y: auto;
+      display: block;
+    }
+    .notes-drawer.hidden { display: none; }
+    .notes-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.8fr 1fr;
+      gap: 20px;
+    }
+    .notes-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #8A5D00;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .notes-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #2B2A27;
+      margin: 0;
+    }
+    .notes-ch10 {
+      background: var(--blue-soft);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #163A7A;
+    }
+    .notes-ch10 strong { display: block; margin-bottom: 4px; color: var(--blue); }
+
+    /* Footer Controls */
+    .slide-nav-bar {
+      width: 100%;
+      max-width: 1120px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      gap: 12px;
+    }
+    .nav-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: var(--font);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    kbd {
+      background: #E8E5DD;
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      color: #333;
+    }
+
+    /* Overview Grid Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 54px 0 0 0;
+      background: rgba(248, 247, 244, 0.97);
+      z-index: 50;
+      overflow-y: auto;
+      padding: 28px 36px 48px;
+      display: none;
+    }
+    .overview-modal.open { display: block; }
+    .overview-header {
+      max-width: 1280px;
+      margin: 0 auto 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .overview-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .ov-card {
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ov-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue);
+      box-shadow: 0 8px 20px rgba(30,100,216,0.12);
+    }
+    .ov-card.active {
+      border-color: var(--blue);
+      background: #F5F9FF;
+    }
+    .ov-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .ov-title {
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .ov-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Timeline progress strip */
+    .time-progress-track {
+      height: 3px;
+      width: 100%;
+      background: #E5E2DA;
+    }
+    .time-progress-fill {
+      height: 100%;
+      background: var(--blue);
+      transition: width 0.25s ease;
+    }
+
+    /* Simple Bar Visual */
+    .bar-track {
+      height: 16px;
+      background: #EAE7DF;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn active" id="btn-sidebar" title="切換左側目錄 (S)">☰ 目錄 (S)</button>
+        <div class="brand">元智總經 Ch12 <span>高資產客戶市場與總經影響｜70 分鐘內容審閱版</span></div>
+      </div>
+      <div class="topbar-center">
+        <div class="progress-pill" id="progress-pill">Slide <strong>1 / 16</strong> · 累計 <strong>2 / 70 min</strong></div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn" id="btn-overview" title="所有投影片總覽跳頁 (G)">⊞ 總覽跳頁 (G)</button>
+        <button class="btn active" id="btn-notes" title="顯示/隱藏口說講稿與教學備註 (N)">✎ 講稿備註 (N)</button>
+        <button class="btn" id="btn-fullscreen" title="全螢幕檢視 (F)">⛶ 全螢幕 (F)</button>
+      </div>
+    </header>
+
+    <!-- Left Sidebar Navigator -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <!-- Main Stage -->
+    <main class="main-area">
+      <div class="time-progress-track">
+        <div class="time-progress-fill" id="time-progress-fill" style="width: 3%;"></div>
+      </div>
+      <div class="stage-wrap" id="stage-wrap">
+        <article class="slide-card" id="slide-card"></article>
+        <div class="slide-nav-bar">
+          <button class="nav-btn" id="btn-prev">← 上一頁</button>
+          <div class="kbd-hint">
+            快捷鍵：<kbd>←</kbd> <kbd>→</kbd> / <kbd>Space</kbd> 換頁 · <kbd>G</kbd> 總覽跳頁 · <kbd>N</kbd> 講稿 · <kbd>S</kbd> 目錄 · <kbd>F</kbd> 全螢幕
+          </div>
+          <button class="nav-btn" id="btn-next">下一頁 →</button>
+        </div>
+      </div>
+
+      <!-- Speaker Notes Drawer -->
+      <section class="notes-drawer" id="notes-drawer">
+        <div class="notes-grid">
+          <div>
+            <div class="notes-title">口說重點 & 大二生引導提示</div>
+            <p class="notes-text" id="notes-text"></p>
+          </div>
+          <div class="notes-ch10" id="notes-ch10"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Overview Grid Modal -->
+  <div class="overview-modal" id="overview-modal">
+    <div class="overview-header">
+      <div>
+        <h2 style="margin:0; font-size:22px;">全部投影片總覽（點擊任一頁立即跳轉）</h2>
+        <p style="margin:4px 0 0; color:#666; font-size:14px;">共 16 頁｜第 1 節 50 分鐘（Slides 1–10）＋ 課間 10 分鐘 ＋ 第 2 節前 20 分鐘（Slides 11–16）</p>
+      </div>
+      <button class="nav-btn" id="btn-close-overview">✕ 關閉總覽 (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script>
+    const SLIDES = [
+      {
+        id: 1,
+        section: "第 1 節（50 min）｜高資產世界與投資哲學",
+        shortTitle: "開場：70 分鐘路線圖",
+        minutes: 2,
+        tag: "開場定錨",
+        tagClass: "pill-blue",
+        title: "高資產客戶市場與總體經濟影響",
+        subtitle: "從美台貧富差距出發，看懂掌管全球多數資本的平行世界、私募資本引擎，以及金錢的真正邊界。",
+        summary: "70 分鐘課程架構、六大模組與中場斷點預告。",
+        html: `
+          <div class="grid-3">
+            <div class="box-blue">
+              <h3>Part 1｜認識這個平行世界</h3>
+              <p class="text-muted" style="margin:0 0 8px; font-size:13px;">約 22 分鐘（Slides 2–5）</p>
+              <ul class="clean">
+                <li>美台貧富差距：所得 vs 財富</li>
+                <li>高資產世界的 6 種人種</li>
+                <li>誰 Qualify？台灣破億 12.3 萬人</li>
+                <li>私行服務的核心本質</li>
+              </ul>
+            </div>
+            <div class="box-yellow">
+              <h3>Part 2｜跨國差異與報酬哲學</h3>
+              <p class="text-muted" style="margin:0 0 8px; font-size:13px;">約 26 分鐘（Slides 6–10）</p>
+              <ul class="clean">
+                <li>美國、歐洲、台灣／亞洲差異</li>
+                <li>守成派為何追求 <strong>7~8%</strong>？</li>
+                <li>進攻派如何追求 <strong>超額獲利</strong>？</li>
+                <li>為何會「富不過三代」？（下課休息）</li>
+              </ul>
+            </div>
+            <div class="box-green">
+              <h3>Part 3｜總經影響與人生收束</h3>
+              <p class="text-muted" style="margin:0 0 8px; font-size:13px;">約 20 分鐘（Slides 11–15）</p>
+              <ul class="clean">
+                <li>高資產資金如何驅動股市與消費</li>
+                <li>認識 Private Equity 與 VC 引擎</li>
+                <li>哈佛快樂研究：金錢的邊界</li>
+                <li>巴菲特如何衡量人生成功</li>
+              </ul>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>這 70 分鐘要回答的核心問題：</strong>教科書講「資本累積驅動經濟成長」，但真實世界裡，<strong>資本掌握在誰手裡？他們怎麼想？錢流去哪？又如何反過來決定我們的經濟與人生選擇？</strong>
+          </div>
+        `,
+        notes: "開場不用急著定義名詞，先問大二生一個直覺問題：「你們覺得台灣淨資產超過 1 億台幣的人有多少？1 萬人？5 萬人？還是超過 10 萬人？」先吊胃口，再帶出這 70 分鐘的三大旅程。",
+        ch10: "對應原 Ch10《經濟成長理論》：原本課本用抽象符號 K（資本存量）與 s（儲蓄率）寫經濟成長；今天我們打開黑盒子，看看真實世界的 K 掌握在哪些人手裡。"
+      },
+      {
+        id: 2,
+        section: "第 1 節（50 min）｜高資產世界與投資哲學",
+        shortTitle: "美台貧富差距：所得 vs 財富",
+        minutes: 5,
+        tag: "01 總經起點",
+        tagClass: "pill-red",
+        title: "起點：美台貧富差距——為何「財富」比「所得」拉開十倍？",
+        subtitle: "大二總經最重要的第一課：搞懂「流量（Income）」與「存量（Wealth）」的結構差距。",
+        summary: "台灣財富差距 66.9 倍 vs 所得差距 ~6 倍；美國 Top 10% 掌握約 70% 總財富。",
+        html: `
+          <div class="grid-2">
+            <div class="box-red">
+              <h3>🇹🇼 台灣：財富差距 30 年暴增四倍</h3>
+              <div class="big-num text-red">66.9 倍</div>
+              <p style="margin:0 0 12px; font-size:14px;">主計總處《家庭財富分配統計》（前 20% vs 後 20% 家庭淨資產）</p>
+              <ul class="clean">
+                <li><strong>前 20% 家庭平均淨資產：</strong>5,133 萬台幣</li>
+                <li><strong>後 20% 家庭平均淨資產：</strong>77 萬台幣（含負債拉低）</li>
+                <li><strong>30 年前（1991 年）：</strong>僅 <strong>16.8 倍</strong></li>
+                <li><strong>對照「年所得」差距：</strong>台灣五等分所得差距約 <strong>6.1 倍</strong>——<em>薪水差距有限，資產複利才真正拉開世界！</em></li>
+              </ul>
+            </div>
+            <div class="box-blue">
+              <h3>🇺🇸 美國：金字塔頂端高度集中</h3>
+              <div class="big-num text-blue">~70%</div>
+              <p style="margin:0 0 12px; font-size:14px;">美國聯準會（Fed DFA）：Top 10% 家庭掌握全國約七成財富</p>
+              <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;"><span>Top 1%（極端頂端）</span><span>~30%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:30%; background:#1E64D8;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;"><span>90%–99%（富裕專業與企業主）</span><span>~37%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:37%; background:#4B8DF8;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;"><span>50%–90%（中產階級）</span><span>~30%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:30%; background:#9CA3AF;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;"><span>Bottom 50%（底層一半人口）</span><span style="color:#E53935;">~2.5%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:3%; background:#E53935;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>關鍵洞察：</strong>一般人靠<strong>時間換薪水（線性成長）</strong>；高資產族群靠<strong>資本滾資本（指數複利）</strong>。因此金字塔上層並不是「薪水比較高的上班族」，而是遵循完全不同邏輯的另一個經濟世界。
+          </div>
+        `,
+        notes: "特別提醒大二生區分「流量（一年賺多少＝所得）」與「存量（累積留下的淨資產＝財富）」。台灣所得差距 6 倍看似溫和，但財富差距 66.9 倍，關鍵就在股票、企業股權與房地產的長期複利累積。美國更極端：Top 1% 資產高度集中在股市與企業股權，因此每當科技股與美股大漲，差距就再拉開一截。",
+        ch10: "銜接原 Ch10.3.2 AK 模型與 10.2.3 不收斂：新古典理論原本預測資本邊際報酬會遞減、貧富終將收斂；但現實世界因規模、資源與複利優勢，資本呈現「不收斂」特性。"
+      },
+      {
+        id: 3,
+        section: "第 1 節（50 min）｜高資產世界與投資哲學",
+        shortTitle: "高資產是一個完整世界（各式人種）",
+        minutes: 5,
+        tag: "02 生態圖譜",
+        tagClass: "pill-blue",
+        title: "高資產客戶是一整個世界：裡面有「各式各樣的人種」",
+        subtitle: "撕掉「開超跑、住豪宅」的單一標籤——現實中他們背景、脾氣、焦慮與理財需求天差地遠。",
+        summary: "拆解 6 類真實高資產族群畫像，打破大二生對富豪的刻板印象。",
+        html: `
+          <div class="grid-3">
+            <div class="box">
+              <h3>🏭 1. 傳產隱形冠軍（台灣最大宗）</h3>
+              <p style="font-size:14px; line-height:1.5; margin:0;">精密機械、螺絲、紡織、化工出口商老闆。常穿 Polo 衫、開國產車，但工廠與帳上現金動輒數億。<strong>痛點：</strong>企業與個人錢包不分、二代不願接班。</p>
+            </div>
+            <div class="box">
+              <h3>💻 2. 科技新貴與創業者</h3>
+              <p style="font-size:14px; line-height:1.5; margin:0;">半導體、IC 設計、AI 軟體創辦人或高管。資產高度集中在<strong>單一公司股票／RSU</strong>。<strong>痛點：</strong>資產波動大、稅負重、沒時間管錢。</p>
+            </div>
+            <div class="box">
+              <h3>🏛️ 3. 老錢家族（Old Money）</h3>
+              <p style="font-size:14px; line-height:1.5; margin:0;">跨三代以上的望族、地主或百年企業後代。行事低調、極重視家族名聲。<strong>痛點：</strong>如何「不分家」、防止後代揮霍與婚姻財產外流。</p>
+            </div>
+            <div class="box">
+              <h3>🩺 4. 頂尖專業與明星</h3>
+              <p style="font-size:14px; line-height:1.5; margin:0;">名醫、外資合夥人、王牌律師、運動員與演藝明星。<strong>特性：</strong>現金流極高但高度依賴「個人體力與時間」，急需把主動收入轉成被動資產。</p>
+            </div>
+            <div class="box">
+              <h3>✈️ 5. 跨境移動的全球公民</h3>
+              <p style="font-size:14px; line-height:1.5; margin:0;">小孩在美國念書、公司在台灣或大陸、錢放新加坡與瑞士的跨境家族。<strong>痛點：</strong>多國稅務居民身分、匯率與地緣政治風險。</p>
+            </div>
+            <div class="box">
+              <h3>⚡ 6. 突然致富者（Sudden Wealth）</h3>
+              <p style="font-size:14px; line-height:1.5; margin:0;">公司被併購套現、大筆土地都更、或突發繼承遺產。<strong>特性：</strong>資產瞬間跳十倍但心態還沒跟上，最容易亂投資或被詐騙。</p>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>課堂金句：</strong>千萬別以為「有錢人＝同一種人」。一位 65 歲彰化傳產老闆、一位 35 歲矽谷 AI 創辦人、與一位歐洲百年酒莊繼承人，他們雖然帳戶都有 1,000 萬美元，但<strong>對風險的承受度與需求完全是兩個宇宙</strong>。
+          </div>
+        `,
+        notes: "這頁很適合講 1~2 個真實感故事（例如台灣中部看似樸素的工廠老闆，進銀行其實是頂級私行客戶；或是科技新貴 90% 身家全壓在自家公司股票上，一旦產業反轉資產直接腰斬）。讓學生體會「高資產客戶管理其實是一門高度客製化的人性與總經專業」。",
+        ch10: "補充視角：這 6 種人分別代表不同的「人力資本（H）轉實體/金融資本（K）」路徑——科技新貴與名醫靠高階人力資本起家，老錢靠資本存量跨代累積。"
+      },
+      {
+        id: 4,
+        section: "第 1 節（50 min）｜高資產世界與投資哲學",
+        shortTitle: "誰 Qualify？門檻與台灣 12.3 萬人",
+        minutes: 5,
+        tag: "03 Entry Gate",
+        tagClass: "pill-blue",
+        title: "誰才 Qualify 高資產？全球門檻與台灣的「12 萬人真相」",
+        subtitle: "私人銀行看的不是「包含自住房的總身家」，而是「可投資金融資產（Investable Assets）」。",
+        summary: "拆解全球 HNWI / VHNW / UHNWI 分級、台灣財管 2.0 法定 1 億門檻與 12.3 萬人規模。",
+        html: `
+          <div class="grid-2-1">
+            <div class="box-white">
+              <h3>全球私人銀行 4 階梯（以可投資金融資產計）</h3>
+              <table class="data-table">
+                <thead>
+                  <tr><th>層級</th><th>國際門檻（美元）</th><th>約合台幣</th><th>主要服務模式</th></tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Mass Affluent</strong><br><span class="text-muted">富裕階層</span></td>
+                    <td>10萬 ~ 100萬</td>
+                    <td>300萬 ~ 3,000萬</td>
+                    <td>銀行財管 VIP、標準化基金/保單</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="text-blue">HNWI</strong><br><span class="text-muted">高資產客戶</span></td>
+                    <td><strong>100萬 ~ 500萬</strong></td>
+                    <td>3,200萬 ~ 1.6億</td>
+                    <td>私人銀行入場券、專屬理專與資產配置</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="text-blue">VHNW</strong><br><span class="text-muted">極高資產</span></td>
+                    <td><strong>500萬 ~ 3,000萬</strong></td>
+                    <td>1.6億 ~ 9.6億</td>
+                    <td>客製化投資組合、信託、私募配額、跨境服務</td>
+                  </tr>
+                  <tr>
+                    <td><strong class="text-red">UHNWI</strong><br><span class="text-muted">超高資產</span></td>
+                    <td><strong>3,000萬+</strong></td>
+                    <td><strong>10億以上</strong></td>
+                    <td>專屬家族辦公室（SFO/MFO）、企業併購、直投</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="box-blue">
+                <h3>🇹🇼 台灣淨資產破億人口</h3>
+                <div class="big-num text-blue">12.3 萬人</div>
+                <p style="margin:0; font-size:13.5px; line-height:1.5;">
+                  中國信託 × BCG《臺灣超高資產客群財富洞察報告》：<br>
+                  • 個人淨資產 ≥ 1 億台幣：<strong>12.3 萬人</strong>（預估 2029 年達 15.5 萬）<br>
+                  • 個人淨資產 ≥ 10 億台幣：約 <strong>8,000 人</strong><br>
+                  • 換算體感：<strong>每 190 個台灣人就有 1 位億萬富翁！</strong>
+                </p>
+              </div>
+              <div class="box-yellow">
+                <h3>⚖️ 金管會「財管 2.0」法定門檻</h3>
+                <p style="margin:0; font-size:13.5px; line-height:1.5;">
+                  • <strong>條件一：</strong>可投資金融資產及保險價值 ≥ <strong>新台幣 1 億元</strong>（不含自住房產）<br>
+                  • <strong>條件二：</strong>在該行存放 ≥ <strong>3,000 萬元</strong> ＋ 提供總計 1 億元財力聲明<br>
+                  → 通過後才能買未上架一般通路的高階私募與客製衍生性商品。
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>大二生體感換算：</strong>如果你週末走進台北信義區百貨或新竹高鐵站，跟你擦肩而過的 200 個人裡，平均就有超過 1 位是資產破億的高資產人士——台灣民間資本厚度遠比多數年輕人想像中龐大！
+          </div>
+        `,
+        notes: "幫學生解開一個常見困惑：很多台北家庭房子值 3,000~5,000 萬，這算不算私人銀行定義的高資產？不算！因為房子要自己住，不能產生流動投資配置；私行看的是『扣除負債與自住房後，能拿出來配置的金融資產（Investable Assets）』。這也是為什麼能跨過財管 2.0 的 1 億可投資門檻，含金量非常高。",
+        ch10: "數據延伸：瑞銀（UBS）全球財富報告亦指出台灣擁有逾 70 萬名美元百萬富豪（含房產淨值），反映台灣長期高儲蓄率（s）與出口貿易順差累積出的龐大民間資本池。"
+      },
+      {
+        id: 5,
+        section: "第 1 節（50 min）｜高資產世界與投資哲學",
+        shortTitle: "服務高資產的核心特色與需求",
+        minutes: 5,
+        tag: "04 服務本質",
+        tagClass: "pill-blue",
+        title: "服務高資產客戶的核心：賣的從來不只是「下一支飆股」",
+        subtitle: "大眾理財問「怎麼賺最快？」；高資產客戶問「怎麼在景氣循環、稅制與家族變故下，30 年不出大事？」",
+        summary: "拆解私人銀行與家族辦公室的 6 大核心需求（風控、質借、稅務信託、傳承、專屬配額、圈層）。",
+        html: `
+          <div class="grid-3">
+            <div class="box-white">
+              <h3>🛡️ 1. 資產配置與防禦架構</h3>
+              <p style="font-size:14px; line-height:1.5; margin:0;">跨股、債、現金、原物料、另類資產與多幣別配置。重點不是今年贏大盤 20%，而是<strong>空頭來時跌得比別人少</strong>。</p>
+            </div>
+            <div class="box-white">
+              <h3>💳 2. 資產質借（Lombard Loan）</h3>
+              <p style="font-size:14px; line-height:1.5; margin:0;">有錢人需要現金時常<strong>「不賣股，改用質借」</strong>：拿債券或股票抵押借低利資金，既保住公司股權與複利，又避免立刻觸發高額資本利得稅。</p>
+            </div>
+            <div class="box-white">
+              <h3>🏛️ 3. 稅務規劃與信託防火牆</h3>
+              <p style="font-size:14px; line-height:1.5; margin:0;">遺產稅、贈與稅、海外所得申報；透過<strong>信託（Trust）</strong>建立法律防火牆，隔離企業經營負債、婚姻變故或子女揮霍風險。</p>
+            </div>
+            <div class="box-white">
+              <h3>🤝 4. 家族治理與跨代傳承</h3>
+              <p style="font-size:14px; line-height:1.5; margin:0;">設計閉鎖型控股公司、家族憲法、股權分配與二代教育，解決最敏感的「兄弟分家」與「企業接班」問題。</p>
+            </div>
+            <div class="box-white">
+              <h3>🔑 5. 專屬金融通路（Access）</h3>
+              <p style="font-size:14px; line-height:1.5; margin:0;">取得散戶買不到的機構級商品：頂級私募股權（PE）、創投（VC）、私募信貸、IPO 基石配額與量身訂做的結構型商品。</p>
+            </div>
+            <div class="box-white">
+              <h3>🌐 6. 非金融與圈層（Concierge）</h3>
+              <p style="font-size:14px; line-height:1.5; margin:0;">歐美名校留學規劃、跨國頂級醫療、藝術品與酒莊收藏顧問、以及高資產同溫層商業人脈對接。</p>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>一句話看懂私行顧問（Private Banker）的價值：</strong>他們同時扮演<strong>「財務醫師 ＋ 稅務建築師 ＋ 家族心理輔導師」</strong>——投資報酬只是基本功，真正的護城河是<strong>信任與複雜問題解決能力</strong>。
+          </div>
+        `,
+        notes: "可以特別舉『Lombard Loan（金融資產質借）』讓大二生開眼界：例如科技創辦人有 50 億自家股票，想買一棟 2 億的房子或再投資，他如果賣股會影響市場信心又被課稅，所以私行讓他拿股票質借低利現金。這就是為什麼「有錢人的資金成本反而比一般人更低」！",
+        ch10: "總經意涵：高資產族群享有更低的融資利率與跨市場工具，使他們在貨幣寬鬆（降息）週期中能更有效率地運用槓桿累積資產。"
+      },
+      {
+        id: 6,
+        section: "第 1 節（50 min）｜高資產世界與投資哲學",
+        shortTitle: "不同國家的差異：美 vs 歐 vs 台灣亞洲",
+        minutes: 6,
+        tag: "05 跨國對比",
+        tagClass: "pill-yellow",
+        title: "跨國差異：美國、歐洲、台灣與亞洲的高資產客戶哪裡不一樣？",
+        subtitle: "同樣手握 1,000 萬美元，背後歷史、制度與地緣環境不同，造就截然不同的資產配置與服務文化。",
+        summary: "深度對照美國、歐洲、台灣／亞洲三地高資產客群的來源、偏好、焦慮與跨境流向。",
+        html: `
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:15%;">比較維度</th>
+                <th style="width:28%;">🇺🇸 美國（資本市場導向）</th>
+                <th style="width:27%;">🇪🇺 歐洲（老錢保本導向）</th>
+                <th style="width:30%;">🇹🇼 台灣 / 亞洲（企業一代與地緣導向）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>財富來源</strong></td>
+                <td>科技創業、金融華爾街、資本市場長期增值為主</td>
+                <td>跨數代家族企業、百年地產與老錢累積比例高</td>
+                <td><strong>第一代創業者佔大宗</strong>（製造業、半導體、貿易、地產）</td>
+              </tr>
+              <tr>
+                <td><strong>投資偏好</strong></td>
+                <td>高度信任<strong>股市、PE/VC</strong> 等股權成長資產；敢承擔波動換複利</td>
+                <td>瑞士私行基因：極度看重<strong>低波動、本金保全、隱私與 ESG 永續</strong></td>
+                <td>偏愛<strong>不動產、高配息債券/股息、實體掌控感</strong>；較不放心完全授權</td>
+              </tr>
+              <tr>
+                <td><strong>核心焦慮</strong></td>
+                <td>高額資本利得稅與遺產稅、訴訟責任隔離</td>
+                <td>跨代資產稀釋、高稅負國家的資產外移</td>
+                <td><strong>一代交棒二代斷層</strong>、企業與家產未分離、<strong>地緣政治風險</strong></td>
+              </tr>
+              <tr>
+                <td><strong>特色服務</strong></td>
+                <td>成熟家族辦公室（SFO）、<strong>慈善基金會（Philanthropy）</strong>結合節稅</td>
+                <td>跨國信託、百年財富管家、藝術品與家族聲譽治理</td>
+                <td><strong>跨境資產分散</strong>（新加坡、日本、美國置產與開戶）、企業轉型顧問</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="box-blue" style="padding:14px 18px;">
+            <strong>💡 總經觀察（打破課本假設）：</strong>理論上資金該流向缺錢的開發中國家賺高報酬，但真實的高資產跨境配置，卻是亞洲與新興市場的富豪<strong>大舉將資本移向制度穩定、法治透明的美國、新加坡、瑞士與日本</strong>——因為對大資金而言，<strong>「安全與產權保障」遠勝過多 2% 的紙上報酬</strong>！
+          </div>
+        `,
+        notes: "台灣學生對「台灣一代老闆不放心全權委託」與「愛買房、愛配息」會超有共鳴——因為很多人家裡長輩或親戚就是這樣！可以順便點出：為什麼新加坡這幾年成了亞洲富豪最愛設家族辦公室的地方？答案是「法治＋稅制＋政治中立＋英語金融基建」。",
+        ch10: "強烈銜接原 Ch10.2.3 新古典三大缺陷（Lucas Paradox）：課本說窮國缺資本、邊際報酬 MPK 應該最高並吸引富國資金流入；但現實恰恰相反，制度風險讓全球高資產資金持續集中流向成熟市場。"
+      },
+      {
+        id: 7,
+        section: "第 1 節（50 min）｜高資產世界與投資哲學",
+        shortTitle: "兩派投資心態：守成 vs 進攻",
+        minutes: 4,
+        tag: "06 報酬哲學",
+        tagClass: "pill-yellow",
+        title: "並不是每個有錢人都想賺暴利：高資產世界的兩大門派",
+        subtitle: "「致富」與「守富」需要完全相反的策略——集中押注讓你變有錢，分散紀律讓你一直有錢。",
+        summary: "建立「守成派（7~8% 穩健）」vs「進攻派（Alpha 超額）」的雙軸框架與 Core-Satellite 實務做法。",
+        html: `
+          <div class="grid-2">
+            <div class="box-blue">
+              <h3>🐢 守成派：追求穩定 7% ~ 8%</h3>
+              <ul class="clean">
+                <li><strong>核心目標：</strong>不求暴富，只求<strong>絕不縮水、永續領息、跨代傳承</strong></li>
+                <li><strong>心態關鍵字：</strong>輸不起（Capital Preservation First）</li>
+                <li><strong>典型對象：</strong>已退休企業主、老錢家族信託、大學捐贈基金、靠資產生活的繼承人</li>
+                <li><strong>承受回撤：</strong>極低（跌 15% 就會睡不著）</li>
+              </ul>
+            </div>
+            <div class="box-green">
+              <h3>🚀 進攻派：追求超額獲利（15%+ / 數倍）</h3>
+              <ul class="clean">
+                <li><strong>核心目標：</strong>利用資訊、人脈與時間優勢，創造大幅超越大盤的 <strong>Alpha</strong></li>
+                <li><strong>心態關鍵字：</strong>願意鎖資金、押趨勢、買入場券</li>
+                <li><strong>典型對象：</strong>累積期創業者與科技新貴、主動型家族辦公室、拿「衛星資金」搏翻倍的 UHNWI</li>
+                <li><strong>承受回撤：</strong>高（能忍受 7~10 年不變現甚至個別案子歸零）</li>
+              </ul>
+            </div>
+          </div>
+          <div class="box-white" style="padding:16px 20px;">
+            <h3 style="margin:0 0 8px;">🎯 頂級高資產的真實做法：「核心 ＋ 衛星（Core–Satellite）」</h3>
+            <div style="display:flex; height:34px; border-radius:8px; overflow:hidden; font-size:13px; font-weight:700; color:#fff;">
+              <div style="width:75%; background:#1E64D8; display:flex; align-items:center; justify-content:center;">70% ~ 85% 核心底倉（穩健 7~8%：債券、權值股、核心收租資產）</div>
+              <div style="width:25%; background:#1B8A5A; display:flex; align-items:center; justify-content:center;">15% ~ 30% 衛星進攻（PE / VC / 直投）</div>
+            </div>
+            <p style="margin:8px 0 0; font-size:13.5px; color:#555;">先用底倉保證家族三代衣食無虞，再用「就算全賠也不影響生活」的衛星部位，安心去追長線超額報酬！</p>
+          </div>
+        `,
+        notes: "大二生常有『投資就是要找會翻倍的標的』的迷思。這裡用一句話打破：「當你只有 10 萬塊，翻倍變 20 萬很開心、歸零再打工就好；但當你有 5 億塊，賺到 10 億不會讓你的牛排變兩倍好吃，但賠掉 4 億會讓你人生崩潰。」這就是效用函數的不對稱性！",
+        ch10: "連結個體與總經：這也呼應風險趨避（Risk Aversion）與跨期消費平滑（Consumption Smoothing）——當財富基數大到一定程度，保住消費下限遠比拉高上限重要。"
+      },
+      {
+        id: 8,
+        section: "第 1 節（50 min）｜高資產世界與投資哲學",
+        shortTitle: "守成派解密：為何偏偏是 7~8%？",
+        minutes: 6,
+        tag: "07 穩健底盤",
+        tagClass: "pill-blue",
+        title: "守成派解密：為什麼高資產穩健目標常鎖在「7% ~ 8%」？",
+        subtitle: "不是隨口喊的數字，而是由「通膨 ＋ 年度提領 ＋ 稅費」精算出的永續平衡點。",
+        summary: "用總經公式拆解 7~8% 的組成、72 法則複利威力與虧損不對稱風險。",
+        html: `
+          <div class="formula-row">
+            <div class="f-chip">
+              <div class="f-val text-red">2.5% ~ 3%</div>
+              <div class="f-lbl">長期預期通膨（πᵉ）<br>守住購買力底線</div>
+            </div>
+            <div class="f-op">＋</div>
+            <div class="f-chip">
+              <div class="f-val text-blue">3.5% ~ 4%</div>
+              <div class="f-lbl">每年生活／家族／基金會提領<br>（經典 4% Rule）</div>
+            </div>
+            <div class="f-op">＋</div>
+            <div class="f-chip">
+              <div class="f-val text-muted">~1%</div>
+              <div class="f-lbl">稅負、信託與<br>資產管理成本</div>
+            </div>
+            <div class="f-op">＝</div>
+            <div class="f-chip" style="background:#EAF1FC; border:1px solid #93C5FD;">
+              <div class="f-val text-blue">7% ~ 8%</div>
+              <div class="f-lbl"><strong>本金永不縮水的<br>名目報酬門檻</strong></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="box">
+              <h3>📐 數學的魔力與殘酷</h3>
+              <ul class="clean">
+                <li><strong>為何不能放定存（1.7%）？</strong>扣掉 2.5% 通膨，實質購買力每年倒退 -0.8%——<strong>抱現金其實是「保證慢慢變窮」</strong>。</li>
+                <li><strong>複利的威力（72 法則）：</strong>1 億台幣若不提領，每年穩穩 7.5%，<strong>約 9.6 年就翻倍變 2 億</strong>，20 年變 4.2 億。</li>
+                <li><strong>為何最怕大虧（不對稱風險）？</strong>1 億虧 50% 剩 5,000 萬，要漲 <strong>100%</strong> 才能回本；少輸就是大贏。</li>
+              </ul>
+            </div>
+            <div class="box-blue">
+              <h3>🧰 實務上如何組出「穩健 7~8%」？</h3>
+              <ul class="clean">
+                <li><strong>投資級債券 / 私募信貸（Private Credit）：</strong>提供 5%~8% 穩定票息底盤</li>
+                <li><strong>全球大型龍頭股息 / 指數：</strong>長期名目報酬約 8%~10%，對抗通膨</li>
+                <li><strong>核心收租不動產 / 基礎建設（電網、資料中心）：</strong>具通膨轉嫁能力</li>
+                <li><strong>關鍵心法：</strong>靠「不同資產低相關性」把年化波動壓低，而非靠神準預測明天漲跌。</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        notes: "這頁是大二生最容易「原來如此！」的高光時刻。帶他們算一次：假設某家族有 3 億台幣，每年拿 3.5%（約 1,050 萬）出來當全家生活與教育費，同時通膨吃掉 2.5%、稅費 1%，那他們只要投資組合長期穩穩做到 7%~8%，就能「每年花 1,000 萬，而且 50 年後實質本金一毛沒少」！",
+        ch10: "神級銜接原 Ch10.4 Fisher 方程式（i = r + πᵉ）與 Tobin 貨幣成長模型：持有實質現金會被通膨侵蝕且排擠實體資本累積，因此高資產族群必須將儲蓄轉為生息資本以維持實質報酬 r > 0。"
+      },
+      {
+        id: 9,
+        section: "第 1 節（50 min）｜高資產世界與投資哲學",
+        shortTitle: "進攻派解密：誰追求超額獲利與怎麼玩",
+        minutes: 6,
+        tag: "08 追求 Alpha",
+        tagClass: "pill-green",
+        title: "進攻派解密：誰在追求超額獲利？他們靠的不是看 K 線",
+        subtitle: "散戶追求超額報酬靠猜漲跌；高資產進攻派靠的是「結構性不對稱優勢」。",
+        summary: "拆解進攻派人物畫像，以及他們獲取超額報酬的三大底層武器：門檻、耐心與控制權。",
+        html: `
+          <div class="grid-1-2">
+            <div class="box-green">
+              <h3>👤 誰是進攻派？</h3>
+              <ul class="clean">
+                <li><strong>仍在累積期的科技／金融新貴：</strong>年紀輕、本業現金流強，輸得起波動</li>
+                <li><strong>連續創業者：</strong>天生習慣承擔不確定性，看得懂新技術週期</li>
+                <li><strong>UHNWI 的「衛星部位」：</strong>家族底倉已穩，拿出 15~20% 資金追求 15%~25%+ 年化報酬</li>
+                <li><strong>主動型家族辦公室（SFO）：</strong>自聘專業投資團隊，直接和機構一起做交易</li>
+              </ul>
+            </div>
+            <div class="box-white">
+              <h3>⚔️ 他們取得超額報酬（Alpha）的三把武器</h3>
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <div style="padding:12px 14px; background:#F8F7F4; border-radius:10px;">
+                  <strong>1. 門檻與資訊優勢（Access）</strong><br>
+                  <span style="font-size:14px; color:#444;">直接進場投資還沒上市的明星企業（如早期 SpaceX、OpenAI、AI 基礎建設）或頂尖對沖基金——當散戶在 IPO 當天買進時，進攻派早已翻了 5~10 倍準備退場。</span>
+                </div>
+                <div style="padding:12px 14px; background:#F8F7F4; border-radius:10px;">
+                  <strong>2. 耐心資本（非流動性溢價 Illiquidity Premium）</strong><br>
+                  <span style="font-size:14px; color:#444;">一般投資人需要隨時能變現；高資產進攻派願意把錢鎖 <strong>7~10 年</strong>不動，以此換取市場給予的額外高報酬貼水。</span>
+                </div>
+                <div style="padding:12px 14px; background:#F8F7F4; border-radius:10px;">
+                  <strong>3. 產業專業與直投（Direct Deal / Club Deal）</strong><br>
+                  <span style="font-size:14px; color:#444;">幾位同業企業家合資，直接投資自己最懂的上下游供應鏈，不只出錢還給訂單與人脈——自己幫自己把投報率做高！</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>殘酷但真實的市場規律：</strong>在公開股市裡打敗大盤極難；因此真正頂尖的超額報酬，往往發生在<strong>「非公開、低流動性、高門檻、資訊不對稱」</strong>的市場裡。
+          </div>
+        `,
+        notes: "可以舉個讓學生有畫面感的例子：假設某位台灣半導體大廠創辦人，用家族辦公室投資一家剛起步的 AI 散熱或先進封裝新創，他不只出錢，還把新創介紹給自家供應鏈驗證——這種『聰明錢（Smart Money）』的勝率，根本不是一般人看財報追漲殺跌能比的。",
+        ch10: "銜接原 Ch10.5 時間偏好率（λ）：願意把資金鎖定 7~10 年不消費、不變現，代表極低的時間偏好率（極高耐心），這是跨期經濟選擇中少數人獨享的結構優勢。"
+      },
+      {
+        id: 10,
+        section: "第 1 節（50 min）｜高資產世界與投資哲學",
+        shortTitle: "第 1 節小結：富不過三代與下課思考題",
+        minutes: 4,
+        tag: "中場收束｜50 分鐘斷點",
+        tagClass: "pill-yellow",
+        title: "有錢也會歸零：為何全球都有「富不過三代」魔咒？",
+        subtitle: "第 1 節（50 分鐘）結尾：看懂高資產內部的風險，下課 10 分鐘回來再看他們如何撬動整個總體經濟。",
+        summary: "總結高資產 4 大致命陷阱，拋出課間思考題，完美切在第 1 節下課前。",
+        html: `
+          <div class="grid-2">
+            <div class="box-red">
+              <h3>⚠️ 高資產最常見的 4 個翻船原因</h3>
+              <ul class="clean">
+                <li><strong>過度集中單一資產：</strong>90% 身家都在自家公司股票或單一地區房產，產業一反轉全軍覆沒。</li>
+                <li><strong>順風開槓桿、逆風被斷頭：</strong>低利時過度質借套利，遇到升息或股災被迫在最低點砍倉。</li>
+                <li><strong>家族治理失靈：</strong>創辦人過世未設信託與遺囑，子女爭產訴訟讓企業停擺。</li>
+                <li><strong>「突然致富」盲目進攻：</strong>沒做底倉就聽朋友報明牌、亂投不熟的新創或詐騙私募。</li>
+              </ul>
+            </div>
+            <div class="box-yellow" style="display:flex; flex-direction:column; justify-content:center;">
+              <h3>☕ 課間休息 10 分鐘・思考題</h3>
+              <p style="font-size:17px; font-weight:700; line-height:1.6; margin:6px 0 12px; color:#1A1A1A;">
+                「如果明天你突然繼承了新台幣 1 億元，你會怎麼分配？<br>
+                ① 全押穩健 7~8% 直接躺平？<br>
+                ② 拿一部分拼超額報酬？<br>
+                ③ 還是先放銀行定存？」
+              </p>
+              <p style="font-size:14px; color:#7A5600; margin:0;">下課回來我們接著看：<strong>當這群人的錢匯聚成兆美元洪流，怎麼推動股市、Private Equity 與整個國家的經濟！</strong></p>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>第 1 節回顧（50 min）：</strong>美台財富差距 → 6 種高資產人種 → 門檻與台灣 12.3 萬人 → 私行服務與跨國差異 → 守成 7~8% vs 進攻 Alpha。
+          </div>
+        `,
+        notes: "剛好在第 48~50 分鐘落在這頁！把這個 1 億元情境題丟給學生下課聊天，第 2 節回來先花 1 分鐘請大家舉手投票，能瞬間把下課渙散的注意力拉回教室。",
+        ch10: "節奏備忘：至此已完成 50 分鐘。下課 10 分鐘後，第 2 節前 20 分鐘（Slides 11–15）從「總經與 PE 影響」一路收束到「哈佛快樂研究與巴菲特」，再銜接後續 AI 經濟主題。"
+      },
+      {
+        id: 11,
+        section: "第 2 節前段（20 min）｜總經引擎、PE 與人生收束",
+        shortTitle: "高資產如何驅動股市與總體消費",
+        minutes: 4,
+        tag: "09 總經引擎 I",
+        tagClass: "pill-green",
+        title: "從個體到總體：高資產資金如何帶動「股市」與「GDP 消費」？",
+        subtitle: "高資產族群人數不到 10%，卻透過兩條總經傳導管道，深深牽動整個國家的景氣循環。",
+        summary: "拆解高資產推動總體經濟的兩大顯性管道：股市估值與長線底盤、財富效果與美國 K 型消費。",
+        html: `
+          <div class="grid-2">
+            <div class="box-blue">
+              <h3>📈 管道一：股市的長線底盤與定價權</h3>
+              <ul class="clean">
+                <li><strong>IPO 與增資承接力：</strong>企業上市募資（如科技巨頭、生技公司），背後最大買家正是私人銀行、家族辦公室與機構資金。</li>
+                <li><strong>利率傳導效應：</strong>當央行降息，高資產資金從定存／短債大舉輪動到股市與風險資產 → <strong>直接推升大盤估值（P/E）</strong>。</li>
+                <li><strong>長線籌碼穩定度：</strong>相較散戶容易恐慌殺低，具紀律的長期資產配置在市場重挫時執行「再平衡（Rebalancing）」逢低買進，成為市場穩定器。</li>
+              </ul>
+            </div>
+            <div class="box-green">
+              <h3>🛍️ 管道二：財富效果（Wealth Effect）與消費引擎</h3>
+              <ul class="clean">
+                <li><strong>總經公式 Y = C + I + G + NX：</strong>在美國，民間消費（C）佔 GDP 近 <strong>70%</strong>。</li>
+                <li><strong>驚人的 K 型消費真相：</strong>依據 Moody's 與聯準會近年統計，<strong>美國收入最高的前 10% 家庭貢獻了將近 50% 的全國總消費</strong>！</li>
+                <li><strong>股市漲 → 消費旺 → 企業獲利增：</strong>當美股與房市創高，富裕階層透過旅遊、餐飲、醫療與高端服務持續支出，成為近年高利率下美國經濟不衰退的關鍵撐盤力。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="takeaway-bar">
+            <strong>看懂新聞的關鍵：</strong>為什麼有時候新聞說「美國 GDP 很強、就業不錯」，但一般民眾卻覺得生活很苦？因為<strong>財富效果正在拉動頂端消費撐住總量數據</strong>，這就是當代典型的「K 型經濟」。
+          </div>
+        `,
+        notes: "第 2 節回來先快速互動 30 秒問剛才 1 億怎麼配，接著馬上切進總經視角：用學生最熟的 Y = C + I + G + NX 帶出「財富效果」——原來美股漲跌不只是股民的事，因為 Top 10% 撐起美國快一半的消費，所以股市崩盤會直接透過 C 拖垮實體經濟！",
+        ch10: "總經連結：古典與凱因斯模型裡的消費函數 C 往往只看當期所得 Yd，但現代總經必須加入「資產財富存量 W」，因為股房漲跌會強烈改變邊際消費傾向與總需求。"
+      },
+      {
+        id: 12,
+        section: "第 2 節前段（20 min）｜總經引擎、PE 與人生收束",
+        shortTitle: "實體經濟引擎：創投（VC）與私募股權（PE）",
+        minutes: 5,
+        tag: "10 總經引擎 II",
+        tagClass: "pill-green",
+        title: "資本如何改造實體企業？認識創投（VC）與私募股權（PE）",
+        subtitle: "別以為股票市場就是全部——全球無數推動創新與轉型的企業，其實都在「私募市場」長大或重生。",
+        summary: "白話拆解商業銀行 vs VC vs PE 的總經分工，並結合台灣傳產二代接班與 AI 創新案例。",
+        html: `
+          <div class="grid-3">
+            <div class="box">
+              <h3>🏦 商業銀行（傳統放貸）</h3>
+              <p class="pill pill-gray" style="margin-bottom:10px;">安全優先・要抵押品</p>
+              <ul class="clean">
+                <li><strong>服務對象：</strong>營收穩定、有廠房土地可抵押的成熟企業</li>
+                <li><strong>限制：</strong>賺固定利息、絕不能承擔高倒閉風險 → <strong>銀行不敢借錢給沒獲利的新創！</strong></li>
+              </ul>
+            </div>
+            <div class="box-green">
+              <h3>🌱 創投（VC：0 → 1）</h3>
+              <p class="pill pill-green" style="margin-bottom:10px;">高風險・催生新產業</p>
+              <ul class="clean">
+                <li><strong>資金來源：</strong>高資產家族辦公室、大學捐贈基金、主權基金</li>
+                <li><strong>總經功能：</strong>投資 AI、半導體、生技等高風險新創（10 家倒 8 家，靠 1 家獨角獸大賺），替社會承擔<strong>試錯成本</strong>！</li>
+              </ul>
+            </div>
+            <div class="box-blue">
+              <h3>🔧 私募股權（PE：1 → 100 / 重生）</h3>
+              <p class="pill pill-blue" style="margin-bottom:10px;">深度介入・企業改造醫師</p>
+              <ul class="clean">
+                <li><strong>怎麼運作：</strong>買下具現金流但缺乏管理效率、或<strong>一代想退休／二代不接班</strong>的中大型企業</li>
+                <li><strong>總經功能：</strong>導入專業團隊、數位升級、跨國併購整合，<strong>3~7 年改造後再上市或轉售</strong>，救活老品牌與就業。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="box-white" style="padding:14px 18px;">
+            <strong>🇹🇼 台灣切身場景：</strong>台灣有大量年賺數億的「隱形冠軍」中小企業，正遇上 70 歲創辦人要退休、小孩在國外不想接工廠的困境。<strong>私募股權（PE）基金收購並專業化管理，正是讓台灣製造業技術不失傳的重要資本工具！</strong>
+          </div>
+        `,
+        notes: "大二生聽完這頁通常會大開眼界，因為課本很少講「沒上市的資本市場」。用『銀行不敢借給 AI 新創 → 所以需要 VC；傳產老闆沒人接班 → 所以需要 PE 當企業改造醫師』這兩個畫面，一分鐘就能讓學生懂 VC 和 PE 對實體經濟的真實貢獻。",
+        ch10: "強烈銜接原 Ch10.1 Schumpeter 創造性破壞 & 10.3.2 Romer R&D 模型：技術進步（TFP）不會憑空掉下來，它需要願意承擔極高失敗率的耐心資本（VC/PE）去點燃研發與資源重組。"
+      },
+      {
+        id: 13,
+        section: "第 2 節前段（20 min）｜總經引擎、PE 與人生收束",
+        shortTitle: "總經雙面刃：繁榮背後的隱憂",
+        minutes: 3,
+        tag: "11 客觀反思",
+        tagClass: "pill-red",
+        title: "資本引擎的雙面刃：驅動成長，也同時擴大結構裂縫",
+        subtitle: "作為總體經濟學者，我們既要看懂資本的貢獻，也要誠實面對它的副作用。",
+        summary: "客觀平衡呈現高資產資本流動的正面貢獻與兩大總經副作用（資產通膨與 r > g），自然過渡到金錢與快樂。",
+        html: `
+          <div class="grid-2">
+            <div class="box-green">
+              <h3>✅ 正面總經貢獻</h3>
+              <ul class="clean">
+                <li><strong>資源配置效率：</strong>把龐大儲蓄導向高潛力科技（VC）與待轉型企業（PE）。</li>
+                <li><strong>承擔創新風險：</strong>催生新商業模式、新技術與高薪工作機會。</li>
+                <li><strong>金融市場深度：</strong>提供長期流動性與企業募資管道。</li>
+              </ul>
+            </div>
+            <div class="box-red">
+              <h3>⚠️ 負面結構副作用</h3>
+              <ul class="clean">
+                <li><strong>資產價格通膨：</strong>龐大資本追逐有限核心資產（精華區房產、龍頭股權），拉高年輕世代置產門檻。</li>
+                <li><strong>馬太效應（r &gt; g）：</strong>大資本享有私募門檻、低利質借與跨國配置，長期資本回報率 <strong>r（7~15%）</strong> 持續大於經濟與薪資成長率 <strong>g（2~4%）</strong>，使財富差距自我強化。</li>
+                <li><strong>過度財務化風險：</strong>部分激進 PE 若只靠裁員與高負債套利，反而傷害勞工與長期研發。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="box-yellow" style="text-align:center; padding:18px 24px;">
+            <strong style="font-size:18px; color:#1A1A1A;">既然擁有龐大資本能享有這麼多優勢、甚至撬動一個國家的經濟……<br>那站在金字塔頂端的人，真的越有錢就越快樂嗎？</strong>
+          </div>
+        `,
+        notes: "這頁只需 3 分鐘，扮演承上啟下的「情緒轉折橋」。保持總經課的客觀高度：不仇富、也不盲目崇拜富豪，客觀指出 r > g（皮凱提《21世紀資本論》核心）為何讓貧富差距擴大，然後自然拋出最後 8 分鐘的靈魂提問——錢與快樂的關係。",
+        ch10: "銜接原 Ch10.3.2 AK 模型：當資本報酬率不隨資本累積而遞減（r 維持高檔），初期資本存量的差距就會隨時間呈指數放大，呼應第 2 頁看到的 16.8 倍 → 66.9 倍。"
+      },
+      {
+        id: 14,
+        section: "第 2 節前段（20 min）｜總經引擎、PE 與人生收束",
+        shortTitle: "哈佛快樂研究：降低不快樂，不是增加快樂",
+        minutes: 4,
+        tag: "12 價值收束 I",
+        tagClass: "pill-yellow",
+        title: "金錢的邊界：哈佛快樂學教授給年輕人的關鍵洞見",
+        subtitle: "當經濟學的「邊際效用遞減」遇見哈佛心理學研究——看清錢能買到什麼、買不到什麼。",
+        summary: "引用哈佛教授 Arthur C. Brooks 名言，搭配「金錢 vs 快樂」兩階段曲線與錢能買快樂的四種正確用法。",
+        html: `
+          <div class="quote-hero">
+            <p class="quote-zh">「金錢不會增加快樂，它只會降低不快樂。」</p>
+            <p class="quote-en">“Money does not increase happiness, it only reduces unhappiness; beyond a certain point, it doesn’t matter how much you have.”</p>
+            <div class="quote-author">— Arthur C. Brooks｜哈佛商學院教授、快樂學權威（《打造你想要的人生》作者）</div>
+          </div>
+
+          <div class="grid-2-1">
+            <div class="box-white" style="padding:14px 18px;">
+              <h3 style="margin:0 0 8px;">📉 金錢 vs 幸福感：邊際效用遞減曲線</h3>
+              <svg viewBox="0 0 560 190" style="width:100%; height:auto; display:block;">
+                <!-- Axes -->
+                <line x1="45" y1="160" x2="535" y2="160" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="45" y1="160" x2="45" y2="18" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="round"/>
+                <!-- Threshold dashed line -->
+                <line x1="215" y1="22" x2="215" y2="160" stroke="#E53935" stroke-width="2" stroke-dasharray="6 5"/>
+                <rect x="148" y="18" width="134" height="24" rx="12" fill="#FDECEC"/>
+                <text x="215" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#E53935">財務安全門檻</text>
+                <!-- Shaded left zone -->
+                <rect x="46" y="45" width="168" height="114" fill="#EAF1FC" opacity="0.45"/>
+                <text x="130" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#1E64D8">大幅「降低不快樂」</text>
+                <text x="375" y="145" text-anchor="middle" font-size="12" font-weight="700" fill="#66635C">快樂趨緩（比較、焦慮、孤獨出現）</text>
+                <!-- Curve -->
+                <path d="M 48 152 C 95 140, 145 72, 215 62 C 295 52, 410 50, 520 49" fill="none" stroke="#1E64D8" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="215" cy="62" r="6" fill="#E53935"/>
+                <!-- Axis Labels -->
+                <text x="530" y="178" text-anchor="end" font-size="12" font-weight="700" fill="#555">財富 / 所得規模 →</text>
+                <text x="16" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#555" transform="rotate(-90 16 90)">主觀幸福感</text>
+              </svg>
+            </div>
+            <div class="box-green">
+              <h3>✨ 錢怎麼花才真的能變快樂？</h3>
+              <p style="font-size:13px; color:#555; margin:0 0 8px;">Arthur Brooks 提出的 4 種正確用法：</p>
+              <ul class="clean" style="font-size:14px;">
+                <li><strong>買體驗：</strong>與在乎的人共度回憶</li>
+                <li><strong>買時間：</strong>外包雜事、換回自由</li>
+                <li><strong>存安全感：</strong>建立緊急預備金</li>
+                <li><strong>去給予：</strong>幫助他人產生意義感</li>
+              </ul>
+            </div>
+          </div>
+        `,
+        notes: "這頁最能打動大二生！解釋 Arthur Brooks 的神經科學觀察：大腦處理「痛苦/焦慮」和處理「正向快樂」是不同迴路。沒錢繳房租、怕家人生病時，錢能立刻大幅消除痛苦（所以我們常誤以為錢越多會越快樂）；但過了安全線之後，從 1 億變成 10 億，多出來的常常不是快樂，而是向上比較的空虛、怕失去資產的焦慮、以及不知道誰是真心對你的孤獨。",
+        ch10: "經濟學共鳴：這正是大一就學過的「邊際效用遞減法則（Diminishing Marginal Utility）」最真實的人生寫照！"
+      },
+      {
+        id: 15,
+        section: "第 2 節前段（20 min）｜總經引擎、PE 與人生收束",
+        shortTitle: "終極結尾：巴菲特如何衡量人生成功",
+        minutes: 4,
+        tag: "13 終極結尾",
+        tagClass: "pill-blue",
+        title: "終極結尾：全球最成功投資人如何衡量人生的成功？",
+        subtitle: "看懂整個高資產資本世界之後，別忘了用正確的尺來量自己的人生。",
+        summary: "以巴菲特名言作結，給元智大二生三個帶得走的核心結論。",
+        html: `
+          <div class="quote-hero" style="background:linear-gradient(135deg, #152238 0%, #1E3A5F 100%);">
+            <p class="quote-zh">「當你到了我這個年紀，衡量人生真正的成功，<br>不是你銀行帳戶裡有多少錢，<br>而是那些你希望他們愛你的人之中，究竟有多少人真的愛你。」</p>
+            <p class="quote-en">“When you get to my age, you'll really measure your success in life by how many of the people you want to have love you actually do love you.”</p>
+            <div class="quote-author">— Warren Buffett（巴菲特）｜2001 年喬治亞大學演講</div>
+          </div>
+
+          <div class="grid-3">
+            <div class="box-blue">
+              <h3>1. 看懂資本規則</h3>
+              <p style="font-size:14px; line-height:1.55; margin:0;">搞懂通膨、複利、資產與負債，讓未來的自己有底氣跨過「消除不快樂」的安全線。</p>
+            </div>
+            <div class="box-green">
+              <h3>2. 理解總經運作</h3>
+              <p style="font-size:14px; line-height:1.55; margin:0;">知道 7~8% 的複利邏輯，也看懂股市、VC 與 PE 如何決定企業興衰與國家成長。</p>
+            </div>
+            <div class="box-yellow">
+              <h3>3. 守住人生尺標</h3>
+              <p style="font-size:14px; line-height:1.55; margin:0;">金錢是極好的工具，但<strong>愛、健康、時間自由與信任關係</strong>，才是買不到的終極資產。</p>
+            </div>
+          </div>
+        `,
+        notes: "收尾放慢語速。巴菲特管理數千億美元、一生都在研究複利，但他告訴大學生：『我看過很多身家數十億美元、卻在晚年辦壽宴沒人真心想來的富豪——那叫做失敗。』讓學生帶著這份格局，準備進入接下來下一個大主題（AI 如何影響經濟）！",
+        ch10: "本單元 70 分鐘完美收束！接下來（剩餘約 80 分鐘）可無縫切換至「AI 如何影響經濟：當 AI 改寫生產函數，資本與勞動的分配會往哪裡去？」。"
+      },
+      {
+        id: 16,
+        section: "附錄｜審閱與課本對照",
+        shortTitle: "附錄：本單元 vs 原 Ch10 總經對照表",
+        minutes: 0,
+        tag: "附錄（審閱／考試對照用）",
+        tagClass: "pill-gray",
+        title: "附錄：這 70 分鐘如何無痛對接原本 Ch10《經濟成長理論》？",
+        subtitle: "給老師審閱確認學術完整性，也可作為給大二生課後複習的「實務 ↔ 教科書」對照表。",
+        summary: "一頁對照本單元所有實務主題與原第十章教科書理論的銜接點，以及刻意捨棄的數學推導。",
+        html: `
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:26%;">今日 70 分鐘實務主題</th>
+                <th style="width:28%;">對應原 Ch10 / 總經核心概念</th>
+                <th style="width:46%;">大二生一句話帶走（省去微積分）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>美台財富差距 66.9 倍 &amp; r &gt; g</td>
+                <td><strong>流量 vs 存量 / AK 模型（10.3.2）</strong></td>
+                <td>現實資本常呈現報酬不遞減，導致財富長期不自動收斂。</td>
+              </tr>
+              <tr>
+                <td>高資產跨境流向美、新、瑞、日</td>
+                <td><strong>新古典三大缺陷 / Lucas Paradox（10.2.3）</strong></td>
+                <td>制度穩定與法治比紙面高報酬更吸引資本，資金不流向窮國。</td>
+              </tr>
+              <tr>
+                <td>為何不抱現金、穩健鎖定 7~8%</td>
+                <td><strong>Fisher 方程式 &amp; Tobin 模型（10.4）</strong></td>
+                <td>現金會被預期通膨 πᵉ 侵蝕，名目報酬須打敗通膨與提領。</td>
+              </tr>
+              <tr>
+                <td>進攻派願把錢鎖 7~10 年投 PE</td>
+                <td><strong>時間偏好率 λ / 跨期選擇（10.5）</strong></td>
+                <td>耐心資本願意延後流動性，換取非流動性溢價與高複利。</td>
+              </tr>
+              <tr>
+                <td>VC 投資新創、PE 改造傳產</td>
+                <td><strong>Schumpeter 創新 &amp; Romer R&amp;D（10.1 / 10.3）</strong></td>
+                <td>風險資本承擔試錯成本，是推動 TFP 與產業升級的引擎。</td>
+              </tr>
+              <tr>
+                <td>哈佛快樂研究（降低不快樂）</td>
+                <td><strong>邊際效用遞減法則</strong></td>
+                <td>財富跨過安全門檻後，每增加一單位金錢帶來的快樂迅速遞減。</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="takeaway-bar">
+            <strong>刻意捨棄（留給課本自修）：</strong>Harrod-Domar 刃鋒均衡推導、Peacock/Sato 政府投資微分方程、Solow 中性技術的 Bernoulli 方程與 Levhari-Patinkin 數學證明。
+          </div>
+        `,
+        notes: "這頁主要方便老師審閱：整套 70 分鐘雖然聽起來像華爾街與私行實務課，但背後 100% 緊扣總體經濟學與原 Ch10 課綱核心，完全不會有『偏題』的疑慮。",
+        ch10: "審閱確認後，只要告訴我哪些頁要增刪或改數據，我們就可以定稿進 script.md，或繼續快速產出後面 80 分鐘（AI 經濟等主題）的同款審閱投影片！"
+      }
+    ];
+
+    let currentIdx = 0;
+    let showNotes = true;
+    let showSidebar = true;
+    let overviewOpen = false;
+
+    const appEl = document.getElementById('app');
+    const sidebarEl = document.getElementById('sidebar');
+    const slideCardEl = document.getElementById('slide-card');
+    const progressPillEl = document.getElementById('progress-pill');
+    const timeFillEl = document.getElementById('time-progress-fill');
+    const notesDrawerEl = document.getElementById('notes-drawer');
+    const notesTextEl = document.getElementById('notes-text');
+    const notesCh10El = document.getElementById('notes-ch10');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnSidebar = document.getElementById('btn-sidebar');
+    const btnOverview = document.getElementById('btn-overview');
+    const btnNotes = document.getElementById('btn-notes');
+    const btnFullscreen = document.getElementById('btn-fullscreen');
+    const overviewModal = document.getElementById('overview-modal');
+    const overviewGrid = document.getElementById('overview-grid');
+    const btnCloseOverview = document.getElementById('btn-close-overview');
+    const stageWrap = document.getElementById('stage-wrap');
+
+    const totalMinutes = SLIDES.reduce((acc, s) => acc + s.minutes, 0);
+
+    function cumulativeMinutes(idx) {
+      let sum = 0;
+      for (let i = 0; i <= idx; i++) sum += SLIDES[i].minutes;
+      return sum;
+    }
+
+    function renderSidebar() {
+      let html = '';
+      let lastSection = '';
+      SLIDES.forEach((s, idx) => {
+        if (s.section !== lastSection) {
+          if (lastSection && idx === 10) {
+            html += `<div class="break-divider">☕ 課間休息 10 分鐘（50 min 斷點）</div>`;
+          }
+          html += `<div class="section-label"><span>${s.section}</span></div>`;
+          lastSection = s.section;
+        }
+        html += `
+          <div class="nav-item ${idx === currentIdx ? 'active' : ''}" data-idx="${idx}">
+            <div class="nav-num">${String(s.id).padStart(2, '0')}</div>
+            <div class="nav-title">${s.shortTitle}</div>
+            <div class="nav-time">${s.minutes > 0 ? s.minutes + 'm' : '附錄'}</div>
+          </div>
+        `;
+      });
+      sidebarEl.innerHTML = html;
+      sidebarEl.querySelectorAll('.nav-item').forEach(el => {
+        el.addEventListener('click', () => goTo(Number(el.dataset.idx)));
+      });
+    }
+
+    function renderOverview() {
+      overviewGrid.innerHTML = SLIDES.map((s, idx) => `
+        <div class="ov-card ${idx === currentIdx ? 'active' : ''}" data-idx="${idx}">
+          <div class="ov-top">
+            <span class="pill ${s.tagClass}" style="padding:2px 8px; font-size:11px;">${String(s.id).padStart(2, '0')} · ${s.tag}</span>
+            <span>${s.minutes > 0 ? s.minutes + ' min' : '附錄'}</span>
+          </div>
+          <div class="ov-title">${s.shortTitle}</div>
+          <div class="ov-desc">${s.summary}</div>
+        </div>
+      `).join('');
+      overviewGrid.querySelectorAll('.ov-card').forEach(el => {
+        el.addEventListener('click', () => {
+          goTo(Number(el.dataset.idx));
+          toggleOverview(false);
+        });
+      });
+    }
+
+    function renderSlide() {
+      const s = SLIDES[currentIdx];
+      const cumMin = cumulativeMinutes(currentIdx);
+      const pct = Math.min(100, Math.round((cumMin / totalMinutes) * 100));
+
+      progressPillEl.innerHTML = `Slide <strong>${currentIdx + 1} / ${SLIDES.length}</strong> · 累計 <strong>${cumMin} / ${totalMinutes} min</strong>`;
+      timeFillEl.style.width = `${pct}%`;
+
+      slideCardEl.innerHTML = `
+        <div class="slide-meta">
+          <div class="badge-row">
+            <span class="pill ${s.tagClass}">${s.tag}</span>
+            <span class="pill pill-gray">${s.section}</span>
+          </div>
+          <span class="pill pill-gray">${s.minutes > 0 ? '預估 ' + s.minutes + ' 分鐘' : '附錄參考頁'}</span>
+        </div>
+        <h1 class="slide-title">${s.title}</h1>
+        <p class="slide-subtitle">${s.subtitle}</p>
+        <div class="slide-body">${s.html}</div>
+      `;
+
+      notesTextEl.textContent = s.notes;
+      notesCh10El.innerHTML = `<strong>📚 總經／原 Ch10 銜接</strong>${s.ch10}`;
+
+      btnPrev.disabled = currentIdx === 0;
+      btnNext.disabled = currentIdx === SLIDES.length - 1;
+
+      // Update sidebar active state and scroll active item into view
+      sidebarEl.querySelectorAll('.nav-item').forEach((el, idx) => {
+        el.classList.toggle('active', idx === currentIdx);
+        if (idx === currentIdx) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+
+      stageWrap.scrollTop = 0;
+      location.hash = `slide-${s.id}`;
+    }
+
+    function goTo(idx) {
+      currentIdx = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      renderSlide();
+    }
+
+    function toggleOverview(force) {
+      overviewOpen = typeof force === 'boolean' ? force : !overviewOpen;
+      overviewModal.classList.toggle('open', overviewOpen);
+      btnOverview.classList.toggle('active', overviewOpen);
+      if (overviewOpen) renderOverview();
+    }
+
+    function toggleNotes() {
+      showNotes = !showNotes;
+      notesDrawerEl.classList.toggle('hidden', !showNotes);
+      btnNotes.classList.toggle('active', showNotes);
+    }
+
+    function toggleSidebar() {
+      showSidebar = !showSidebar;
+      appEl.classList.toggle('sidebar-hidden', !showSidebar);
+      btnSidebar.classList.toggle('active', showSidebar);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    // Event bindings
+    btnPrev.addEventListener('click', () => goTo(currentIdx - 1));
+    btnNext.addEventListener('click', () => goTo(currentIdx + 1));
+    btnSidebar.addEventListener('click', toggleSidebar);
+    btnOverview.addEventListener('click', () => toggleOverview());
+    btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+    btnNotes.addEventListener('click', toggleNotes);
+    btnFullscreen.addEventListener('click', toggleFullscreen);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'Escape' && overviewOpen) {
+        toggleOverview(false);
+        return;
+      }
+      if (e.key === 'g' || e.key === 'G') { toggleOverview(); return; }
+      if (e.key === 'n' || e.key === 'N') { toggleNotes(); return; }
+      if (e.key === 's' || e.key === 'S') { toggleSidebar(); return; }
+      if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); return; }
+      if (overviewOpen) return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        goTo(currentIdx + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goTo(currentIdx - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goTo(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goTo(SLIDES.length - 1);
+      }
+    });
+
+    // Init from URL hash if present
+    const hashMatch = location.hash.match(/slide-(\d+)/);
+    if (hashMatch) {
+      const targetId = Number(hashMatch[1]);
+      const found = SLIDES.findIndex(s => s.id === targetId);
+      if (found >= 0) currentIdx = found;
+    }
+
+    renderSidebar();
+    renderSlide();
+  </script>
+</body>
+</html>

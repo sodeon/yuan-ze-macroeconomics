@@ -1,0 +1,242 @@
+[
+  {
+    "slug": "arthur-brooks",
+    "name": "Arthur C. Brooks（亞瑟・布魯克斯）",
+    "role": "高資產單元｜哈佛快樂學教授",
+    "file": "arthur-brooks.jpg",
+    "size_kb": 30.0,
+    "source_url": "https://en.wikipedia.org/wiki/Arthur_C._Brooks",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Arthur_Brooks_by_Gage_Skidmore_3.jpg/330px-Arthur_Brooks_by_Gage_Skidmore_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "slug": "warren-buffett",
+    "name": "Warren Buffett（巴菲特）",
+    "role": "高資產單元｜波克夏董事長",
+    "file": "warren-buffett.jpg",
+    "size_kb": 29.9,
+    "source_url": "https://en.wikipedia.org/wiki/Warren_Buffett",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_%28cropped%29.jpg/330px-Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "slug": "thomas-piketty",
+    "name": "Thomas Piketty（皮凱提）",
+    "role": "貧富差距｜《21世紀資本論》作者",
+    "file": "thomas-piketty.jpg",
+    "size_kb": 24.7,
+    "source_url": "https://en.wikipedia.org/wiki/Thomas_Piketty",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Thomas_Piketty%2C_2015_%28cropped%29.jpg/330px-Thomas_Piketty%2C_2015_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "slug": "joseph-schumpeter",
+    "name": "Joseph Schumpeter（熊彼特）",
+    "role": "原 Ch10｜創造性破壞",
+    "file": "joseph-schumpeter.jpg",
+    "size_kb": 70.4,
+    "source_url": "https://en.wikipedia.org/wiki/Joseph_Schumpeter",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Joseph_Schumpeter_1945_Bachrach_portrait.png/330px-Joseph_Schumpeter_1945_Bachrach_portrait.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "slug": "robert-solow",
+    "name": "Robert Solow（索羅）",
+    "role": "原 Ch10｜Solow 成長模型與 TFP",
+    "file": "robert-solow.jpg",
+    "size_kb": 32.2,
+    "source_url": "https://en.wikipedia.org/wiki/Robert_Solow",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/25/Robert_Solow_by_Olaf_Storbeck_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "slug": "paul-romer",
+    "name": "Paul Romer（羅默）",
+    "role": "原 Ch10｜內生成長與 R&D 模型",
+    "file": "paul-romer.jpg",
+    "size_kb": 31.2,
+    "source_url": "https://en.wikipedia.org/wiki/Paul_Romer",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Paul_Romer_in_2005.jpg/330px-Paul_Romer_in_2005.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "slug": "james-tobin",
+    "name": "James Tobin（托賓）",
+    "role": "原 Ch10｜Tobin 貨幣成長模型",
+    "file": "james-tobin.jpg",
+    "size_kb": 85.8,
+    "source_url": "https://en.wikipedia.org/wiki/James_Tobin",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/James_Tobin.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "slug": "irving-fisher",
+    "name": "Irving Fisher（費雪）",
+    "role": "原 Ch10｜Fisher 方程式",
+    "file": "irving-fisher.jpg",
+    "size_kb": 32.9,
+    "source_url": "https://en.wikipedia.org/wiki/Irving_Fisher",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Irvingfisher.jpg/330px-Irvingfisher.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "slug": "jensen-huang",
+    "name": "Jensen Huang（黃仁勳）",
+    "role": "AI 與財富｜NVIDIA 執行長",
+    "file": "jensen-huang.jpg",
+    "size_kb": 37.6,
+    "source_url": "https://en.wikipedia.org/wiki/Jensen_Huang",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Jensen_Huang_Stanford_2026-04-30_010_%28cropped%29.jpg/330px-Jensen_Huang_Stanford_2026-04-30_010_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "slug": "morris-chang",
+    "name": "Morris Chang（張忠謀）",
+    "role": "台灣與科技財富｜台積電創辦人",
+    "file": "morris-chang.jpg",
+    "size_kb": 37.2,
+    "source_url": "https://en.wikipedia.org/wiki/Morris_Chang",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/11.21_2020_APEC%E6%9A%A8%E7%B6%93%E6%BF%9F%E9%A0%98%E8%A2%96%E6%9C%83%E8%AD%B0%E6%9C%83%E5%BE%8C%E8%A8%98%E8%80%85%E6%9C%83_%2850628253717%29_%28cropped2%29.jpg/330px-11.21_2020_APEC%E6%9A%A8%E7%B6%93%E6%BF%9F%E9%A0%98%E8%A2%96%E6%9C%83%E8%AD%B0%E6%9C%83%E5%BE%8C%E8%A8%98%E8%80%85%E6%9C%83_%2850628253717%29_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "slug": "sam-altman",
+    "name": "Sam Altman（山姆・奧特曼）",
+    "role": "AI 經濟｜OpenAI 執行長",
+    "file": "sam-altman.jpg",
+    "size_kb": 34.3,
+    "source_url": "https://en.wikipedia.org/wiki/Sam_Altman",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Meeting_with_Masayoshi_Son_and_Sam_Altman_%28February_3%2C_2025%29_%283x4_cropped_on_Altman%29.jpg/330px-Meeting_with_Masayoshi_Son_and_Sam_Altman_%28February_3%2C_2025%29_%283x4_cropped_on_Altman%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "slug": "daron-acemoglu",
+    "name": "Daron Acemoglu（阿傑姆奧盧）",
+    "role": "AI 與勞動分配｜2024 諾貝爾經濟學獎",
+    "file": "daron-acemoglu.jpg",
+    "size_kb": 213.0,
+    "source_url": "https://en.wikipedia.org/wiki/Daron_Acemoglu",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Acemoglu_2016_%283x4_cropped%29.png/330px-Acemoglu_2016_%283x4_cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "slug": "elon-musk",
+    "name": "Elon Musk（馬斯克）",
+    "role": "極端財富與私募｜SpaceX / Tesla / xAI",
+    "file": "elon-musk.jpg",
+    "size_kb": 30.1,
+    "source_url": "https://en.wikipedia.org/wiki/Elon_Musk",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg/330px-Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "slug": "robert-lucas",
+    "name": "Robert Lucas Jr.（盧卡斯）",
+    "role": "原 Ch10｜Lucas Paradox（為何資本不流向窮國）",
+    "file": "robert-lucas.jpg",
+    "size_kb": 49.5,
+    "source_url": "https://en.wikipedia.org/wiki/Robert_Lucas_Jr.",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/La_Revoluci%C3%B3n_Industrial_Pasado_y_Futuro%2C_Robert_E._Lucas_Jr._screenshot_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "status": "ok"
+  },
+  {
+    "slug": "ray-dalio",
+    "name": "Ray Dalio（瑞・達利歐）",
+    "role": "高資產配置｜橋水基金創辦人・全天候分散配置",
+    "file": "ray-dalio.jpg",
+    "size_kb": 38.5,
+    "source_url": "https://en.wikipedia.org/wiki/Ray_Dalio",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Web_Summit_2018_-_Forum_-_Day_2%2C_November_7_HM1_7481_%2844858045925%29.jpg/330px-Web_Summit_2018_-_Forum_-_Day_2%2C_November_7_HM1_7481_%2844858045925%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "slug": "charlie-munger",
+    "name": "Charlie Munger（查理・蒙格）",
+    "role": "長期複利與人生智慧｜波克夏副董事長",
+    "file": "charlie-munger.jpg",
+    "size_kb": 42.9,
+    "source_url": "https://en.wikipedia.org/wiki/Charlie_Munger",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Charlie_Munger_%28cropped%29.jpg/330px-Charlie_Munger_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "slug": "adam-smith",
+    "name": "Adam Smith（亞當・斯密）",
+    "role": "原 Ch10｜《國富論》分工與資本累積",
+    "file": "adam-smith.jpg",
+    "size_kb": 31.9,
+    "source_url": "https://en.wikipedia.org/wiki/Adam_Smith",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Adam_Smith_The_Muir_portrait.jpg/330px-Adam_Smith_The_Muir_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "slug": "john-maynard-keynes",
+    "name": "John Maynard Keynes（凱因斯）",
+    "role": "總經經典｜總需求與長期經濟觀點",
+    "file": "john-maynard-keynes.jpg",
+    "size_kb": 70.3,
+    "source_url": "https://en.wikipedia.org/wiki/John_Maynard_Keynes",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/John_Maynard_Keynes_%281929%29.jpg/330px-John_Maynard_Keynes_%281929%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "status": "ok"
+  },
+  {
+    "slug": "jascha-sohl-dickstein",
+    "name": "Jascha Sohl-Dickstein（雅沙・索爾-迪克斯坦）",
+    "role": "AI 經濟｜Anthropic 研究員・Diffusion Model 先驅（1~5 年 AGI & Taste）",
+    "file": "jascha-sohl-dickstein.jpg",
+    "size_kb": 57.0,
+    "source_url": "https://github.com/Sohl-Dickstein",
+    "image_url": "https://avatars.githubusercontent.com/u/498544?v=4",
+    "status": "ok"
+  },
+  {
+    "slug": "boris-cherny",
+    "name": "Boris Cherny（鮑里斯・切爾尼）",
+    "role": "AI 經濟｜Claude Code 創造者（數月不手寫一行程式碼）",
+    "file": "boris-cherny.jpg",
+    "size_kb": 58.0,
+    "source_url": "https://github.com/bcherny",
+    "image_url": "https://avatars.githubusercontent.com/u/1761758?v=4",
+    "status": "ok"
+  },
+  {
+    "slug": "andrej-karpathy",
+    "name": "Andrej Karpathy（安德烈・卡帕西）",
+    "role": "AI 經濟｜前 Tesla AI 總監 / OpenAI 共同創辦人（一年翻轉為 80% Agent）",
+    "file": "andrej-karpathy.jpg",
+    "size_kb": 34.0,
+    "source_url": "https://github.com/karpathy",
+    "image_url": "https://avatars.githubusercontent.com/u/241138?v=4",
+    "status": "ok"
+  },
+  {
+    "slug": "erik-brynjolfsson",
+    "name": "Erik Brynjolfsson（艾瑞克・布林約爾松）",
+    "role": "AI 經濟｜Stanford 數位經濟實驗室主任（新鮮人招募邊際實證研究）",
+    "file": "erik-brynjolfsson.jpg",
+    "size_kb": 41.0,
+    "source_url": "https://en.wikipedia.org/wiki/Erik_Brynjolfsson",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Erik_Brynjolfsson_at_MIT_Sloan_CIO_Symposium_2013_%28cropped%29.jpg/330px-Erik_Brynjolfsson_at_MIT_Sloan_CIO_Symposium_2013_%28cropped%29.jpg",
+    "status": "ok"
+  },
+  {
+    "slug": "jeff-dean",
+    "name": "Jeff Dean（傑夫・迪恩）",
+    "role": "AI 經濟｜Discovery Loop 創辦人 / 前 Google 首席科學家（自動化科研閉環）",
+    "file": "jeff-dean.jpg",
+    "size_kb": 23.0,
+    "source_url": "https://en.wikipedia.org/wiki/Jeff_Dean",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Jeff_Dean_in_2025_x.jpg/330px-Jeff_Dean_in_2025_x.jpg",
+    "status": "ok"
+  },
+  {
+    "slug": "ronald-coase",
+    "name": "Ronald Coase（羅納德・寇斯）",
+    "role": "總經與制度經典｜1991 諾貝爾經濟學獎（交易成本理論 → 寇斯奇點）",
+    "file": "ronald-coase.jpg",
+    "size_kb": 54.0,
+    "source_url": "https://en.wikipedia.org/wiki/Ronald_Coase",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Coase_scan_11_edited_%28cropped%29.jpg/330px-Coase_scan_11_edited_%28cropped%29.jpg",
+    "status": "ok"
+  }
+]
