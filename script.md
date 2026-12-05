@@ -1,7 +1,7 @@
 # 元智大學總體經濟學（Ch12）口說講稿與分鏡（Single Source of Truth）
 
 > **課程資訊**：元智大學 大二上「總體經濟學」｜3 節 × 50 分鐘（共 150 分鐘）
-> **視覺與開發規範**：見 [AGENTS.md](./AGENTS.md)｜**停頓節奏設定**：見 [src/pacing.js](./src/pacing.js)｜**雲端知識連結**：見 [GEMINI.md](./GEMINI.md)
+> **視覺與開發規範**：見 [AGENTS.md](./AGENTS.md)｜**停頓節奏設定**：見 [src/pacing.js](./src/pacing.js)｜**雲端知識連結**：`元智 - 總體經濟學 Ch12` (`notebooks/f3fd434b-3f91-4f5c-952c-c4b6ae211e1c`)｜**原始計畫參考**：[docs/ch10-original-plan.md](./docs/ch10-original-plan.md)
 
 ---
 

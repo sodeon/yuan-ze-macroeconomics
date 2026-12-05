@@ -5,7 +5,7 @@
 
 - **授課核心主題**：高資產客戶管理、貧富差距、AI 如何影響經濟（其餘細目隨後續討論定稿）。
 - **核心技術棧**：**Vite + Vanilla JS + SVG + GSAP 3 + Lucide + Rough.js + vite-plugin-singlefile + Playwright QA**。
-- **知識與雲端連結**：詳見 [GEMINI.md](./GEMINI.md)（支援官方 `gemini-notebook` MCP、社群 `notebooklm-mcp` 與 Google Drive `gdrive`）。
+- **知識與雲端連結**：已綁定 Gemini Notebook **`元智 - 總體經濟學 Ch12`**（`notebooks/f3fd434b-3f91-4f5c-952c-c4b6ae211e1c`）、完成 `notebooklm-mcp` 登入，並索引 Google Drive 原始計畫 `第十章ptx.pptx`（詳見 [GEMINI.md](./GEMINI.md) 與 [docs/ch10-original-plan.md](./docs/ch10-original-plan.md)）。
 - **檔案職責**：
   - `script.md`：唯一講稿與分鏡來源（Single Source of Truth），包含三節課時間配置、口說稿與 `step-*` 分鏡。
   - `index.html` & `src/styles.css`：鎖定 `1920×1080` 畫布容器、全視窗點狀無限白板底紋與全域字體色票規範。
