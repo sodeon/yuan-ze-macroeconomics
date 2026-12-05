@@ -13,6 +13,9 @@ export const THEME = {
   blue: '#1E64D8',
   green: '#1B8A5A',
   yellow: '#F4B400',
+  yzuBlue: '#004080',
+  yzuRed: '#E51B24',
+  yzuYellow: '#F4B400',
   blueSoft: '#EAF1FC',
   greenSoft: '#E7F5EE',
   redSoft: '#FDECEC',
@@ -22,15 +25,33 @@ export const THEME = {
 };
 
 /**
- * Google 四色語意識別點（保留原 PPTX 品牌識別，落在安全邊界內）
+ * 元智大學圓形校徽 Logo ＋ 元智三色識別點（深海藍、遠東紅、校園金黃，落在安全邊界內）
  */
-export function createBrandDots(parent, { id = 'brand-dots', x = 130, y = 122, r = 9, gap = 28 } = {}) {
+export function createBrandDots(
+  parent,
+  { id = 'brand-dots', x = 136, y = 952, r = 7, gap = 22, showLogo = true } = {},
+) {
   const g = createSvgEl('g', { id, 'data-component': 'brand-dots' });
-  const colors = [THEME.blue, THEME.red, THEME.yellow, THEME.green];
+  let dotsStartX = x;
+  if (showLogo) {
+    const logoSize = Math.round(r * 5.2); // r=7 => 36px 圓形校徽
+    g.appendChild(
+      createSvgEl('image', {
+        x: x - 6,
+        y: y - logoSize / 2,
+        width: logoSize,
+        height: logoSize,
+        href: './images/logos/yzu-logo.png',
+        preserveAspectRatio: 'xMidYMid meet',
+      }),
+    );
+    dotsStartX = x - 6 + logoSize + 16;
+  }
+  const colors = [THEME.yzuBlue, THEME.yzuRed, THEME.yzuYellow];
   colors.forEach((fill, idx) => {
     g.appendChild(
       createSvgEl('circle', {
-        cx: x + idx * gap,
+        cx: dotsStartX + idx * gap,
         cy: y,
         r,
         fill,
@@ -82,9 +103,15 @@ export function createPillTag(
   const palettes = {
     red: { fill: THEME.red, text: THEME.white, stroke: 'none' },
     black: { fill: THEME.ink, text: THEME.white, stroke: 'none' },
+    ink: { fill: THEME.ink, text: THEME.white, stroke: 'none' },
     outline: { fill: THEME.bgPaper, text: THEME.ink, stroke: THEME.ink },
     blue: { fill: THEME.blue, text: THEME.white, stroke: 'none' },
     green: { fill: THEME.green, text: THEME.white, stroke: 'none' },
+    yellow: { fill: THEME.yellow, text: THEME.ink, stroke: 'none' },
+    redSoft: { fill: THEME.redSoft, text: THEME.red, stroke: 'none' },
+    blueSoft: { fill: THEME.blueSoft, text: THEME.blue, stroke: 'none' },
+    greenSoft: { fill: THEME.greenSoft, text: THEME.green, stroke: 'none' },
+    yellowSoft: { fill: THEME.yellowSoft, text: '#9A6E00', stroke: 'none' },
   };
   const palette = palettes[variant] || palettes.red;
 
@@ -910,4 +937,329 @@ export function createCinemaVideoLayer(
     pauseAndReset,
     togglePlayPause,
   };
+}
+
+/**
+ * 統一多行向量文字元件（確保繁體中文行距清晰、不爆出安全邊界）
+ */
+export function addTextLines(
+  parent,
+  {
+    x = 0,
+    y = 0,
+    lines = [],
+    fontSize = 24,
+    lineHeight = 36,
+    fill = THEME.ink,
+    fontWeight = 500,
+    anchor = 'start',
+    opacity = 1,
+  } = {},
+) {
+  const els = [];
+  lines.forEach((line, idx) => {
+    const t = createSvgEl('text', {
+      x,
+      y: y + idx * lineHeight,
+      fill,
+      'font-family': THEME.fontFamily,
+      'font-size': fontSize,
+      'font-weight': fontWeight,
+      'text-anchor': anchor,
+      ...(opacity < 1 ? { opacity } : {}),
+    });
+    t.textContent = line;
+    parent.appendChild(t);
+    els.push(t);
+  });
+  return els;
+}
+
+/**
+ * 乾淨向量圓角卡片容器（含偏移陰影與可選頂部語意色條）
+ */
+export function createCardShell(
+  parent,
+  {
+    id,
+    x = 132,
+    y = 260,
+    width = 500,
+    height = 300,
+    rx = 24,
+    fill = THEME.white,
+    stroke = THEME.ink,
+    strokeWidth = THEME.strokeWidth,
+    topBarColor = null,
+    shadow = true,
+    dashed = false,
+  } = {},
+) {
+  const g = createSvgEl('g', { id, 'data-component': 'card-shell' });
+  parent.appendChild(g);
+
+  if (shadow) {
+    g.appendChild(
+      createSvgEl('rect', {
+        x: x + 7,
+        y: y + 7,
+        width,
+        height,
+        rx,
+        fill: THEME.ink,
+        opacity: 0.1,
+      }),
+    );
+  }
+
+  const rect = createSvgEl('rect', {
+    x,
+    y,
+    width,
+    height,
+    rx,
+    fill,
+    stroke,
+    'stroke-width': strokeWidth,
+    ...(dashed ? { 'stroke-dasharray': '12 8' } : {}),
+  });
+  g.appendChild(rect);
+
+  if (topBarColor) {
+    g.appendChild(
+      createSvgEl('rect', {
+        x: x + 16,
+        y: y + 12,
+        width: width - 32,
+        height: 11,
+        rx: 5.5,
+        fill: topBarColor,
+      }),
+    );
+  }
+
+  return { group: g, rect };
+}
+
+/**
+ * 人物圓形肖像卡（符合全課程人物頭像視覺規範：精巧圓框不裁頭、不擠壓主視覺）
+ */
+export function createPortraitCard(
+  svgRoot,
+  parent,
+  {
+    id = 'portrait-card',
+    x = 132,
+    y = 740,
+    width = 810,
+    height = 132,
+    imageHref = '',
+    name = '',
+    roleLines = [],
+    accent = THEME.ink,
+    dark = false,
+    avatarRadius = 44,
+  } = {},
+) {
+  const g = createSvgEl('g', { id, 'data-component': 'portrait-card' });
+  parent.appendChild(g);
+
+  const bgFill = dark ? THEME.ink : THEME.white;
+  const borderColor = dark ? THEME.ink : THEME.border;
+  const nameColor = dark ? THEME.white : THEME.ink;
+  const roleColor = dark ? '#D6D3CB' : THEME.gray;
+
+  g.appendChild(
+    createSvgEl('rect', {
+      x: x + 5,
+      y: y + 5,
+      width,
+      height,
+      rx: 20,
+      fill: THEME.ink,
+      opacity: dark ? 0.18 : 0.08,
+    }),
+  );
+
+  g.appendChild(
+    createSvgEl('rect', {
+      x,
+      y,
+      width,
+      height,
+      rx: 20,
+      fill: bgFill,
+      stroke: borderColor,
+      'stroke-width': dark ? THEME.strokeWidth : 2.5,
+    }),
+  );
+
+  const cx = x + 22 + avatarRadius;
+  const cy = y + height / 2;
+  const clipId = `${id}-clip`;
+  let defs = svgRoot.querySelector('defs');
+  if (!defs) {
+    defs = createSvgEl('defs');
+    svgRoot.insertBefore(defs, svgRoot.firstChild);
+  }
+  const clipPath = createSvgEl('clipPath', { id: clipId });
+  clipPath.appendChild(createSvgEl('circle', { cx, cy, r: avatarRadius }));
+  defs.appendChild(clipPath);
+
+  g.appendChild(
+    createSvgEl('circle', {
+      cx,
+      cy,
+      r: avatarRadius + 3,
+      fill: THEME.bgPaper,
+      stroke: dark ? 'rgba(255,255,255,0.45)' : accent,
+      'stroke-width': 3,
+    }),
+  );
+
+  g.appendChild(
+    createSvgEl('image', {
+      x: cx - avatarRadius,
+      y: cy - avatarRadius,
+      width: avatarRadius * 2,
+      height: avatarRadius * 2,
+      href: imageHref,
+      preserveAspectRatio: 'xMidYMin slice',
+      'clip-path': `url(#${clipId})`,
+    }),
+  );
+
+  const textX = cx + avatarRadius + 22;
+  const nameY = roleLines.length >= 2 ? y + 40 : y + 48;
+  const nameEl = createSvgEl('text', {
+    x: textX,
+    y: nameY,
+    fill: nameColor,
+    'font-family': THEME.fontFamily,
+    'font-size': 25,
+    'font-weight': 800,
+  });
+  nameEl.textContent = name;
+  g.appendChild(nameEl);
+
+  addTextLines(g, {
+    x: textX,
+    y: nameY + 34,
+    lines: roleLines,
+    fontSize: 20,
+    lineHeight: 28,
+    fill: roleColor,
+    fontWeight: 500,
+  });
+
+  return g;
+}
+
+/**
+ * 企業 Logo 徽章（白底細框＋完整比例置中）
+ */
+export function createLogoBadge(
+  parent,
+  { id, x = 160, y = 300, size = 56, href = '', rx = 14 } = {},
+) {
+  const g = createSvgEl('g', { id, 'data-component': 'logo-badge' });
+  parent.appendChild(g);
+
+  g.appendChild(
+    createSvgEl('rect', {
+      x,
+      y,
+      width: size,
+      height: size,
+      rx,
+      fill: THEME.white,
+      stroke: THEME.border,
+      'stroke-width': 2.2,
+    }),
+  );
+
+  const pad = Math.round(size * 0.16);
+  g.appendChild(
+    createSvgEl('image', {
+      x: x + pad,
+      y: y + pad,
+      width: size - pad * 2,
+      height: size - pad * 2,
+      href,
+      preserveAspectRatio: 'xMidYMid meet',
+    }),
+  );
+
+  return g;
+}
+
+/**
+ * 標準頁首區塊（嚴守安全邊界 x: 132~1788, y: 108~252）
+ */
+export function createSlideHeader(
+  svg,
+  {
+    id = 'header',
+    eyebrow = '',
+    eyebrowVariant = 'green',
+    title = '',
+    subtitle = '',
+    timeTag = '',
+    titleSize = 48,
+  } = {},
+) {
+  const g = createSvgEl('g', { id, 'data-component': 'slide-header' });
+  svg.appendChild(g);
+
+  const pill = createPillTag(g, {
+    id: `${id}-pill`,
+    x: 200,
+    y: 126,
+    text: eyebrow,
+    variant: eyebrowVariant,
+    fontSize: 20,
+    height: 44,
+    paddingX: 34,
+  });
+  pill.group.setAttribute('transform', `translate(${132 + pill.width / 2}, 126)`);
+
+  if (timeTag) {
+    const tPill = createPillTag(g, {
+      id: `${id}-time-pill`,
+      x: 1700,
+      y: 126,
+      text: timeTag,
+      variant: 'outline',
+      fontSize: 19,
+      height: 42,
+      paddingX: 32,
+    });
+    tPill.group.setAttribute('transform', `translate(${1788 - tPill.width / 2}, 126)`);
+  }
+
+  const titleEl = createSvgEl('text', {
+    x: 132,
+    y: 204,
+    fill: THEME.ink,
+    'font-family': THEME.fontFamily,
+    'font-size': titleSize,
+    'font-weight': 800,
+  });
+  titleEl.textContent = title;
+  g.appendChild(titleEl);
+
+  if (subtitle) {
+    const subEl = createSvgEl('text', {
+      x: 132,
+      y: 248,
+      fill: THEME.gray,
+      'font-family': THEME.fontFamily,
+      'font-size': 25,
+      'font-weight': 500,
+    });
+    subEl.textContent = subtitle;
+    g.appendChild(subEl);
+  }
+
+  return g;
 }

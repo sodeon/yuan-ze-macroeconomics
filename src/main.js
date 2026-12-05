@@ -82,16 +82,244 @@ const mountedSlides = slides.map((slideDef, index) => {
 let currentSlideIdx = 0;
 let currentStepIdx = 0;
 let speakerNotes = null;
+let overviewOpen = false;
+let overviewSelectedIdx = 0;
+let overviewEl = null;
+let toastEl = null;
+let toastTimer = null;
+let cursorIdleTimer = null;
 
 // 跨頁無縫轉場狀態追蹤（供連點防呆即時清理）
 let activeTransition = null;
 
-function toggleFullscreen() {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen?.().catch(() => {});
-  } else {
-    document.exitFullscreen?.().catch(() => {});
+const POS_STORAGE_KEY = 'yz_ch12_deck_position';
+
+function savePosition(slideIdx, stepIdx) {
+  try {
+    sessionStorage.setItem(POS_STORAGE_KEY, JSON.stringify({ slideIdx, stepIdx }));
+  } catch {
+    // 離線或無痕模式忽略 storage 限制
   }
+  try {
+    const nextHash = `#s=${slideIdx + 1}&p=${stepIdx}`;
+    if (window.location.hash !== nextHash) {
+      history.replaceState(null, '', nextHash);
+    }
+  } catch {
+    // file:// 協定部分瀏覽器可能限制 replaceState，不影響播放
+  }
+}
+
+function loadSavedPosition() {
+  const hash = window.location.hash || '';
+  const m = hash.match(/s=(\d+)(?:&p=(\d+))?/);
+  if (m) {
+    const s = Math.max(0, Math.min(mountedSlides.length - 1, Number(m[1]) - 1));
+    const p = m[2] !== undefined ? Number(m[2]) : 0;
+    return { slideIdx: s, stepIdx: p };
+  }
+  try {
+    const raw = sessionStorage.getItem(POS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Number.isInteger(parsed?.slideIdx)) {
+        return {
+          slideIdx: Math.max(0, Math.min(mountedSlides.length - 1, parsed.slideIdx)),
+          stepIdx: Math.max(0, Number(parsed.stepIdx) || 0),
+        };
+      }
+    }
+  } catch {
+    // ignore
+  }
+  return { slideIdx: 0, stepIdx: 0 };
+}
+
+function showToast(message) {
+  if (!toastEl) {
+    toastEl = document.createElement('div');
+    toastEl.className = 'deck-toast';
+    toastEl.setAttribute('aria-live', 'polite');
+    document.body.appendChild(toastEl);
+  }
+  toastEl.textContent = message;
+  toastEl.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toastEl?.classList.remove('is-visible');
+  }, 2200);
+}
+
+function isFullscreenActive() {
+  return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+}
+
+function toggleFullscreen() {
+  if (!isFullscreenActive()) {
+    const root = document.documentElement;
+    const req = root.requestFullscreen
+      ? root.requestFullscreen({ navigationUI: 'hide' })
+      : root.webkitRequestFullscreen?.();
+    Promise.resolve(req)
+      .then(() => showToast('已進入全螢幕簡報模式（按 F 或 Esc 退出 · 按 Tab 預覽全頁）'))
+      .catch(() => showToast('請按瀏覽器全螢幕快捷鍵（Mac: Ctrl+Cmd+F / Win: F11）'));
+  } else {
+    const exit = document.exitFullscreen
+      ? document.exitFullscreen()
+      : document.webkitExitFullscreen?.();
+    Promise.resolve(exit).catch(() => {});
+  }
+}
+
+function handleFullscreenChange() {
+  const active = isFullscreenActive();
+  document.body.classList.toggle('is-fullscreen', active);
+  if (!active) {
+    document.body.classList.remove('cursor-idle');
+    clearTimeout(cursorIdleTimer);
+  }
+  scaleStage();
+}
+
+document.addEventListener('fullscreenchange', handleFullscreenChange);
+document.addEventListener('webkitfullscreenchange', handleFullscreenChange);
+window.addEventListener('mousemove', () => {
+  if (!isFullscreenActive()) return;
+  document.body.classList.remove('cursor-idle');
+  clearTimeout(cursorIdleTimer);
+  cursorIdleTimer = setTimeout(() => {
+    if (isFullscreenActive() && !overviewOpen) {
+      document.body.classList.add('cursor-idle');
+    }
+  }, 2400);
+});
+
+/**
+ * Tab 鍵全頁縮圖預覽與快速跳頁面板（Live SVG 縮圖快照）
+ */
+function ensureOverviewModal() {
+  if (overviewEl) return overviewEl;
+  const overlay = document.createElement('div');
+  overlay.id = 'slide-overview-modal';
+  overlay.className = 'slide-overview-overlay';
+  overlay.setAttribute('role', 'dialog');
+  overlay.setAttribute('aria-label', '所有投影片預覽');
+  overlay.dataset.interactive = 'true';
+
+  overlay.innerHTML = `
+    <div class="slide-overview-header">
+      <div class="slide-overview-title">
+        <img src="./images/logos/yzu-logo.png" alt="元智大學" />
+        <span>投影片總覽（共 ${mountedSlides.length} 頁）</span>
+      </div>
+      <div class="slide-overview-hints">
+        <span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> 選擇</span>
+        <span><kbd>Enter</kbd> 或點選跳頁</span>
+        <span><kbd>Tab</kbd> / <kbd>Esc</kbd> 關閉</span>
+      </div>
+    </div>
+    <div class="slide-overview-grid" id="slide-overview-grid"></div>
+  `;
+
+  overlay.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (e.target === overlay) closeOverview();
+  });
+
+  document.body.appendChild(overlay);
+  overviewEl = overlay;
+  return overlay;
+}
+
+function renderOverviewThumbnails() {
+  const overlay = ensureOverviewModal();
+  const grid = overlay.querySelector('#slide-overview-grid');
+  grid.innerHTML = '';
+
+  mountedSlides.forEach((slide, idx) => {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'slide-thumb-card';
+    card.dataset.slideIndex = String(idx);
+    card.dataset.interactive = 'true';
+    if (idx === currentSlideIdx) card.classList.add('is-current');
+    if (idx === overviewSelectedIdx) card.classList.add('is-selected');
+
+    const preview = document.createElement('div');
+    preview.className = 'slide-thumb-preview';
+
+    // 暫時將未播放頁推進到最終定格拍出完整縮圖後還原，確保每張縮圖都有豐富內容
+    const origTime = slide.timeline.time();
+    const lastLabel = slide.labels[slide.labels.length - 1];
+    if (idx !== currentSlideIdx && lastLabel) {
+      slide.timeline.seek(lastLabel, false);
+    }
+    const svgEl = slide.container.querySelector('svg.slide-svg');
+    if (svgEl) {
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute('id');
+      clone.querySelectorAll('[id]').forEach((node) => {
+        const oldId = node.getAttribute('id');
+        const newId = `thumb-${idx}-${oldId}`;
+        node.setAttribute('id', newId);
+        // 同步修正 clip-path url(#...) 參照避免與主舞台衝突
+        clone.querySelectorAll(`[clip-path="url(#${oldId})"]`).forEach((ref) => {
+          ref.setAttribute('clip-path', `url(#${newId})`);
+        });
+      });
+      preview.appendChild(clone);
+    }
+    if (idx !== currentSlideIdx) {
+      slide.timeline.seek(origTime, false);
+    }
+
+    const meta = document.createElement('div');
+    meta.className = 'slide-thumb-meta';
+    meta.innerHTML = `
+      <span class="slide-thumb-num">${String(idx + 1).padStart(2, '0')}</span>
+      <span class="slide-thumb-label">${slide.title}</span>
+    `;
+
+    card.appendChild(preview);
+    card.appendChild(meta);
+    card.addEventListener('click', (e) => {
+      e.stopPropagation();
+      closeOverview();
+      showSlide(idx, 0, { instant: true });
+    });
+    grid.appendChild(card);
+  });
+}
+
+function updateOverviewSelection(newIdx) {
+  overviewSelectedIdx = Math.max(0, Math.min(mountedSlides.length - 1, newIdx));
+  if (!overviewEl) return;
+  const cards = overviewEl.querySelectorAll('.slide-thumb-card');
+  cards.forEach((c, i) => {
+    c.classList.toggle('is-selected', i === overviewSelectedIdx);
+    if (i === overviewSelectedIdx) {
+      c.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+  });
+}
+
+function openOverview() {
+  overviewSelectedIdx = currentSlideIdx;
+  renderOverviewThumbnails();
+  overviewOpen = true;
+  overviewEl.classList.add('is-open');
+  document.body.classList.remove('cursor-idle');
+  updateOverviewSelection(currentSlideIdx);
+}
+
+function closeOverview() {
+  overviewOpen = false;
+  overviewEl?.classList.remove('is-open');
+}
+
+function toggleOverview() {
+  if (overviewOpen) closeOverview();
+  else openOverview();
 }
 
 function isCurrentStepVideo() {
@@ -101,6 +329,7 @@ function isCurrentStepVideo() {
 }
 
 function updateHud() {
+  savePosition(currentSlideIdx, currentStepIdx);
   speakerNotes?.sync();
 }
 
@@ -558,6 +787,8 @@ const deckApi = {
   goTo: (slideIdx, stepIdx = 0, opts = {}) => showSlide(slideIdx, stepIdx, opts),
   next,
   prev,
+  toggleFullscreen,
+  toggleOverview,
   openSpeakerNotes: () => speakerNotes?.openOrFocus(),
 };
 
@@ -565,6 +796,41 @@ speakerNotes = createSpeakerNotesController(deckApi);
 window.__DECK__ = deckApi;
 
 window.addEventListener('keydown', (e) => {
+  // Tab 鍵切換全頁縮圖預覽面板
+  if (e.code === 'Tab') {
+    e.preventDefault();
+    toggleOverview();
+    return;
+  }
+
+  // 當全頁預覽面板開啟時，專心處理鍵盤導覽與跳頁
+  if (overviewOpen) {
+    const grid = overviewEl?.querySelector('#slide-overview-grid');
+    const cols = grid ? Math.max(1, Math.floor((grid.clientWidth - 64) / 322)) : 4;
+    if (e.code === 'Escape') {
+      e.preventDefault();
+      closeOverview();
+    } else if (e.code === 'ArrowRight') {
+      e.preventDefault();
+      updateOverviewSelection(overviewSelectedIdx + 1);
+    } else if (e.code === 'ArrowLeft') {
+      e.preventDefault();
+      updateOverviewSelection(overviewSelectedIdx - 1);
+    } else if (e.code === 'ArrowDown') {
+      e.preventDefault();
+      updateOverviewSelection(overviewSelectedIdx + cols);
+    } else if (e.code === 'ArrowUp') {
+      e.preventDefault();
+      updateOverviewSelection(overviewSelectedIdx - cols);
+    } else if (e.code === 'Enter' || e.code === 'Space') {
+      e.preventDefault();
+      const targetIdx = overviewSelectedIdx;
+      closeOverview();
+      showSlide(targetIdx, 0, { instant: true });
+    }
+    return;
+  }
+
   const onVideo = isCurrentStepVideo();
 
   // 在影片放映步時：方向鍵／翻頁鍵永遠生效（按右直接離開影片進下一頁、按左縮回該頁），空白鍵切換播放/暫停！
@@ -605,6 +871,7 @@ window.addEventListener('keydown', (e) => {
     e.preventDefault();
     speakerNotes.openOrFocus();
   } else if (e.key === 'f' || e.key === 'F') {
+    e.preventDefault();
     toggleFullscreen();
   } else if (e.key === 'r' || e.key === 'R') {
     mountedSlides[currentSlideIdx]?.reset();
@@ -654,7 +921,12 @@ viewportEl?.addEventListener('click', (e) => {
   }
 });
 
-// 初始化第 1 頁
+// 初始化：還原上次頁碼（避免熱重載或閒置後跳回第 1 頁；首次開啟落在第 1 頁）
 if (mountedSlides.length > 0) {
-  showSlide(0, 0, { autoPlay: true });
+  const saved = loadSavedPosition();
+  if (saved.slideIdx === 0 && saved.stepIdx === 0) {
+    showSlide(0, 0, { autoPlay: true });
+  } else {
+    showSlide(saved.slideIdx, saved.stepIdx, { instant: true });
+  }
 }

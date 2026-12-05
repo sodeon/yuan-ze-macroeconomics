@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="supported-color-schemes" content="light" />
+  <meta name="darkreader-lock" />
   <title>元智總經 Ch12｜AI 如何影響未來經濟（50 分鐘內容審閱版）</title>
   <style>
     :root {
+      color-scheme: only light;
+      forced-color-adjust: none;
       --bg: #F8F7F4;
       --surface: #FFFFFF;
       --sidebar-bg: #F1EFEA;
@@ -28,11 +33,17 @@
       margin: 0;
       padding: 0;
       height: 100%;
+      color-scheme: only light;
+      forced-color-adjust: none;
       font-family: var(--font);
-      background: var(--bg);
-      color: var(--ink);
+      background-color: #F8F7F4 !important;
+      color: #1A1A1A;
       overflow: hidden;
       -webkit-font-smoothing: antialiased;
+    }
+    html:fullscreen, body:fullscreen, :fullscreen::backdrop, :-webkit-full-screen::backdrop {
+      background-color: #F8F7F4 !important;
+      color-scheme: only light;
     }
 
     /* App Shell */
@@ -859,46 +870,86 @@
         subtitle: "從前沿科學家的 1~5 年警鐘出發，用真實企業財報與股價走勢，一層層看懂 AI 重寫經濟的三個層次。",
         summary: "50 分鐘四大段落配速：開場引爆（11m）→ 第一層取代（12m）→ 第二層成本門檻與真案例（14m）→ 第三層全新 Frontier（13m）。",
         html: `
-          <div class="grid-4">
-            <div class="box">
-              <h3>開場引爆</h3>
-              <p class="text-muted" style="margin:0 0 8px; font-size:12.5px;">11 分鐘（Slides 1–3）</p>
-              <ul class="clean" style="font-size:13px;">
-                <li>Jascha：1~5 年 AGI &amp; Taste</li>
-                <li>寫程式第一個被革掉</li>
-                <li>大神從「看 Code」到「不看 Code」</li>
-              </ul>
+          <div style="display:grid; grid-template-columns:1.35fr 1fr; gap:14px; align-items:stretch;">
+            <div class="grid-2" style="gap:10px;">
+              <div class="box" style="padding:12px 14px;">
+                <h3 style="font-size:14.5px; margin-bottom:5px;">開場引爆（11m｜S1–3）</h3>
+                <ul class="clean" style="font-size:12.8px; gap:4px;">
+                  <li>Jascha：1~5 年 AGI &amp; Taste</li>
+                  <li>寫程式第一個被革掉</li>
+                  <li>大神從看 Code 到不看 Code</li>
+                </ul>
+              </div>
+              <div class="box-red" style="padding:12px 14px;">
+                <h3 style="font-size:14.5px; margin-bottom:5px;">第一層｜取代（12m｜S4–6）</h3>
+                <ul class="clean" style="font-size:12.8px; gap:4px;">
+                  <li>SF Fed × Indeed K 型分化</li>
+                  <li>台灣 69% 低於均薪實證</li>
+                  <li>台灣金融業 20 年雙軸圖</li>
+                </ul>
+              </div>
+              <div class="box-blue" style="padding:12px 14px;">
+                <h3 style="font-size:14.5px; margin-bottom:5px;">第二層｜門檻（14m｜S7–10）</h3>
+                <ul class="clean" style="font-size:12.8px; gap:4px;">
+                  <li>Security 經濟不等式崩塌</li>
+                  <li>Live 互動成本滑桿模擬</li>
+                  <li>PLTR / APP / DUOL / Lovable</li>
+                </ul>
+              </div>
+              <div class="box-green" style="padding:12px 14px;">
+                <h3 style="font-size:14.5px; margin-bottom:5px;">第三層｜Frontier（13m｜S11–14）</h3>
+                <ul class="clean" style="font-size:12.8px; gap:4px;">
+                  <li>科研閉環 × 台灣人口懸崖</li>
+                  <li>A2A 寇斯奇點（Stripe / Cursor）</li>
+                  <li>台積電 × AI 用電 × GDP 分配</li>
+                </ul>
+              </div>
             </div>
-            <div class="box-red">
-              <h3>第一層｜取代既有</h3>
-              <p class="text-muted" style="margin:0 0 8px; font-size:12.5px;">12 分鐘（Slides 4–6）</p>
-              <ul class="clean" style="font-size:13px;">
-                <li>SF Fed × Indeed：資深 +20~25% vs 新手 -4%</li>
-                <li>職涯階梯底層斷裂</li>
-                <li>台灣金融業 20 年實證圖</li>
-              </ul>
-            </div>
-            <div class="box-blue">
-              <h3>第二層｜抹平門檻</h3>
-              <p class="text-muted" style="margin:0 0 8px; font-size:12.5px;">14 分鐘（Slides 7–10）</p>
-              <ul class="clean" style="font-size:13px;">
-                <li>Security 經濟不等式崩塌</li>
-                <li>Live 互動成本滑桿模擬</li>
-                <li>Palantir / AppLovin / Duolingo / Lovable 真實案例</li>
-              </ul>
-            </div>
-            <div class="box-green">
-              <h3>第三層｜全新 Frontier</h3>
-              <p class="text-muted" style="margin:0 0 8px; font-size:12.5px;">13 分鐘（Slides 11–14）</p>
-              <ul class="clean" style="font-size:13px;">
-                <li>自動化科研（Isomorphic / Discovery Loop）</li>
-                <li>A2A 寇斯奇點（Stripe / Cursor）</li>
-                <li>傑文斯悖論（台積電 / 美國核電股）</li>
-              </ul>
+
+            <!-- Taiwan Macro Anchor Chart #1: MOF ICT Exports -->
+            <div class="box-white" style="padding:11px 14px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:2px;">
+                  <strong style="font-size:13.5px;">🇹🇼 為何台灣學生非懂不可？AI 出口暴衝</strong>
+                  <span class="pill pill-red" style="font-size:10.5px; padding:1px 7px;">占比 13.5% → 39.2%</span>
+                </div>
+                <div style="font-size:11.5px; color:var(--muted);">台灣「資通與視聽產品」出口金額（億美元）與總出口占比</div>
+              </div>
+              <svg viewBox="0 0 380 156" style="width:100%; height:auto; display:block;">
+                <line x1="34" y1="22" x2="352" y2="22" stroke="#ECE9E2" stroke-width="1"/>
+                <line x1="34" y1="62" x2="352" y2="62" stroke="#ECE9E2" stroke-width="1"/>
+                <line x1="34" y1="102" x2="352" y2="102" stroke="#ECE9E2" stroke-width="1"/>
+                <line x1="34" y1="132" x2="352" y2="132" stroke="#B8B3A8" stroke-width="1.3"/>
+                <!-- Bars: max 2800 -> y=22, 0 -> y=132 (h=110) -->
+                <!-- 2022: 647 -> h=25, y=107; 2023: 834 -> h=33, y=99; 2024: 1325 -> h=52, y=80; 2025: 2512 -> h=99, y=33 -->
+                <rect x="52"  y="107" width="46" height="25" rx="4" fill="#1E64D8" opacity="0.35"/>
+                <rect x="130" y="99"  width="46" height="33" rx="4" fill="#1E64D8" opacity="0.50"/>
+                <rect x="208" y="80"  width="46" height="52" rx="4" fill="#1E64D8" opacity="0.72"/>
+                <rect x="286" y="33"  width="46" height="99" rx="4" fill="#E53935"/>
+
+                <text x="75"  y="102" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E64D8">$647億</text>
+                <text x="153" y="94"  text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E64D8">$834億</text>
+                <text x="231" y="75"  text-anchor="middle" font-size="10.5" font-weight="800" fill="#1E64D8">$1,325億</text>
+                <text x="309" y="27"  text-anchor="middle" font-size="11"   font-weight="900" fill="#E53935">$2,512億</text>
+
+                <!-- Share pills inside/below -->
+                <text x="75"  y="124" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16499E">13.5%</text>
+                <text x="153" y="124" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16499E">19.3%</text>
+                <text x="231" y="124" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">27.9%</text>
+                <text x="309" y="124" text-anchor="middle" font-size="10"  font-weight="800" fill="#FFFFFF">39.2%</text>
+
+                <text x="75"  y="147" text-anchor="middle" font-size="11" fill="#555" font-weight="700">2022</text>
+                <text x="153" y="147" text-anchor="middle" font-size="11" fill="#555" font-weight="700">2023</text>
+                <text x="231" y="147" text-anchor="middle" font-size="11" fill="#555" font-weight="700">2024</text>
+                <text x="309" y="147" text-anchor="middle" font-size="11" fill="#1A1A1A" font-weight="800">2025</text>
+              </svg>
+              <div style="font-size:11.2px; color:var(--muted); line-height:1.4;">
+                <strong>財政部實證：</strong>AI 伺服器帶動資通出口 4 年近 4 倍，2025 首度超越電子零組件躍居<strong>台灣第一大出口</strong>——AI 正在直接改寫台灣 GDP 引擎（<em>Y = C + I + G + (X − M)</em>）！
+              </div>
             </div>
           </div>
           <div class="takeaway-bar">
-            <strong>這 50 分鐘貫穿全場的一句話：</strong>工業革命把「體力成本」壓到趨近於零；AI 革命把<strong>「認知與執行成本」</strong>壓到趨近於零。當執行不再稀缺，整個總體經濟的遊戲規則會如何重寫？
+            <strong>這 50 分鐘貫穿全場的一句話：</strong>工業革命把「體力成本」壓到趨近於零；AI 革命把<strong>「認知與執行成本」</strong>壓到趨近於零。全場每一個論點，我們都用<strong>台灣與國際官方總經數據</strong>說話！
           </div>
         `,
         notes: "這是一堂完整的 50 分鐘大課。開場先跟同學破題：今天不講空泛的科技口號，每一層都有央行實證、台灣 20 年官方統計，或是上市公司真實股價與估值佐證——第一層看工作衝擊，第二層用資安與四大知名公司看『成本牆倒塌如何引爆真實生意』，第三層看 2026 最前沿的經濟新物種。",
@@ -1071,45 +1122,91 @@
         tagClass: "pill-red",
         title: "職涯階梯斷裂危機：底層階梯被抽走，未來誰來當資深專家？",
         subtitle: "不只大學新鮮人焦慮——連矽谷年薪千萬美元的頂尖 AI 研究員，都在面對「自我蒸餾」的淘汰悖論。",
-        summary: "拆解 Career Ladder Crisis（學徒制中斷）＋ 矽谷「自我蒸餾」現象 ＋ 課堂 1 分鐘現場舉手提問。",
+        summary: "拆解 Career Ladder Crisis（學徒制中斷）＋ 主計總處台灣薪資 K 型分配實證圖（69% 低於均薪）＋ 矽谷自我蒸餾悖論。",
         html: `
-          <div class="grid-2-1">
-            <div class="box-white" style="display:flex; flex-direction:column; gap:10px;">
-              <h3 style="margin:0;">🪜 職涯階梯斷裂（Career Ladder Crisis）</h3>
-              <div class="ladder-wrap">
-                <div class="ladder-step" style="background:var(--green-soft); border-color:#BFE5D3;">
-                  <span>第 3 階｜資深專家 / 架構師（品味、系統把關、客戶信任）</span>
-                  <span class="pill pill-green">需求 +20~25% ↑</span>
+          <div style="display:grid; grid-template-columns:1.15fr 1fr; gap:14px; align-items:stretch;">
+            <div class="box-white" style="display:flex; flex-direction:column; gap:8px; padding:13px 15px;">
+              <h3 style="margin:0; font-size:15.5px;">🪜 職涯階梯斷裂 × 矽谷「自我蒸餾」</h3>
+              <div class="ladder-wrap" style="gap:6px;">
+                <div class="ladder-step" style="background:var(--green-soft); border-color:#BFE5D3; padding:7px 11px; font-size:13px;">
+                  <span>第 3 階｜資深專家 / 架構師（品味、把關、信任）</span>
+                  <span class="pill pill-green" style="font-size:11px;">需求 +20~25% ↑</span>
                 </div>
-                <div class="ladder-step broken">
-                  <span>第 2 階｜中階執行人員（標準分析、常規開發、簡報彙整）</span>
-                  <span class="pill pill-red">職缺 -4% ↓（擠壓）</span>
+                <div class="ladder-step broken" style="padding:7px 11px; font-size:13px;">
+                  <span>第 2 階｜中階執行人員（標準分析、常規開發）</span>
+                  <span class="pill pill-red" style="font-size:11px;">職缺 -4% ↓</span>
                 </div>
-                <div class="ladder-step broken">
-                  <span>第 1 階｜實習生 / 新手學徒（過去用來「練功」的基礎工作）</span>
-                  <span class="pill pill-red">❌ 正被 AI 抽走</span>
+                <div class="ladder-step broken" style="padding:7px 11px; font-size:13px;">
+                  <span>第 1 階｜實習生 / 新手學徒（基礎練功工作）</span>
+                  <span class="pill pill-red" style="font-size:11px;">❌ 正被 AI 抽走</span>
                 </div>
               </div>
-              <p style="font-size:13.5px; color:var(--muted); margin:4px 0 0; line-height:1.5;">
-                <strong>長期的產業悖論：</strong>資深專家不是天上掉下來的，而是從第 1 階做了 5 年基礎工作練出來的。如果所有企業都只搶第 3 階、不願培養第 1 階，5 年後整個產業將面臨「專家斷層」。
-              </p>
+              <div class="box-red" style="padding:9px 12px; font-size:12.6px; line-height:1.48;">
+                <strong>🧪 連矽谷頂尖 AI 研究員也焦慮「自我蒸餾」：</strong>每天把自身研究經驗蒸餾進模型權重——做得越成功，明年公司越不需要自己，催生「先賺夠再說」的極端短期博弈。
+              </div>
             </div>
 
-            <div class="box-red" style="display:flex; flex-direction:column; gap:10px;">
-              <h3 style="margin:0;">🧪 矽谷高薪圈的「自我蒸餾」悖論</h3>
-              <ul class="clean">
-                <li><strong>極端薪資分化：</strong>海外頂尖 AI 研究員年薪飆破千萬美元，但一般初階白領求職艱難</li>
-                <li><strong>自己淘汰自己：</strong>高薪研究員每天的工作本質是「把自己的研究能力蒸餾進模型權重」——做得越成功，明年公司就越不需要自己</li>
-                <li><strong>短期心態浮現：</strong>因深知高薪不可持續，圈內出現「先賺夠再說」的博弈心態</li>
-              </ul>
+            <!-- Taiwan Macro Chart #2: Median vs Mean Wage -->
+            <div class="box-white" style="padding:13px 15px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <h3 style="margin:0; font-size:14.5px;">🇹🇼 台灣實證：總薪資「平均 vs. 中位數」拉開</h3>
+                  <span class="pill pill-red" style="font-size:11px; padding:2px 8px;">69.0% 低於平均！</span>
+                </div>
+                <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">主計總處《全年總薪資分布》：極少數高科技高薪把「平均數」拉走</div>
+              </div>
+              <svg viewBox="0 0 430 154" style="width:100%; height:auto; display:block;">
+                <line x1="42" y1="22" x2="395" y2="22" stroke="#ECE9E2" stroke-width="1"/>
+                <line x1="42" y1="62" x2="395" y2="62" stroke="#ECE9E2" stroke-width="1"/>
+                <line x1="42" y1="102" x2="395" y2="102" stroke="#ECE9E2" stroke-width="1"/>
+                <line x1="42" y1="130" x2="395" y2="130" stroke="#B8B3A8" stroke-width="1.3"/>
+
+                <text x="36" y="26" text-anchor="end" font-size="10" fill="#666">80萬</text>
+                <text x="36" y="66" text-anchor="end" font-size="10" fill="#666">65萬</text>
+                <text x="36" y="106" text-anchor="end" font-size="10" fill="#666">50萬</text>
+
+                <!-- Scale Y: 40->130, 80->22 => y = 130 - (v-40)/40 * 108 -->
+                <!-- Mean: 2018:63.0->67.9, 2022:69.3->50.9, 2023:70.1->48.7, 2024:73.2->40.4, 2025:76.1->32.5 -->
+                <!-- Median: 2018:48.7->106.5, 2022:51.8->98.1, 2023:52.5->96.2, 2024:54.6->90.6, 2025:56.6->85.2 -->
+                <!-- Gap shaded area -->
+                <polygon points="72,68 152,51 224,49 298,40 370,33 370,85 298,91 224,96 152,98 72,107" fill="#E53935" opacity="0.10"/>
+
+                <!-- Mean line (Red) -->
+                <polyline points="72,68 152,51 224,49 298,40 370,33" fill="none" stroke="#E53935" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="72"  cy="68" r="3.5" fill="#E53935"/><text x="72"  y="60" text-anchor="middle" font-size="10" font-weight="800" fill="#B91C1C">63.0萬</text>
+                <circle cx="152" cy="51" r="3.5" fill="#E53935"/><text x="152" y="43" text-anchor="middle" font-size="10" font-weight="800" fill="#B91C1C">69.3萬</text>
+                <circle cx="224" cy="49" r="3.5" fill="#E53935"/><text x="224" y="41" text-anchor="middle" font-size="10" font-weight="800" fill="#B91C1C">70.1萬</text>
+                <circle cx="298" cy="40" r="3.5" fill="#E53935"/><text x="298" y="32" text-anchor="middle" font-size="10" font-weight="800" fill="#B91C1C">73.2萬</text>
+                <circle cx="370" cy="33" r="4"   fill="#E53935"/><text x="368" y="23" text-anchor="middle" font-size="10.5" font-weight="900" fill="#B91C1C">平均 76.1萬</text>
+
+                <!-- Median line (Blue) -->
+                <polyline points="72,107 152,98 224,96 298,91 370,85" fill="none" stroke="#1E64D8" stroke-width="2.8" stroke-linecap="round"/>
+                <circle cx="72"  cy="107" r="3.5" fill="#1E64D8"/><text x="72"  y="120" text-anchor="middle" font-size="10" font-weight="800" fill="#1E64D8">48.7萬</text>
+                <circle cx="152" cy="98"  r="3.5" fill="#1E64D8"/><text x="152" y="112" text-anchor="middle" font-size="10" font-weight="800" fill="#1E64D8">51.8萬</text>
+                <circle cx="224" cy="96"  r="3.5" fill="#1E64D8"/><text x="224" y="110" text-anchor="middle" font-size="10" font-weight="800" fill="#1E64D8">52.5萬</text>
+                <circle cx="298" cy="91"  r="3.5" fill="#1E64D8"/><text x="298" y="105" text-anchor="middle" font-size="10" font-weight="800" fill="#1E64D8">54.6萬</text>
+                <circle cx="370" cy="85"  r="4"   fill="#1E64D8"/><text x="364" y="100" text-anchor="middle" font-size="10.5" font-weight="900" fill="#1E64D8">中位 56.6萬</text>
+
+                <!-- Gap label -->
+                <text x="230" y="74" text-anchor="middle" font-size="10" font-weight="800" fill="#B91C1C">比值下滑：0.773 → 0.744（差距擴大至 19.5萬）</text>
+
+                <text x="72"  y="146" text-anchor="middle" font-size="10.5" fill="#555" font-weight="700">2018</text>
+                <text x="152" y="146" text-anchor="middle" font-size="10.5" fill="#555" font-weight="700">2022</text>
+                <text x="224" y="146" text-anchor="middle" font-size="10.5" fill="#555" font-weight="700">2023</text>
+                <text x="298" y="146" text-anchor="middle" font-size="10.5" fill="#555" font-weight="700">2024</text>
+                <text x="370" y="146" text-anchor="middle" font-size="10.5" fill="#1A1A1A" font-weight="800">2025</text>
+              </svg>
+              <div style="font-size:11.5px; color:var(--muted); line-height:1.4;">
+                <strong>台灣 K 型印證：</strong>2025 年高達 <strong>69.0%</strong> 台灣受僱勞工領不到平均薪資——與美國 SF Fed 的「高手 +20~25% vs 新手 -4%」完全呼應！
+              </div>
             </div>
           </div>
 
-          <div class="ask-box">
-            <strong>🙋 現場快問快答（1 分鐘舉手）：</strong>想一想你原本預計畢業後做的第一份工作（會計查帳、銀行分析、行銷文案、初階工程師）——裡面有多少比例屬於「規則明確、有標準範本的第 1 階工作」？如果 AI 已經能做掉 70%，你的差異化在哪裡？
+          <div class="ask-box" style="padding:9px 14px; font-size:13.3px;">
+            <strong>🙋 現場快問快答（1 分鐘舉手）：</strong>想一想你原本預計畢業後做的第一份工作（會計、銀行分析、行銷文案、初階工程師）——裡面有多少比例屬於「規則明確的第 1 階工作」？若 AI 已能做掉 70%，你如何跨入右尾高薪區？
           </div>
         `,
-        notes: "這頁設計一個 1 分鐘的課堂互動，把氣氛拉起來！讓兩三位同學隨口講自己原本想進的行業，你當場幫他們拆解哪一塊會被 AI 吃掉、哪一塊可以靠 AI 升級。接著分享『自我蒸餾』這個矽谷真實故事：連年薪千萬的頂尖人才都在怕自己被自己訓練出來的模型取代，同學就會意識到這不是『我不夠努力』，而是整個經濟結構正在換軌。",
+        notes: "這頁把美國軟體業的階梯斷裂直接拉回台灣主計總處的全年總薪資分布！指著右圖紅藍兩條線告訴同學：2018 到 2025 年，台灣平均總薪資漲到 76.1 萬，但中位數只有 56.6 萬，差距越拉越開（比值從 0.773 降到 0.744），2025 年更有高達 69% 台灣受僱者領不到平均數！這就是 K 型分配在台灣的真實樣貌。接著做 1 分鐘舉手互動，把氣氛拉到最高點。",
         ch10: "總經與人力資本視角（原 Ch10.3.1）：人力資本 H 的累積高度依賴『邊做邊學（Learning-by-Doing, 原 Ch10.3.2）』；當 AI 取代初階實作，社會必須重新設計新的學徒制與大學教育。"
       },
       {
@@ -1574,57 +1671,101 @@
         tagClass: "pill-green",
         title: "第三層 Frontier 1：AI 不只生產商品，開始「生產技術進步本身」",
         subtitle: "過去 200 年機器只能照人類藍圖量產；2026 最前沿已讓 AI 接管「新藥設計、新材料合成與演算法發現」的研發閉環。",
-        summary: "結合 Isomorphic Labs（50 億美元 C 輪、Eli Lilly/Novartis 近 30 億大單）、Jeff Dean Discovery Loop 與 DeepMind A-Lab，顛覆 Paul Romer 研發上限。",
+        summary: "結合 Isomorphic Labs（50 億美元 C 輪）、Jeff Dean Discovery Loop 與國發會台灣工作年齡人口懸崖圖（2015–2070），詮釋為何 AI 自動科研是台灣對抗少子化的總經解方。",
         html: `
-          <div class="grid-2">
-            <!-- Isomorphic Labs + Wet Lab -->
-            <div class="case-block">
-              <div class="brand-hdr">
-                <div class="brand-id">
-                  <div class="brand-logo-box"><img src="../public/images/logos/isomorphic.png" alt="Isomorphic Labs" /></div>
+          <div style="display:grid; grid-template-columns:1.1fr 1fr; gap:14px; align-items:stretch;">
+            <!-- Left: Isomorphic Labs + Jeff Dean -->
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="case-block" style="padding:11px 14px; gap:5px;">
+                <div class="brand-hdr" style="margin-bottom:2px;">
+                  <div class="brand-id">
+                    <div class="brand-logo-box" style="width:30px; height:30px;"><img src="../public/images/logos/isomorphic.png" alt="Isomorphic Labs" /></div>
+                    <div>
+                      <div class="brand-name" style="font-size:14.5px;">Isomorphic Labs（Alphabet 旗下）</div>
+                      <div class="brand-ticker">AI 從零設計新藥｜2026.11 完成 $50 億 C 輪</div>
+                    </div>
+                  </div>
+                  <span class="pill pill-green" style="font-size:11px;">估值上看 $500 億</span>
+                </div>
+                <p class="elab-row" style="font-size:12.5px;">新藥平均燒 $20 億耗時 10 年；Isomorphic 用 AlphaFold/IsoDDE 攻克過去「無法成藥」靶點，獲 <strong>Eli Lilly、Novartis 近 $30 億大單</strong>（累計募資 $77 億）；同步 DeepMind <strong>A-Lab</strong> 17 天全自動完成 353 次實驗合成 36 種新材料。</p>
+              </div>
+
+              <div class="case-block" style="padding:11px 14px; gap:6px; flex:1;">
+                <div class="brand-hdr" style="margin-bottom:2px;">
+                  <div class="brand-id">
+                    <img class="person-avatar" style="width:34px; height:34px;" src="../public/images/people/jeff-dean.jpg" alt="Jeff Dean" />
+                    <div>
+                      <div class="brand-name" style="font-size:14.5px;">Jeff Dean — Discovery Loop</div>
+                      <div class="brand-ticker">前 Google 首席科學家｜把科學發現軟體化</div>
+                    </div>
+                  </div>
+                  <span class="pill pill-blue" style="font-size:11px;">產出放大 20~50x</span>
+                </div>
+                <p class="elab-row" style="font-size:12.5px;">研究員用自然語言定目標，AI 代理 24h 同時跑數萬次實驗（消滅半夜停工延遲），先攻 AI 優化 AI 與晶片設計，再外溢醫療與材料。</p>
+                <div class="person-inline" style="padding:6px 10px; margin-top:auto;">
+                  <img class="person-avatar" style="width:34px; height:34px;" src="../public/images/people/paul-romer.jpg" alt="Paul Romer" />
                   <div>
-                    <div class="brand-name">Isomorphic Labs（Alphabet 旗下）</div>
-                    <div class="brand-ticker">AI 從零設計新藥｜2026.11 完成 50 億美元 C 輪</div>
+                    <div class="person-name" style="font-size:12.5px;">Paul Romer（2018 諾獎｜原 Ch10.3.2）</div>
+                    <div class="person-role" style="font-size:11.5px;">成長率受限於<strong>「科學家人數 × 研發效率」</strong>——AI 打破人口上限！</div>
                   </div>
                 </div>
-                <span class="pill pill-green">估值上看 $500 億</span>
-              </div>
-              <p class="elab-row"><span class="elab-tag before">過去做不到</span>研發一顆新藥平均燒 20 億美元、耗時 10 年，許多癌症靶點被視為「無法成藥（Undruggable）」。</p>
-              <p class="elab-row"><span class="elab-tag after">全新 Frontier</span>用 AlphaFold / IsoDDE 引擎從零生成全新小分子藥物！已獲 <strong>Eli Lilly、Novartis 近 30 億美元</strong>合作與 J&amp;J 青睞，累計募資 <strong>77 億美元</strong>直攻人體臨床。</p>
-              <div class="box-blue" style="padding:8px 11px; font-size:12.5px; line-height:1.45;">
-                <strong>🧪 物質世界閉環同步突破：</strong>DeepMind × 柏克萊 <strong>A-Lab</strong> 17 天內全自動完成 353 次實驗、合成 36 種全新材料（但實體驗證仍受限物理時間）。
               </div>
             </div>
 
-            <!-- Jeff Dean Discovery Loop -->
-            <div class="case-block">
-              <div class="brand-hdr">
-                <div class="brand-id">
-                  <img class="person-avatar" style="width:40px; height:40px;" src="../public/images/people/jeff-dean.jpg" alt="Jeff Dean" />
-                  <div>
-                    <div class="brand-name">Jeff Dean — Discovery Loop</div>
-                    <div class="brand-ticker">前 Google 首席科學家｜把「科學方法」軟體化</div>
-                  </div>
+            <!-- Right: Taiwan Macro Chart #4: NDC Working-Age Population Cliff -->
+            <div class="box-white" style="padding:12px 15px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <h3 style="margin:0; font-size:14.2px;">🇹🇼 台灣總經迫切性：工作年齡人口懸崖</h3>
+                  <span class="pill pill-red" style="font-size:10.5px; padding:2px 7px;">2028 紅利結束</span>
                 </div>
-                <span class="pill pill-blue">專家產出 20~50x</span>
+                <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">國發會《2024–2070 人口推估》：15–64 歲人口（萬人）一路下墜</div>
               </div>
-              <p class="elab-row"><span class="elab-tag before">大團隊研發瓶頸</span>過去頂尖實驗室靠人類開會拆解專案，實驗半夜 2 點跑完就停工等到隔天早上 8 點。</p>
-              <p class="elab-row"><span class="elab-tag after">全新 Frontier</span>研究員用自然語言定目標，AI 代理集群 24 小時同時跑<strong>數萬次自動化實驗</strong>並動態修正方向——先攻零物理延遲的「AI 優化 AI 演算法」與「自動晶片設計」，再外溢生醫與材料！</p>
-              <div class="person-inline" style="padding:8px 11px; margin-top:auto;">
-                <img class="person-avatar" style="width:40px; height:40px;" src="../public/images/people/paul-romer.jpg" alt="Paul Romer" />
-                <div>
-                  <div class="person-name" style="font-size:13px;">Paul Romer（羅默）｜2018 諾獎（原 Ch10.3.2）</div>
-                  <div class="person-role" style="font-size:11.8px;">R&amp;D 模型說成長受限於<strong>「人類科學家人數 × 效率」</strong>——AI 自動科研直接打破人口上限！</div>
-                </div>
+              <svg viewBox="0 0 430 176" style="width:100%; height:auto; display:block;">
+                <line x1="42" y1="22" x2="398" y2="22" stroke="#ECE9E2" stroke-width="1"/>
+                <line x1="42" y1="62" x2="398" y2="62" stroke="#ECE9E2" stroke-width="1"/>
+                <line x1="42" y1="102" x2="398" y2="102" stroke="#ECE9E2" stroke-width="1"/>
+                <line x1="42" y1="146" x2="398" y2="146" stroke="#B8B3A8" stroke-width="1.3"/>
+
+                <text x="36" y="26" text-anchor="end" font-size="10" fill="#666">1,800</text>
+                <text x="36" y="66" text-anchor="end" font-size="10" fill="#666">1,400</text>
+                <text x="36" y="106" text-anchor="end" font-size="10" fill="#666">1,000</text>
+                <text x="36" y="144" text-anchor="end" font-size="10" fill="#666">600萬</text>
+
+                <!-- Scale Y: 600->146, 1800->22 => y = 146 - (v-600)/1200 * 124 -->
+                <!-- 2015: 1737 -> 28.5; 2024: 1617 -> 40.9; 2030: 1580 -> 44.7; 2040: 1317 -> 71.9; 2050: 1060 -> 98.5; 2070: 697 -> 136 -->
+                <polygon points="62,146 62,29 128,41 190,45 256,72 322,99 384,136 384,146" fill="#E53935" opacity="0.12"/>
+                <polyline points="62,29 128,41 190,45 256,72 322,99 384,136" fill="none" stroke="#E53935" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- 2028 vertical highlight line -->
+                <line x1="168" y1="20" x2="168" y2="146" stroke="#C98A00" stroke-width="1.6" stroke-dasharray="4,3"/>
+                <rect x="118" y="4" width="136" height="18" rx="9" fill="#FEF7E0" stroke="#E0A800" stroke-width="1"/>
+                <text x="186" y="16" text-anchor="middle" font-size="9.5" font-weight="800" fill="#8A5D00">2028 畢業＝人口紅利結束</text>
+
+                <circle cx="62"  cy="29"  r="3.8" fill="#1E64D8"/><text x="62"  y="21" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E64D8">1,737萬</text>
+                <circle cx="128" cy="41"  r="3.8" fill="#E53935"/><text x="124" y="34" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">1,617萬</text>
+                <circle cx="256" cy="72"  r="3.8" fill="#E53935"/><text x="262" y="64" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">1,317萬</text>
+                <circle cx="322" cy="99"  r="3.8" fill="#E53935"/><text x="328" y="91" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">1,060萬</text>
+                <circle cx="384" cy="136" r="4.2" fill="#B91C1C"/><text x="366" y="140" text-anchor="end" font-size="10" font-weight="900" fill="#B91C1C">697萬（腰斬!）</text>
+
+                <text x="62"  y="162" text-anchor="middle" font-size="10" fill="#555" font-weight="700">2015高峰</text>
+                <text x="128" y="162" text-anchor="middle" font-size="10" fill="#555" font-weight="700">2024</text>
+                <text x="190" y="162" text-anchor="middle" font-size="10" fill="#555" font-weight="700">2030</text>
+                <text x="256" y="162" text-anchor="middle" font-size="10" fill="#555" font-weight="700">2040</text>
+                <text x="322" y="162" text-anchor="middle" font-size="10" fill="#555" font-weight="700">2050</text>
+                <text x="384" y="162" text-anchor="middle" font-size="10" fill="#B91C1C" font-weight="800">2070</text>
+              </svg>
+              <div style="font-size:11.5px; color:var(--muted); line-height:1.45;">
+                <strong>台灣總經神來之筆：</strong>在生產函數 <em>Y = A · F(K, L)</em> 裡，台灣工作年齡人口 <em>L</em> 在未來 25 年將蒸發 <strong>557 萬人</strong>。對台灣而言，AI 自動化科研拉升全要素生產力 <em>A</em>，是對抗少子化懸崖的唯一總經救命繩！
               </div>
             </div>
           </div>
 
-          <div class="takeaway-bar">
-            <strong>為什麼這是「從未想過」的第三層？</strong>過去機器只能生產商品，如今透過 Isomorphic Labs 與 Discovery Loop，人類歷史上第一次出現<strong>「技術進步率本身可由算力與閉環自我加速」</strong>的經濟引擎。
+          <div class="takeaway-bar" style="padding:9px 14px; font-size:13.3px;">
+            <strong>為什麼這是「從未想過」的第三層？</strong>透過 Isomorphic Labs 與 Discovery Loop，技術進步率本身可由算力自我加速——這更是台灣突破少子化與研發人口上限的關鍵引擎！
           </div>
         `,
-        notes: "加上 Isomorphic Labs 的真金白銀數字後，這頁說服力完全不同！跟同學強調：這不是實驗室裡的玩具——禮來（Eli Lilly）、諾華（Novartis）這些百年藥廠砸近 30 億美元簽約，紅杉與創投更在 2026 年 11 月單輪砸 50 億美元給 Isomorphic Labs（估值逼近 500 億美元），賭的就是『AI 直接從零設計人類找不到的新藥』。再對接右邊的 Jeff Dean 與課本 Paul Romer 的 R&D 模型，同學會瞬間懂為什麼這能改寫國家長期經濟成長率！",
+        notes: "這頁把全球最前沿的 AI 科研（Isomorphic Labs 50 億 C 輪＋Jeff Dean）跟台灣最痛的少子化國安危機（國發會人口推估）無縫扣在一起！特別指著那條 2028 黃虛線跟全班說：『2028 不只是你們畢業的年份，也是國發會推估台灣人口紅利正式結束的年份！大家都在怕 AI 搶工作，但從國家總體經濟來看，台灣工作人口即將蒸發 557 萬、2070 甚至腰斬，若不靠 AI 拉高 Romer 模型裡的研發效率與 TFP，台灣經濟會直接被人口懸崖拖垮！』",
         ch10: "整堂課最華麗的課本銜接（原 Ch10.3.2 Romer 研發模型）：直接把課本『平衡成長途徑取決於研發勞動比率、研發生產效率與人口』活生生演給學生看。"
       },
       {
@@ -1735,12 +1876,24 @@
                   <li><strong>N-of-1 個人化醫療：</strong>針對單一病患基因量身設計療法，告別工業時代的「標準化量產」</li>
                 </ul>
               </div>
-              <div class="box-yellow" style="padding:12px 14px; flex:1;">
-                <h3 style="font-size:15px; margin-bottom:6px;">⚡ 傑文斯悖論（Jevons Paradox）</h3>
-                <ul class="clean" style="font-size:13px; gap:5px;">
-                  <li>1865 年蒸汽機讓燒煤更省，英國煤炭總消耗反暴增</li>
-                  <li>2026 單次 Token 跌價 <strong>100 倍</strong>，但無數 Agent 24h 背景互叫與生成即時軟體，反讓<strong>總算力＋電力需求爆棚</strong>！</li>
-                </ul>
+              <div class="box-yellow" style="padding:11px 14px; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                  <h3 style="font-size:14.5px; margin-bottom:5px;">⚡ 傑文斯悖論 × 台灣官方電力預警</h3>
+                  <p style="font-size:12.6px; margin:0 0 6px; line-height:1.45;">單次 Token 跌價 <strong>100 倍</strong>，但 Agent 24h 背景互叫反而讓總算力＋電力需求爆棚！經濟部《全國電力資源供需報告》將台灣未來 10 年用電年均成長率上修至 <strong>2.8%</strong>：</p>
+                </div>
+                <div style="background:#FFFFFF; border:1px solid #E5CE80; border-radius:8px; padding:7px 10px;">
+                  <div style="font-size:11px; font-weight:800; color:#8A5D00; margin-bottom:4px;">🇹🇼 台灣 AI 科技與資料中心用電（經濟部預估：5 年增 8 倍！）</div>
+                  <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                    <span style="font-size:11px; font-weight:700; width:36px;">2023</span>
+                    <div style="flex:1; height:10px; background:#F3EFE0; border-radius:999px; overflow:hidden;"><div style="width:11%; height:100%; background:#C98A00;"></div></div>
+                    <span style="font-size:11px; font-weight:800; width:58px; text-align:right;">24 萬瓩</span>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:11px; font-weight:800; width:36px;">2028</span>
+                    <div style="flex:1; height:10px; background:#F3EFE0; border-radius:999px; overflow:hidden;"><div style="width:100%; height:100%; background:#E53935;"></div></div>
+                    <span style="font-size:11px; font-weight:900; color:#E53935; width:58px; text-align:right;">224 萬瓩</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1818,45 +1971,95 @@
         tagClass: "pill-yellow",
         title: "50 分鐘總結：當「執行成本」趨近於零，什麼會變得更貴？",
         subtitle: "首尾呼應 Jascha 的 Taste，並把 AI 經濟接回全課程核心命題——財富究竟會往哪裡流？",
-        summary: "歸納 AI 時代三大稀缺資產（品味、驗證責任、人際與實體瓶頸），並以 Solow → AK 飛輪串聯貧富差距與高資產管理。",
+        summary: "歸納 AI 時代三大稀缺資產，並以主計總處《台灣 GDP 分配面 30 年剪刀差圖（1995–2024）》串聯 Solow → AK 飛輪、貧富差距與高資產管理。",
         html: `
-          <div class="grid-3">
-            <div class="box-green">
-              <h3>1. 品味（Taste）</h3>
-              <p style="font-size:13.8px; line-height:1.55; margin:0;">AI 能一秒給出 100 個答案，但<strong>「哪個問題值得解決？什麼產品直擊人性？什麼研究有原創美感？」</strong>成為最稀缺的溢價來源。</p>
+          <div style="display:grid; grid-template-columns:1fr 1.25fr; gap:14px; align-items:stretch;">
+            <!-- Left: 3 Scarce Assets -->
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div class="box-green" style="padding:10px 13px; flex:1;">
+                <h3 style="font-size:14.5px; margin-bottom:4px;">1. 品味（Taste）</h3>
+                <p style="font-size:12.8px; line-height:1.48; margin:0;">AI 能一秒給出 100 個答案，但<strong>「哪個問題值得解決？什麼產品直擊人性？」</strong>成為最稀缺溢價。</p>
+              </div>
+              <div class="box-blue" style="padding:10px 13px; flex:1;">
+                <h3 style="font-size:14.5px; margin-bottom:4px;">2. 驗證與背書責任</h3>
+                <p style="font-size:12.8px; line-height:1.48; margin:0;">AI 產出越多黑盒程式碼與分析，<strong>能設計驗收標準並簽字承擔責任的人</strong>越無可取代。</p>
+              </div>
+              <div class="box-yellow" style="padding:10px 13px; flex:1;">
+                <h3 style="font-size:14.5px; margin-bottom:4px;">3. 人際信任 × 實體基建</h3>
+                <p style="font-size:12.8px; line-height:1.48; margin:0;">難以被模型蒸餾的<strong>真實信任與談判整合</strong>，以及無法下載的<strong>電力、能源與算力資本</strong>。</p>
+              </div>
             </div>
-            <div class="box-blue">
-              <h3>2. 驗證與背書責任</h3>
-              <p style="font-size:13.8px; line-height:1.55; margin:0;">AI 產出越多黑盒程式碼與分析，<strong>能設計驗收標準、抓出關鍵盲點、並簽字承擔法律與商業責任的人</strong>就越無可取代。</p>
-            </div>
-            <div class="box-yellow">
-              <h3>3. 人際信任 × 實體基建</h3>
-              <p style="font-size:13.8px; line-height:1.55; margin:0;">難以被模型蒸餾的護城河：<strong>與人建立真實信任、跨界談判整合</strong>；以及實體世界裡無法下載的<strong>電力、能源與算力資本</strong>。</p>
+
+            <!-- Right: Taiwan Macro Chart #6: GDP Income Distribution Scissors -->
+            <div class="box-white" style="padding:11px 15px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                  <h3 style="margin:0; font-size:14.2px;">🇹🇼 壓軸實證：台灣 GDP 所得分配 30 年剪刀差</h3>
+                  <span class="pill pill-red" style="font-size:10.5px; padding:2px 7px;">勞動份額探 43.1%</span>
+                </div>
+                <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">主計總處《國民所得統計》：受僱人員報酬 vs. 營業盈餘（資本）占 GDP 比重</div>
+              </div>
+              <svg viewBox="0 0 470 162" style="width:100%; height:auto; display:block;">
+                <line x1="42" y1="22" x2="438" y2="22" stroke="#ECE9E2" stroke-width="1"/>
+                <line x1="42" y1="58" x2="438" y2="58" stroke="#ECE9E2" stroke-width="1"/>
+                <line x1="42" y1="94" x2="438" y2="94" stroke="#ECE9E2" stroke-width="1"/>
+                <line x1="42" y1="132" x2="438" y2="132" stroke="#B8B3A8" stroke-width="1.3"/>
+
+                <text x="36" y="26" text-anchor="end" font-size="10" fill="#666">50%</text>
+                <text x="36" y="62" text-anchor="end" font-size="10" fill="#666">44%</text>
+                <text x="36" y="98" text-anchor="end" font-size="10" fill="#666">38%</text>
+                <text x="36" y="134" text-anchor="end" font-size="10" fill="#666">30%</text>
+
+                <!-- Scale Y: 30% -> 132, 50% -> 22 => y = 132 - (v-30)/20 * 110 -->
+                <!-- Labor Share (Red): 1995:47.0->38.5, 2005:44.5->52.3, 2015:44.2->53.9, 2020:45.1->49.0, 2023:44.4->52.8, 2024:43.1->60.0 -->
+                <!-- Capital Operating Surplus (Blue): 1995:32.0->121, 2005:33.5->112.8, 2015:34.5->107.3, 2020:34.8->105.6, 2023:33.3->113.9, 2024:35.1->104.0 -->
+                <polyline points="66,39 140,52 214,54 288,49 362,53 422,60" fill="none" stroke="#E53935" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="66"  cy="39" r="3.5" fill="#E53935"/><text x="66"  y="30" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">~47.0%</text>
+                <circle cx="140" cy="52" r="3.5" fill="#E53935"/><text x="140" y="44" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">44.5%</text>
+                <circle cx="214" cy="54" r="3.5" fill="#E53935"/><text x="214" y="46" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">44.2%</text>
+                <circle cx="288" cy="49" r="3.5" fill="#E53935"/><text x="288" y="41" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">45.1%</text>
+                <circle cx="362" cy="53" r="3.5" fill="#E53935"/><text x="362" y="45" text-anchor="middle" font-size="9.5" font-weight="800" fill="#B91C1C">44.4%</text>
+                <circle cx="422" cy="60" r="4.2" fill="#E53935"/><text x="416" y="75" text-anchor="middle" font-size="10" font-weight="900" fill="#B91C1C">受僱 43.1%</text>
+
+                <polyline points="66,121 140,113 214,107 288,106 362,114 422,104" fill="none" stroke="#1E64D8" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="66"  cy="121" r="3.5" fill="#1E64D8"/><text x="66"  y="114" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E64D8">~32.0%</text>
+                <circle cx="140" cy="113" r="3.5" fill="#1E64D8"/><text x="140" y="105" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E64D8">33.5%</text>
+                <circle cx="214" cy="107" r="3.5" fill="#1E64D8"/><text x="214" y="99"  text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E64D8">34.5%</text>
+                <circle cx="288" cy="106" r="3.5" fill="#1E64D8"/><text x="288" y="98"  text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E64D8">34.8%</text>
+                <circle cx="362" cy="114" r="3.5" fill="#1E64D8"/><text x="362" y="126" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E64D8">33.3%</text>
+                <circle cx="422" cy="104" r="4.2" fill="#1E64D8"/><text x="412" y="95"  text-anchor="middle" font-size="10" font-weight="900" fill="#1E64D8">盈餘 35.1%</text>
+
+                <text x="66"  y="148" text-anchor="middle" font-size="10" fill="#555" font-weight="700">1995</text>
+                <text x="140" y="148" text-anchor="middle" font-size="10" fill="#555" font-weight="700">2005</text>
+                <text x="214" y="148" text-anchor="middle" font-size="10" fill="#555" font-weight="700">2015</text>
+                <text x="288" y="148" text-anchor="middle" font-size="10" fill="#555" font-weight="700">2020</text>
+                <text x="362" y="148" text-anchor="middle" font-size="10" fill="#555" font-weight="700">2023</text>
+                <text x="422" y="148" text-anchor="middle" font-size="10" fill="#1A1A1A" font-weight="800">2024</text>
+              </svg>
+              <div style="font-size:11.5px; color:var(--muted); line-height:1.45;">
+                <strong>主計總處官方解讀：</strong>AI 與半導體高度資本密集，使 GDP 分配呈現「<strong>營業盈餘上升、受僱報酬下滑</strong>」——這正是 <strong>AK 算力資本飛輪</strong>把 Part 1（高資產／貧富差距）與 Part 2（AI 經濟）扣成同一條主線的鐵證！
+              </div>
             </div>
           </div>
 
           <div class="person-strip">
-            <div class="person-inline">
-              <img class="person-avatar" src="../public/images/people/jascha-sohl-dickstein.jpg" alt="Jascha Sohl-Dickstein" />
+            <div class="person-inline" style="padding:7px 12px;">
+              <img class="person-avatar" style="width:40px; height:40px;" src="../public/images/people/jascha-sohl-dickstein.jpg" alt="Jascha Sohl-Dickstein" />
               <div>
-                <div class="person-name">首尾呼應：Jascha Sohl-Dickstein</div>
-                <div class="person-role">把 AI 當成 24 小時待命的超級團隊來用，但<strong>絕不外包核心思考與品味</strong>——這是在 1~5 年巨變窗口中的最佳生存羅盤。</div>
+                <div class="person-name" style="font-size:13px;">首尾呼應：Jascha Sohl-Dickstein</div>
+                <div class="person-role" style="font-size:11.8px;">把 AI 當超級團隊用，但絕不外包核心思考與 <strong>Taste</strong>，刻意練習當「定義問題與驗收結果的人」。</div>
               </div>
             </div>
-            <div class="person-inline">
-              <img class="person-avatar" src="../public/images/people/robert-solow.jpg" alt="Robert Solow" />
+            <div class="person-inline" style="padding:7px 12px;">
+              <img class="person-avatar" style="width:40px; height:40px;" src="../public/images/people/robert-solow.jpg" alt="Robert Solow" />
               <div>
-                <div class="person-name">串聯全課主線：Solow 遞減 → AK 飛輪（Ch10.3.2）</div>
-                <div class="person-role">若 AI 算力與數據具備<strong>「報酬不遞減（AK 模型）」</strong>，資本與頂尖 Taste 擁有者將越跑越快——這直接把 AI、貧富差距與高資產管理扣成同一條主線！</div>
+                <div class="person-name" style="font-size:13px;">串聯全課主線：Solow → AK 飛輪（原 Ch10.3.2）</div>
+                <div class="person-role" style="font-size:11.8px;">既然資本份額長期走高，年輕人除了累積高階人力資本與品味，更要提早成為<strong>資本與股權的擁有者</strong>！</div>
               </div>
             </div>
-          </div>
-
-          <div class="takeaway-bar">
-            <strong>給元智大二生的最後一句話：</strong>不要跟 AI 比「誰背得多、寫得快、算得準」；從這學期開始，刻意練習當<strong>「定義問題的人（Taste）、驗收對錯的人（Verification）、以及駕馭 AI 解決真實經濟問題的人」</strong>。
           </div>
         `,
-        notes: "最後 3 分鐘放慢語速做情感與格局雙重收束。回顧今天走過的三層階梯（取代 → 抹平成本門檻與真實案例 → 全新 Frontier），落回這三個『執行歸零後反而更貴』的稀缺資產。最後用 AK 模型把整門課三大主題（高資產管理 × 貧富差距 × AI 經濟）收成一個完整閉環！",
+        notes: "最後 3 分鐘用主計總處這張 30 年 GDP 所得分配剪刀差做終極壓軸！1995 年台灣受僱人員報酬占 GDP 約 47%，2024 年 AI 爆發反而讓勞動份額下探 43.1%、資本營業盈餘拉高到 35.1%。這張圖直接把整門課三個主題徹底串死：為什麼我們第一堂課要講高資產管理、為什麼財富差距拉開到 66.9 倍、為什麼 AI 會加速這個趨勢——以及對元智大二生最務實的雙軌忠告：① 在工作端靠 Taste、驗證力與信任站上右尾；② 在財務端看懂資本複利，提早參與資本市場！",
         ch10: "完美回扣原 Ch10.2（Solow 報酬遞減 → 收斂）與 Ch10.3.2（AK 模型報酬不遞減 → 不收斂）：AI 時代的算力與數據飛輪解釋了為何成長紅利與財富高度集中。"
       },
       {

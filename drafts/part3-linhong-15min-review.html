@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="supported-color-schemes" content="light" />
+  <meta name="darkreader-lock" />
+  <title>元智總經 Ch12｜收尾實戰復盤：霖宏（5464）股價與 2027 展望（15 分鐘審閱版）</title>
+  <style>
+    :root {
+      color-scheme: only light;
+      forced-color-adjust: none;
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --sidebar-bg: #F1EFEA;
+      --border: #E2DED5;
+      --ink: #1A1A1A;
+      --muted: #66635C;
+      --blue: #1E64D8;
+      --blue-soft: #EAF1FC;
+      --red: #E53935;
+      --red-soft: #FDECEC;
+      --green: #1B8A5A;
+      --green-soft: #E7F5EE;
+      --yellow: #C98A00;
+      --yellow-soft: #FEF7E0;
+      --font: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      color-scheme: only light;
+      forced-color-adjust: none;
+      font-family: var(--font);
+      background-color: #F8F7F4 !important;
+      color: #1A1A1A;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    html:fullscreen, body:fullscreen, :fullscreen::backdrop, :-webkit-full-screen::backdrop {
+      background-color: #F8F7F4 !important;
+      color-scheme: only light;
+    }
+
+    /* App Shell */
+    .app {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      grid-template-rows: 54px 1fr;
+      height: 100vh;
+      width: 100vw;
+    }
+    .app.sidebar-hidden { grid-template-columns: 0px 1fr; }
+    .app.sidebar-hidden .sidebar { overflow: hidden; border-right: none; padding: 0; }
+
+    /* Top Bar */
+    .topbar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      background: #1A1A1A;
+      color: #FFFFFF;
+      gap: 12px;
+      z-index: 20;
+    }
+    .topbar-left, .topbar-center, .topbar-right { display: flex; align-items: center; gap: 10px; }
+    .brand { font-size: 14px; font-weight: 700; letter-spacing: 0.3px; white-space: nowrap; }
+    .brand span { color: #FCA5A5; font-weight: 500; margin-left: 6px; }
+    .btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #FFFFFF;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-family: var(--font);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: rgba(255,255,255,0.18); }
+    .btn.active { background: var(--red); border-color: var(--red); }
+    .progress-pill {
+      font-size: 13px;
+      color: #E5E7EB;
+      background: rgba(255,255,255,0.1);
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .progress-pill strong { color: #FFFFFF; }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 12px 10px 24px;
+    }
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      padding: 10px 10px 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .nav-item {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      align-items: start;
+      gap: 8px;
+      padding: 8px 10px;
+      margin-bottom: 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.12s, border-color 0.12s;
+    }
+    .nav-item:hover { background: rgba(255,255,255,0.75); }
+    .nav-item.active {
+      background: #FFFFFF;
+      border-color: var(--red);
+      box-shadow: 0 2px 6px rgba(229,57,53,0.12);
+    }
+    .nav-num { font-size: 12px; font-weight: 800; color: var(--muted); padding-top: 1px; }
+    .nav-item.active .nav-num { color: var(--red); }
+    .nav-title { font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+    .nav-time {
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(0,0,0,0.05);
+      padding: 2px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Main Area */
+    .main-area {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 54px);
+      overflow: hidden;
+      position: relative;
+    }
+    .stage-wrap {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 28px 26px;
+      background-color: var(--bg);
+      background-image: radial-gradient(#D4D0C8 1.3px, transparent 1.3px);
+      background-size: 26px 26px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .slide-card {
+      width: 100%;
+      max-width: 1120px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(26, 26, 26, 0.06);
+      padding: 28px 34px 28px;
+      min-height: 590px;
+      display: flex;
+      flex-direction: column;
+    }
+    .slide-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .badge-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .pill-blue { background: var(--blue-soft); color: var(--blue); }
+    .pill-red { background: var(--red-soft); color: var(--red); }
+    .pill-green { background: var(--green-soft); color: var(--green); }
+    .pill-yellow { background: var(--yellow-soft); color: var(--yellow); }
+    .pill-dark { background: #1A1A1A; color: #FFFFFF; }
+    .pill-gray { background: #EFECE6; color: #55524B; }
+
+    .slide-title {
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0 0 6px;
+      color: var(--ink);
+      letter-spacing: -0.3px;
+    }
+    .slide-subtitle {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 0 0 18px;
+    }
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* Layout Primitives */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .grid-12 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; }
+    .grid-21 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; }
+
+    .box {
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 17px;
+      background: #FCFBF9;
+    }
+    .box-white { background: #FFFFFF; }
+    .box-blue { background: var(--blue-soft); border-color: #BBD3F8; }
+    .box-red { background: var(--red-soft); border-color: #F6BCBA; }
+    .box-green { background: var(--green-soft); border-color: #B4E2CB; }
+    .box-yellow { background: var(--yellow-soft); border-color: #F2D37D; }
+    .box-dark { background: #1A1A1A; border-color: #1A1A1A; color: #FFFFFF; }
+
+    .box h3 {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .box p { margin: 0 0 7px; font-size: 13.8px; line-height: 1.55; }
+    .box p:last-child { margin-bottom: 0; }
+    .box ul { margin: 5px 0 0; padding-left: 18px; }
+    .box li { font-size: 13.5px; line-height: 1.55; margin-bottom: 5px; }
+    .box li:last-child { margin-bottom: 0; }
+
+    .big-num { font-size: 28px; font-weight: 900; line-height: 1.15; letter-spacing: -0.5px; }
+    .text-blue { color: var(--blue); }
+    .text-red { color: var(--red); }
+    .text-green { color: var(--green); }
+    .text-yellow { color: var(--yellow); }
+    .text-muted { color: var(--muted); }
+
+    .callout {
+      border-left: 4px solid var(--ink);
+      background: #F4F2EC;
+      padding: 12px 16px;
+      border-radius: 0 11px 11px 0;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .callout-red { border-left-color: var(--red); background: var(--red-soft); }
+    .callout-green { border-left-color: var(--green); background: var(--green-soft); }
+    .callout-blue { border-left-color: var(--blue); background: var(--blue-soft); }
+    .callout-yellow { border-left-color: var(--yellow); background: var(--yellow-soft); }
+
+    /* Logos & Portraits */
+    .brand-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 11px;
+    }
+    .brand-logo-box {
+      width: 66px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .person-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+    .person-avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+      flex-shrink: 0;
+    }
+
+    /* Pyramid */
+    .pyramid-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+    }
+    .pyr-tier {
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: left;
+      border: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .pyr-1 { width: 72%; background: var(--blue-soft); border-color: #93BDF7; }
+    .pyr-2 { width: 86%; background: #F5F4F0; border-color: #D5D1C8; }
+    .pyr-3 { width: 100%; background: var(--red-soft); border-color: #F4A8A5; }
+
+    /* Data Charts */
+    .chart-box {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px 10px;
+    }
+    .chart-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .chart-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+
+    /* Table */
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #FFFFFF;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    table.clean-table th, table.clean-table td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid #ECE9E2;
+      vertical-align: middle;
+    }
+    table.clean-table th {
+      background: #F4F2EC;
+      font-weight: 800;
+      color: var(--ink);
+      font-size: 12.2px;
+    }
+    table.clean-table tr:last-child td { border-bottom: none; }
+
+    /* Interactive Beta Simulator */
+    .sim-panel {
+      background: #FFFFFF;
+      border: 2px solid var(--red);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .sim-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 8px 0 12px;
+    }
+    .sim-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--red);
+      cursor: pointer;
+    }
+    .sim-metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .sim-mini {
+      border-radius: 10px;
+      padding: 10px 11px;
+      border: 1.5px solid var(--border);
+      background: #FCFBF9;
+    }
+
+    /* Flow arrows */
+    .flow-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+    }
+    .flow-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #1A1A1A;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      background: #1E1E1D;
+      color: #F3F2EE;
+      border-top: 1px solid #33322E;
+      padding: 12px 26px 14px;
+      max-height: 175px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 20px;
+      font-size: 13.2px;
+      line-height: 1.6;
+    }
+    .notes-drawer.hidden { display: none; }
+    .notes-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #FCA5A5;
+      letter-spacing: 0.6px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .notes-ch10 {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: #E2E0D8;
+    }
+    .notes-ch10 strong { display: block; color: #93C5FD; margin-bottom: 3px; font-size: 11.5px; }
+
+    /* Bottom Bar */
+    .bottombar {
+      height: 44px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .time-track { flex: 1; max-width: 420px; height: 6px; background: #EAE7DF; border-radius: 999px; overflow: hidden; }
+    .time-fill { height: 100%; background: var(--red); border-radius: 999px; transition: width 0.25s ease; }
+    .nav-btns { display: flex; align-items: center; gap: 8px; }
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      padding: 5px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--font);
+      cursor: pointer;
+    }
+    .nav-btn:hover:not(:disabled) { background: #F4F2EC; }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .shortcut-hint { font-size: 12px; color: var(--muted); }
+
+    /* Overview Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 54px 0 0 0;
+      background: rgba(26,26,26,0.92);
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      padding: 24px 32px;
+      overflow-y: auto;
+    }
+    .overview-modal.open { display: flex; }
+    .overview-head { display: flex; justify-content: space-between; align-items: center; color: #FFFFFF; margin-bottom: 18px; }
+    .overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .ov-card {
+      background: #FFFFFF;
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .ov-card:hover { transform: translateY(-2px); border-color: var(--red); }
+    .ov-card.current { border-color: var(--red); background: #FFF8F8; }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn active" id="btn-sidebar" title="切換目錄 (S)">☰ 目錄</button>
+        <div class="brand">元智總經 Ch12<span>Part 3｜霖宏（5464）15 分鐘收尾實戰復盤</span></div>
+      </div>
+      <div class="topbar-center">
+        <div class="progress-pill" id="progress-pill">Slide <strong>1 / 7</strong> · 累計 <strong>2 / 15 min</strong></div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn" id="btn-overview" title="總覽 (G)">⊞ 總覽</button>
+        <button class="btn active" id="btn-notes" title="講稿 (N)">📝 講稿</button>
+        <button class="btn" id="btn-fullscreen" title="全螢幕 (F)">⛶ 全螢幕</button>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <div class="stage-wrap" id="stage-wrap">
+        <article class="slide-card" id="slide-card"></article>
+      </div>
+
+      <section class="notes-drawer" id="notes-drawer">
+        <div>
+          <div class="notes-label">🎤 老師口說講稿（可直接照著講，或至 docs/part3-linhong-15min-script.md 修改）</div>
+          <div id="notes-text"></div>
+        </div>
+        <div class="notes-ch10" id="notes-ch10"></div>
+      </section>
+
+      <footer class="bottombar">
+        <div class="shortcut-hint">快捷鍵：← / → 翻頁 · N 講稿 · G 總覽 · S 側欄 · F 全螢幕</div>
+        <div class="time-track"><div class="time-fill" id="time-fill"></div></div>
+        <div class="nav-btns">
+          <button class="nav-btn" id="btn-prev">← 上一頁</button>
+          <button class="nav-btn" id="btn-next">下一頁 →</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="overview-modal" id="overview-modal">
+    <div class="overview-head">
+      <h2 style="margin:0; font-size:18px;">📑 15 分鐘實戰復盤全覽（共 6 頁主內容 ＋ 1 頁原 Ch10 對照）</h2>
+      <button class="btn" id="btn-close-overview">✕ 關閉 (Esc)</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <script>
+    const SLIDES = [
+      {
+        id: 1,
+        section: '一、產業定位',
+        short: '開場：霖宏與 PCB 產業金字塔',
+        minutes: 2,
+        tag: '實戰復盤開場',
+        tagClass: 'pill-dark',
+        title: '最後 15 分鐘不講童話：用霖宏（5464）做一場真實的股價復盤',
+        subtitle: '先以「PCB（印刷電路板）族群」認識霖宏——同樣叫 PCB，金字塔頂端的 AI 載板霸主與底層傳統硬板廠，是兩個完全不同的世界。',
+        html: `
+          <div class="grid-12">
+            <div class="box box-white" style="display:flex; flex-direction:column; gap:11px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+                <h3 style="margin:0;">📌 霖宏科技（5464.TWO）快速檔案</h3>
+                <div class="brand-logo-box" style="width:52px; height:36px;"><img src="../public/images/logos/linhorn.jpg" alt="霖宏科技" /></div>
+              </div>
+              <ul>
+                <li><strong>族群歸屬</strong>：台股上櫃（OTC）中小型 <strong>PCB（印刷電路板）硬板廠</strong>，目前市值僅約 <strong>27 億元</strong>（2026/12 初）。</li>
+                <li><strong>主力產品</strong>：<strong>多層硬板 ~80%</strong>（2~22 層）＋ <strong>雙面板 ~20%</strong>；過去應用偏消費電子、車用與工控，2025–26 年切入 AI 伺服器周邊板與網通板。</li>
+                <li><strong>2026 雲霄飛車股價</strong>：年初 <strong>24.2 元</strong> → 6 月底飆至歷史高點 <strong>109.0 元（+350%）</strong> → 11 月底重摔至 <strong>30.5 元</strong> → 12/4 收 <strong>34.45 元</strong>。</li>
+              </ul>
+              <div class="callout callout-red" style="margin-top:auto;">
+                <strong>🔥 今天最後 15 分鐘的任務：</strong><br/>
+                不包裝、不護短——直接拆解霖宏在 PCB 產業鏈的位置、為什麼漲、為什麼跌得比龍頭慘，並公開復盤「<strong>為什麼在大盤不佳時推薦這檔是錯誤選擇</strong>」。
+              </div>
+            </div>
+
+            <div class="box" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <h3>🏛️ PCB 產業價值金字塔（電子產品之母）</h3>
+              <div class="pyramid-wrap">
+                <div class="pyr-tier pyr-1">
+                  <div>
+                    <div style="font-size:12px; font-weight:800; color:var(--blue);">頂層｜AI 算力核心（毛利率 28%~32%）</div>
+                    <div style="font-size:13px; margin-top:2px;">高階 ABF / FC-BGA 載板、30+ 層 AI 伺服器主板</div>
+                    <div style="font-size:12px; color:var(--muted); margin-top:2px;">賣方定價權 · 資本與技術壁壘極高</div>
+                  </div>
+                  <div style="display:flex; flex-direction:column; gap:5px; align-items:flex-end;">
+                    <div class="brand-logo-box" style="background:#fff; padding:2px 5px; border-radius:6px; border:1px solid #d7e4fb;"><img src="../public/images/logos/ibiden.svg" alt="Ibiden" /></div>
+                    <div class="brand-logo-box" style="background:#fff; padding:2px 5px; border-radius:6px; border:1px solid #d7e4fb;"><img src="../public/images/logos/unimicron.svg" alt="欣興" /></div>
+                  </div>
+                </div>
+
+                <div class="pyr-tier pyr-2">
+                  <div>
+                    <div style="font-size:12px; font-weight:800; color:#555;">中層｜高速傳輸升級（毛利率 18%~25%）</div>
+                    <div style="font-size:13px; margin-top:2px;">高階 HDI、800G / 1.6T 網通交換器板、AI 一般板</div>
+                  </div>
+                  <span class="pill pill-gray">進階賽道</span>
+                </div>
+
+                <div class="pyr-tier pyr-3">
+                  <div>
+                    <div style="font-size:12px; font-weight:800; color:var(--red);">中下層｜成熟競爭與外溢區（毛利率 3%~12%）</div>
+                    <div style="font-size:13px; margin-top:2px;">傳統多層硬板（2~22 層）、雙面板、周邊與車用板</div>
+                    <div style="font-size:12px; color:#8A2422; margin-top:2px;"><strong>霖宏（5464）所處位置</strong> · 價格敏感、易受景氣波動</div>
+                  </div>
+                  <div class="brand-logo-box" style="width:46px; height:38px; background:#fff; padding:2px; border-radius:6px; border:1px solid #f4b4b2;"><img src="../public/images/logos/linhorn.jpg" alt="霖宏" /></div>
+                </div>
+              </div>
+              <p style="font-size:12.5px; color:var(--muted); margin-top:4px; text-align:center;">
+                <strong>核心觀念：</strong>同樣貼著「PCB / AI 概念股」標籤，金字塔上層與下層的毛利與護城河相差十倍！
+              </p>
+            </div>
+          </div>
+        `,
+        notes: '前面兩節課我們聊了高資產世界與 AI 經濟，最後這 15 分鐘，老師不想只講光鮮亮麗的大道理，我想拿一檔最近真實發生的台股——霖宏（5464）——當著全班的面誠實做一次復盤。第一步先認識霖宏：它屬於 PCB（印刷電路板）族群，也就是所有電子產品裡承載晶片的電路板。但看右邊這個金字塔：最頂端做 AI GPU 載板的日本 Ibiden 與台灣欣興，毛利率高達 30% 左右；而做傳統多層硬板與雙面板的霖宏在中下層，毛利率只有個位數。記住這個產業位置，接下來所有數字的答案都在裡面。',
+        ch10: '課本 10.3.1「知識經濟與技術門檻」：同屬電子製造業，研發密度與專利壁壘決定廠商是「定價者（頂層）」還是「價格接受者（中下層）」。'
+      },
+      {
+        id: 2,
+        section: '二、台日龍頭對決',
+        short: '競爭者比較：霖宏 vs 欣興 vs Ibiden',
+        minutes: 3,
+        tag: '三強實證比較圖',
+        tagClass: 'pill-blue',
+        title: '台日競爭者正面對決：霖宏（5464）vs. 欣興（3037）vs. Ibiden（4062.T）',
+        subtitle: '把台灣龍頭欣興、日本龍頭 Ibiden 與霖宏並排比較「營收規模、獲利毛利率、2026 股價走勢」，百倍差距一目了然。',
+        html: `
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+            <div class="brand-chip" style="flex:1; min-width:220px;">
+              <div class="brand-logo-box"><img src="../public/images/logos/ibiden.svg" alt="Ibiden" /></div>
+              <div>
+                <div style="font-size:13px; font-weight:800; color:var(--green);">日本龍頭｜Ibiden (4062.T)</div>
+                <div style="font-size:11.5px; color:var(--muted);">全球頂級 AI GPU 封裝載板霸主 · 市值 ~NT$ 7,500 億</div>
+              </div>
+            </div>
+            <div class="brand-chip" style="flex:1; min-width:220px;">
+              <div class="brand-logo-box"><img src="../public/images/logos/unimicron.svg" alt="欣興" /></div>
+              <div>
+                <div style="font-size:13px; font-weight:800; color:var(--blue);">台灣龍頭｜欣興 (3037.TW)</div>
+                <div style="font-size:11.5px; color:var(--muted);">全球 ABF 載板一哥 · AI 占比逼近 70%</div>
+              </div>
+            </div>
+            <div class="brand-chip" style="flex:1; min-width:220px; border-color:#F4A8A5; background:#FFF9F9;">
+              <div class="brand-logo-box" style="width:42px;"><img src="../public/images/logos/linhorn.jpg" alt="霖宏" /></div>
+              <div>
+                <div style="font-size:13px; font-weight:800; color:var(--red);">復盤主角｜霖宏 (5464.TWO)</div>
+                <div style="font-size:11.5px; color:var(--muted);">中小型硬板廠 · 市值僅 ~NT$ 27 億</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <!-- Chart 1: Revenue Scale -->
+            <div class="chart-box">
+              <div class="chart-title"><span>① 2026E 年營收規模</span><span class="pill pill-gray" style="font-size:10.5px; padding:2px 7px;">台幣億元</span></div>
+              <div class="chart-sub">Ibiden 採 FY26E 財測 ¥5,650 億換算（1 JPY≈0.21 TWD）</div>
+              <svg viewBox="0 0 320 215" xmlns="http://www.w3.org/2000/svg">
+                <line x1="38" y1="24" x2="38" y2="170" stroke="#D4D0C8" stroke-width="1.5"/>
+                <line x1="38" y1="170" x2="305" y2="170" stroke="#1A1A1A" stroke-width="1.8"/>
+                <!-- Gridlines -->
+                <line x1="38" y1="122" x2="305" y2="122" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <line x1="38" y1="74" x2="305" y2="74" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <line x1="38" y1="26" x2="305" y2="26" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <text x="33" y="174" text-anchor="end" font-size="10" fill="#757575">0</text>
+                <text x="33" y="126" text-anchor="end" font-size="10" fill="#757575">600</text>
+                <text x="33" y="78" text-anchor="end" font-size="10" fill="#757575">1200</text>
+                <text x="33" y="30" text-anchor="end" font-size="10" fill="#757575">1800</text>
+                <!-- Bars (max 1900 -> height 146) -->
+                <!-- Unimicron: 1850 -> h=142 -->
+                <rect x="64" y="28" width="52" height="142" rx="6" fill="#1E64D8"/>
+                <text x="90" y="21" text-anchor="middle" font-size="12" font-weight="800" fill="#1E64D8">~1,850億</text>
+                <text x="90" y="187" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A">欣興</text>
+                <text x="90" y="202" text-anchor="middle" font-size="10" fill="#666">YoY +41%</text>
+                <!-- Ibiden: 1185 -> h=91 -->
+                <rect x="148" y="79" width="52" height="91" rx="6" fill="#1B8A5A"/>
+                <text x="174" y="72" text-anchor="middle" font-size="12" font-weight="800" fill="#1B8A5A">~1,185億</text>
+                <text x="174" y="187" text-anchor="middle" font-size="12" font-weight="700" fill="#1A1A1A">Ibiden</text>
+                <text x="174" y="202" text-anchor="middle" font-size="10" fill="#666">YoY +36%</text>
+                <!-- Lin Horn: 12.5 -> h=4 (min visible) -->
+                <rect x="232" y="165" width="52" height="5" rx="2" fill="#E53935"/>
+                <text x="258" y="148" text-anchor="middle" font-size="12" font-weight="800" fill="#E53935">12.5億</text>
+                <text x="258" y="161" text-anchor="middle" font-size="9.5" font-weight="700" fill="#E53935">(僅欣興 0.7%)</text>
+                <text x="258" y="187" text-anchor="middle" font-size="12" font-weight="700" fill="#E53935">霖宏</text>
+                <text x="258" y="202" text-anchor="middle" font-size="10" fill="#E53935">YoY +31%</text>
+              </svg>
+            </div>
+
+            <!-- Chart 2: Gross Margin & Profit -->
+            <div class="chart-box">
+              <div class="chart-title"><span>② 獲利底氣：毛利率與淨利</span><span class="pill pill-gray" style="font-size:10.5px; padding:2px 7px;">2026 最新</span></div>
+              <div class="chart-sub">龍頭毛利率近 30% 且獲利暴衝；霖宏仍虧損</div>
+              <svg viewBox="0 0 320 215" xmlns="http://www.w3.org/2000/svg">
+                <line x1="38" y1="24" x2="38" y2="170" stroke="#D4D0C8" stroke-width="1.5"/>
+                <line x1="38" y1="170" x2="305" y2="170" stroke="#1A1A1A" stroke-width="1.8"/>
+                <line x1="38" y1="125" x2="305" y2="125" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <line x1="38" y1="80" x2="305" y2="80" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <line x1="38" y1="35" x2="305" y2="35" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <text x="33" y="174" text-anchor="end" font-size="10" fill="#757575">0%</text>
+                <text x="33" y="129" text-anchor="end" font-size="10" fill="#757575">10%</text>
+                <text x="33" y="84" text-anchor="end" font-size="10" fill="#757575">20%</text>
+                <text x="33" y="39" text-anchor="end" font-size="10" fill="#757575">30%</text>
+                <!-- Ibiden GM 31.6% -> y=170 - 31.6*4.5 = 28 -->
+                <rect x="58" y="28" width="54" height="142" rx="6" fill="#1B8A5A"/>
+                <text x="85" y="21" text-anchor="middle" font-size="12" font-weight="800" fill="#1B8A5A">31.6%</text>
+                <text x="85" y="187" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A1A1A">Ibiden</text>
+                <text x="85" y="202" text-anchor="middle" font-size="10" font-weight="700" fill="#1B8A5A">淨利 ~187億</text>
+                <!-- Unimicron 26Q3 GM 28.9% -> y=170 - 28.9*4.5 = 40 -->
+                <rect x="144" y="40" width="54" height="130" rx="6" fill="#1E64D8"/>
+                <text x="171" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="#1E64D8">28.9%</text>
+                <text x="171" y="187" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1A1A1A">欣興(Q3)</text>
+                <text x="171" y="202" text-anchor="middle" font-size="10" font-weight="700" fill="#1E64D8">前三季 EPS 18.1</text>
+                <!-- Lin Horn 26Q3 GM 3.1% -> h=14 -->
+                <rect x="230" y="156" width="54" height="14" rx="4" fill="#E53935"/>
+                <text x="257" y="149" text-anchor="middle" font-size="12" font-weight="800" fill="#E53935">3.1%</text>
+                <text x="257" y="135" text-anchor="middle" font-size="9.5" fill="#757575">(Q1~Q3: 3~8%)</text>
+                <text x="257" y="187" text-anchor="middle" font-size="11.5" font-weight="700" fill="#E53935">霖宏(Q3)</text>
+                <text x="257" y="202" text-anchor="middle" font-size="10" font-weight="800" fill="#E53935">前三季 EPS -0.59</text>
+              </svg>
+            </div>
+
+            <!-- Chart 3: Normalized 2026 Stock Price -->
+            <div class="chart-box">
+              <div class="chart-title"><span>③ 2026 歸一化股價走勢</span><span class="pill pill-gray" style="font-size:10.5px; padding:2px 7px;">年初低點=100</span></div>
+              <div class="chart-sub">上半年同步飆漲，11 月急殺後龍頭強彈、霖宏打回原形</div>
+              <svg viewBox="0 0 320 215" xmlns="http://www.w3.org/2000/svg">
+                <line x1="36" y1="22" x2="36" y2="170" stroke="#D4D0C8" stroke-width="1.5"/>
+                <line x1="36" y1="170" x2="306" y2="170" stroke="#1A1A1A" stroke-width="1.8"/>
+                <!-- Y axis: 0 to 700 -> y = 170 - val*0.21 -->
+                <line x1="36" y1="149" x2="306" y2="149" stroke="#D4D0C8" stroke-dasharray="3,3"/>
+                <line x1="36" y1="107" x2="306" y2="107" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <line x1="36" y1="65" x2="306" y2="65" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <text x="31" y="152" text-anchor="end" font-size="9.5" fill="#757575">100</text>
+                <text x="31" y="110" text-anchor="end" font-size="9.5" fill="#757575">300</text>
+                <text x="31" y="68" text-anchor="end" font-size="9.5" fill="#757575">500</text>
+                <text x="31" y="28" text-anchor="end" font-size="9.5" fill="#757575">700</text>
+                <!-- X labels: Jan(48), Jun(120), Oct(188), NovL(242), Dec4(294) -->
+                <text x="48" y="186" text-anchor="middle" font-size="9.5" fill="#666">1月</text>
+                <text x="120" y="186" text-anchor="middle" font-size="9.5" fill="#666">6月高</text>
+                <text x="188" y="186" text-anchor="middle" font-size="9.5" fill="#666">10月</text>
+                <text x="242" y="186" text-anchor="middle" font-size="9.5" fill="#E53935" font-weight="700">11月殺</text>
+                <text x="294" y="186" text-anchor="middle" font-size="9.5" fill="#1A1A1A" font-weight="700">12/4</text>
+
+                <!-- Unimicron (Blue): 100(149) -> 489(67) -> 648(34) -> 221(124) -> 360(94) -->
+                <polyline fill="none" stroke="#1E64D8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"
+                  points="48,149 120,67 188,34 242,124 294,94"/>
+                <circle cx="188" cy="34" r="3.5" fill="#1E64D8"/>
+                <circle cx="294" cy="94" r="4" fill="#1E64D8"/>
+                <text x="294" y="84" text-anchor="end" font-size="10" font-weight="800" fill="#1E64D8" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">欣興 360</text>
+
+                <!-- Ibiden (Green): 100(149) -> 498(65) -> 373(92) -> 160(136) -> 219(124) -->
+                <polyline fill="none" stroke="#1B8A5A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,3"
+                  points="48,149 120,65 188,92 242,136 294,124"/>
+                <circle cx="120" cy="65" r="3.2" fill="#1B8A5A"/>
+                <circle cx="294" cy="124" r="3.8" fill="#1B8A5A"/>
+                <text x="294" y="114" text-anchor="end" font-size="10" font-weight="800" fill="#1B8A5A" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">Ibiden 219</text>
+
+                <!-- Lin Horn (Red): 100(149) -> 450(75) -> 225(123) -> 126(144) -> 142(140) -->
+                <polyline fill="none" stroke="#E53935" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"
+                  points="48,149 120,75 188,123 242,144 294,140"/>
+                <circle cx="120" cy="75" r="4" fill="#E53935"/>
+                <circle cx="294" cy="140" r="4.2" fill="#E53935"/>
+                <text x="122" y="96" text-anchor="middle" font-size="9.5" font-weight="800" fill="#E53935" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">109元</text>
+                <text x="294" y="160" text-anchor="end" font-size="10" font-weight="800" fill="#E53935" paint-order="stroke" stroke="#FFFFFF" stroke-width="3">霖宏 142 (34.45元)</text>
+
+                <!-- Legend -->
+                <text x="44" y="205" font-size="9.5" fill="#1E64D8" font-weight="700">━ 欣興(219→1420→788)</text>
+                <text x="174" y="205" font-size="9.5" fill="#E53935" font-weight="700">━ 霖宏(24→109→34)</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="callout callout-blue">
+            <strong>💡 一眼看穿的真相：</strong>上半年三檔一起搭上 AI 浪潮狂飆；但 <strong>Ibiden 與欣興靠的是 30% 毛利率與百億級實質獲利</strong>，霖宏營收僅龍頭不到 1% 且前三季仍虧損——這決定了 11 月退潮後截然不同的命運！
+          </div>
+        `,
+        notes: '研究一家公司絕不能只看它自己，一定要把台灣龍頭（欣興）與日本龍頭（Ibiden）抓來並排比。先看左圖營收規模：欣興今年營收挑戰 1,850 億、日本 Ibiden 換算台幣約 1,185 億，而霖宏全年約 12.5 億，連欣興的 1% 都不到。再看中圖獲利底氣：Ibiden 毛利率 31.6%、今年淨利估近台幣 190 億；欣興 Q3 毛利率衝上 28.9%、前三季 EPS 已賺 18 塊；霖宏毛利率卻一直在 3% 到 8% 掙扎，前三季還在虧錢。最後看右圖 2026 歸一化股價：上半年三檔一起暴漲，但 11 月急殺之後，有獲利撐腰的欣興與 Ibiden 迅速反彈，霖宏卻從 109 塊一路跌回 34.45 塊，幾乎打回原形。',
+        ch10: '呼應原 Ch10 10.3.2「AK 模型與規模報酬遞增」：掌握先進載板技術與大廠認證的龍頭呈現越做越賺的強者恆強，中下層傳統廠則仍受限於傳統競爭與報酬遞減。'
+      },
+      {
+        id: 3,
+        section: '三、成長真相拆解',
+        short: '營收增長來自「外溢效果」',
+        minutes: 3,
+        tag: '核心機制拆解',
+        tagClass: 'pill-yellow',
+        title: '既然還在虧錢，霖宏 2026 年營收 +31% 是怎麼來的？答案是「外溢效果」',
+        subtitle: '用 2025 vs. 2026 逐月營收與產業產能鏈條，看懂「邊際外溢受惠者」與「技術定價權龍頭」的本質差別。',
+        html: `
+          <div class="grid-21">
+            <!-- Monthly Revenue Comparison Bar Chart -->
+            <div class="chart-box">
+              <div class="chart-title">
+                <span>📊 霖宏（5464）2025 vs. 2026 單月營收對比（1–10 月）</span>
+                <span class="pill pill-blue" style="font-size:11px; padding:2px 8px;">累計 10.47 億 · YoY +31.1%</span>
+              </div>
+              <div class="chart-sub">單位：新台幣百萬元（2026/03 起幾乎月月站穩 1 億元大關，明顯跳升）</div>
+              <svg viewBox="0 0 540 248" xmlns="http://www.w3.org/2000/svg">
+                <!-- Axes -->
+                <line x1="42" y1="22" x2="42" y2="196" stroke="#D4D0C8" stroke-width="1.5"/>
+                <line x1="42" y1="196" x2="525" y2="196" stroke="#1A1A1A" stroke-width="1.8"/>
+                <!-- Y gridlines: 0, 50, 100, 140 -> scale 1.2px per million -> y = 196 - val*1.2 -->
+                <line x1="42" y1="136" x2="525" y2="136" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <line x1="42" y1="76" x2="525" y2="76" stroke="#1E64D8" stroke-opacity="0.35" stroke-dasharray="4,3"/>
+                <line x1="42" y1="28" x2="525" y2="28" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <text x="36" y="200" text-anchor="end" font-size="10.5" fill="#757575">0</text>
+                <text x="36" y="140" text-anchor="end" font-size="10.5" fill="#757575">50</text>
+                <text x="36" y="80" text-anchor="end" font-size="10.5" font-weight="700" fill="#1E64D8">100</text>
+                <text x="36" y="32" text-anchor="end" font-size="10.5" fill="#757575">140</text>
+                <rect x="285" y="42" width="114" height="19" rx="9.5" fill="#EAF1FC" stroke="#BBD3F8" stroke-width="1"/>
+                <text x="342" y="55" text-anchor="middle" font-size="10" font-weight="800" fill="#1E64D8">虛線＝1 億元門檻</text>
+
+                <!-- 10 months grouped bars: x start 54, step 47 -->
+                <!-- M1: 89.6 vs 103.5 -->
+                <rect x="54" y="88.5" width="15" height="107.5" rx="3" fill="#CBC7BE"/>
+                <rect x="71" y="71.8" width="15" height="124.2" rx="3" fill="#1E64D8"/>
+                <text x="70" y="212" text-anchor="middle" font-size="10.5" fill="#555">1月</text>
+                <!-- M2: 73.9 vs 66.6 -->
+                <rect x="101" y="107.3" width="15" height="88.7" rx="3" fill="#CBC7BE"/>
+                <rect x="118" y="116.1" width="15" height="79.9" rx="3" fill="#7CA8EB"/>
+                <text x="117" y="212" text-anchor="middle" font-size="10.5" fill="#555">2月</text>
+                <!-- M3: 79.7 vs 120.7 (+51.5%) -->
+                <rect x="148" y="100.4" width="15" height="95.6" rx="3" fill="#CBC7BE"/>
+                <rect x="165" y="51.2" width="15" height="144.8" rx="3" fill="#1E64D8"/>
+                <text x="172" y="45" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E64D8">121</text>
+                <text x="164" y="212" text-anchor="middle" font-size="10.5" fill="#555">3月</text>
+                <!-- M4: 87.1 vs 124.1 (+42.5%) -->
+                <rect x="195" y="91.5" width="15" height="104.5" rx="3" fill="#CBC7BE"/>
+                <rect x="212" y="47.1" width="15" height="148.9" rx="3" fill="#1E64D8"/>
+                <text x="219" y="41" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E64D8">124</text>
+                <text x="211" y="212" text-anchor="middle" font-size="10.5" fill="#555">4月</text>
+                <!-- M5: 70.1 vs 102.0 (+45.6%) -->
+                <rect x="242" y="111.9" width="15" height="84.1" rx="3" fill="#CBC7BE"/>
+                <rect x="259" y="73.6" width="15" height="122.4" rx="3" fill="#1E64D8"/>
+                <text x="258" y="212" text-anchor="middle" font-size="10.5" fill="#555">5月</text>
+                <!-- M6: 73.4 vs 100.4 (+36.8%) -->
+                <rect x="289" y="107.9" width="15" height="88.1" rx="3" fill="#CBC7BE"/>
+                <rect x="306" y="75.5" width="15" height="120.5" rx="3" fill="#1E64D8"/>
+                <text x="305" y="212" text-anchor="middle" font-size="10.5" fill="#555">6月</text>
+                <!-- M7: 73.4 vs 100.8 (+37.5%) -->
+                <rect x="336" y="107.9" width="15" height="88.1" rx="3" fill="#CBC7BE"/>
+                <rect x="353" y="75.0" width="15" height="121.0" rx="3" fill="#1E64D8"/>
+                <text x="352" y="212" text-anchor="middle" font-size="10.5" fill="#555">7月</text>
+                <!-- M8: 78.9 vs 94.4 (+19.6%) -->
+                <rect x="383" y="101.3" width="15" height="94.7" rx="3" fill="#CBC7BE"/>
+                <rect x="400" y="82.7" width="15" height="113.3" rx="3" fill="#1E64D8"/>
+                <text x="399" y="212" text-anchor="middle" font-size="10.5" fill="#555">8月</text>
+                <!-- M9: 78.6 vs 114.2 (+45.2%) -->
+                <rect x="430" y="101.7" width="15" height="94.3" rx="3" fill="#CBC7BE"/>
+                <rect x="447" y="59.0" width="15" height="137.0" rx="3" fill="#1E64D8"/>
+                <text x="454" y="53" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E64D8">114</text>
+                <text x="446" y="212" text-anchor="middle" font-size="10.5" fill="#555">9月</text>
+                <!-- M10: 94.1 vs 120.4 (+27.9%) -->
+                <rect x="477" y="83.1" width="15" height="112.9" rx="3" fill="#CBC7BE"/>
+                <rect x="494" y="51.5" width="15" height="144.5" rx="3" fill="#1E64D8"/>
+                <text x="501" y="45" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1E64D8">120</text>
+                <text x="493" y="212" text-anchor="middle" font-size="10.5" fill="#555">10月</text>
+
+                <!-- Legend -->
+                <rect x="54" y="226" width="12" height="10" rx="2" fill="#CBC7BE"/>
+                <text x="71" y="235" font-size="11" fill="#666">2025 單月營收（全年 9.74 億）</text>
+                <rect x="255" y="226" width="12" height="10" rx="2" fill="#1E64D8"/>
+                <text x="272" y="235" font-size="11" font-weight="700" fill="#1E64D8">2026 單月營收（1–10 月 10.47 億，YoY +31.1%）</text>
+              </svg>
+            </div>
+
+            <!-- Dual Spillover Mechanism -->
+            <div style="display:flex; flex-direction:column; gap:11px;">
+              <div class="flow-step" style="border-color:#BBD3F8; background:var(--blue-soft);">
+                <div class="flow-num" style="background:var(--blue);">1</div>
+                <div>
+                  <div style="font-size:13.8px; font-weight:800; color:var(--blue);">第一重：產能排擠 → 訂單外溢（基本面）</div>
+                  <div style="font-size:12.8px; line-height:1.5; margin-top:3px;">
+                    AI GPU 載板與 34 層伺服器板規格三重放大，把 <strong>Ibiden、欣興、金像電</strong> 產能塞滿 → 大廠優先挑 30% 高毛利肥單，把中階多層板、伺服器周邊與網通板擠出，外溢轉單讓霖宏營收年增 <strong>+31%</strong>。
+                  </div>
+                </div>
+              </div>
+
+              <div class="flow-step" style="border-color:#F2D37D; background:var(--yellow-soft);">
+                <div class="flow-num" style="background:var(--yellow);">2</div>
+                <div>
+                  <div style="font-size:13.8px; font-weight:800; color:#8A5D00;">第二重：龍頭飆漲 → 資金比價外溢（籌碼面）</div>
+                  <div style="font-size:12.8px; line-height:1.5; margin-top:3px;">
+                    欣興飆破千元、Ibiden 創天價後，市場資金外溢尋找「低價、小股本 PCB 轉機股」→ 半年內把霖宏從 <strong>24.2 元</strong>一路拉抬至 <strong>109 元（+350%）</strong>。
+                  </div>
+                </div>
+              </div>
+
+              <div class="box box-red" style="padding:12px 14px;">
+                <h3 style="color:var(--red); font-size:14px; margin-bottom:4px;">⚠️ 致命剪刀差：營收有外溢，利潤沒外溢！</h3>
+                <p style="font-size:12.8px;">
+                  2026 前三季營收跳升 +31%，但毛利率僅 <strong>4.4% / 8.3% / 3.1%</strong>，累計仍虧損 <strong>-4,287 萬元（EPS -0.59）</strong>。這證明它是<strong>邊際外溢受惠者</strong>——景氣最熱時最晚吃到、景氣轉冷時最先被砍單！
+                </p>
+              </div>
+            </div>
+          </div>
+        `,
+        notes: '看到這裡大家會問：「既然霖宏還在虧錢，那它 2026 年前 10 個月營收為什麼還能成長 31%，而且從 24 塊噴到 109 塊？」答案就是「外溢效果（Spillover Effect）」。看左圖：2026 年 3 月起霖宏幾乎月月破億，這是因為一線大廠 Ibiden、欣興、金像電的產能全被毛利 30% 的 AI 核心大單塞爆，把原本中階的多層板、網通與周邊板擠出來，外溢到霖宏身上；同時資金看到欣興一千塊買不下手，也外溢去買股價低、股本小的霖宏做比價。但盯緊右下角的紅框：營收有外溢，定價權跟毛利率卻沒有外溢！毛利率只有 3%~8% 且前三季仍虧損——大廠吃肉、小廠喝湯，一旦餐桌要收起來，湯會最早被收走。',
+        ch10: '直接銜接原 Ch10 10.3.2「外溢效果（Spillover）」：課本強調知識外溢帶動長期成長，但投資實務必須分辨「技術升級外溢（能留住毛利）」與「產能暫時外溢（景氣反轉即消失）」。'
+      },
+      {
+        id: 4,
+        section: '四、風暴與高 Beta',
+        short: '板塊急殺 × 高 Beta 雙面刃',
+        minutes: 2.5,
+        tag: '高 Beta 與互動壓力測試',
+        tagClass: 'pill-red',
+        title: '11 月 PCB 板塊整體重挫：高 Beta 讓霖宏跌得比龍頭更深、反彈更弱',
+        subtitle: 'Beta（β）是順風時的渦輪增壓，更是逆風時的重力加速度——沒獲利地板加上高 Beta，跌 70% 要漲 233% 才能回本！',
+        html: `
+          <div class="callout" style="padding:9px 14px; font-size:13.2px;">
+            <strong>🌪️ 2026 年 11 月系統性風暴背景：</strong>美股科技修正、AI 投資報酬率（ROI）雜音與選後監管擔憂 → 台股加權指數單月急殺逾 <strong>4,000 點（-9%~13%）</strong>、櫃買 OTC 中小型股融資維持率一度逼近 <strong>120% 斷頭線</strong>，PCB 族群（欣興、南電、景碩、金像電）於 11/17–20 連環重挫甚至亮燈跌停。
+          </div>
+
+          <div class="grid-2">
+            <!-- Drawdown Comparison Chart -->
+            <div class="chart-box">
+              <div class="chart-title"><span>📉 三檔高點最大回檔 vs. 12/4 尚未收復跌幅</span></div>
+              <div class="chart-sub">龍頭靠獲利撐腰迅速彈回一半失土；高 Beta 霖宏仍深陷 -68.4% 深淵</div>
+              <svg viewBox="0 0 430 212" xmlns="http://www.w3.org/2000/svg">
+                <!-- Baseline at x=105 (0%) going right to 405 (-80%) => 3.6px per 1% -->
+                <line x1="105" y1="18" x2="105" y2="190" stroke="#1A1A1A" stroke-width="1.8"/>
+                <line x1="177" y1="18" x2="177" y2="190" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <line x1="249" y1="18" x2="249" y2="190" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <line x1="321" y1="18" x2="321" y2="190" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <line x1="393" y1="18" x2="393" y2="190" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <text x="105" y="206" text-anchor="middle" font-size="10.5" fill="#666">0%</text>
+                <text x="177" y="206" text-anchor="middle" font-size="10.5" fill="#666">-20%</text>
+                <text x="249" y="206" text-anchor="middle" font-size="10.5" fill="#666">-40%</text>
+                <text x="321" y="206" text-anchor="middle" font-size="10.5" fill="#666">-60%</text>
+                <text x="393" y="206" text-anchor="middle" font-size="10.5" fill="#666">-80%</text>
+
+                <!-- Row 1: Unimicron: Max -65.9% (237px), Current -44.5% (160px) -->
+                <text x="97" y="45" text-anchor="end" font-size="12.5" font-weight="800" fill="#1E64D8">欣興 (3037)</text>
+                <text x="97" y="60" text-anchor="end" font-size="10" fill="#666">低點強彈 +63%</text>
+                <rect x="105" y="30" width="237" height="15" rx="4" fill="#CBDDFB"/>
+                <text x="347" y="42" font-size="10" fill="#5577B8">最大 -65.9%</text>
+                <rect x="105" y="48" width="160" height="16" rx="4" fill="#1E64D8"/>
+                <text x="271" y="60" font-size="11" font-weight="800" fill="#1E64D8">-44.5% (788元)</text>
+
+                <!-- Row 2: Ibiden: Max from Oct -57.2% (206px), Current from Oct -41.1% (148px) -->
+                <text x="97" y="106" text-anchor="end" font-size="12.5" font-weight="800" fill="#1B8A5A">Ibiden (4062)</text>
+                <text x="97" y="121" text-anchor="end" font-size="10" fill="#666">低點強彈 +37%</text>
+                <rect x="105" y="91" width="206" height="15" rx="4" fill="#C4E8D5"/>
+                <text x="316" y="103" font-size="10" fill="#2E7D5A">10月高→低 -57.2%</text>
+                <rect x="105" y="109" width="148" height="16" rx="4" fill="#1B8A5A"/>
+                <text x="259" y="121" font-size="11" font-weight="800" fill="#1B8A5A">-41.1% (¥6,052)</text>
+
+                <!-- Row 3: Lin Horn: Max -72.0% (259px), Current -68.4% (246px) -->
+                <text x="97" y="166" text-anchor="end" font-size="12.5" font-weight="900" fill="#E53935">霖宏 (5464)</text>
+                <text x="97" y="181" text-anchor="end" font-size="10" font-weight="700" fill="#E53935">β≈1.46 · 僅彈 +13%</text>
+                <rect x="105" y="151" width="259" height="15" rx="4" fill="#FAD2D0"/>
+                <text x="369" y="163" font-size="10" fill="#B91C1C">-72.0%</text>
+                <rect x="105" y="169" width="246" height="17" rx="4" fill="#E53935"/>
+                <text x="356" y="182" font-size="11.5" font-weight="900" fill="#E53935">-68.4%</text>
+              </svg>
+              <div style="font-size:11px; color:var(--muted); margin-top:4px; line-height:1.4;">
+                淺色條＝11 月盤中最大回檔｜深色條＝截至 12/4 收盤距高點跌幅（Ibiden 採 10 月拆股後高點 ¥10,280 起算）
+              </div>
+            </div>
+
+            <!-- Interactive High-Beta Stress Test -->
+            <div class="sim-panel">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0; font-size:15px; color:var(--red);">🎛️ 課堂互動：高 Beta 下行壓力測試</h3>
+                <span class="pill pill-red" id="beta-mkt-label">大盤回檔：-15%</span>
+              </div>
+              <p style="font-size:12.5px; color:var(--muted); margin:4px 0 6px;">
+                拖動滑桿模擬「整體股市轉弱」時，高 Beta（β）＋缺乏獲利護城河的跌幅放大效應與<strong>不對稱回本數學</strong>：
+              </p>
+              <div class="sim-slider-row">
+                <span style="font-size:12px; font-weight:700;">0%</span>
+                <input type="range" id="beta-slider" min="0" max="30" step="1" value="15" />
+                <span style="font-size:12px; font-weight:700; color:var(--red);">-30%</span>
+              </div>
+
+              <div class="sim-metric-grid">
+                <div class="sim-mini">
+                  <div style="font-size:11px; font-weight:700; color:var(--muted);">大盤基準 (β = 1.0)</div>
+                  <div class="big-num" style="font-size:22px; margin:4px 0;" id="sim-mkt-drop">-15.0%</div>
+                  <div style="font-size:11.5px; color:var(--muted);">回本需漲：<strong id="sim-mkt-rec">+17.6%</strong></div>
+                </div>
+                <div class="sim-mini box-blue" style="padding:10px 11px;">
+                  <div style="font-size:11px; font-weight:700; color:var(--blue);">獲利龍頭 (有估值底)</div>
+                  <div class="big-num text-blue" style="font-size:22px; margin:4px 0;" id="sim-ldr-drop">-24.0%</div>
+                  <div style="font-size:11.5px; color:var(--blue);">回本需漲：<strong id="sim-ldr-rec">+31.6%</strong></div>
+                </div>
+                <div class="sim-mini box-red" style="padding:10px 11px;">
+                  <div style="font-size:11px; font-weight:800; color:var(--red);">高 Beta 邊際小股</div>
+                  <div class="big-num text-red" style="font-size:22px; margin:4px 0;" id="sim-lh-drop">-39.0%</div>
+                  <div style="font-size:11.5px; color:var(--red);">回本需漲：<strong id="sim-lh-rec">+63.9%</strong></div>
+                </div>
+              </div>
+
+              <div class="callout callout-yellow" style="margin-top:11px; padding:9px 12px; font-size:12.5px;" id="sim-verdict">
+                <strong>殘酷數學：</strong>霖宏實戰自 109 元跌至 30.5 元（<strong>-72%</strong>），必須從低點大漲 <strong>+257%</strong> 才能解套！
+              </div>
+            </div>
+          </div>
+        `,
+        notes: '時間來到剛剛過去的 11 月，市場氣氛急轉直下：大盤單月跌掉四千多點，中小型股集中的櫃買市場殺到融資斷頭，整個 PCB 板塊連龍頭欣興和 Ibiden 都重摔。但大家看左邊這張對比圖，關鍵不在「跌的時候」，而在「跌完之後」：欣興有前三季 EPS 18 塊和 29% 毛利率撐腰，法人逢低回補馬上強彈 63%；Ibiden 也彈了 37%。反觀霖宏，Beta 高達 1.46 加上小型股流動性折價與虧損本夢比破滅，從 109 摔到 30.5（跌掉 72%），到前天收盤還在 34.45、幾乎彈不起來。大家滑一下右邊的模擬器感受一下：跌掉 70% 要漲 233% 才能回本，這就是逆風盤買高 Beta 最殘酷的數學。',
+        ch10: '結合原 Ch10 10.1「Schumpeter 波動性成長」與財務經濟學 CAPM 系統性風險（β）：創新浪潮必定伴隨估值修正的劇烈波動，高 Beta 資產在下行期承受倍數衝擊。'
+      },
+      {
+        id: 5,
+        section: '五、坦誠復盤認錯',
+        short: '整體股市不佳時，推薦霖宏是錯誤選擇',
+        minutes: 2,
+        tag: '老師公開復盤',
+        tagClass: 'pill-red',
+        title: '坦誠復盤：在整體股市狀況不佳時，推薦霖宏是錯誤的選擇',
+        subtitle: '金融課最有價值的教材，不是炫耀猜對的飆股，而是把看錯的那一筆攤在陽光下，拆出能救你一輩子的紀律。',
+        html: `
+          <div class="person-card" style="background:#FFFBF5; border-color:#E8D7B0;">
+            <img class="person-avatar" src="../public/images/people/warren-buffett.jpg" alt="Warren Buffett" />
+            <div>
+              <div style="font-size:14.5px; font-weight:800; color:var(--ink);">「只有當潮水退去的時候，你才知道誰在裸泳。」</div>
+              <div style="font-size:12.5px; color:var(--muted); margin-top:2px;">— Warren Buffett（巴菲特）｜對應今天 11 月 PCB 族群大退潮，最赤裸也最誠實的寫照</div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="box box-red">
+              <h3 style="color:var(--red);">❌ 錯誤 ①：逆風買高 Beta</h3>
+              <p>當整體股市環境轉弱（大盤回檔、融資多殺多、AI 估值修正），<strong>系統性風險（Beta）主導全場</strong>。</p>
+              <p>這時候挑個股故事（Alpha）救不了往下拉的洪流——逆風盤該降 Beta、控水位，絕不該去押高波動小股。</p>
+            </div>
+
+            <div class="box box-red">
+              <h3 style="color:var(--red);">❌ 錯誤 ②：誤把外溢當護城河</h3>
+              <p>看到單月營收年增 +31% 很迷人，卻低估了「<strong>毛利率僅 3%~8%、前三季仍在虧損</strong>」的本質弱點。</p>
+              <p>龍頭跌深有 30% 毛利與本益比地板接盤；沒有獲利底氣的外溢股，退潮時完全沒有下檔支撐。</p>
+            </div>
+
+            <div class="box box-red">
+              <h3 style="color:var(--red);">❌ 錯誤 ③：低估流動性折價</h3>
+              <p>市值僅 27 億元的上櫃中小型股，多頭時籌碼輕、飆得快；一旦盤勢反轉，<strong>買盤瞬間蒸發</strong>。</p>
+              <p>在市場恐慌階段，高 Beta 小型股往往面臨「想賣賣不掉、要砍砍在地板」的雙重打擊。</p>
+            </div>
+          </div>
+
+          <div class="box box-green" style="padding:14px 18px;">
+            <h3 style="color:var(--green); margin-bottom:8px;">✅ 帶出這間教室的「進場前必問三題」鐵律</h3>
+            <div class="grid-3" style="gap:12px;">
+              <div style="background:#FFFFFF; border-radius:10px; padding:10px 12px; border:1px solid #B4E2CB;">
+                <div style="font-size:12px; font-weight:800; color:var(--green);">CHECK 1｜先看總經水位</div>
+                <div style="font-size:13px; margin-top:3px;">現在大盤是順風還是逆風？逆風時先守風險，不追高 Beta。</div>
+              </div>
+              <div style="background:#FFFFFF; border-radius:10px; padding:10px 12px; border:1px solid #B4E2CB;">
+                <div style="font-size:12px; font-weight:800; color:var(--green);">CHECK 2｜辨別龍頭 vs 外溢</div>
+                <div style="font-size:13px; margin-top:3px;">營收成長背後有沒有毛利率與定價權同步上升？</div>
+              </div>
+              <div style="background:#FFFFFF; border-radius:10px; padding:10px 12px; border:1px solid #B4E2CB;">
+                <div style="font-size:12px; font-weight:800; color:var(--green);">CHECK 3｜問清下檔地板</div>
+                <div style="font-size:13px; margin-top:3px;">如果看錯跌 20%，這家公司有沒有實質獲利替股價築底？</div>
+              </div>
+            </div>
+          </div>
+        `,
+        notes: '所以今天在課堂上，我要非常明確地講出這個結論：在整體股市狀況不佳的時候，推薦霖宏這檔股票，是一個錯誤的選擇。為什麼老師敢在全班面前直接認錯？因為這才是真實的金融課。我們在第一節講高資產客戶管理時說過，專業顧問跟普通業務最大的差別，在於對風險和錯誤的誠實度。拆解這個錯誤只有三個重點：第一，逆風盤不該買高 Beta；第二，不能只看外溢營收成長 +31%，就忽略毛利率只有 3%~8% 還在虧錢的事實；第三，小市值股在市場恐慌時流動性會瞬間消失。把下面這三題存進手機裡，將來你們自己進場前先問一遍，就能少繳很多學費。',
+        ch10: '連結 Part 1（高資產核心防禦與巴菲特原則）與原 Ch10 10.2.3（為何長期資金最終仍集中流向成熟龍頭而非高風險邊際標的）。'
+      },
+      {
+        id: 6,
+        section: '六、放眼以後',
+        short: '期中選舉後一年都是好年，可期（別純信我！）',
+        minutes: 2.5,
+        tag: '放眼 2027 · 全課收尾',
+        tagClass: 'pill-green',
+        title: '放眼以後：美國期中選舉後一年「都是好年」，可期——但別純信我！',
+        subtitle: '2026 年 11 月美國剛完成期中選舉（分裂國會），歷史 19 戰 19 勝確實給了 2027 年樂觀的理由；但獨立懷疑才是最高段位。',
+        html: `
+          <div class="grid-21">
+            <!-- S&P 500 Post-Midterm 12M Returns Chart -->
+            <div class="chart-box">
+              <div class="chart-title">
+                <span>📈 美國期中選舉後 12 個月 S&P 500 歷史報酬（1982–2022）</span>
+                <span class="pill pill-green" style="font-size:11px; padding:2px 8px;">1950 以來 19 戰 19 勝 · 均漲 +16%</span>
+              </div>
+              <div class="chart-sub">資料來源：S&P 500 歷史統計（1950–2022 共 19 次期中選舉後 12 個月 100% 收紅；下圖呈現近 11 次完整紀錄）</div>
+              <svg viewBox="0 0 540 220" xmlns="http://www.w3.org/2000/svg">
+                <!-- Axes -->
+                <line x1="40" y1="24" x2="40" y2="195" stroke="#D4D0C8" stroke-width="1.5"/>
+                <line x1="40" y1="195" x2="526" y2="195" stroke="#1A1A1A" stroke-width="1.8"/>
+                <!-- Y gridlines: 0%, 10%, 20%, 30% -> 5px per 1% -> y = 195 - val*5 -->
+                <line x1="40" y1="145" x2="526" y2="145" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <line x1="40" y1="95" x2="526" y2="95" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <line x1="40" y1="45" x2="526" y2="45" stroke="#EFECE6" stroke-dasharray="3,3"/>
+                <!-- Avg line +16% -> y=115 -->
+                <line x1="40" y1="115" x2="526" y2="115" stroke="#1B8A5A" stroke-width="1.4" stroke-dasharray="5,4"/>
+                <text x="524" y="110" text-anchor="end" font-size="10" font-weight="800" fill="#1B8A5A">歷史平均 ~+16%</text>
+
+                <text x="34" y="199" text-anchor="end" font-size="10" fill="#757575">0%</text>
+                <text x="34" y="149" text-anchor="end" font-size="10" fill="#757575">10%</text>
+                <text x="34" y="99" text-anchor="end" font-size="10" fill="#757575">20%</text>
+                <text x="34" y="49" text-anchor="end" font-size="10" fill="#757575">30%</text>
+
+                <!-- 11 historical bars + 1 future 2026->2027 bar (12 slots, step 40, start x=48) -->
+                <!-- 1982: 20.8% -->
+                <rect x="49" y="91" width="26" height="104" rx="4" fill="#1B8A5A"/>
+                <text x="62" y="85" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B8A5A">21%</text>
+                <text x="62" y="211" text-anchor="middle" font-size="9.5" fill="#555">1982</text>
+                <!-- 1986: 2.5% -->
+                <rect x="89" y="182.5" width="26" height="12.5" rx="3" fill="#6CC39B"/>
+                <text x="102" y="177" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B8A5A">3%</text>
+                <text x="102" y="211" text-anchor="middle" font-size="9.5" fill="#555">1986</text>
+                <!-- 1990: 27.2% -->
+                <rect x="129" y="59" width="26" height="136" rx="4" fill="#1B8A5A"/>
+                <text x="142" y="53" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B8A5A">27%</text>
+                <text x="142" y="211" text-anchor="middle" font-size="9.5" fill="#555">1990</text>
+                <!-- 1994: 25.7% -->
+                <rect x="169" y="66.5" width="26" height="128.5" rx="4" fill="#1B8A5A"/>
+                <text x="182" y="60" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B8A5A">26%</text>
+                <text x="182" y="211" text-anchor="middle" font-size="9.5" fill="#555">1994</text>
+                <!-- 1998: 24.1% -->
+                <rect x="209" y="74.5" width="26" height="120.5" rx="4" fill="#1B8A5A"/>
+                <text x="222" y="68" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B8A5A">24%</text>
+                <text x="222" y="211" text-anchor="middle" font-size="9.5" fill="#555">1998</text>
+                <!-- 2002: 18.2% -->
+                <rect x="249" y="104" width="26" height="91" rx="4" fill="#1B8A5A"/>
+                <text x="262" y="98" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B8A5A">18%</text>
+                <text x="262" y="211" text-anchor="middle" font-size="9.5" fill="#555">2002</text>
+                <!-- 2006: 8.9% -->
+                <rect x="289" y="150.5" width="26" height="44.5" rx="4" fill="#4BAE82"/>
+                <text x="302" y="144" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B8A5A">9%</text>
+                <text x="302" y="211" text-anchor="middle" font-size="9.5" fill="#555">2006</text>
+                <!-- 2010: 5.7% -->
+                <rect x="329" y="166.5" width="26" height="28.5" rx="4" fill="#6CC39B"/>
+                <text x="342" y="160" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B8A5A">6%</text>
+                <text x="342" y="211" text-anchor="middle" font-size="9.5" fill="#555">2010</text>
+                <!-- 2014: 3.1% -->
+                <rect x="369" y="179.5" width="26" height="15.5" rx="3" fill="#6CC39B"/>
+                <text x="382" y="173" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B8A5A">3%</text>
+                <text x="382" y="211" text-anchor="middle" font-size="9.5" fill="#555">2014</text>
+                <!-- 2018: 11.6% -->
+                <rect x="409" y="137" width="26" height="58" rx="4" fill="#4BAE82"/>
+                <text x="422" y="131" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B8A5A">12%</text>
+                <text x="422" y="211" text-anchor="middle" font-size="9.5" fill="#555">2018</text>
+                <!-- 2022: 9.5% -->
+                <rect x="449" y="147.5" width="26" height="47.5" rx="4" fill="#4BAE82"/>
+                <text x="462" y="141" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1B8A5A">10%</text>
+                <text x="462" y="211" text-anchor="middle" font-size="9.5" fill="#555">2022</text>
+                <!-- 2026 -> 2027? -->
+                <rect x="489" y="115" width="28" height="80" rx="4" fill="#FEF7E0" stroke="#C98A00" stroke-width="2" stroke-dasharray="4,3"/>
+                <text x="503" y="158" text-anchor="middle" font-size="16" font-weight="900" fill="#C98A00">?</text>
+                <text x="503" y="211" text-anchor="middle" font-size="9.5" font-weight="900" fill="#C98A00">2027?</text>
+              </svg>
+              <div style="font-size:12px; color:#555; margin-top:6px; line-height:1.5; background:#F6FAF7; padding:8px 10px; border-radius:8px; border:1px solid #D5EBDF;">
+                <strong style="color:var(--green);">為何常走多？</strong>選前政策不確定性壓抑估值 → 選後分裂國會鎖死極端政策 → 資金重回聯準會利率路徑與企業獲利基本面（華爾街預估 2027 S&amp;P 500 盈餘成長 ~+16%）。
+              </div>
+            </div>
+
+            <!-- Don't blindly trust me! -->
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="box box-dark" style="padding:14px 16px;">
+                <h3 style="color:#FDE047; margin-bottom:6px;">⚠️ 可期，但「別純信我！」</h3>
+                <p style="font-size:13px; color:#E5E7EB;">
+                  剛復盤完自己看錯霖宏，最後這 3 個提醒比任何明牌都值錢：
+                </p>
+              </div>
+
+              <div class="box box-yellow" style="padding:11px 14px;">
+                <div style="font-size:13px; font-weight:800; color:#8A5D00;">① 19 戰 19 勝 ≠ 物理定律</div>
+                <div style="font-size:12.5px; line-height:1.48; margin-top:2px;">
+                  19 次只是小樣本統計！通膨反撲、AI 資本支出轉折或地緣黑天鵝，隨時都能製造「第 20 次例外」。
+                </div>
+              </div>
+
+              <div class="box box-white" style="padding:11px 14px;">
+                <div style="font-size:13px; font-weight:800; color:var(--ink);">② 大盤好年 ≠ 隨便買都會賺</div>
+                <div style="font-size:12.5px; line-height:1.48; margin-top:2px;">
+                  2026 年欣興大漲 +260%，同板塊霖宏卻從高點摔掉 68%——買錯結構與高 Beta，多頭年照樣虧大錢。
+                </div>
+              </div>
+
+              <div class="box box-green" style="padding:11px 14px;">
+                <div style="font-size:13px; font-weight:800; color:var(--green);">③ 獨立思考（Taste）才是護城河</div>
+                <div style="font-size:12.5px; line-height:1.48; margin-top:2px;">
+                  連講台上的老師都會看錯！別盲信老師、外資或歷史口訣；用總經框架＋財報數據＋風險紀律做自己的判斷。
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout-green" style="text-align:center; font-weight:700;">
+            🎓 三節課總結：市場永遠獎勵「敬畏風險、看懂結構、獨立思考」的人——祝大家 2027 年，既保持樂觀，也保持清醒！
+          </div>
+        `,
+        notes: '講完這麼沉重的復盤，最後兩分鐘我們還是要抬起頭、放眼以後！上個月 2026 年 11 月美國剛辦完期中選舉。看左邊這張華爾街最愛的歷史柱狀圖：從 1950 年以來整整 19 次美國期中選舉，選後 12 個月的 S&P 500 表現竟然是 19 戰 19 勝、100% 全部收紅，平均漲幅 15% 到 17%！背後有紮實的總經邏輯：選前政策不確定性讓企業不敢投資，選完分裂國會底定、極端政策過不了關，資金就會重新看企業獲利與聯準會利率，所以放眼 2027 年確實「可期」。但我最後一定要加上括號四個字——「別純信我！」第一，19 次全勝只是小樣本統計，不是牛頓定律；第二，就算大盤是好年，選錯結構照樣賠大錢；第三，你們剛才親眼看到連老師都會在霖宏上看錯！別盲信任何人，守住你自己的總經框架、財報常識與獨立思考，謝謝大家！',
+        ch10: '呼應原 Ch10 10.3.1「制度與政策不確定性」如何左右企業投資與風險溢酬，並將全課程收斂回大二生累積自身人力資本 H（獨立判斷力）的終極目標。'
+      },
+      {
+        id: 7,
+        section: '附錄｜原 Ch10 對照',
+        short: '附錄：15 分鐘實戰 vs 原 Ch10 評估表',
+        minutes: 0,
+        tag: '教學設計附錄',
+        tagClass: 'pill-gray',
+        title: '附錄：15 分鐘霖宏實戰復盤 vs. 原《第十章ptx.pptx》總經概念對照',
+        subtitle: '依專案規範檢核：哪些原課本《經濟成長理論》概念自然融入了這 15 分鐘實戰復盤，哪些刻意捨棄以保持課堂節奏。',
+        html: `
+          <table class="clean-table">
+            <thead>
+              <tr>
+                <th style="width:24%;">原《第十章》課本概念</th>
+                <th style="width:16%;">融入評估</th>
+                <th style="width:14%;">對應頁次</th>
+                <th>大二實戰轉譯方式（如何無痕帶入課堂）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>10.3.2 外溢效果（Spillover）</strong></td>
+                <td><span class="pill pill-green">✅ 核心融入</span></td>
+                <td>Slide 03</td>
+                <td>對比課本的「正面知識外溢」與股市實務的「產能暫時外溢 vs. 資金比價外溢」：點破為何營收 +31% 卻留不住毛利。</td>
+              </tr>
+              <tr>
+                <td><strong>10.3.2 AK 模型 / 規模報酬遞增 vs. 10.2 報酬遞減</strong></td>
+                <td><span class="pill pill-green">✅ 核心融入</span></td>
+                <td>Slide 02</td>
+                <td>解釋為何頂尖 AI 載板龍頭（Ibiden、欣興）毛利率衝上 29%~32%、強者恆強，而中下層傳統廠（霖宏）毛利率僅 3%~8%。</td>
+              </tr>
+              <tr>
+                <td><strong>10.1 Schumpeter 波動性成長</strong></td>
+                <td><span class="pill pill-blue">✅ 概念融入</span></td>
+                <td>Slide 04</td>
+                <td>科技浪潮從來不是平滑直線，而是伴隨估值大幅修正與籌碼清洗的劇烈波動，搭配高 Beta 下行壓力測試。</td>
+              </tr>
+              <tr>
+                <td><strong>10.3.1 制度與政策不確定性</strong></td>
+                <td><span class="pill pill-blue">✅ 概念融入</span></td>
+                <td>Slide 06</td>
+                <td>解釋美國期中選舉「選前壓抑、選後釋放」的總經機制：分裂國會降低極端政策風險，讓市場回歸基本面。</td>
+              </tr>
+              <tr>
+                <td><strong>10.3.1 人力資本 H</strong></td>
+                <td><span class="pill pill-blue">✅ 收斂呼應</span></td>
+                <td>Slide 05–06</td>
+                <td>透過老師公開復盤認錯與「別純信我」，鼓勵大二生把時間投資在獨立財報閱讀與風險判斷力上。</td>
+              </tr>
+              <tr>
+                <td><strong>Harrod-Domar / Tobin / 黃金律微分推導</strong></td>
+                <td><span class="pill pill-gray">❌ 建議略過</span></td>
+                <td>—</td>
+                <td>純理論微分推導與最後 15 分鐘實戰復盤調性不合，強塞只會打斷情緒張力，留給課本自修即可。</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="callout callout-blue">
+            <strong>📌 數據更新與免責提醒：</strong>本模組所有股價、月營收與財報數據均已查核截至 <strong>2026 年 12 月 4 日</strong>（霖宏 34.45 元、欣興 788 元、Ibiden ¥6,052；月營收至 2026/10、季報至 2026 Q3）。上課前若股價或 11 月營收已公布，只需微調 <code>docs/part3-linhong-15min-script.md</code> 即可同步更新！
+          </div>
+        `,
+        notes: '這一頁是給老師自己參考的教學設計對照表，正式上課不必停留講解，可於 Q&A 時若學生問起「這跟課本第十章有什麼關係」再切出來展示。',
+        ch10: '完整完成 GEMINI.md 所要求的「原始 Ch10 計畫整合評估」，兼顧教科書脈絡與 15 分鐘收尾實戰張力。'
+      }
+    ];
+
+    const appEl = document.getElementById('app');
+    const sidebarEl = document.getElementById('sidebar');
+    const slideCardEl = document.getElementById('slide-card');
+    const stageWrap = document.getElementById('stage-wrap');
+    const progressPillEl = document.getElementById('progress-pill');
+    const timeFillEl = document.getElementById('time-fill');
+    const notesDrawerEl = document.getElementById('notes-drawer');
+    const notesTextEl = document.getElementById('notes-text');
+    const notesCh10El = document.getElementById('notes-ch10');
+    const overviewModal = document.getElementById('overview-modal');
+    const overviewGrid = document.getElementById('overview-grid');
+
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnSidebar = document.getElementById('btn-sidebar');
+    const btnOverview = document.getElementById('btn-overview');
+    const btnCloseOverview = document.getElementById('btn-close-overview');
+    const btnNotes = document.getElementById('btn-notes');
+    const btnFullscreen = document.getElementById('btn-fullscreen');
+
+    const totalMinutes = SLIDES.reduce((sum, s) => sum + s.minutes, 0);
+    let currentIdx = 0;
+    let showNotes = true;
+    let showSidebar = true;
+    let overviewOpen = false;
+
+    function cumulativeMinutes(idx) {
+      let sum = 0;
+      for (let i = 0; i <= idx; i++) sum += SLIDES[i].minutes;
+      return Math.round(sum * 10) / 10;
+    }
+
+    function renderSidebar() {
+      let html = '<div class="section-label"><span>收尾實戰復盤（15 分鐘）</span><span>6+1 頁</span></div>';
+      SLIDES.forEach((s, idx) => {
+        html += `
+          <div class="nav-item ${idx === currentIdx ? 'active' : ''}" data-idx="${idx}">
+            <div class="nav-num">${String(s.id).padStart(2, '0')}</div>
+            <div class="nav-title">${s.short}</div>
+            <div class="nav-time">${s.minutes > 0 ? s.minutes + 'm' : '附錄'}</div>
+          </div>
+        `;
+      });
+      sidebarEl.innerHTML = html;
+      sidebarEl.querySelectorAll('.nav-item').forEach(el => {
+        el.addEventListener('click', () => goTo(Number(el.dataset.idx)));
+      });
+    }
+
+    function renderOverview() {
+      overviewGrid.innerHTML = SLIDES.map((s, idx) => `
+        <div class="ov-card ${idx === currentIdx ? 'current' : ''}" data-idx="${idx}">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="pill ${s.tagClass}" style="font-size:11px; padding:2px 8px;">Slide ${String(s.id).padStart(2,'0')}</span>
+            <span style="font-size:11.5px; color:#666;">${s.minutes > 0 ? s.minutes + ' min' : '附錄'}</span>
+          </div>
+          <div style="font-size:14px; font-weight:800; line-height:1.35; margin-bottom:5px;">${s.short}</div>
+          <div style="font-size:12px; color:#666; line-height:1.45;">${s.subtitle.slice(0, 62)}...</div>
+        </div>
+      `).join('');
+      overviewGrid.querySelectorAll('.ov-card').forEach(el => {
+        el.addEventListener('click', () => {
+          goTo(Number(el.dataset.idx));
+          toggleOverview(false);
+        });
+      });
+    }
+
+    function wireBetaSimulator() {
+      const slider = document.getElementById('beta-slider');
+      if (!slider) return;
+      const mktLabel = document.getElementById('beta-mkt-label');
+      const mktDropEl = document.getElementById('sim-mkt-drop');
+      const mktRecEl = document.getElementById('sim-mkt-rec');
+      const ldrDropEl = document.getElementById('sim-ldr-drop');
+      const ldrRecEl = document.getElementById('sim-ldr-rec');
+      const lhDropEl = document.getElementById('sim-lh-drop');
+      const lhRecEl = document.getElementById('sim-lh-rec');
+      const verdictEl = document.getElementById('sim-verdict');
+
+      function recPct(dropPct) {
+        if (dropPct <= 0) return '0.0';
+        const rem = Math.max(0.05, 1 - dropPct / 100);
+        return (((1 / rem) - 1) * 100).toFixed(1);
+      }
+
+      function update(mktDrop) {
+        // Leader: high beta in selloff (~1.6x) but capped partially by earnings floor
+        const ldrDrop = Math.min(62, mktDrop * 1.6);
+        // Small-cap spillover high-beta: beta 1.46 + liquidity/no-earnings amplification (~2.6x)
+        const lhDrop = Math.min(82, mktDrop * 2.6);
+
+        mktLabel.textContent = `大盤回檔：-${mktDrop}%`;
+        mktDropEl.textContent = mktDrop === 0 ? '0.0%' : `-${mktDrop.toFixed(1)}%`;
+        mktRecEl.textContent = `+${recPct(mktDrop)}%`;
+
+        ldrDropEl.textContent = ldrDrop === 0 ? '0.0%' : `-${ldrDrop.toFixed(1)}%`;
+        ldrRecEl.textContent = `+${recPct(ldrDrop)}%`;
+
+        lhDropEl.textContent = lhDrop === 0 ? '0.0%' : `-${lhDrop.toFixed(1)}%`;
+        lhRecEl.textContent = `+${recPct(lhDrop)}%`;
+
+        if (mktDrop === 0) {
+          verdictEl.innerHTML = `<strong>平靜期假象：</strong>當大盤沒跌時，高 Beta 邊際股看起來跟龍頭一樣風光；真正的風險只在「大盤轉弱」時現形！`;
+        } else if (mktDrop < 12) {
+          verdictEl.innerHTML = `<strong>溫和回檔（-${mktDrop}%）：</strong>大盤只是小震盪，高 Beta 外溢小股就已經先賠掉 <strong>-${lhDrop.toFixed(0)}%</strong>，需要漲 <strong>+${recPct(lhDrop)}%</strong> 才能解套。`;
+        } else {
+          verdictEl.innerHTML = `<strong>不對稱殘酷數學：</strong>大盤跌 -${mktDrop}% 時，高 Beta 無獲利小股跌幅擴大至 <strong>-${lhDrop.toFixed(0)}%</strong>，必須暴漲 <strong>+${recPct(lhDrop)}%</strong> 才能回到原點！（霖宏實戰最大回檔 -72%，需漲 +257% 解套）`;
+        }
+      }
+
+      slider.addEventListener('input', (e) => update(Number(e.target.value)));
+      slider.addEventListener('keydown', (e) => e.stopPropagation());
+      update(Number(slider.value));
+    }
+
+    function renderSlide() {
+      const s = SLIDES[currentIdx];
+      const cumMin = cumulativeMinutes(currentIdx);
+      const pct = Math.min(100, Math.round((cumMin / totalMinutes) * 100));
+
+      progressPillEl.innerHTML = `Slide <strong>${currentIdx + 1} / ${SLIDES.length}</strong> · 累計 <strong>${cumMin} / ${totalMinutes} min</strong>`;
+      timeFillEl.style.width = `${pct}%`;
+
+      slideCardEl.innerHTML = `
+        <div class="slide-meta">
+          <div class="badge-row">
+            <span class="pill ${s.tagClass}">${s.tag}</span>
+            <span class="pill pill-gray">${s.section}</span>
+          </div>
+          <span class="pill pill-gray">${s.minutes > 0 ? '預估 ' + s.minutes + ' 分鐘' : '附錄參考頁'}</span>
+        </div>
+        <h1 class="slide-title">${s.title}</h1>
+        <p class="slide-subtitle">${s.subtitle}</p>
+        <div class="slide-body">${s.html}</div>
+      `;
+
+      notesTextEl.textContent = s.notes;
+      notesCh10El.innerHTML = `<strong>📚 總經／原 Ch10 銜接</strong>${s.ch10}`;
+
+      btnPrev.disabled = currentIdx === 0;
+      btnNext.disabled = currentIdx === SLIDES.length - 1;
+
+      sidebarEl.querySelectorAll('.nav-item').forEach((el, idx) => {
+        el.classList.toggle('active', idx === currentIdx);
+        if (idx === currentIdx) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+
+      wireBetaSimulator();
+      stageWrap.scrollTop = 0;
+      location.hash = `slide-${s.id}`;
+    }
+
+    function goTo(idx) {
+      currentIdx = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      renderSlide();
+    }
+
+    function toggleOverview(force) {
+      overviewOpen = typeof force === 'boolean' ? force : !overviewOpen;
+      overviewModal.classList.toggle('open', overviewOpen);
+      btnOverview.classList.toggle('active', overviewOpen);
+      if (overviewOpen) renderOverview();
+    }
+
+    function toggleNotes() {
+      showNotes = !showNotes;
+      notesDrawerEl.classList.toggle('hidden', !showNotes);
+      btnNotes.classList.toggle('active', showNotes);
+    }
+
+    function toggleSidebar() {
+      showSidebar = !showSidebar;
+      appEl.classList.toggle('sidebar-hidden', !showSidebar);
+      btnSidebar.classList.toggle('active', showSidebar);
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    btnPrev.addEventListener('click', () => goTo(currentIdx - 1));
+    btnNext.addEventListener('click', () => goTo(currentIdx + 1));
+    btnSidebar.addEventListener('click', toggleSidebar);
+    btnOverview.addEventListener('click', () => toggleOverview());
+    btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+    btnNotes.addEventListener('click', toggleNotes);
+    btnFullscreen.addEventListener('click', toggleFullscreen);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.key === 'Escape' && overviewOpen) { toggleOverview(false); return; }
+      if (e.key === 'g' || e.key === 'G') { toggleOverview(); return; }
+      if (e.key === 'n' || e.key === 'N') { toggleNotes(); return; }
+      if (e.key === 's' || e.key === 'S') { toggleSidebar(); return; }
+      if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); return; }
+      if (overviewOpen) return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        goTo(currentIdx + 1);
+      } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+        e.preventDefault();
+        goTo(currentIdx - 1);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        goTo(0);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        goTo(SLIDES.length - 1);
+      }
+    });
+
+    const hashMatch = location.hash.match(/slide-(\d+)/);
+    if (hashMatch) {
+      const targetId = Number(hashMatch[1]);
+      const found = SLIDES.findIndex(s => s.id === targetId);
+      if (found >= 0) currentIdx = found;
+    }
+
+    renderSidebar();
+    renderSlide();
+  </script>
+</body>
+</html>

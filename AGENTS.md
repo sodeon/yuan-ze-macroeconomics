@@ -81,6 +81,6 @@
 4. **視覺自動 QA 迴圈（必跑）**：
    - 執行 `pnpm run qa`（或單頁 `node qa/snapshot.js --slide 1`）產生 `1280×720` JPEG 於 `qa/screenshots/`。
    - **逐張檢視截圖**，確認無文字爆框、無非預期重疊、無超出安全邊界（`x: 120~1800`、`y: 100~980`），且倒退還原正確。
-5. **離線單檔打包交付**：
-   - 執行 `pnpm run build`，透過 `vite-plugin-singlefile` 輸出完全離線的單檔 `dist/index.html`（若有外部影片則置於 `public/videos/` 隨 `dist/videos/` 攜帶）。
-   - 正式上課建議以 Chrome 無痕視窗開啟 `dist/index.html` 全螢幕播放，並按 `N` 開啟講者備忘錄視窗於副螢幕。
+5. **離線單檔打包交付（三 Part 各自獨立成檔）**：
+   - 依課程三段節奏，**Part 1（高資產 70m）、Part 2（AI 經濟 50m）、Part 3（霖宏復盤 15m）各自獨立打包成一份離線單檔 HTML**（方便分節課堂切換與講授，不合併為單一龐大檔案），並保留共用 `dist/images/`（含元智圓形校徽 `yzu-logo.png`、三色識別點規範、人物肖像與企業配圖）。
+   - 正式上課建議以 Chrome 無痕視窗開啟對應 Part 的 HTML，按 `F` 進入全螢幕簡報（隱藏所有瀏覽器介面）、按 `Tab` 預覽並跳選全頁、按 `N` 開啟講者備忘錄視窗於副螢幕。

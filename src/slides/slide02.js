@@ -1,375 +1,273 @@
 import gsap from 'gsap';
-import { Briefcase, Cpu, Scale } from 'lucide';
 import {
   THEME,
+  addTextLines,
   createArrowPath,
   createBrandDots,
-  createIcon,
-  createPillTag,
-  createRoughBox,
+  createCardShell,
+  createPortraitCard,
+  createRoughHighlight,
+  createSlideHeader,
   createStageSvg,
   createSvgEl,
   prepareDrawPath,
 } from '../components.js';
 
-const PILLARS = [
+const TIMELINE_NODES = [
   {
-    id: 'hnw',
-    num: '01',
-    title: '高資產客戶管理',
-    subtitle: '資本如何配置與跨世代保值',
-    fill: THEME.blue,
-    icon: Briefcase,
-    detail: '模組一焦點：從私人銀行實務觀察利率、通膨與資產價格如何影響高資產族群配置。',
+    id: 'y2026',
+    year: '2026（現在）',
+    label: '元智大二',
+    lines: ['前沿算力十年成長千萬倍', 'AI 已獨立寫碼與解數學'],
+    color: THEME.ink,
+    bg: THEME.white,
+    x: 132,
   },
   {
-    id: 'inequality',
-    num: '02',
-    title: '貧富差距',
-    subtitle: '資本報酬與勞動所得的分化',
-    fill: THEME.red,
-    icon: Scale,
-    detail: '模組二焦點：用吉尼係數、資本所得占比與資產通膨解釋為什麼「體感與 GDP 脫鉤」。',
+    id: 'y2028',
+    year: '2028（+2 年）',
+    label: '你們畢業求職',
+    lines: ['正中 1~5 年 AGI 視窗！', '初階白領職務全面改寫'],
+    color: THEME.red,
+    bg: THEME.redSoft,
+    x: 560,
+    highlight: true,
   },
   {
-    id: 'ai-macro',
-    num: '03',
-    title: 'AI 如何影響經濟',
-    subtitle: '新科技是縮小還是放大差距？',
-    fill: THEME.green,
-    icon: Cpu,
-    detail: '模組三焦點：拆解 AI 對全要素生產力（TFP）、白領就業與資本集中度的雙面效應。',
+    id: 'y2030',
+    year: '2029–2031（+3~5 年）',
+    label: 'AGI 臨界視窗',
+    lines: ['照標準流程答題的', '「執行溢價」趨近於零'],
+    color: THEME.blue,
+    bg: THEME.blueSoft,
+    x: 988,
+  },
+  {
+    id: 'taste',
+    year: '唯一長青護城河',
+    label: 'Taste（品味）',
+    lines: ['判斷「什麼問題值得問、', '什麼突破才算真有價值」'],
+    color: THEME.green,
+    bg: THEME.greenSoft,
+    x: 1416,
   },
 ];
 
 export default {
   id: 'slide-02',
-  title: '課程總覽：三大議題如何連成一條總體經濟主線',
+  title: '開場警鐘：Jascha Stanford 演講 — 1~5 年內 AGI，AI 只缺 Taste',
   notes: {
-    'step-0': '進入第二頁前，畫面會以無縫白板平移滑入，並自動展開三大主題的互動關係圖。',
+    'step-0':
+      '我們用生成式 AI 擴散模型（Diffusion Model）奠基者 Jascha Sohl-Dickstein 在 Stanford 的演講開場：他說除了研究品味（Taste）還不夠，AI 幾乎其他所有事都做得很好了，而 AGI 很可能在 1 到 5 年內發生。',
     'step-1':
-      '這三個主題看似分散，其實環環相扣：高資產管理是資本端的真實行為，貧富差距是分配端的總體結果，而 AI 則是正在改寫生產函數與分配規則的最大變數。',
+      '各位現在大二，2 年後（2028）畢業，剛好落在 1~5 年 AGI 視窗的正中央！Jascha 點出年輕人最大的認知失調：嘴上真誠相信 3 年內 AGI 會來，下一秒卻規劃一條 10 年的傳統安全路線，彷彿世界都不會變。',
     'step-2':
-      '整堂課的核心問題只有一個：當 AI 推升資本效率，財富會往哪裡流？現場點擊任一張卡片可預覽該節課的切入點。',
+      'AI 擅長把已經出好的考卷答到 95 分，卻不知道哪張考卷值得出。Jascha 給年輕人的三條忠告：別押在下一代模型一行 Prompt 就能秒殺的題目、立刻把 AI 融入每日工作流、而且絕不外包核心思考（Writing is thinking）！',
   },
   mount(container) {
     const svg = createStageSvg('svg-slide-02');
     container.appendChild(svg);
 
-    // 頁首區
-    const headerGroup = createSvgEl('g', { id: 'slide02-header' });
-    svg.appendChild(headerGroup);
-
-    const sectionPill = createPillTag(headerGroup, {
-      id: 'slide02-section-pill',
-      x: 132,
-      y: 128,
-      text: '課程主軸 · 系統互動範本頁',
-      variant: 'outline',
-      fontSize: 20,
-      height: 44,
-      paddingX: 38,
+    // 頁首
+    createSlideHeader(svg, {
+      id: 'slide02-header',
+      eyebrow: '01 開場警鐘 · Part A 開場引爆',
+      eyebrowVariant: 'red',
+      title: 'Jascha 的 Stanford 警鐘：除了「Taste」，AI 其它都做得很好了',
+      subtitle: '當生成式 AI 先驅把 AGI 預測壓縮到「1 到 5 年內」，元智大二生剛好站在時代交會的正中央',
+      timeTag: 'Slide 02 · 預估 5 min',
+      titleSize: 46,
     });
-    sectionPill.group.setAttribute('transform', `translate(${132 + sectionPill.width / 2}, 128)`);
 
-    const title = createSvgEl('text', {
+    // 深色主引言英雄卡（含 Jascha 肖像）
+    const quoteGroup = createPortraitCard(svg, svg, {
+      id: 'slide02-jascha-quote',
       x: 132,
-      y: 214,
-      fill: THEME.ink,
-      'font-family': THEME.fontFamily,
-      'font-size': 52,
-      'font-weight': 800,
+      y: 282,
+      width: 1656,
+      height: 196,
+      imageHref: './images/people/jascha-sohl-dickstein.jpg',
+      name: '「除了研究品味（Taste）還不夠，AI 幾乎其他所有事都已經做得很好了——而 AGI 很可能在 1 到 5 年內發生。」',
+      roleLines: [
+        '他點破年輕世代最大的認知失調：嘴上真誠地說「我相信 AGI 3 年內會來」，下一秒卻認真規劃一條 10 年傳統安全路線，彷彿世界都不會變。',
+        '— Jascha Sohl-Dickstein｜Anthropic 研究科學家、Diffusion Model 共同開創者（Stanford 演講）',
+      ],
+      accent: THEME.green,
+      dark: true,
+      avatarRadius: 58,
     });
-    title.textContent = '三個議題，其實是同一條總體經濟主線';
-    headerGroup.appendChild(title);
 
-    // 三張主軸卡：x=132..1788 (寬 1656)，每張寬 480，間距 108 (480*3 + 108*2 = 1656)
-    const cardW = 480;
-    const cardH = 316;
-    const cardY = 276;
-    const gap = 108;
-    const startX = 132;
+    // === 中央水平時間軸與 4 節點（Step 1） ===
+    const tlGroup = createSvgEl('g', { id: 'slide02-timeline' });
+    svg.appendChild(tlGroup);
 
-    const cardsGroup = createSvgEl('g', { id: 'slide02-cards' });
-    svg.appendChild(cardsGroup);
+    const axisY = 536;
+    const spine = createArrowPath(tlGroup, {
+      id: 'slide02-axis',
+      d: `M 160 ${axisY} L 1764 ${axisY}`,
+      headPoints: `1746,${axisY - 11} 1766,${axisY} 1746,${axisY + 11}`,
+      stroke: THEME.ink,
+    });
+    const spineShaft = prepareDrawPath(spine.shaft);
+    const spineHead = prepareDrawPath(spine.head);
 
-    const arrowsDraw = [];
-    const cardRefs = [];
+    const cardW = 372;
+    const cardH = 204;
+    const cardY = 584;
 
-    PILLARS.forEach((p, idx) => {
-      const x = startX + idx * (cardW + gap);
-      const cx = x + cardW / 2;
+    const nodeCards = TIMELINE_NODES.map((n) => {
+      const cx = n.x + cardW / 2;
+      const g = createSvgEl('g', { id: `slide02-node-${n.id}` });
+      tlGroup.appendChild(g);
 
-      const g = createSvgEl('g', {
-        id: `slide02-card-${p.id}`,
-        style: 'cursor: pointer;',
-        'data-interactive': 'true',
-      });
-      cardsGroup.appendChild(g);
-
-      // 陰影
       g.appendChild(
-        createSvgEl('rect', {
-          x: x + 7,
-          y: cardY + 7,
-          width: cardW,
-          height: cardH,
-          rx: 26,
-          fill: THEME.ink,
-          opacity: 0.12,
+        createSvgEl('line', {
+          x1: cx,
+          y1: axisY + 12,
+          x2: cx,
+          y2: cardY,
+          stroke: n.color,
+          'stroke-width': 3.5,
+        }),
+      );
+      g.appendChild(
+        createSvgEl('circle', {
+          cx,
+          cy: axisY,
+          r: 13,
+          fill: THEME.bgPaper,
+          stroke: n.color,
+          'stroke-width': 4,
+        }),
+      );
+      g.appendChild(
+        createSvgEl('circle', {
+          cx,
+          cy: axisY,
+          r: 5.5,
+          fill: n.color,
         }),
       );
 
-      // 白底卡片
-      g.appendChild(
-        createSvgEl('rect', {
-          x,
-          y: cardY,
-          width: cardW,
-          height: cardH,
-          rx: 26,
-          fill: THEME.white,
-          stroke: THEME.ink,
-          'stroke-width': THEME.strokeWidth,
-        }),
-      );
-
-      // 頂部語意色條
-      g.appendChild(
-        createSvgEl('rect', {
-          x: x + 16,
-          y: cardY + 14,
-          width: cardW - 32,
-          height: 14,
-          rx: 7,
-          fill: p.fill,
-        }),
-      );
-
-      // Lucide 圖示徽章
-      createIcon(g, p.icon, {
-        id: `slide02-icon-${p.id}`,
-        x: x + 72,
-        y: cardY + 92,
-        size: 36,
-        stroke: THEME.white,
-        badgeBg: p.fill,
-        badgeRadius: 34,
+      createCardShell(g, {
+        id: `slide02-card-${n.id}`,
+        x: n.x,
+        y: cardY,
+        width: cardW,
+        height: cardH,
+        rx: 20,
+        fill: n.bg,
+        stroke: n.color,
+        strokeWidth: n.highlight ? 4.5 : 3,
       });
 
-      const numTxt = createSvgEl('text', {
-        x: x + cardW - 36,
-        y: cardY + 96,
-        fill: THEME.dotColor,
+      const yr = createSvgEl('text', {
+        x: cx,
+        y: cardY + 42,
+        fill: n.color,
         'font-family': THEME.fontFamily,
-        'font-size': 44,
+        'font-size': 21,
         'font-weight': 800,
-        'text-anchor': 'end',
-        'dominant-baseline': 'central',
+        'text-anchor': 'middle',
       });
-      numTxt.textContent = p.num;
-      g.appendChild(numTxt);
+      yr.textContent = n.year;
+      g.appendChild(yr);
 
-      const nameTxt = createSvgEl('text', {
-        x: x + 36,
-        y: cardY + 196,
+      const lbl = createSvgEl('text', {
+        x: cx,
+        y: cardY + 90,
         fill: THEME.ink,
         'font-family': THEME.fontFamily,
-        'font-size': 38,
+        'font-size': 32,
         'font-weight': 800,
+        'text-anchor': 'middle',
       });
-      nameTxt.textContent = p.title;
-      g.appendChild(nameTxt);
+      lbl.textContent = n.label;
+      g.appendChild(lbl);
 
-      const subTxt = createSvgEl('text', {
-        x: x + 36,
-        y: cardY + 256,
-        fill: THEME.gray,
-        'font-family': THEME.fontFamily,
-        'font-size': 24,
-        'font-weight': 600,
+      addTextLines(g, {
+        x: cx,
+        y: cardY + 136,
+        lines: n.lines,
+        fontSize: 21,
+        lineHeight: 32,
+        fill: n.highlight ? THEME.red : THEME.gray,
+        fontWeight: n.highlight ? 700 : 600,
+        anchor: 'middle',
       });
-      subTxt.textContent = p.subtitle;
-      g.appendChild(subTxt);
 
-      cardRefs.push({ pillar: p, group: g, x, cx });
-
-      if (idx < PILLARS.length - 1) {
-        const ax1 = x + cardW + 18;
-        const ax2 = x + cardW + gap - 18;
-        const ay = cardY + cardH / 2;
-        const arrow = createArrowPath(cardsGroup, {
-          id: `slide02-arrow-${idx + 1}`,
-          d: `M ${ax1} ${ay} L ${ax2} ${ay}`,
-          headPoints: `${ax2 - 14},${ay - 10} ${ax2},${ay} ${ax2 - 14},${ay + 10}`,
-          stroke: THEME.ink,
-        });
-        arrowsDraw.push({
-          shaft: prepareDrawPath(arrow.shaft),
-          head: prepareDrawPath(arrow.head),
-        });
-      }
+      return g;
     });
 
-    // Step 2：手繪重點框＋底部核心提問橫幅＋互動檢視列
-    const focusGroup = createSvgEl('g', { id: 'slide02-focus' });
-    svg.appendChild(focusGroup);
-
-    createRoughBox(svg, focusGroup, {
-      id: 'slide02-rough-ai',
-      x: cardRefs[2].x - 10,
-      y: cardY - 10,
-      width: cardW + 20,
-      height: cardH + 20,
-      stroke: THEME.green,
-      fill: 'none',
-      roughness: 1.3,
-      seed: 12,
+    // 手繪紅框強調 2028 畢業節點
+    const rough2028 = createRoughHighlight(svg, tlGroup, {
+      id: 'slide02-rough-2028',
+      type: 'ellipse',
+      x: 560 + cardW / 2,
+      y: cardY + cardH / 2,
+      width: cardW + 30,
+      height: cardH + 28,
+      stroke: THEME.red,
+      roughness: 1.5,
+      seed: 28,
     });
 
-    const coreBanner = createSvgEl('g', { id: 'slide02-core-banner' });
-    svg.appendChild(coreBanner);
+    // === 底部行動準則橫幅（Step 2） ===
+    const adviceGroup = createSvgEl('g', { id: 'slide02-advice' });
+    svg.appendChild(adviceGroup);
 
-    coreBanner.appendChild(
+    adviceGroup.appendChild(
       createSvgEl('rect', {
         x: 132,
-        y: 636,
+        y: 822,
         width: 1656,
-        height: 122,
-        rx: 24,
-        fill: THEME.blueSoft,
-        stroke: THEME.blue,
-        'stroke-width': THEME.strokeWidth,
+        height: 92,
+        rx: 18,
+        fill: THEME.greenSoft,
+        stroke: THEME.green,
+        'stroke-width': 3,
       }),
     );
 
-    const coreText = createSvgEl('text', {
+    const adviceTxt = createSvgEl('text', {
       x: 960,
-      y: 697,
-      fill: THEME.blue,
+      y: 868,
+      fill: THEME.ink,
       'font-family': THEME.fontFamily,
-      'font-size': 40,
-      'font-weight': 800,
+      'font-size': 25,
+      'font-weight': 700,
       'text-anchor': 'middle',
       'dominant-baseline': 'central',
     });
-    coreText.textContent = '核心提問：當 AI 推升生產力，資本與勞動的分配天平會往哪邊傾斜？';
-    coreBanner.appendChild(coreText);
+    adviceTxt.textContent = 'Jascha 三條忠告：① 別押在下一代模型一行 Prompt 能秒殺的題目　② 立刻把 AI 融入日常　③ 絕不外包核心思考（Writing is thinking）';
+    adviceGroup.appendChild(adviceTxt);
 
-    // 底部互動說明條（點擊三張卡片可即時切換重點）
-    const detailGroup = createSvgEl('g', { id: 'slide02-detail' });
-    svg.appendChild(detailGroup);
-
-    detailGroup.appendChild(
-      createSvgEl('rect', {
-        x: 132,
-        y: 790,
-        width: 1656,
-        height: 98,
-        rx: 20,
-        fill: THEME.white,
-        stroke: THEME.border,
-        'stroke-width': THEME.strokeWidth,
-      }),
-    );
-
-    const detailPill = createPillTag(detailGroup, {
-      id: 'slide02-detail-pill',
-      x: 262,
-      y: 839,
-      text: '模組三 · AI 經濟',
-      variant: 'green',
-      fontSize: 22,
-      height: 48,
-      paddingX: 38,
-    });
-
-    const detailText = createSvgEl('text', {
-      x: 420,
-      y: 839,
-      fill: THEME.ink,
-      'font-family': THEME.fontFamily,
-      'font-size': 26,
-      'font-weight': 600,
-      'dominant-baseline': 'central',
-    });
-    detailGroup.appendChild(detailText);
-
-    // 左下識別點（承接 Slide 01 的 Magic Move 滑移）
-    const brandDots = createBrandDots(svg, { id: 'slide02-dots', x: 142, y: 946, r: 7, gap: 22 });
+    // 左下識別點（承接 Magic Move）
+    const brandDots = createBrandDots(svg, { id: 'slide02-dots', x: 142, y: 952, r: 7, gap: 22 });
     brandDots.setAttribute('data-morph-id', 'brand-dots');
     brandDots.setAttribute('data-morph-type', 'group');
 
-    const selectPillar = (idx) => {
-      const target = PILLARS[idx];
-      if (!target) return;
-      detailPill.textEl.textContent = `${target.num} ${target.title}`;
-      const newW = Math.ceil(detailPill.textEl.getBBox().width + 38);
-      detailPill.rect.setAttribute('width', String(newW));
-      detailPill.rect.setAttribute('x', String(-newW / 2));
-      detailPill.rect.setAttribute('fill', target.fill);
-      detailPill.group.setAttribute('transform', `translate(${156 + newW / 2}, 839)`);
-
-      detailText.setAttribute('x', String(156 + newW + 26));
-      detailText.textContent = target.detail;
-
-      cardRefs.forEach(({ group }, i) => {
-        group.style.opacity = i === idx ? '1' : '0.82';
-      });
-    };
-
-    cardRefs.forEach(({ group }, idx) => {
-      group.addEventListener('click', (e) => {
-        e.stopPropagation();
-        selectPillar(idx);
-      });
-    });
-
-    selectPillar(2);
-    cardRefs.forEach(({ group }) => {
-      group.style.opacity = '1';
-    });
-
-    // 初始 Step 0
-    const cardEls = cardRefs.map((r) => r.group);
-    gsap.set(cardEls, { autoAlpha: 0, y: 24 });
-    gsap.set([focusGroup, coreBanner, detailGroup], { autoAlpha: 0 });
-    gsap.set([coreBanner, detailGroup], { y: 22 });
+    // === 動畫設定 ===
+    gsap.set(nodeCards, { autoAlpha: 0, y: 24 });
+    gsap.set(rough2028, { autoAlpha: 0 });
+    gsap.set(adviceGroup, { autoAlpha: 0, y: 18 });
 
     const tl = gsap.timeline({ paused: true });
     tl.addLabel('step-0', 0);
 
-    cardEls.forEach((el, idx) => {
-      const offset = idx === 0 ? 0 : '-=0.14';
-      tl.to(el, { autoAlpha: 1, y: 0, duration: 0.34, ease: 'back.out(1.2)' }, offset);
-      if (arrowsDraw[idx]) {
-        tl.to(
-          arrowsDraw[idx].shaft.pathEl,
-          { strokeDashoffset: 0, duration: 0.24, ease: 'power2.out' },
-          '-=0.14',
-        ).to(
-          arrowsDraw[idx].head.pathEl,
-          { strokeDashoffset: 0, duration: 0.14, ease: 'power2.out' },
-          '-=0.06',
-        );
-      }
-    });
-    tl.addLabel('step-1');
+    tl.to(spineShaft.pathEl, { strokeDashoffset: 0, duration: 0.45, ease: 'power2.inOut' })
+      .to(spineHead.pathEl, { strokeDashoffset: 0, duration: 0.14 }, '-=0.08')
+      .to(nodeCards.slice(0, 3), { autoAlpha: 1, y: 0, duration: 0.34, stagger: 0.12, ease: 'back.out(1.2)' }, '-=0.25')
+      .to(rough2028, { autoAlpha: 1, duration: 0.28, ease: 'power2.out' })
+      .addLabel('step-1');
 
-    tl.to(focusGroup, { autoAlpha: 1, duration: 0.32, ease: 'power2.out' })
-      .to(coreBanner, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'back.out(1.2)' }, '-=0.15')
-      .to(detailGroup, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out' }, '-=0.18')
+    tl.to(nodeCards[3], { autoAlpha: 1, y: 0, duration: 0.36, ease: 'back.out(1.3)' })
+      .to(adviceGroup, { autoAlpha: 1, y: 0, duration: 0.35, ease: 'power2.out' }, '-=0.14')
       .addLabel('step-2');
 
     return {
       timeline: tl,
       labels: ['step-0', 'step-1', 'step-2'],
-      reset: () => {
-        selectPillar(2);
-        cardRefs.forEach(({ group }) => {
-          group.style.opacity = '1';
-        });
-      },
     };
   },
 };

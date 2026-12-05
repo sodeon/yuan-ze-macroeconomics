@@ -238,5 +238,15 @@
     "source_url": "https://en.wikipedia.org/wiki/Ronald_Coase",
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Coase_scan_11_edited_%28cropped%29.jpg/330px-Coase_scan_11_edited_%28cropped%29.jpg",
     "status": "ok"
+  },
+  {
+    "slug": "raj-chetty",
+    "name": "Raj Chetty（拉傑・切蒂）",
+    "role": "哈佛經濟學家 / Opportunity Insights｜Yale Top 1% vs Bottom 60% 階級流動研究",
+    "file": "raj-chetty.jpg",
+    "size_kb": 39.8,
+    "source_url": "https://en.wikipedia.org/wiki/Raj_Chetty",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Raj_Chetty_recieving_the_2019_A.SK_Social_Science_Award.png/330px-Raj_Chetty_recieving_the_2019_A.SK_Social_Science_Award.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "status": "ok"
   }
 ]

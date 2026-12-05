@@ -1,38 +1,39 @@
-# 元智大學總體經濟學（Ch12）口說講稿與分鏡（Single Source of Truth）
+# 元智大學總體經濟學（Ch12）主課程大綱與可編輯底稿總索引
 
 > **課程資訊**：元智大學 大二上「總體經濟學」｜3 節 × 50 分鐘（共 150 分鐘）
-> **視覺與開發規範**：見 [AGENTS.md](./AGENTS.md)｜**停頓節奏設定**：見 [src/pacing.js](./src/pacing.js)｜**雲端知識連結**：`元智 - 總體經濟學 Ch12` (`notebooks/f3fd434b-3f91-4f5c-952c-c4b6ae211e1c`)｜**原始計畫參考**：[docs/ch10-original-plan.md](./docs/ch10-original-plan.md)
+> **視覺與開發規範**：見 [AGENTS.md](./AGENTS.md)｜**雲端知識連結**：`元智 - 總體經濟學 Ch12` (`notebooks/f3fd434b-3f91-4f5c-952c-c4b6ae211e1c`)｜**原始課本參考**：[docs/ch10-original-plan.md](./docs/ch10-original-plan.md)
 
 ---
 
-## 課程時間分配草案（3 × 50 分鐘）
+## 一、三節課（150 分鐘）總覽架構與可編輯底稿
 
-| 節次 | 時長 | 預計主題 | 狀態 |
-| :---: | :---: | :--- | :--- |
-| **第 1 節** | 50 min | 開場暖身 ＋ 高資產客戶管理（私人銀行與總經週期） | 草案（待討論細化） |
-| **第 2 節** | 50 min | 貧富差距（資本報酬 vs 勞動所得、結構性成因與數據） | 草案（待討論細化） |
-| **第 3 節** | 50 min | AI 如何影響經濟（生產力、就業替代、分配效應與總結 Q&A） | 草案（待討論細化） |
+老師可直接編輯以下三份 **Master Spec Markdown 文件**；定稿後三個 Part **各自獨立成一份簡報檔**（不合併為單一巨型檔案，方便分節講授）：
 
----
-
-## 起始範本頁（已實作於 `src/slides/`，用於驗證無縫引擎與視覺風格）
-
-### Slide 01：封面 — 財富、分配與 AI 時代的總體經濟
-
-- **Step 0（標題開場，等按 1 下）**：
-  - 講稿：「各位元智大學的同學大家好！今天這三堂課共 150 分鐘，我們要從總體經濟學的視角，連結金融實務與當代最關鍵的三個議題：高資產客戶管理、貧富差距，以及 AI 如何重塑經濟結構。」
-  - 畫面：米白點狀白板、左上四色點、課程眉標、主副標題與左下課程時間膠囊。
-- **Step 1（按一下：展開三節 × 50 分鐘課程主軸時間軸）**：
-  - 講稿：「這三堂 50 分鐘的節奏如時間軸所示：第一節從高資產客戶管理切入資金流向，第二節探討貧富差距背後的總體機制，第三節剖析 AI 對生產力、就業與財富分配的深層影響。」
-  - 畫面：橫向時間軸箭頭畫出，依序浮現三張語意色卡（藍：高資產客戶管理、紅：貧富差距與分配、綠：AI 如何影響經濟）與兩段「課間 10 分鐘」刻度。
+| 模組 | 時長 | 主題範圍 | 可編輯底稿（Master Spec） | Mac 投影片預覽檔 | 狀態與獨立成檔規劃 |
+| :--- | :---: | :--- | :--- | :--- | :--- |
+| **Part 1** | **70 min** | **高資產客戶市場與總經影響**（美台差距 × Yale Top 1% → 錢的流動 → 高資產世界與 12.3 萬人 → 成長/防禦/傳承 → 歐美 vs 亞洲 → 2B 從業人樣 → 7~8% vs Alpha → 股市/PE → Arthur Brooks × 巴菲特） | [docs/part1-hnw-70min-script.md](./docs/part1-hnw-70min-script.md) | [drafts/part1-hnw-70min-review.html](./drafts/part1-hnw-70min-review.html) | ✅ 獨立檔案 1（底稿就緒） |
+| **Part 2** | **50 min** | **AI 如何影響未來經濟**（26 頁一頁一焦點：Jascha 1~5 年 AGI & Taste → 寫程式先被革掉 → SF Fed/Indeed → ATM vs 馬車夫＋台灣金融業 20 年實證 → 資安成本翻轉 → 8 家企業專頁含 AI 商業模式圖 → 人口懸崖／AI 用電／GDP 分配閉環） | [docs/part2-ai-50min-script.md](./docs/part2-ai-50min-script.md) | [drafts/part2-ai-50min-v2-slides.html](./drafts/part2-ai-50min-v2-slides.html) | ✅ 獨立檔案 2（26 頁投影片版審閱中） |
+| **Part 3** | **15 min** | **收尾實戰復盤：霖宏（5464）近期股價與 2027 展望**（PCB 產業金字塔 → 霖宏 vs. 欣興 vs. Ibiden 三聯比較圖 → 月營收與外溢效果拆解 → 11 月板塊急殺與高 Beta 壓力測試 → 老師坦誠復盤認錯 → 美國期中選舉後一年 19 戰 19 勝與「別純信我」） | [docs/part3-linhong-15min-script.md](./docs/part3-linhong-15min-script.md) | [drafts/part3-linhong-15min-review.html](./drafts/part3-linhong-15min-review.html) | ✅ 獨立檔案 3（底稿就緒） |
+| **彈性 Q&A** | **15 min** | **全課綜合 Q&A、課堂討論與緩衝時間** | — | — | 🟢 預留緩衝 |
 
 ---
 
-### Slide 02：課程總覽 — 三個議題，其實是同一條總體經濟主線
+## 二、視覺與素材索引（全課程共用）
 
-- **進頁自動連播至 Step 1（無縫白板左推滑入）**：
-  - 講稿：「這三個主題看似分散，其實環環相扣：高資產管理是資本端的真實行為，貧富差距是分配端的總體結果，而 AI 則是正在改寫生產函數與分配規則的最大變數。」
-  - 畫面：左上四色點透過 Magic Move 無縫滑移至左下角，三張白底頂色條主軸卡與連接箭頭依序繪出。
-- **Step 2（按一下：聚焦 AI 變數與核心提問）**：
-  - 講稿：「整堂課的核心問題只有一個：當 AI 推升資本效率，財富會往哪裡流？現場點擊任一張卡片可預覽該節課的切入點。」
-  - 畫面：`Rough.js` 手繪綠框標註「03 AI 如何影響經濟」，底部浮現淺藍核心提問橫幅與可點擊切換之模組說明列。
+* **人物肖像圖庫（24 位，離線可用）**：`public/images/people/`（索引見 [manifest.json](./public/images/people/manifest.json)，Mac 預覽見 [drafts/people-gallery.html](./drafts/people-gallery.html)）
+* **專題輔助圖與 AI 插畫**：
+  * `public/images/yale-campus.jpg`（Yale 校園實景）
+  * `public/images/yale-shield.jpg`（Yale 校徽）
+  * `public/images/pb-persona-contrast.jpg`（AI 繪製：浮誇 2C 業務反例 vs. 沉穩專業 2B 顧問人樣）
+* **品牌識別與企業商業模式圖**：
+  * `public/images/logos/yzu-logo.png`（元智大學官方圓形校徽）＋ 元智三色點（深藍 `#004080`、遠東紅 `#E51B24`、金黃 `#F4B400`；封面第 1 頁放大呈現）
+  * `public/images/biz/`（8 張 Part 2 專屬企業商業模式圖：Palantir, AppLovin, Duolingo, Vibe Coding, Isomorphic, Stripe A2A, TSMC, Constellation）
+* **企業官方 Logo（Part 2 & Part 3）**：`public/images/logos/`（Palantir, AppLovin, Duolingo, Lovable, Cursor, Isomorphic, Stripe, TSMC, Constellation, **Unimicron 欣興, Ibiden, Lin Horn 霖宏**）
+
+---
+
+## 三、從「可編輯底稿」進階至「最終無縫式簡報」的標準流程
+
+1. 老師直接修改三份底稿（[part1-hnw-70min-script.md](./docs/part1-hnw-70min-script.md)、[part2-ai-50min-script.md](./docs/part2-ai-50min-script.md)、[part3-linhong-15min-script.md](./docs/part3-linhong-15min-script.md)）的文字、頁次、數據或口說講稿。
+2. 告知「**底稿已定稿，開始生成最終無縫式簡報**」。
+3. 系統將**三個 Part 各自獨立成一份簡報檔**（例如 `dist/part1-hnw.html`、`dist/part2-ai.html`、`dist/part3-linhong.html`），均內建 1920×1080 鎖定畫布、點狀無限白板平移、Magic Move、`F` 鍵全螢幕、`Tab` 鍵全頁預覽、`N` 鍵講者備忘錄與頁碼記憶。
