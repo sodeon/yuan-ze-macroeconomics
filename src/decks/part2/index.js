@@ -25,7 +25,6 @@ import { slide21 } from './slide21.js';
 import { slide22 } from './slide22.js';
 import { slide23 } from './slide23.js';
 import { slide24 } from './slide24.js';
-import { slide25 } from './slide25.js';
 import { slide26 } from './slide26.js';
 import { slide27 } from './slide27.js';
 
@@ -57,7 +56,6 @@ export const slides = [
   slide22,
   slide23,
   slide24,
-  slide25,
   slide26,
   slide27,
 ];

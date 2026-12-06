@@ -2,7 +2,7 @@ import { createBoardSlide } from '../../boardSlide.js';
 
 export const slide27 = createBoardSlide({
   id: 'p2-slide-27',
-  eyebrow: '27 附錄 · 原 Ch10 理論對照',
+  eyebrow: '26 附錄 · 原 Ch10 理論對照',
   eyebrowClass: 'blue',
   time: '附錄',
   title: '附錄：這堂 AI 專題與原 Ch10《經濟成長理論》對照表',

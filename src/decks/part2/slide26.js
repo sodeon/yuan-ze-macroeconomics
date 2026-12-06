@@ -2,7 +2,7 @@ import { IMG_BASE, createBoardSlide } from '../../boardSlide.js';
 
 export const slide26 = createBoardSlide({
   id: 'p2-slide-26',
-  eyebrow: '26 總結 · 給大二生的三個方向',
+  eyebrow: '25 總結 · 給大二生的三個方向',
   eyebrowClass: 'yellow',
   time: '2 min',
   title: '總結：當執行變得容易，哪些能力反而更值得花時間累積？',
