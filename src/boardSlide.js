@@ -7,6 +7,95 @@ import {
 } from './components.js';
 
 export const IMG_BASE = './images';
+export const VIDEO_BASE = './videos';
+
+/**
+ * Reusable click-to-play Cinema Video Modal helper.
+ * Opens a clean 16:9 theater overlay on click, plays immediately, and pauses/closes on Esc, backdrop click, or slide leave.
+ */
+export function bindClickVideoModal(board, { triggerSelector, src, poster = '', title = '' } = {}) {
+  const trigger = board.querySelector(triggerSelector);
+  if (!trigger) return { close: () => {} };
+
+  let modal = null;
+  let videoEl = null;
+
+  function ensureModal() {
+    if (modal) return modal;
+    modal = document.createElement('div');
+    modal.className = 'sb-video-modal';
+    modal.dataset.interactive = 'true';
+    modal.innerHTML = `
+      <div class="sb-video-dialog" data-interactive="true">
+        <div class="sb-video-head">
+          <div class="sb-video-title">🎬 ${title}</div>
+          <button type="button" class="sb-video-close" data-interactive="true">✕ 關閉影片 (Esc)</button>
+        </div>
+        <video class="sb-video-el" src="${src}" ${poster ? `poster="${poster}"` : ''} controls playsinline preload="metadata" data-interactive="true"></video>
+      </div>
+    `;
+    videoEl = modal.querySelector('video');
+    const closeBtn = modal.querySelector('.sb-video-close');
+
+    modal.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (e.target === modal) close();
+    });
+    modal.querySelector('.sb-video-dialog').addEventListener('click', (e) => e.stopPropagation());
+    closeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      close();
+    });
+    document.body.appendChild(modal);
+    return modal;
+  }
+
+  function open() {
+    ensureModal();
+    modal.classList.add('is-open');
+    try {
+      videoEl.currentTime = 0;
+    } catch {}
+    videoEl.muted = false;
+    const p = videoEl.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {});
+    }
+  }
+
+  function close() {
+    if (!modal || !modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    if (videoEl) {
+      videoEl.pause();
+    }
+  }
+
+  trigger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    open();
+  });
+
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if (!modal || !modal.classList.contains('is-open')) return;
+      if (e.code === 'Escape') {
+        e.preventDefault();
+        e.stopPropagation();
+        close();
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        e.stopPropagation();
+        if (videoEl.paused) videoEl.play().catch(() => {});
+        else videoEl.pause();
+      }
+    },
+    { capture: true },
+  );
+
+  return { open, close };
+}
 
 /**
  * Shared stock/trend SVG line chart helper (with data-draw="1" so GSAP draws the path natively!)
@@ -143,10 +232,14 @@ export function createBoardSlide({
       });
 
       let resetFn = () => {};
+      let leaveFn = () => {};
       if (typeof onMount === 'function') {
         const res = onMount(board, svg);
         if (typeof res === 'function') resetFn = res;
-        else if (res && typeof res.reset === 'function') resetFn = res.reset;
+        else if (res) {
+          if (typeof res.reset === 'function') resetFn = res.reset;
+          if (typeof res.onSlideLeave === 'function') leaveFn = res.onSlideLeave;
+        }
       }
 
       // 3. Build single GSAP 3 timeline for progressive step reveals
@@ -220,6 +313,7 @@ export function createBoardSlide({
         timeline: tl,
         labels,
         reset: resetFn,
+        onSlideLeave: leaveFn,
       };
     },
   };

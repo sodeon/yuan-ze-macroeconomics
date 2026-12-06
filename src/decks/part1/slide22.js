@@ -1,4 +1,4 @@
-import { createBoardSlide, IMG_BASE } from '../../boardSlide.js';
+import { createBoardSlide, bindClickVideoModal, IMG_BASE, VIDEO_BASE } from '../../boardSlide.js';
 
 export const slide22 = createBoardSlide({
   id: 'p1-slide-22',
@@ -21,24 +21,37 @@ export const slide22 = createBoardSlide({
     <div
       class="sb-card dark"
       data-step="1"
-      style="flex:0 0 auto; flex-direction:row; align-items:center; gap:26px; padding:18px 30px; margin-bottom:16px;"
+      style="flex:0 0 auto; flex-direction:row; align-items:center; justify-content:space-between; gap:26px; padding:16px 26px; margin-bottom:16px;"
     >
-      <img
-        src="${IMG_BASE}/people/arthur-brooks.jpg"
-        alt="Arthur C. Brooks"
-        style="width:112px; height:112px; border-radius:50%; object-fit:cover; object-position:center 18%; border:4.5px solid var(--yzu-yellow); flex-shrink:0;"
-      />
-      <div>
-        <div style="font-size:34px; font-weight:900; line-height:1.28; margin-bottom:6px; color:#FFFFFF;">
-          「金錢不會增加快樂，它只會降低不快樂。」
-        </div>
-        <div style="font-size:21px; color:#D4D0C8; font-style:italic; line-height:1.38; margin-bottom:6px;">
-          “Money does not increase happiness, it only reduces unhappiness; beyond a certain point, it doesn’t matter how much you have.”
-        </div>
-        <div style="font-size:21px; font-weight:800; color:#93C5FD;">
-          — Arthur C. Brooks｜哈佛商學院教授、快樂學權威
+      <div style="display:flex; align-items:center; gap:24px; flex:1; min-width:0;">
+        <img
+          src="${IMG_BASE}/people/arthur-brooks.jpg"
+          alt="Arthur C. Brooks"
+          style="width:112px; height:112px; border-radius:50%; object-fit:cover; object-position:center 18%; border:4.5px solid var(--yzu-yellow); flex-shrink:0;"
+        />
+        <div>
+          <div style="font-size:32px; font-weight:900; line-height:1.25; margin-bottom:6px; color:#FFFFFF;">
+            「金錢不會增加快樂，它只會降低不快樂。」
+          </div>
+          <div style="font-size:20px; color:#D4D0C8; font-style:italic; line-height:1.35; margin-bottom:5px;">
+            “Money does not increase happiness, it only reduces unhappiness; beyond a certain point, it doesn’t matter how much you have.”
+          </div>
+          <div style="font-size:20px; font-weight:800; color:#93C5FD;">
+            — Arthur C. Brooks｜哈佛商學院教授、快樂學權威
+          </div>
         </div>
       </div>
+      <button
+        type="button"
+        class="sb-video-trigger"
+        data-video-trigger="brooks"
+        data-interactive="true"
+        aria-label="播放 Arthur Brooks 訪談影片"
+      >
+        <img src="${IMG_BASE}/video-posters/arthur-brooks-poster.jpg" alt="Arthur Brooks C-SPAN 影片縮圖" />
+        <span class="sb-video-play-circle">▶</span>
+        <span class="sb-video-pill">點擊播放影片（1:49）</span>
+      </button>
     </div>
 
     <div class="sb-grid-2-wide" style="flex:1;">
@@ -86,4 +99,13 @@ export const slide22 = createBoardSlide({
       </div>
     </div>
   `,
+  onMount(board) {
+    const vid = bindClickVideoModal(board, {
+      triggerSelector: '[data-video-trigger="brooks"]',
+      src: `${VIDEO_BASE}/arthur-brooks-happiness.mp4`,
+      poster: `${IMG_BASE}/video-posters/arthur-brooks-poster.jpg`,
+      title: 'Arthur C. Brooks（哈佛教授）談金錢與快樂：4 種讓錢帶來幸福的方式（C-SPAN）',
+    });
+    return { onSlideLeave: () => vid.close() };
+  },
 });

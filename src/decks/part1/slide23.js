@@ -1,4 +1,4 @@
-import { createBoardSlide, IMG_BASE } from '../../boardSlide.js';
+import { createBoardSlide, bindClickVideoModal, IMG_BASE, VIDEO_BASE } from '../../boardSlide.js';
 
 export const slide23 = createBoardSlide({
   id: 'p1-slide-23',
@@ -19,26 +19,37 @@ export const slide23 = createBoardSlide({
   bodyHtml: `
     <div
       data-step="1"
-      style="background:linear-gradient(135deg, #0E2240 0%, #1E3A5F 100%); color:#FFFFFF; border-radius:26px; padding:26px 36px; display:flex; align-items:center; gap:34px; border:3.5px solid var(--ink); box-shadow:8px 8px 0 rgba(26,26,26,0.1); margin-bottom:22px; flex-shrink:0;"
+      style="background:linear-gradient(135deg, #0E2240 0%, #1E3A5F 100%); color:#FFFFFF; border-radius:26px; padding:22px 28px; display:flex; align-items:center; justify-content:space-between; gap:26px; border:3.5px solid var(--ink); box-shadow:8px 8px 0 rgba(26,26,26,0.1); margin-bottom:20px; flex-shrink:0;"
     >
-      <img
-        src="${IMG_BASE}/people/warren-buffett.jpg"
-        alt="Warren Buffett"
-        style="width:128px; height:128px; border-radius:50%; object-fit:cover; object-position:center 16%; border:4.5px solid rgba(255,255,255,0.5); flex-shrink:0;"
-      />
-      <div>
-        <div style="font-size:31px; font-weight:900; line-height:1.4; margin-bottom:10px;">
-          「當你到了我這個年紀，衡量人生真正的成功，<br />
-          不是你銀行帳戶裡有多少錢，<br />
-          而是<span style="color:#F4B400;">那些你希望他們愛你的人之中，究竟有多少人真的愛你。</span>」
-        </div>
-        <div style="font-size:21px; color:#CBD5E1; font-style:italic; line-height:1.4; margin-bottom:8px;">
-          “When you get to my age, you'll really measure your success in life by how many of the people you want to have love you actually do love you.”
-        </div>
-        <div style="font-size:21px; font-weight:800; color:#93C5FD;">
-          — Warren Buffett（巴菲特）｜波克夏董事長・2001 年喬治亞大學演講
+      <div style="display:flex; align-items:center; gap:26px; flex:1; min-width:0;">
+        <img
+          src="${IMG_BASE}/people/warren-buffett.jpg"
+          alt="Warren Buffett"
+          style="width:120px; height:120px; border-radius:50%; object-fit:cover; object-position:center 16%; border:4.5px solid rgba(255,255,255,0.5); flex-shrink:0;"
+        />
+        <div>
+          <div style="font-size:28px; font-weight:900; line-height:1.36; margin-bottom:8px;">
+            「當你到了我這個年紀，衡量人生真正的成功，不是你銀行帳戶裡有多少錢，而是<span style="color:#F4B400;">那些你希望他們愛你的人之中，究竟有多少人真的愛你。</span>」
+          </div>
+          <div style="font-size:19.5px; color:#CBD5E1; font-style:italic; line-height:1.36; margin-bottom:6px;">
+            “When you get to my age, you'll really measure your success in life by how many of the people you want to have love you actually do love you.”
+          </div>
+          <div style="font-size:20px; font-weight:800; color:#93C5FD;">
+            — Warren Buffett（巴菲特）｜波克夏董事長・大學演講經典段落
+          </div>
         </div>
       </div>
+      <button
+        type="button"
+        class="sb-video-trigger"
+        data-video-trigger="buffett"
+        data-interactive="true"
+        aria-label="播放巴菲特演講影片"
+      >
+        <img src="${IMG_BASE}/video-posters/warren-buffett-poster.jpg" alt="Warren Buffett 演講影片縮圖" />
+        <span class="sb-video-play-circle">▶</span>
+        <span class="sb-video-pill">點擊播放影片（1:20）</span>
+      </button>
     </div>
 
     <div class="sb-grid-3" data-step="2" style="flex:1;">
@@ -67,4 +78,13 @@ export const slide23 = createBoardSlide({
       </div>
     </div>
   `,
+  onMount(board) {
+    const vid = bindClickVideoModal(board, {
+      triggerSelector: '[data-video-trigger="buffett"]',
+      src: `${VIDEO_BASE}/warren-buffett-success.mp4`,
+      poster: `${IMG_BASE}/video-posters/warren-buffett-poster.jpg`,
+      title: 'Warren Buffett（巴菲特）談如何衡量人生的成功（原聲演講片段）',
+    });
+    return { onSlideLeave: () => vid.close() };
+  },
 });
