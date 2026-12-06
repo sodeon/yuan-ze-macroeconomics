@@ -244,6 +244,22 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
     }
   }
 
+  function goHome() {
+    window.location.href = './index.html';
+  }
+
+  // Subtle hover-only corner Home button (mirrors top-right Fullscreen button)
+  const homeBtn = document.createElement('a');
+  homeBtn.href = './index.html';
+  homeBtn.className = 'deck-home-btn';
+  homeBtn.dataset.interactive = 'true';
+  homeBtn.setAttribute('title', '回到課程入口頁（Shift+H）');
+  homeBtn.textContent = '← 入口頁';
+  homeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+  });
+  document.body.appendChild(homeBtn);
+
   // Subtle hover-only corner Fullscreen button (100% reliable on macOS Vivaldi / Safari / Chrome)
   const fsBtn = document.createElement('button');
   fsBtn.type = 'button';
@@ -296,10 +312,12 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
         <div class="slide-overview-title">
           <img src="./images/logos/yzu-logo.png" alt="元智大學" />
           <span>${deckTitle}｜投影片總覽（共 ${mountedSlides.length} 頁）</span>
+          <a href="./index.html" class="overview-home-btn" data-interactive="true" title="回到課程入口頁（Shift+H）">← 回到課程入口</a>
         </div>
         <div class="slide-overview-hints">
           <span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> 選擇</span>
           <span><kbd>Enter</kbd> 或點選跳頁</span>
+          <span><kbd>Shift+H</kbd> 回入口</span>
           <span><kbd>Tab</kbd> / <kbd>Esc</kbd> 關閉</span>
         </div>
       </div>
@@ -757,6 +775,7 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
     prev,
     toggleFullscreen,
     toggleOverview,
+    goHome,
     openSpeakerNotes: () => speakerNotes?.openOrFocus(),
   };
 
@@ -779,6 +798,9 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
         if (e.code === 'Escape') {
           e.preventDefault();
           closeOverview();
+        } else if (!e.ctrlKey && !e.metaKey && !e.altKey && e.shiftKey && e.code === 'KeyH') {
+          e.preventDefault();
+          goHome();
         } else if (e.code === 'ArrowRight') {
           e.preventDefault();
           updateOverviewSelection(overviewSelectedIdx + 1);
@@ -816,6 +838,13 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
         e.preventDefault();
         e.stopPropagation();
         toggleFullscreen();
+        return;
+      }
+
+      if (!e.ctrlKey && !e.metaKey && !e.altKey && e.shiftKey && e.code === 'KeyH') {
+        e.preventDefault();
+        e.stopPropagation();
+        goHome();
         return;
       }
 
