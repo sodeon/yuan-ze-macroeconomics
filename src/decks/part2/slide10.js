@@ -15,12 +15,12 @@ export const slide10 = createBoardSlide({
     <div style="display:flex; flex-direction:column; gap:18px; flex:1; min-height:0;">
       <div class="sb-card dark" data-step="1" data-interactive="true" style="padding:18px 28px; flex-direction:row; align-items:center; justify-content:space-between; gap:30px; flex-shrink:0;">
         <div style="min-width:440px;">
-          <div style="font-size:16px; color:#86EFAC; font-weight:800; letter-spacing:0.6px;">LIVE 互動模擬（拖曳滑桿或點擊情境按鈕）</div>
+          <div style="font-size:19.5px; color:#86EFAC; font-weight:800; letter-spacing:0.6px;">LIVE 互動模擬（拖曳滑桿或點擊情境按鈕）</div>
           <div style="font-size:25px; font-weight:900; margin-top:4px;">AI 認知執行成本：<span id="p2-sim-val" style="color:#86EFAC;">100%（傳統人力時代）</span></div>
         </div>
         <div class="sb-sim-ctrl" style="flex:1;">
           <input type="range" id="p2-sim-slider" class="sb-slider" min="5" max="100" value="100" step="5" style="accent-color:#22C55E;" />
-          <div style="display:flex; justify-content:space-between; font-size:16px; color:#D4D0C8; font-weight:700;">
+          <div style="display:flex; justify-content:space-between; font-size:19px; color:#D4D0C8; font-weight:700;">
             <span>← 5%（AI 邊際成本趨近於零）</span>
             <span>50%</span>
             <span>100%（傳統純人力） →</span>

@@ -1,71 +1,158 @@
-import { createBoardSlide, IMG_BASE } from '../../boardSlide.js';
+import { createBoardSlide } from '../../boardSlide.js';
 
 export const slide07 = createBoardSlide({
   id: 'p1-slide-07',
-  eyebrow: '06 跨國對比',
-  eyebrowClass: 'yellow',
-  time: '5 min',
-  title: '跨國差異：歐美 vs. 台灣／亞洲，完全是兩種遊戲',
+  eyebrow: '06 貨幣實證',
+  eyebrowClass: 'blue',
+  title: '底層機制實證：美國 M2 貨幣供給 vs. S&P 500 長期走勢',
   subtitle:
-    '把歐美成熟資本市場放在一起對照台灣與亞洲，一眼看懂「世代階段、資產偏好與地緣焦慮」的巨大落差。',
-  source: '原 Ch10.2.3 新古典缺陷：Lucas Paradox（盧卡斯悖論）與 10.3.1 非經濟制度因素',
+    '1980 至 2026 年，美元 M2 擴張近 15 倍、S&P 500 飆漲逾 50 倍——抱現金與抱資產的命運徹底分岔。',
+  source:
+    '資料來源：Federal Reserve Economic Data (FRED M2SL)、S&P Dow Jones Indices（1980–2026）',
   notes: {
     'step-0':
-      '我們把歐美成熟資本市場併成一組，直接對比台灣與亞洲，差異瞬間超清楚！',
+      '剛才講完坎蒂隆效應的理論管線，這頁直接拿近半個世紀最硬的美國實證數據，讓大家親眼看見貨幣擴張與資產價格的驚人連動。',
     'step-1':
-      '【四維度對比】歐美（不論偏資本市場與慈善節稅的美國，或偏老錢與低波動保本的歐洲）共同點是信任制度、習慣交給 SFO/MFO 專業團隊；而台灣與亞洲大部分是辛苦白手起家的第一代老闆，錢跟工廠綁一起，偏愛摸得到的不動產與高配息，目前正迎來史上最大「一代交棒二代」斷層與地緣政治跨境分散潮（新加坡、日本、美國）。',
+      '【雙軸走勢圖】藍線是美國 FRED M2 廣義貨幣供給：從 1980 年的 1.6 兆美元，一路印到 2008 年 8.2 兆、2019 年 15.4 兆、2022 年 21.3 兆、2026 年突破 23.4 兆美元（擴張約 14.6 倍）！再看綠線 S&P 500 指數：從 1980 年 136 點一路奔向 2026 年 7,200 點以上，暴漲超過 50 倍！',
     'step-2':
-      '【Lucas Paradox 盧卡斯悖論】課本新古典理論說資本應該流向缺錢的窮國賺高報酬，但現實恰好相反：亞洲富豪大舉把資金配往制度透明、法治穩健的美、新、瑞、日——對大資本而言，「安全與產權保障」永遠勝過多 2% 的紙上報酬！',
+      '【兩張對比卡】這張圖直接宣告「抱現金」的宿命：貨幣供給長期膨脹必然稀釋現金購買力；而資金依照 Cantillon Effect 優先流入企業與股市，讓持有優質股權與資產的頂端階層享受超過 50 倍的複利放大。',
   },
   bodyHtml: `
-    <div data-step="1" style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center;">
-      <table class="sb-table" style="font-size:19px;">
-        <thead>
-          <tr>
-            <th style="width:17%; padding:12px 16px;">比較維度</th>
-            <th style="width:41.5%; padding:12px 16px; background:var(--yzu-blue);">🌎 歐美（西方成熟資本市場）</th>
-            <th style="width:41.5%; padding:12px 16px; background:#8A5D00;">🌏 台灣 / 亞洲（企業一代與地緣導向）</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="padding:12px 16px;"><strong>財富來源與世代</strong></td>
-            <td style="padding:12px 16px;">跨代老錢家族（歐）與成熟資本市場／科技金融股權（美）並重，家族治理歷史悠久。</td>
-            <td style="padding:12px 16px;"><strong>第一代創業者佔大宗</strong>（製造業、半導體、貿易、地產），個人錢包與公司資產高度綁定。</td>
-          </tr>
-          <tr>
-            <td style="padding:12px 16px;"><strong>資產配置偏好</strong></td>
-            <td style="padding:12px 16px;">高度信任<strong>金融市場與機構委託</strong>（美偏股市、PE/VC；歐偏瑞士私行低波動、隱私與 ESG 保本）。</td>
-            <td style="padding:12px 16px;">偏愛<strong>不動產、高配息現金流與實體掌握感</strong>；老闆習慣親力親為，較不放心完全全權委託。</td>
-          </tr>
-          <tr>
-            <td style="padding:12px 16px;"><strong>最大痛點焦慮</strong></td>
-            <td style="padding:12px 16px;">高額遺產稅／資本利得稅、訴訟隔離、跨代資產稀釋。</td>
-            <td style="padding:12px 16px;"><strong style="color:var(--red);">史上最大「一代交棒二代」斷層</strong>、家族分產隱憂，以及高度敏感的<strong style="color:var(--red);">地緣政治風險</strong>。</td>
-          </tr>
-          <tr>
-            <td style="padding:12px 16px;"><strong>特色服務模式</strong></td>
-            <td style="padding:12px 16px;">成熟家族辦公室（SFO / MFO）、<strong>慈善基金會（Philanthropy）結合節稅</strong>、百年信託管家。</td>
-            <td style="padding:12px 16px;"><strong style="color:var(--blue);">跨境資產分散</strong>（新加坡、日本、美國置產與開戶）、企業接班與併購轉型顧問。</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="sb-card" data-step="1" style="padding:18px 24px; margin-bottom:18px; flex:1.35; justify-content:space-between;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h3 style="margin:0; font-size:26px;">📊 1980–2026 美國 M2 貨幣供給（兆美元）與 S&amp;P 500 指數雙軸對照</h3>
+        <div style="display:flex; gap:14px; align-items:center;">
+          <span class="sb-tag blue">━ FRED M2（左軸：~14.6x）</span>
+          <span class="sb-tag green">━ S&amp;P 500（右軸：&gt;50x）</span>
+        </div>
+      </div>
+
+      <svg viewBox="0 0 1560 326" style="width:100%; height:auto; display:block;">
+        <!-- Horizontal grid lines -->
+        <line x1="110" y1="274" x2="1450" y2="274" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="110" y1="216" x2="1450" y2="216" stroke="#E5E1D8" stroke-width="1.5" stroke-dasharray="6 6" />
+        <line x1="110" y1="158" x2="1450" y2="158" stroke="#E5E1D8" stroke-width="1.5" stroke-dasharray="6 6" />
+        <line x1="110" y1="100" x2="1450" y2="100" stroke="#E5E1D8" stroke-width="1.5" stroke-dasharray="6 6" />
+        <line x1="110" y1="44" x2="1450" y2="44" stroke="#E5E1D8" stroke-width="1.5" stroke-dasharray="6 6" />
+
+        <!-- Left Y-axis (M2 Blue) -->
+        <line x1="110" y1="40" x2="110" y2="274" stroke="#1E64D8" stroke-width="3" />
+        <text x="98" y="279" text-anchor="end" font-size="18" font-weight="800" fill="#1E64D8">$0T</text>
+        <text x="98" y="221" text-anchor="end" font-size="18" font-weight="800" fill="#1E64D8">$7T</text>
+        <text x="98" y="163" text-anchor="end" font-size="18" font-weight="800" fill="#1E64D8">$14T</text>
+        <text x="98" y="105" text-anchor="end" font-size="18" font-weight="800" fill="#1E64D8">$21T</text>
+        <text x="98" y="49" text-anchor="end" font-size="18" font-weight="800" fill="#1E64D8">$28T</text>
+        <text x="110" y="24" text-anchor="middle" font-size="18" font-weight="900" fill="#1E64D8">M2（兆美元）</text>
+
+        <!-- Right Y-axis (S&P 500 Green) -->
+        <line x1="1450" y1="40" x2="1450" y2="274" stroke="#1B8A5A" stroke-width="3" />
+        <text x="1462" y="279" text-anchor="start" font-size="18" font-weight="800" fill="#1B8A5A">0</text>
+        <text x="1462" y="221" text-anchor="start" font-size="18" font-weight="800" fill="#1B8A5A">1,875</text>
+        <text x="1462" y="163" text-anchor="start" font-size="18" font-weight="800" fill="#1B8A5A">3,750</text>
+        <text x="1462" y="105" text-anchor="start" font-size="18" font-weight="800" fill="#1B8A5A">5,625</text>
+        <text x="1462" y="49" text-anchor="start" font-size="18" font-weight="800" fill="#1B8A5A">7,500</text>
+        <text x="1450" y="24" text-anchor="middle" font-size="18" font-weight="900" fill="#1B8A5A">S&amp;P 500</text>
+
+        <!-- Area under S&P 500 -->
+        <polygon points="110,274 110,270 301,264 493,234 684,246 876,175 1067,156 1259,93 1450,53 1450,274" fill="rgba(27,138,90,0.10)" />
+
+        <!-- M2 Series (Blue, max $28T) -->
+        <path
+          d="M 110 261 L 301 247 L 493 234 L 684 207 L 876 148 L 1067 99 L 1259 91 L 1450 82"
+          data-draw="1"
+          fill="none"
+          stroke="#1E64D8"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <!-- S&P 500 Series (Green, max 7500) -->
+        <path
+          d="M 110 270 L 301 264 L 493 234 L 684 246 L 876 175 L 1067 156 L 1259 93 L 1450 53"
+          data-draw="1"
+          fill="none"
+          stroke="#1B8A5A"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <!-- M2 Dots & Labels (Blue) -->
+        <circle cx="110" cy="261" r="6.5" fill="#1E64D8" stroke="#FFFFFF" stroke-width="2.5" />
+        <text x="146" y="242" text-anchor="middle" font-size="19" font-weight="800" fill="#1E64D8">$1.6T</text>
+
+        <circle cx="301" cy="247" r="6.5" fill="#1E64D8" stroke="#FFFFFF" stroke-width="2.5" />
+        <text x="301" y="230" text-anchor="middle" font-size="19" font-weight="800" fill="#1E64D8">$3.3T</text>
+
+        <circle cx="493" cy="234" r="6.5" fill="#1E64D8" stroke="#FFFFFF" stroke-width="2.5" />
+        <text x="493" y="214" text-anchor="middle" font-size="19" font-weight="800" fill="#1E64D8">$4.9T</text>
+
+        <circle cx="684" cy="207" r="6.5" fill="#1E64D8" stroke="#FFFFFF" stroke-width="2.5" />
+        <text x="684" y="188" text-anchor="middle" font-size="19" font-weight="800" fill="#1E64D8">$8.2T</text>
+
+        <circle cx="876" cy="148" r="7" fill="#1E64D8" stroke="#FFFFFF" stroke-width="2.5" />
+        <text x="876" y="128" text-anchor="middle" font-size="20" font-weight="800" fill="#1E64D8">$15.4T</text>
+
+        <circle cx="1067" cy="99" r="7" fill="#1E64D8" stroke="#FFFFFF" stroke-width="2.5" />
+        <text x="1067" y="79" text-anchor="middle" font-size="20" font-weight="900" fill="#1E64D8">$21.3T</text>
+
+        <circle cx="1259" cy="91" r="7" fill="#1E64D8" stroke="#FFFFFF" stroke-width="2.5" />
+        <text x="1259" y="71" text-anchor="middle" font-size="20" font-weight="900" fill="#1E64D8">$22.3T</text>
+
+        <circle cx="1450" cy="82" r="8.5" fill="#1E64D8" stroke="#FFFFFF" stroke-width="3" />
+        <text x="1408" y="114" text-anchor="middle" font-size="21" font-weight="900" fill="#1E64D8">$23.4T</text>
+
+        <!-- S&P 500 Dots & Labels (Green) -->
+        <circle cx="110" cy="270" r="6.5" fill="#1B8A5A" stroke="#FFFFFF" stroke-width="2.5" />
+        <text x="172" y="294" text-anchor="middle" font-size="18.5" font-weight="800" fill="#1B8A5A">S&amp;P 136</text>
+
+        <circle cx="301" cy="264" r="6.5" fill="#1B8A5A" stroke="#FFFFFF" stroke-width="2.5" />
+        <text x="364" y="294" text-anchor="middle" font-size="18.5" font-weight="800" fill="#1B8A5A">330</text>
+
+        <circle cx="493" cy="234" r="6.5" fill="#1B8A5A" stroke="#FFFFFF" stroke-width="2.5" />
+        <text x="518" y="262" text-anchor="middle" font-size="19" font-weight="800" fill="#1B8A5A">1,320</text>
+
+        <circle cx="684" cy="246" r="6.5" fill="#1B8A5A" stroke="#FFFFFF" stroke-width="2.5" />
+        <text x="720" y="266" text-anchor="middle" font-size="19" font-weight="800" fill="#1B8A5A">903</text>
+
+        <circle cx="876" cy="175" r="7" fill="#1B8A5A" stroke="#FFFFFF" stroke-width="2.5" />
+        <text x="876" y="206" text-anchor="middle" font-size="20" font-weight="800" fill="#1B8A5A">3,231</text>
+
+        <circle cx="1067" cy="156" r="7" fill="#1B8A5A" stroke="#FFFFFF" stroke-width="2.5" />
+        <text x="1067" y="186" text-anchor="middle" font-size="20" font-weight="800" fill="#1B8A5A">3,840</text>
+
+        <circle cx="1259" cy="93" r="7.5" fill="#1B8A5A" stroke="#FFFFFF" stroke-width="2.5" />
+        <text x="1259" y="126" text-anchor="middle" font-size="20" font-weight="900" fill="#1B8A5A">5,900</text>
+
+        <circle cx="1450" cy="53" r="9" fill="#1B8A5A" stroke="#FFFFFF" stroke-width="3" />
+        <text x="1400" y="42" text-anchor="middle" font-size="22" font-weight="900" fill="#1B8A5A">7,200+</text>
+
+        <!-- X-axis Year Labels -->
+        <text x="110" y="308" text-anchor="middle" font-size="20" font-weight="700" fill="#66635C">1980</text>
+        <text x="301" y="308" text-anchor="middle" font-size="20" font-weight="700" fill="#66635C">1990</text>
+        <text x="493" y="308" text-anchor="middle" font-size="20" font-weight="700" fill="#66635C">2000</text>
+        <text x="684" y="308" text-anchor="middle" font-size="20" font-weight="700" fill="#66635C">2008</text>
+        <text x="876" y="308" text-anchor="middle" font-size="20" font-weight="700" fill="#66635C">2019</text>
+        <text x="1067" y="308" text-anchor="middle" font-size="20" font-weight="700" fill="#66635C">2022</text>
+        <text x="1259" y="308" text-anchor="middle" font-size="20" font-weight="800" fill="#1A1A1A">2025</text>
+        <text x="1450" y="308" text-anchor="middle" font-size="20" font-weight="900" fill="#1A1A1A">2026</text>
+      </svg>
     </div>
 
-    <div
-      data-step="2"
-      style="margin-top:16px; display:flex; align-items:center; justify-content:space-between; gap:24px; background:var(--blue-soft); border:3px solid var(--blue); border-radius:22px; padding:14px 22px; flex-shrink:0;"
-    >
-      <div style="flex:1; font-size:20px; line-height:1.48; font-weight:600; color:var(--ink);">
-        <strong style="color:var(--blue);">💡 總經實證｜Lucas Paradox（盧卡斯悖論）活教材：</strong>
-        課本理論說資本該流向缺錢的開發中國家賺高報酬，但現實中台灣與亞洲富豪的資金，反而逆流向<strong>制度透明、法治穩健的美國、新加坡、瑞士與日本</strong>——對大資本而言，<strong style="color:var(--red);">「安全與產權保障」永遠勝過多 2% 的紙上報酬！</strong>
+    <div class="sb-grid-2" data-step="2" style="flex:0.65;">
+      <div class="sb-card red" style="padding:18px 24px; justify-content:center;">
+        <h3 style="color:var(--red); font-size:26px; margin-bottom:8px;">💸 為什麼「抱現金」必然輸給貨幣擴張？</h3>
+        <p style="font-size:22px; line-height:1.48;">
+          46 年來美元 M2 膨脹近 <strong>14.6 倍</strong>（2020–2022 單次疫情即激增逾 6 兆美元）。只把錢鎖在現金與定存，購買力必然持續被貨幣供給稀釋。
+        </p>
       </div>
-      <div class="sb-portrait" style="flex-shrink:0; max-width:450px; padding:10px 16px;">
-        <img src="${IMG_BASE}/people/robert-lucas.jpg" alt="Robert Lucas Jr." style="width:74px; height:74px;" />
-        <div>
-          <div class="sb-portrait-name" style="font-size:20px;">Robert Lucas Jr.</div>
-          <div class="sb-portrait-desc" style="font-size:17px;">1995 諾貝爾經濟學獎｜Lucas Paradox 提出者</div>
-        </div>
+
+      <div class="sb-card green" style="padding:18px 24px; justify-content:center;">
+        <h3 style="color:var(--green); font-size:26px; margin-bottom:8px;">🚀 資產持有者享受 Cantillon Effect 複利放大</h3>
+        <p style="font-size:22px; line-height:1.48;">
+          新增貨幣優先流進企業盈利與股市估值，帶動 S&amp;P 500 飆漲逾 <strong>50 倍</strong>——這正是頂端 10% 持有近九成美股，財富差距持續擴張的實證證據。
+        </p>
       </div>
     </div>
   `,

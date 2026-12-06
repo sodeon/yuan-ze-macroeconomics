@@ -2,73 +2,71 @@ import { createBoardSlide } from '../../boardSlide.js';
 
 export const slide17 = createBoardSlide({
   id: 'p1-slide-17',
-  eyebrow: '附錄（審閱／考試對照用）',
-  eyebrowClass: 'ink',
-  time: '附錄',
-  title: '附錄：這 70 分鐘如何無痛對接原 Ch10《經濟成長理論》？',
+  eyebrow: '15 追求 Alpha',
+  eyebrowClass: 'green',
+  title: '進攻派靠什麼賺超額獲利？以及為何仍會有「富不過三代」？',
   subtitle:
-    '確認完整總體經濟學學術脈絡——省去重度微分方程推導，保留最核心的經濟直覺與實證案例。',
-  source: '對應原始課本計畫 docs/ch10-original-plan.md（第十章ptx.pptx）',
+    '散戶追超額報酬靠猜 K 線；高資產進攻派靠三大結構優勢——但踩錯四大地雷一樣會歸零。',
+  source: '原 Ch10.5 時間偏好率（λ）與跨期選擇｜非流動性溢價（Illiquidity Premium）',
   notes: {
     'step-0':
-      '這頁為附錄備用頁（預估 0 分鐘，供授課對照或學生考前總複習使用），證明整套 70 分鐘實務案例完全緊扣總經正統理論。',
+      '講完穩健守成的 7~8%，來看另一群想把 1 億變成 5 億的進攻派——他們絕不是靠每天看五分 K 當沖！',
     'step-1':
-      '【七大理論無縫對應】從流量 vs 存量與 AK 模型（66.9 倍與 r > g）、人力資本 H 跨代複製（Yale Top 1% > Bottom 60%）、Lucas Paradox（歐美 vs 台灣亞洲跨境流向）、Fisher 方程式與 Tobin 貨幣模型（為何鎖定 7~8%）、時間偏好率 λ（進攻派願鎖 7~10 年）、Schumpeter 創造性破壞與 Romer R&D（VC/PE 改造台灣傳產），一直到邊際效用遞減法則（哈佛快樂學）。',
+      '【進攻三武器 vs 翻船四地雷】進攻派靠三個一般人拿不到的結構優勢：1. Access 提前卡位 Pre-IPO / VC（如 SpaceX、OpenAI）與頂級對沖基金；2. 耐心資本（Illiquidity Premium），願鎖 7~10 年不變現（呼應原 Ch10.5 極低時間偏好率 λ）；3. 產業直投 Club Deal，出錢又給訂單！但就算如此，歷史上仍不斷上演富不過三代——過度集中跟順風開槓桿是最快歸零的兩條路。',
     'step-2':
-      '【刻意捨棄清單】對大二學生來說，Harrod-Domar 刃鋒推導、Peacock/Sato、Bernoulli 方程與 Levhari-Patinkin 微分方程證明太過抽離實務，本課程刻意捨棄，換取真正帶得走的總經世界觀。',
+      '【課堂思考題】問問全場大二生：「如果明天突然繼承 1 億台幣，你會全押穩健 7~8%、拼超額獲利，還是全放定存？為什麼？」順勢引導出「先建好守成底倉，再談衛星進攻」的紀律原則。',
   },
   bodyHtml: `
-    <div data-step="1" style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center;">
-      <table class="sb-table" style="font-size:18.5px;">
-        <thead>
-          <tr>
-            <th style="width:27%; padding:10px 16px;">今日 70 分鐘實務主題</th>
-            <th style="width:29%; padding:10px 16px;">對應原 Ch10 / 總經核心概念</th>
-            <th style="width:44%; padding:10px 16px;">大二生一句話帶走（免重度微積分）</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style="padding:9px 16px;">美台財富 66.9 倍、錢流與 r &gt; g</td>
-            <td style="padding:9px 16px;"><strong style="color:var(--red);">流量 vs. 存量 / AK 模型（10.3.2）</strong></td>
-            <td style="padding:9px 16px;">資本報酬不遞減＋資金先流向企業與股市，差距不自動收斂。</td>
-          </tr>
-          <tr>
-            <td style="padding:9px 16px;">Yale Top 1% &gt; Bottom 60%</td>
-            <td style="padding:9px 16px;"><strong style="color:var(--blue);">人力資本 H 跨代複製（10.3.1）</strong></td>
-            <td style="padding:9px 16px;">資本優勢轉化為頂級教育與人脈，強化長期階級分化。</td>
-          </tr>
-          <tr>
-            <td style="padding:9px 16px;">歐美 vs. 台灣亞洲跨境流向</td>
-            <td style="padding:9px 16px;"><strong style="color:var(--blue);">Lucas Paradox / 制度因素（10.2.3）</strong></td>
-            <td style="padding:9px 16px;">產權與法治安全比紙面高報酬更吸引資本，錢不流向窮國。</td>
-          </tr>
-          <tr>
-            <td style="padding:9px 16px;">為何不抱現金、鎖定 7% ~ 8%</td>
-            <td style="padding:9px 16px;"><strong style="color:var(--blue);">Fisher 方程式 &amp; Tobin 模型（10.4）</strong></td>
-            <td style="padding:9px 16px;">現金會被預期通膨 πᵉ 侵蝕，名目報酬須打敗通膨與提領。</td>
-          </tr>
-          <tr>
-            <td style="padding:9px 16px;">進攻派願鎖資金 7 ~ 10 年</td>
-            <td style="padding:9px 16px;"><strong style="color:var(--green);">時間偏好率 λ / 跨期選擇（10.5）</strong></td>
-            <td style="padding:9px 16px;">耐心資本延後流動性，換取非流動性溢價與長期複利。</td>
-          </tr>
-          <tr>
-            <td style="padding:9px 16px;">VC 投新創、PE 改造台灣傳產</td>
-            <td style="padding:9px 16px;"><strong style="color:var(--green);">Schumpeter 創新 &amp; Romer R&amp;D</strong></td>
-            <td style="padding:9px 16px;">風險資本承擔試錯成本，點燃 TFP 生產力與產業升級。</td>
-          </tr>
-          <tr>
-            <td style="padding:9px 16px;">哈佛快樂研究（降低不快樂）</td>
-            <td style="padding:9px 16px;"><strong style="color:#8A5D00;">邊際效用遞減法則</strong></td>
-            <td style="padding:9px 16px;">財富跨過安全門檻後，每多一單位金錢帶來的快樂迅速趨緩。</td>
-          </tr>
-        </tbody>
-      </table>
+    <div class="sb-grid-2" data-step="1" style="flex:1;">
+      <div class="sb-card green">
+        <h3 style="color:var(--green);">⚔️ 進攻派取得 Alpha 的三大結構武器</h3>
+        <ul style="gap:14px;">
+          <li>
+            <strong>1. 門檻與資訊優勢（Access）：</strong>提早卡位未上市獨角獸（SpaceX、OpenAI 等 Pre-IPO / VC）與頂級對沖基金。
+          </li>
+          <li>
+            <strong>2. 耐心資本（Illiquidity Premium）：</strong>願鎖資金 <strong style="color:var(--green);">7 ~ 10 年</strong>不動，換取非流動性高溢價（極低時間偏好率 λ）。
+          </li>
+          <li>
+            <strong>3. 產業直投（Club Deal）：</strong>企業家合資投資上下游供應鏈，<strong>出錢又給訂單</strong>，大幅拉高勝率！
+          </li>
+        </ul>
+      </div>
+
+      <div class="sb-card red">
+        <h3 style="color:var(--red);">⚠️ 為何仍會「富不過三代」？4 大翻船地雷</h3>
+        <ul style="gap:11px;">
+          <li>
+            <strong>過度集中單一資產：</strong>90% 身家押在單一公司股票或單一房市，產業反轉全滅。
+          </li>
+          <li>
+            <strong>順風過度質借、逆風斷頭：</strong>低利時亂開槓桿，遇升息股災在最低點被迫砍倉。
+          </li>
+          <li>
+            <strong>未設信託與遺囑：</strong>創辦人離世引發子女爭產訴訟，企業經營停擺。
+          </li>
+          <li>
+            <strong>突然致富盲目進攻：</strong>沒先蓋好守成底倉，就亂投不熟的新創或詐騙私募。
+          </li>
+        </ul>
+      </div>
     </div>
 
-    <div class="sb-takeaway blue" data-step="2" style="margin-top:14px; font-size:20px; padding:13px 24px;">
-      刻意捨棄清單（避免大二陷入重度微積分）：Harrod–Domar 刃鋒推導、Peacock / Sato、Bernoulli 方程與 Levhari–Patinkin 微分方程證明。
+    <div
+      data-step="2"
+      style="margin-top:18px; background:var(--yellow-soft); border:3.5px solid var(--yzu-yellow); border-radius:22px; padding:16px 26px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-shrink:0;"
+    >
+      <div>
+        <div style="font-size:21px; font-weight:900; color:#8A5D00; margin-bottom:4px;">
+          💬 課堂現場思考題
+        </div>
+        <div style="font-size:23px; font-weight:800; color:var(--ink); line-height:1.38;">
+          「如果明天突然繼承 1 億台幣，你會選擇穩健 7~8%、拼超額獲利，還是全放定存？為什麼？」
+        </div>
+      </div>
+      <span class="sb-stat-pill yellow" style="flex-shrink:0; border:2.5px solid #8A5D00;">
+        紀律：先建底倉，再談進攻
+      </span>
     </div>
   `,
 });

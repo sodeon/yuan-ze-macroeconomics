@@ -11,7 +11,7 @@ export const slide06 = createBoardSlide({
   source: '資料來源：S&P 500 歷史統計（1950–2022 共 19 次期中選舉後 12 個月報酬）｜原 Ch10：10.3.1 制度政策不確定性 × 人力資本 H',
   notes: {
     'step-0':
-      '講完這麼沉重的復盤，最後兩分鐘我們還是要抬起頭、放眼以後！大家知道上個月——2026 年 11 月——美國剛辦完期中選舉。',
+      '講完這麼沉重的復盤，最後我們還是要抬起頭、放眼以後！大家知道上個月——2026 年 11 月——美國剛辦完期中選舉。',
     'step-1':
       '看左邊這張華爾街最愛引用的歷史柱狀圖：從 1950 年以來整整 19 次美國期中選舉，選後 12 個月的 S&P 500 表現竟然是 19 戰 19 勝、100% 全部收紅，平均漲幅 15% 到 16.9%！背後有很紮實的總經邏輯：選前充滿政策不確定性，企業不敢投資；選完分裂國會底定，極端政策過不了關，不確定性消除，市場就會回到企業獲利與聯準會利率基本面。所以放眼 2027 年，確實「可期」！',
     'step-2':
@@ -24,14 +24,14 @@ export const slide06 = createBoardSlide({
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
             <h3 style="margin:0; font-size:23px;">📈 美國期中選舉後 12 個月 S&amp;P 500 報酬（1982–2022）</h3>
-            <span class="sb-stat-pill green" style="font-size:16.5px; padding:5px 15px;">1950 起 19 戰 19 勝 · 均漲 +16%</span>
+            <span class="sb-stat-pill green" style="font-size:19px; padding:5px 15px;">1950 起 19 戰 19 勝 · 均漲 +16%</span>
           </div>
-          <div style="font-size:16px; color:#66635C; font-weight:600; margin-top:4px;">
+          <div style="font-size:19px; color:#66635C; font-weight:600; margin-top:4px;">
             1950–2022 共 19 次期中選舉後 12 個月 100% 收紅（下圖完整呈現近 11 次紀錄）
           </div>
         </div>
 
-        <svg viewBox="0 0 820 335" style="width:100%; height:auto; display:block;">
+        <svg viewBox="0 0 820 335" style="width:100%; max-height:295px; height:auto; display:block;">
           <!-- Axes -->
           <line x1="60" y1="28" x2="60" y2="292" stroke="#D4D0C8" stroke-width="2.2"/>
           <line x1="60" y1="292" x2="802" y2="292" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
@@ -112,37 +112,37 @@ export const slide06 = createBoardSlide({
           <text x="758" y="319" text-anchor="middle" font-size="16" font-weight="900" fill="#C98A00">2027?</text>
         </svg>
 
-        <div style="background:#F2FAF6; border:2px solid #C3E6D5; border-radius:14px; padding:11px 16px; font-size:17.5px; line-height:1.45; font-weight:600; color:#1A1A1A;">
+        <div style="background:#F2FAF6; border:2px solid #C3E6D5; border-radius:14px; padding:10px 16px; font-size:19.5px; line-height:1.4; font-weight:600; color:#1A1A1A;">
           <strong style="color:#1B8A5A;">為何常走多？</strong>選前政策不確定性壓抑估值 → 選後分裂國會鎖死極端政策 → 資金重回聯準會利率路徑與企業獲利基本面（華爾街預估 2027 S&amp;P 500 盈餘成長 ~+16%）。
         </div>
       </div>
 
       <!-- Right: Don't Blindly Trust Me! -->
-      <div data-step="2" style="display:flex; flex-direction:column; gap:12px; min-height:0;">
-        <div class="sb-card dark" style="padding:15px 20px; border-radius:20px; flex:0 0 auto; box-shadow:none;">
+      <div data-step="2" style="display:flex; flex-direction:column; gap:10px; min-height:0;">
+        <div class="sb-card dark" style="padding:13px 18px; border-radius:20px; flex:0 0 auto; box-shadow:none;">
           <div style="font-size:23px; font-weight:900; color:#FDE047; margin-bottom:4px;">⚠️ 可期，但「別純信我！」</div>
-          <div style="font-size:17.5px; color:#E5E7EB; font-weight:600;">
+          <div style="font-size:19.5px; color:#E5E7EB; font-weight:600; line-height:1.35;">
             剛復盤完自己看錯霖宏，最後這 3 把防身鑰匙比任何明牌都值錢：
           </div>
         </div>
 
-        <div class="sb-kv yellow" style="margin:0; border:2.5px solid #F2D37D; border-radius:18px; padding:13px 18px; flex:1; display:flex; flex-direction:column; justify-content:center;">
-          <div class="sb-kv-label" style="color:#8A5D00; font-size:19.5px;">① 19 戰 19 勝 ≠ 物理定律</div>
-          <div class="sb-kv-text" style="font-size:18px; line-height:1.42;">
+        <div class="sb-kv yellow" style="margin:0; border:2.5px solid #F2D37D; border-radius:18px; padding:10px 16px; flex:1; display:flex; flex-direction:column; justify-content:center;">
+          <div class="sb-kv-label" style="color:#8A5D00; font-size:20px;">① 19 戰 19 勝 ≠ 物理定律</div>
+          <div class="sb-kv-text" style="font-size:19.5px; line-height:1.38;">
             19 次只是小樣本統計！通膨反撲、AI 資本支出轉折或地緣黑天鵝，隨時都能製造「第 20 次例外」。
           </div>
         </div>
 
-        <div class="sb-kv" style="margin:0; background:#FFFFFF; border:2.5px solid #DCD8CE; border-radius:18px; padding:13px 18px; flex:1; display:flex; flex-direction:column; justify-content:center;">
-          <div class="sb-kv-label" style="color:#1A1A1A; font-size:19.5px;">② 大盤好年 ≠ 隨便買都會賺</div>
-          <div class="sb-kv-text" style="font-size:18px; line-height:1.42;">
+        <div class="sb-kv" style="margin:0; background:#FFFFFF; border:2.5px solid #DCD8CE; border-radius:18px; padding:10px 16px; flex:1; display:flex; flex-direction:column; justify-content:center;">
+          <div class="sb-kv-label" style="color:#1A1A1A; font-size:20px;">② 大盤好年 ≠ 隨便買都會賺</div>
+          <div class="sb-kv-text" style="font-size:19.5px; line-height:1.38;">
             2026 年欣興大漲 +260%，同板塊霖宏卻從高點摔掉 68%——買錯產業位置與高 Beta，多頭年照樣虧大錢。
           </div>
         </div>
 
-        <div class="sb-kv green" style="margin:0; border:2.5px solid #B4E2CB; border-radius:18px; padding:13px 18px; flex:1; display:flex; flex-direction:column; justify-content:center;">
-          <div class="sb-kv-label" style="color:#1B8A5A; font-size:19.5px;">③ 獨立思考（Taste）才是護城河</div>
-          <div class="sb-kv-text" style="font-size:18px; line-height:1.42;">
+        <div class="sb-kv green" style="margin:0; border:2.5px solid #B4E2CB; border-radius:18px; padding:10px 16px; flex:1; display:flex; flex-direction:column; justify-content:center;">
+          <div class="sb-kv-label" style="color:#1B8A5A; font-size:20px;">③ 獨立思考（Taste）才是護城河</div>
+          <div class="sb-kv-text" style="font-size:19.5px; line-height:1.38;">
             連講台上的老師都會看錯！別盲信老師、外資或歷史口訣；用總經框架＋財報數據＋風險紀律做自己的判斷。
           </div>
         </div>

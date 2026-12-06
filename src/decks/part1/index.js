@@ -15,6 +15,13 @@ import { slide14 } from './slide14.js';
 import { slide15 } from './slide15.js';
 import { slide16 } from './slide16.js';
 import { slide17 } from './slide17.js';
+import { slide18 } from './slide18.js';
+import { slide19 } from './slide19.js';
+import { slide20 } from './slide20.js';
+import { slide21 } from './slide21.js';
+import { slide22 } from './slide22.js';
+import { slide23 } from './slide23.js';
+import { slide24 } from './slide24.js';
 
 export const slides = [
   slide01,
@@ -34,4 +41,11 @@ export const slides = [
   slide15,
   slide16,
   slide17,
+  slide18,
+  slide19,
+  slide20,
+  slide21,
+  slide22,
+  slide23,
+  slide24,
 ];

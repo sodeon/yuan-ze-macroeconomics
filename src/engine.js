@@ -6,7 +6,12 @@ const STAGE_WIDTH = 1920;
 const STAGE_HEIGHT = 1080;
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const GRID_STEP = 28;
-const PAN_BG_DISTANCE = GRID_STEP * 68; // 1904px ≈ 1920px, 1:1 physical sync
+const PAN_X_DIST = GRID_STEP * 68; // 1904px ≈ 1920px
+const PAN_Y_DIST = GRID_STEP * 38; // 1064px ≈ 1080px
+const DIAG_X_DIST = GRID_STEP * 42; // 1176px
+const DIAG_Y_DIST = GRID_STEP * 22; // 616px
+
+const TRANSITION_CYCLE = ['pan-right', 'zoom-dive', 'pan-down', 'diagonal-pan'];
 
 export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 Ch12', slides = [], pacing = {} } = {}) {
   const viewportEl = document.getElementById('viewport');
@@ -15,7 +20,7 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
   const morphOverlay = document.getElementById('morph-overlay');
 
   let currentScale = 1;
-  const bgPanState = { x: 0 };
+  const bgPanState = { x: 0, y: 0 };
 
   function applyViewportGrid() {
     if (!viewportEl) return;
@@ -24,6 +29,7 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
     viewportEl.style.setProperty('--dot-size', `${dotSize}px`);
     viewportEl.style.setProperty('--dot-r', `${dotRadius}px`);
     viewportEl.style.setProperty('--dot-pan-x', `${bgPanState.x * currentScale}px`);
+    viewportEl.style.setProperty('--dot-pan-y', `${bgPanState.y * currentScale}px`);
   }
 
   function scaleStage() {
@@ -51,7 +57,6 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
     const rawLabels = instance.labels && instance.labels.length ? instance.labels : ['step-0'];
     const pCfg = pacing[slideId] || slideDef.pacing || {};
     const validStops = (pCfg.stops || rawLabels).filter((lbl) => rawLabels.includes(lbl));
-    // Default seamless UX: auto-play from step-0 into step-1 when slide has >=2 steps
     let labels = validStops.length ? validStops : [rawLabels[rawLabels.length - 1]];
     let autoPlayFrom = null;
     if (pCfg.autoPlayFrom !== undefined) {
@@ -70,6 +75,7 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
     return {
       id: slideId,
       title: slideDef.title || slideId,
+      transition: slideDef.transition || null,
       notes: slideDef.notes || instance.notes || {},
       container,
       timeline: instance.timeline,
@@ -159,8 +165,8 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
         ? root.requestFullscreen({ navigationUI: 'hide' })
         : root.webkitRequestFullscreen?.();
       Promise.resolve(req)
-        .then(() => showToast('已進入全螢幕簡報模式（Alt+Shift+F 或 Esc 退出 · Tab 總覽 · N 講稿）'))
-        .catch(() => showToast('請按瀏覽器全螢幕快捷鍵（Mac: Ctrl+Cmd+F / Win: F11）'));
+        .then(() => showToast('已進入全螢幕簡報模式（Shift+F / Esc 退出 · Tab 總覽 · N 講稿）'))
+        .catch(() => showToast('請點右上角「⛶ 全螢幕」按鈕，或使用瀏覽器全螢幕（Mac: Cmd+Ctrl+F / Vivaldi: Cmd+F11）'));
     } else {
       const exit = document.exitFullscreen
         ? document.exitFullscreen()
@@ -169,9 +175,23 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
     }
   }
 
+  // Subtle hover-only corner Fullscreen button (100% reliable on macOS Vivaldi / Safari / Chrome)
+  const fsBtn = document.createElement('button');
+  fsBtn.type = 'button';
+  fsBtn.className = 'deck-fs-btn';
+  fsBtn.dataset.interactive = 'true';
+  fsBtn.setAttribute('title', '切換全螢幕（Shift+F / Option+Shift+F）');
+  fsBtn.textContent = '⛶ 全螢幕';
+  fsBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleFullscreen();
+  });
+  document.body.appendChild(fsBtn);
+
   function handleFullscreenChange() {
     const active = isFullscreenActive();
     document.body.classList.toggle('is-fullscreen', active);
+    fsBtn.textContent = active ? '✕ 退出全螢幕' : '⛶ 全螢幕';
     if (!active) {
       document.body.classList.remove('cursor-idle');
       clearTimeout(cursorIdleTimer);
@@ -268,7 +288,7 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
         stageSnapshot.appendChild(clone);
       }
 
-      const boardEl = slide.container.querySelector('.slide-board');
+      const boardEl = slide.container.querySelector('.slide-board, .pure-image-board');
       if (boardEl) {
         const boardClone = boardEl.cloneNode(true);
         boardClone.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'));
@@ -298,7 +318,6 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
       grid.appendChild(card);
     });
 
-    // Fit 1920x1080 snapshots to exact card width after layout
     requestAnimationFrame(() => {
       grid.querySelectorAll('.slide-thumb-preview').forEach((pv) => {
         const w = pv.clientWidth || 300;
@@ -339,12 +358,6 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
     else openOverview();
   }
 
-  function isCurrentStepVideo() {
-    const slide = mountedSlides[currentSlideIdx];
-    if (!slide || !slide.videoStepLabel) return false;
-    return slide.labels[currentStepIdx] === slide.videoStepLabel;
-  }
-
   function updateHud() {
     savePosition(currentSlideIdx, currentStepIdx);
     speakerNotes?.sync();
@@ -370,23 +383,6 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
     return r.width > 0.5 && r.height > 0.5;
   }
 
-  function findPrimaryRect(el) {
-    if (el.tagName?.toLowerCase() === 'rect') return el;
-    return el.querySelector('rect[data-morph-rect="true"]') || el.querySelector('rect');
-  }
-
-  function getRectVisualStyle(rectEl) {
-    const cs = getComputedStyle(rectEl);
-    const rx = Number(rectEl.getAttribute('rx')) || 0;
-    const sw = Number(rectEl.getAttribute('stroke-width')) || parseFloat(cs.strokeWidth) || 0;
-    return {
-      fill: rectEl.getAttribute('fill') || cs.fill || 'none',
-      stroke: rectEl.getAttribute('stroke') || cs.stroke || 'none',
-      strokeWidth: sw,
-      rx,
-    };
-  }
-
   function clearActiveTransition() {
     if (!activeTransition) return;
     const { tl, hiddenEls, prevSlide, targetSlide, targetLabel } = activeTransition;
@@ -399,9 +395,7 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
     for (const s of [prevSlide, targetSlide]) {
       if (!s) continue;
       s.container.classList.remove('is-transitioning');
-      gsap.set(s.container, { clearProps: 'x,opacity' });
-      const il = s.container.querySelector('.interactive-layer');
-      if (il) gsap.set(il, { clearProps: 'opacity' });
+      gsap.set(s.container, { clearProps: 'x,y,scale,rotation,opacity' });
     }
     if (targetSlide && targetLabel) {
       gsap.killTweensOf(targetSlide.timeline);
@@ -411,13 +405,20 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
     activeTransition = null;
   }
 
+  function pickTransitionMode(fromIdx, toIdx, targetSlide) {
+    if (targetSlide?.transition) return targetSlide.transition;
+    const edgeIdx = Math.min(fromIdx, toIdx);
+    return TRANSITION_CYCLE[edgeIdx % TRANSITION_CYCLE.length];
+  }
+
   function runSeamlessSlideTransition(
     prevSlide,
     targetSlide,
     targetLabel,
     direction,
     shouldAutoPlay,
-    leavingVideo,
+    fromIdx,
+    toIdx,
   ) {
     clearActiveTransition();
 
@@ -431,33 +432,32 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
     prevSlide.container.classList.remove('is-active');
     prevSlide.container.classList.add('is-transitioning');
     targetSlide.container.classList.add('is-transitioning');
-    gsap.set(prevSlide.container, { x: 0, opacity: 1 });
-    gsap.set(targetSlide.container, { x: 0, opacity: 1 });
+    gsap.set(prevSlide.container, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 });
+    gsap.set(targetSlide.container, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1 });
 
+    // Shared-element Magic Move pairs (e.g., Yuan Ze brand-dots morphing from Cover to Inner corner)
     const matchedPairs = [];
-    if (!leavingVideo) {
-      const prevNodes = new Map();
-      prevSlide.container.querySelectorAll('[data-morph-id]').forEach((el) => {
-        if (isVisiblyShown(el)) prevNodes.set(el.dataset.morphId, el);
-      });
+    const prevNodes = new Map();
+    prevSlide.container.querySelectorAll('[data-morph-id]').forEach((el) => {
+      if (isVisiblyShown(el)) prevNodes.set(el.dataset.morphId, el);
+    });
+    targetSlide.container.querySelectorAll('[data-morph-id]').forEach((toEl) => {
+      const id = toEl.dataset.morphId;
+      const fromEl = prevNodes.get(id);
+      if (fromEl && isVisiblyShown(toEl)) {
+        matchedPairs.push({
+          id,
+          type: toEl.dataset.morphType || fromEl.dataset.morphType || 'group',
+          fromEl,
+          toEl,
+          fromBox: getStageBox(fromEl),
+          toBox: getStageBox(toEl),
+        });
+      }
+    });
 
-      targetSlide.container.querySelectorAll('[data-morph-id]').forEach((toEl) => {
-        const id = toEl.dataset.morphId;
-        const fromEl = prevNodes.get(id);
-        if (fromEl && isVisiblyShown(toEl)) {
-          matchedPairs.push({
-            id,
-            type: toEl.dataset.morphType || fromEl.dataset.morphType || 'shape',
-            fromEl,
-            toEl,
-            fromBox: getStageBox(fromEl),
-            toBox: getStageBox(toEl),
-          });
-        }
-      });
-    }
-
-    const panDuration = 0.78;
+    const mode = pickTransitionMode(fromIdx, toIdx, targetSlide);
+    const panDuration = mode === 'zoom-dive' ? 0.72 : 0.78;
     const panEase = 'power3.inOut';
     const hiddenEls = [];
 
@@ -470,11 +470,7 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
         prevSlide.container.classList.remove('is-transitioning');
         targetSlide.container.classList.remove('is-transitioning');
         targetSlide.container.classList.add('is-active');
-        gsap.set([prevSlide.container, targetSlide.container], { clearProps: 'x,opacity' });
-        const prevIlDone = prevSlide.container.querySelector('.interactive-layer');
-        if (prevIlDone) gsap.set(prevIlDone, { clearProps: 'opacity' });
-        const targetIlDone = targetSlide.container.querySelector('.interactive-layer');
-        if (targetIlDone) gsap.set(targetIlDone, { clearProps: 'opacity' });
+        gsap.set([prevSlide.container, targetSlide.container], { clearProps: 'x,y,scale,rotation,opacity' });
         activeTransition = null;
 
         if (entryLabel !== targetLabel) {
@@ -489,136 +485,86 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
       },
     });
 
-    // 1. 1:1 physical horizontal dot-grid pan
-    const bgDelta = direction > 0 ? -PAN_BG_DISTANCE : PAN_BG_DISTANCE;
-    transTl.to(
-      bgPanState,
-      {
-        x: bgPanState.x + bgDelta,
-        duration: panDuration,
-        ease: panEase,
-        onUpdate: applyViewportGrid,
-      },
-      0,
-    );
-
-    // 2. Shared-element Magic Move on #morph-overlay
-    matchedPairs.forEach(({ type, fromEl, toEl, fromBox, toBox }) => {
+    // 1. Magic Move shared elements on #morph-overlay
+    matchedPairs.forEach(({ fromEl, toEl, fromBox, toBox }) => {
       hiddenEls.push({ el: fromEl, prevVis: fromEl.style.visibility });
       hiddenEls.push({ el: toEl, prevVis: toEl.style.visibility });
       fromEl.style.visibility = 'hidden';
       toEl.style.visibility = 'hidden';
 
-      if (type === 'group') {
-        const clone = fromEl.cloneNode(true);
-        clone.style.visibility = 'visible';
-        clone.removeAttribute('id');
-        morphOverlay.appendChild(clone);
+      const clone = fromEl.cloneNode(true);
+      clone.style.visibility = 'visible';
+      clone.removeAttribute('id');
+      morphOverlay.appendChild(clone);
 
-        const dx = toBox.x - fromBox.x;
-        const dy = toBox.y - fromBox.y;
-        const sx = fromBox.width > 0 ? toBox.width / fromBox.width : 1;
-        const sy = fromBox.height > 0 ? toBox.height / fromBox.height : 1;
+      const dx = toBox.x - fromBox.x;
+      const dy = toBox.y - fromBox.y;
+      const sx = fromBox.width > 0 ? toBox.width / fromBox.width : 1;
+      const sy = fromBox.height > 0 ? toBox.height / fromBox.height : 1;
 
-        transTl.to(
-          clone,
-          {
-            x: `+=${dx}`,
-            y: `+=${dy}`,
-            scaleX: sx,
-            scaleY: sy,
-            svgOrigin: `${fromBox.x} ${fromBox.y}`,
-            duration: panDuration,
-            ease: panEase,
-          },
-          0,
-        );
-        return;
-      }
-
-      const fromRectEl = findPrimaryRect(fromEl);
-      const toRectEl = findPrimaryRect(toEl);
-      if (!fromRectEl || !toRectEl) return;
-
-      const fromRectBox = getStageBox(fromRectEl);
-      const toRectBox = getStageBox(toRectEl);
-      const fromStyle = getRectVisualStyle(fromRectEl);
-      const toStyle = getRectVisualStyle(toRectEl);
-
-      const proxy = document.createElementNS(SVG_NS, 'rect');
-      proxy.setAttribute('x', String(fromRectBox.x));
-      proxy.setAttribute('y', String(fromRectBox.y));
-      proxy.setAttribute('width', String(fromRectBox.width));
-      proxy.setAttribute('height', String(fromRectBox.height));
-      proxy.setAttribute('rx', String(fromStyle.rx));
-      proxy.setAttribute('ry', String(fromStyle.rx));
-      proxy.setAttribute('fill', fromStyle.fill);
-      proxy.setAttribute('stroke', fromStyle.stroke);
-      proxy.setAttribute('stroke-width', String(fromStyle.strokeWidth));
-      morphOverlay.appendChild(proxy);
-
-      const fromClone = fromEl.cloneNode(true);
-      fromClone.style.visibility = 'visible';
-      fromClone.removeAttribute('id');
-      morphOverlay.appendChild(fromClone);
-
-      const toClone = toEl.cloneNode(true);
-      toClone.style.visibility = 'visible';
-      toClone.removeAttribute('id');
-      gsap.set(toClone, { opacity: 0 });
-      morphOverlay.appendChild(toClone);
-
-      transTl.to(fromClone, { opacity: 0, duration: 0.2, ease: 'power1.out' }, 0);
       transTl.to(
-        proxy,
+        clone,
         {
-          attr: {
-            x: toRectBox.x,
-            y: toRectBox.y,
-            width: toRectBox.width,
-            height: toRectBox.height,
-            rx: toStyle.rx,
-            ry: toStyle.rx,
-            'stroke-width': toStyle.strokeWidth,
-          },
-          fill: toStyle.fill,
-          stroke: toStyle.stroke,
+          x: `+=${dx}`,
+          y: `+=${dy}`,
+          scaleX: sx,
+          scaleY: sy,
+          svgOrigin: `${fromBox.x} ${fromBox.y}`,
           duration: panDuration,
           ease: panEase,
         },
         0,
       );
-      transTl.to(toClone, { opacity: 1, duration: 0.24, ease: 'power2.out' }, panDuration - 0.24);
     });
 
-    // 3. Full-stage horizontal pan (±1920px)
-    const fullShift = direction > 0 ? STAGE_WIDTH : -STAGE_WIDTH;
-    const prevIl = prevSlide.container.querySelector('.interactive-layer');
-    if (prevIl && !leavingVideo) {
-      transTl.to(prevIl, { opacity: 0, duration: 0.16, ease: 'power1.out' }, 0);
-    }
-
-    transTl.to(prevSlide.container, { x: -fullShift, duration: panDuration, ease: panEase }, 0);
-    transTl.to(
-      prevSlide.container,
-      { opacity: leavingVideo ? 0.6 : 0.35, duration: 0.35, ease: 'power1.in' },
-      panDuration - 0.35,
-    );
-
-    const targetIl = targetSlide.container.querySelector('.interactive-layer');
-    if (targetIl && !targetIl.dataset.videoLayer) {
-      gsap.set(targetIl, { opacity: 0 });
-    }
-
-    transTl.fromTo(
-      targetSlide.container,
-      { x: fullShift, opacity: 0.78 },
-      { x: 0, opacity: 1, duration: panDuration, ease: panEase },
-      0,
-    );
-
-    if (targetIl && !targetIl.dataset.videoLayer) {
-      transTl.to(targetIl, { opacity: 1, duration: 0.22, ease: 'power2.out' }, panDuration - 0.2);
+    // 2. Varied infinite whiteboard camera motions + 2D synced dot-grid pan
+    if (mode === 'pan-down') {
+      const shiftY = direction > 0 ? STAGE_HEIGHT : -STAGE_HEIGHT;
+      const bgDeltaY = direction > 0 ? -PAN_Y_DIST : PAN_Y_DIST;
+      transTl.to(bgPanState, { y: bgPanState.y + bgDeltaY, duration: panDuration, ease: panEase, onUpdate: applyViewportGrid }, 0);
+      transTl.to(prevSlide.container, { y: -shiftY, opacity: 0.25, duration: panDuration, ease: panEase }, 0);
+      transTl.fromTo(targetSlide.container, { y: shiftY, opacity: 0.72 }, { y: 0, opacity: 1, duration: panDuration, ease: panEase }, 0);
+    } else if (mode === 'zoom-dive') {
+      const bgDriftX = direction > 0 ? -GRID_STEP * 18 : GRID_STEP * 18;
+      const bgDriftY = direction > 0 ? -GRID_STEP * 10 : GRID_STEP * 10;
+      transTl.to(bgPanState, { x: bgPanState.x + bgDriftX, y: bgPanState.y + bgDriftY, duration: panDuration, ease: panEase, onUpdate: applyViewportGrid }, 0);
+      if (direction > 0) {
+        transTl.to(prevSlide.container, { scale: 1.09, opacity: 0, duration: panDuration * 0.68, ease: 'power2.in' }, 0);
+        transTl.fromTo(
+          targetSlide.container,
+          { scale: 0.87, opacity: 0 },
+          { scale: 1, opacity: 1, duration: panDuration * 0.78, ease: 'power3.out' },
+          panDuration * 0.2,
+        );
+      } else {
+        transTl.to(prevSlide.container, { scale: 0.89, opacity: 0, duration: panDuration * 0.68, ease: 'power2.in' }, 0);
+        transTl.fromTo(
+          targetSlide.container,
+          { scale: 1.09, opacity: 0 },
+          { scale: 1, opacity: 1, duration: panDuration * 0.78, ease: 'power3.out' },
+          panDuration * 0.2,
+        );
+      }
+    } else if (mode === 'diagonal-pan') {
+      const shiftX = direction > 0 ? 1280 : -1280;
+      const shiftY = direction > 0 ? 640 : -640;
+      const bgDeltaX = direction > 0 ? -DIAG_X_DIST : DIAG_X_DIST;
+      const bgDeltaY = direction > 0 ? -DIAG_Y_DIST : DIAG_Y_DIST;
+      transTl.to(bgPanState, { x: bgPanState.x + bgDeltaX, y: bgPanState.y + bgDeltaY, duration: panDuration, ease: panEase, onUpdate: applyViewportGrid }, 0);
+      transTl.to(prevSlide.container, { x: -shiftX, y: -shiftY, scale: 0.94, opacity: 0, duration: panDuration, ease: panEase }, 0);
+      transTl.fromTo(
+        targetSlide.container,
+        { x: shiftX, y: shiftY, scale: 0.94, opacity: 0.25 },
+        { x: 0, y: 0, scale: 1, opacity: 1, duration: panDuration, ease: panEase },
+        0,
+      );
+    } else {
+      // Classic horizontal whiteboard pan-right with subtle parallax depth
+      const shiftX = direction > 0 ? STAGE_WIDTH : -STAGE_WIDTH;
+      const bgDeltaX = direction > 0 ? -PAN_X_DIST : PAN_X_DIST;
+      transTl.to(bgPanState, { x: bgPanState.x + bgDeltaX, duration: panDuration, ease: panEase, onUpdate: applyViewportGrid }, 0);
+      transTl.to(prevSlide.container, { x: -shiftX, opacity: 0.3, duration: panDuration, ease: panEase }, 0);
+      transTl.fromTo(targetSlide.container, { x: shiftX, opacity: 0.78 }, { x: 0, opacity: 1, duration: panDuration, ease: panEase }, 0);
     }
 
     activeTransition = { tl: transTl, hiddenEls, prevSlide, targetSlide, targetLabel };
@@ -631,16 +577,12 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
     const targetLabel = target.labels[clampedStep];
 
     const prevSlideIdx = currentSlideIdx;
-    const prevStepIdx = currentStepIdx;
     const switchingSlide = slideIdx !== prevSlideIdx;
 
     clearActiveTransition();
 
     if (switchingSlide) {
       const prev = mountedSlides[prevSlideIdx];
-      const prevLabel = prev?.labels[prevStepIdx];
-      const leavingVideo = Boolean(prev && prev.videoStepLabel && prevLabel === prev.videoStepLabel);
-
       currentSlideIdx = slideIdx;
       currentStepIdx = clampedStep;
 
@@ -657,7 +599,7 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
       } else {
         const direction = slideIdx > prevSlideIdx ? 1 : -1;
         const shouldAutoPlay = direction > 0 && clampedStep === 0 && Boolean(target.autoPlayFrom);
-        runSeamlessSlideTransition(prev, target, targetLabel, direction, shouldAutoPlay, leavingVideo);
+        runSeamlessSlideTransition(prev, target, targetLabel, direction, shouldAutoPlay, prevSlideIdx, slideIdx);
       }
 
       updateHud();
@@ -665,11 +607,6 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
     }
 
     target.container.classList.add('is-active');
-    const prevLabel = target.labels[prevStepIdx];
-    if (target.videoStepLabel && prevLabel === target.videoStepLabel && targetLabel !== target.videoStepLabel) {
-      target.onSlideLeave();
-    }
-
     currentStepIdx = clampedStep;
     gsap.killTweensOf(target.timeline);
 
@@ -685,7 +622,7 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
       });
     } else {
       target.timeline.tweenTo(targetLabel, {
-        duration: 0.56,
+        duration: 0.54,
         ease: 'power2.inOut',
         onComplete: () => target.onStepEnter(targetLabel, { instant: false }),
       });
@@ -715,15 +652,7 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
     }
     if (currentSlideIdx > 0) {
       const prevSlide = mountedSlides[currentSlideIdx - 1];
-      let targetStep = prevSlide.labels.length - 1;
-      if (
-        prevSlide.videoStepLabel &&
-        prevSlide.labels[targetStep] === prevSlide.videoStepLabel &&
-        targetStep > 0
-      ) {
-        targetStep -= 1;
-      }
-      return showSlide(currentSlideIdx - 1, targetStep);
+      return showSlide(currentSlideIdx - 1, prevSlide.labels.length - 1);
     }
     return false;
   }
@@ -765,66 +694,82 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
   speakerNotes = createSpeakerNotesController(deckApi);
   window.__DECK__ = deckApi;
 
-  window.addEventListener('keydown', (e) => {
-    if (e.code === 'Tab') {
-      e.preventDefault();
-      toggleOverview();
-      return;
-    }
-
-    if (overviewOpen) {
-      const grid = overviewEl?.querySelector('#slide-overview-grid');
-      const cols = grid ? Math.max(1, Math.floor((grid.clientWidth - 64) / 322)) : 4;
-      if (e.code === 'Escape') {
+  // Capture-phase keydown so macOS Vivaldi shortcuts (Alt+Shift+F / Shift+F) are caught cleanly
+  window.addEventListener(
+    'keydown',
+    (e) => {
+      if (e.code === 'Tab') {
         e.preventDefault();
-        closeOverview();
-      } else if (e.code === 'ArrowRight') {
-        e.preventDefault();
-        updateOverviewSelection(overviewSelectedIdx + 1);
-      } else if (e.code === 'ArrowLeft') {
-        e.preventDefault();
-        updateOverviewSelection(overviewSelectedIdx - 1);
-      } else if (e.code === 'ArrowDown') {
-        e.preventDefault();
-        updateOverviewSelection(overviewSelectedIdx + cols);
-      } else if (e.code === 'ArrowUp') {
-        e.preventDefault();
-        updateOverviewSelection(overviewSelectedIdx - cols);
-      } else if (e.code === 'Enter' || e.code === 'Space') {
-        e.preventDefault();
-        const targetIdx = overviewSelectedIdx;
-        closeOverview();
-        showSlide(targetIdx, 0, { instant: true });
+        toggleOverview();
+        return;
       }
-      return;
-    }
 
-    if (isInteractiveTarget(e.target)) return;
+      if (overviewOpen) {
+        const grid = overviewEl?.querySelector('#slide-overview-grid');
+        const cols = grid ? Math.max(1, Math.floor((grid.clientWidth - 64) / 322)) : 4;
+        if (e.code === 'Escape') {
+          e.preventDefault();
+          closeOverview();
+        } else if (e.code === 'ArrowRight') {
+          e.preventDefault();
+          updateOverviewSelection(overviewSelectedIdx + 1);
+        } else if (e.code === 'ArrowLeft') {
+          e.preventDefault();
+          updateOverviewSelection(overviewSelectedIdx - 1);
+        } else if (e.code === 'ArrowDown') {
+          e.preventDefault();
+          updateOverviewSelection(overviewSelectedIdx + cols);
+        } else if (e.code === 'ArrowUp') {
+          e.preventDefault();
+          updateOverviewSelection(overviewSelectedIdx - cols);
+        } else if (e.code === 'Enter' || e.code === 'Space') {
+          e.preventDefault();
+          const targetIdx = overviewSelectedIdx;
+          closeOverview();
+          showSlide(targetIdx, 0, { instant: true });
+        }
+        return;
+      }
 
-    if (e.code === 'ArrowRight' || e.code === 'Space' || e.code === 'PageDown') {
-      e.preventDefault();
-      next();
-    } else if (e.code === 'ArrowLeft' || e.code === 'PageUp') {
-      e.preventDefault();
-      prev();
-    } else if (e.code === 'Home') {
-      e.preventDefault();
-      showSlide(0, 0, { instant: true });
-    } else if (e.code === 'End') {
-      e.preventDefault();
-      const last = mountedSlides.length - 1;
-      showSlide(last, mountedSlides[last].labels.length - 1, { instant: true });
-    } else if (e.altKey && e.shiftKey && e.code === 'KeyF') {
-      e.preventDefault();
-      toggleFullscreen();
-    } else if (e.key === 'n' || e.key === 'N') {
-      e.preventDefault();
-      speakerNotes.openOrFocus();
-    } else if (e.key === 'r' || e.key === 'R') {
-      mountedSlides[currentSlideIdx]?.reset();
-      showToast('已重置本頁互動狀態', 1400);
-    }
-  });
+      if (isInteractiveTarget(e.target)) return;
+
+      const isAltShiftF =
+        e.altKey &&
+        e.shiftKey &&
+        (e.code === 'KeyF' || e.key === 'Ï' || e.key === 'ƒ' || e.key.toLowerCase() === 'f');
+      const isShiftF =
+        !e.ctrlKey && !e.metaKey && !e.altKey && e.shiftKey && e.code === 'KeyF';
+
+      if (isAltShiftF || isShiftF) {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFullscreen();
+        return;
+      }
+
+      if (e.code === 'ArrowRight' || e.code === 'Space' || e.code === 'PageDown') {
+        e.preventDefault();
+        next();
+      } else if (e.code === 'ArrowLeft' || e.code === 'PageUp') {
+        e.preventDefault();
+        prev();
+      } else if (e.code === 'Home') {
+        e.preventDefault();
+        showSlide(0, 0, { instant: true });
+      } else if (e.code === 'End') {
+        e.preventDefault();
+        const last = mountedSlides.length - 1;
+        showSlide(last, mountedSlides[last].labels.length - 1, { instant: true });
+      } else if (e.key === 'n' || e.key === 'N') {
+        e.preventDefault();
+        speakerNotes.openOrFocus();
+      } else if (e.key === 'r' || e.key === 'R') {
+        mountedSlides[currentSlideIdx]?.reset();
+        showToast('已重置本頁互動狀態', 1400);
+      }
+    },
+    { capture: true },
+  );
 
   let touchStartX = 0;
   let touchStartY = 0;

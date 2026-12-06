@@ -19,11 +19,11 @@ export const slide05 = createBoardSlide({
   },
   bodyHtml: `
     <!-- Buffett Portrait Quote -->
-    <div class="sb-portrait yellow" data-step="1" style="background:#FFFBF2; border:3px solid #E8D5A3; margin-bottom:18px; flex-shrink:0; padding:13px 22px;">
-      <img src="${IMG_BASE}/people/warren-buffett.jpg" alt="Warren Buffett" style="width:76px; height:76px;" />
+    <div class="sb-portrait yellow" data-step="1" style="background:#FFFBF2; border:3px solid #E8D5A3; margin-bottom:14px; flex-shrink:0; padding:10px 22px;">
+      <img src="${IMG_BASE}/people/warren-buffett.jpg" alt="Warren Buffett" />
       <div>
-        <div class="sb-portrait-name" style="font-size:24px; color:#1A1A1A;">「只有當潮水退去的時候，你才知道誰在裸泳。」</div>
-        <div class="sb-portrait-desc" style="font-size:18.5px; color:#66635C;">
+        <div class="sb-portrait-name" style="font-size:24.5px; color:#1A1A1A;">「只有當潮水退去的時候，你才知道誰在裸泳。」</div>
+        <div class="sb-portrait-desc" style="font-size:20px; color:#66635C;">
           — Warren Buffett（波克夏董事長）｜對應 2026 年 11 月 PCB 族群大退潮，最赤裸也最誠實的寫照
         </div>
       </div>
@@ -69,20 +69,20 @@ export const slide05 = createBoardSlide({
     </div>
 
     <!-- Bottom 3-Question Action Checklist -->
-    <div class="sb-card green" data-step="2" style="background:#E7F5EE; margin-top:18px; padding:16px 24px; flex:0 0 auto; border-width:3px; border-top-width:9px; box-shadow:none;">
-      <h3 style="color:#1B8A5A; font-size:23px; margin:0 0 12px;">✅ 帶出這間教室的「進場前必問三題」鐵律</h3>
+    <div class="sb-card green" data-step="2" style="background:#E7F5EE; margin-top:14px; padding:13px 22px; flex:0 0 auto; border-width:3px; border-top-width:9px; box-shadow:none;">
+      <h3 style="color:#1B8A5A; font-size:23px; margin:0 0 10px;">✅ 帶出這間教室的「進場前必問三題」鐵律</h3>
       <div class="sb-grid-3" style="gap:16px;">
-        <div style="background:#FFFFFF; border:2px solid #B4E2CB; border-radius:14px; padding:12px 16px;">
-          <div style="font-size:18px; font-weight:900; color:#1B8A5A;">CHECK 1｜先看總經水位</div>
-          <div style="font-size:18.5px; font-weight:600; color:#1A1A1A; margin-top:4px; line-height:1.42;">現在大盤是順風還是逆風？逆風時先守風險，不追高 Beta。</div>
+        <div style="background:#FFFFFF; border:2px solid #B4E2CB; border-radius:14px; padding:10px 15px;">
+          <div style="font-size:19.5px; font-weight:900; color:#1B8A5A;">CHECK 1｜先看總經水位</div>
+          <div style="font-size:19.5px; font-weight:600; color:#1A1A1A; margin-top:4px; line-height:1.38;">現在大盤是順風還是逆風？逆風時先守風險，不追高 Beta。</div>
         </div>
-        <div style="background:#FFFFFF; border:2px solid #B4E2CB; border-radius:14px; padding:12px 16px;">
-          <div style="font-size:18px; font-weight:900; color:#1B8A5A;">CHECK 2｜辨別龍頭 vs. 外溢</div>
-          <div style="font-size:18.5px; font-weight:600; color:#1A1A1A; margin-top:4px; line-height:1.42;">營收成長背後，有沒有毛利率與定價權同步上升？</div>
+        <div style="background:#FFFFFF; border:2px solid #B4E2CB; border-radius:14px; padding:10px 15px;">
+          <div style="font-size:19.5px; font-weight:900; color:#1B8A5A;">CHECK 2｜辨別龍頭 vs. 外溢</div>
+          <div style="font-size:19.5px; font-weight:600; color:#1A1A1A; margin-top:4px; line-height:1.38;">營收成長背後，有沒有毛利率與定價權同步上升？</div>
         </div>
-        <div style="background:#FFFFFF; border:2px solid #B4E2CB; border-radius:14px; padding:12px 16px;">
-          <div style="font-size:18px; font-weight:900; color:#1B8A5A;">CHECK 3｜問清下檔地板</div>
-          <div style="font-size:18.5px; font-weight:600; color:#1A1A1A; margin-top:4px; line-height:1.42;">如果看錯跌 20%，這家公司有沒有實質獲利替股價築底？</div>
+        <div style="background:#FFFFFF; border:2px solid #B4E2CB; border-radius:14px; padding:10px 15px;">
+          <div style="font-size:19.5px; font-weight:900; color:#1B8A5A;">CHECK 3｜問清下檔地板</div>
+          <div style="font-size:19.5px; font-weight:600; color:#1A1A1A; margin-top:4px; line-height:1.38;">如果看錯跌 20%，這家公司有沒有實質獲利替股價築底？</div>
         </div>
       </div>
     </div>

@@ -22,7 +22,7 @@ export const slide01 = createBoardSlide({
     <div class="sb-grid-4" style="margin-top:10px; flex:1; align-items:stretch;">
       <div class="sb-card red" data-step="1" style="justify-content:space-between;">
         <div>
-          <div style="font-size:18px; font-weight:900; color:var(--red); margin-bottom:8px;">MODEL 1 · 1939 / 1946</div>
+          <div style="font-size:20px; font-weight:900; color:var(--red); margin-bottom:8px;">MODEL 1 · 1939 / 1946</div>
           <h3>Harrod-Domar</h3>
           <p style="font-size:21px;">儲蓄率 ÷ 資本產出比決定成長；但固定比例讓經濟走在脆弱「刃鋒」上。</p>
         </div>
@@ -34,7 +34,7 @@ export const slide01 = createBoardSlide({
 
       <div class="sb-card blue" data-step="1" style="justify-content:space-between;">
         <div>
-          <div style="font-size:18px; font-weight:900; color:var(--blue); margin-bottom:8px;">MODEL 2 · 1956</div>
+          <div style="font-size:20px; font-weight:900; color:var(--blue); margin-bottom:8px;">MODEL 2 · 1956</div>
           <h3>Solow-Swan</h3>
           <p style="font-size:21px;">光靠砸資本會<b>報酬遞減</b>，終究撞上穩定狀態 k*；長期成長只能靠神祕 A。</p>
         </div>
@@ -46,7 +46,7 @@ export const slide01 = createBoardSlide({
 
       <div class="sb-card purple" data-step="1" style="justify-content:space-between;">
         <div>
-          <div style="font-size:18px; font-weight:900; color:var(--purple); margin-bottom:8px;">MODEL 3 · 1980s–90s</div>
+          <div style="font-size:20px; font-weight:900; color:var(--purple); margin-bottom:8px;">MODEL 3 · 1980s–90s</div>
           <h3>AK 內生模型</h3>
           <p style="font-size:21px;">當資本邊際報酬固定不遞減，天花板消失——領先者永不收斂、複利拉開。</p>
         </div>
@@ -58,7 +58,7 @@ export const slide01 = createBoardSlide({
 
       <div class="sb-card green" data-step="1" style="justify-content:space-between;">
         <div>
-          <div style="font-size:18px; font-weight:900; color:var(--green); margin-bottom:8px;">MODEL 4 · 1990 → 2026</div>
+          <div style="font-size:20px; font-weight:900; color:var(--green); margin-bottom:8px;">MODEL 4 · 1990 → 2026</div>
           <h3>知識經濟 &amp; Romer</h3>
           <p style="font-size:21px;">知識具非敵對與<b>報酬遞增</b>；研發人才、效率與 AI 把外生 A 變自我加速引擎。</p>
         </div>

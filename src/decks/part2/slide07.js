@@ -38,7 +38,7 @@ export const slide07 = createBoardSlide({
           </ul>
         </div>
         <div class="sb-kv yellow" style="margin-top:24px; margin-bottom:0; border:3px solid var(--yzu-yellow); padding:18px 22px;">
-          <div class="sb-kv-label" style="color:var(--yellow); font-size:21px;">停下來想一分鐘</div>
+          <div class="sb-kv-label" style="color:var(--yellow); font-size:21px;">停下來想一想</div>
           <div class="sb-kv-text" style="font-size:22px;">你原本想像畢業後的第一份工作裡，有多少比例屬於「規則明確、有標準答案」的任務？</div>
         </div>
       </div>

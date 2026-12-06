@@ -2,62 +2,89 @@ import { createBoardSlide } from '../../boardSlide.js';
 
 export const slide06 = createBoardSlide({
   id: 'p1-slide-06',
-  eyebrow: '05 服務架構',
-  eyebrowClass: 'blue',
-  time: '5 min',
-  title: '服務高資產的核心：全收斂在「成長・防禦・傳承」三大支柱',
+  eyebrow: '05 底層機制',
+  eyebrowClass: 'red',
+  title: '為什麼資本主義下，「錢的流動」必然拉大貧富差距？',
   subtitle:
-    '大眾理財只問「買哪支會漲？」；私人銀行是用三根頂層支柱，替家族蓋一座 30 年不倒的財務堡壘。',
-  source: '私人銀行與家族辦公室核心服務架構｜對照原 Ch10：壓低家族資本之制度性折舊率 δ',
+    '這不是因為誰比較邪惡，而是現代貨幣與企業體系的「資金管線結構（Cantillon Effect）」決定的必然結果。',
+  source: '資料來源：Federal Reserve DFA / SCF；坎蒂隆效應（Cantillon Effect）與資產價格傳導管道',
   notes: {
     'step-0':
-      '很多同學以為私人銀行就是幫有錢人選飆股，其實完全不是！把所有頂級財富管理服務整理起來，就只有三大頂層支柱：成長、防禦、傳承。',
+      '請同學用「水管」想像總體經濟的錢怎麼流——古典理論假設貨幣中立（錢多一倍、物價薪資一起漲一倍），但現實世界的錢是分層流動的。',
     'step-1':
-      '【三根支柱】一、成長（Growth）：不只是買股票，還包括用 Lombard Loan 質借活化資產（不用賣公司股票就能借錢）、拿到散戶買不到的 PE/VC 私募門票；二、防禦（Defense）：搞定跨國稅務、市場與匯率 Hedge，並用信託法律防火牆隔開企業負債與訴訟；三、傳承（Legacy）：閉鎖控股與家族憲法、二代接班陪跑，以及教育人脈與慈善基金會。',
+      '【四階段管線】政府印鈔救市、做建設標案或降息放水，錢不會平均掉在每個大二生戶頭，必定先經過大企業與金融體系；企業由大股東與富人主宰，員工領固定薪資、超額利潤與股價估值暴增歸股東；Fed 統計美國 Top 10% 持有近 90% 股票（Top 1% 逾一半），股市大漲九成紅利自動流向頂端！',
     'step-2':
-      '【一句話點破】大眾理財只做了第一欄「成長」的 10%；私人銀行真正的護城河，八成藏在「防禦（稅＋Hedge）」與「傳承」裡！從總經看，這是在壓低資本折舊率 δ，避免複利被單一事件中斷。',
+      '【景氣循環不對稱痛感】更殘酷的是景氣反轉時：通膨來襲，基層食衣住行佔所得 70%+、購買力直接腰斬，富人房租與企業定價反而上調；景氣衰退，基層裁員賤賣資產，富人手握現金與質借額度反而趁崩盤低檔抄底！對照原 Ch10.3.2 AK 模型，初期資本優勢會不斷放大。',
   },
   bodyHtml: `
-    <div class="sb-grid-3" data-step="1">
-      <div class="sb-card green">
-        <div style="margin-bottom:12px;">
-          <h3 style="color:var(--green); margin-bottom:8px;">📈 一、成長（Growth）</h3>
-          <span class="sb-tag green">讓資本有效複利與活化</span>
-        </div>
-        <ul>
-          <li><strong>全球多元資產配置：</strong>跨股、債、私募與另類資產，追求長期風險調整後報酬。</li>
-          <li><strong>專屬金融通路（Access）：</strong>取得散戶買不到的機構級 PE、VC、私募信貸與 IPO 基石配額。</li>
-          <li><strong>信用槓桿活化（Lombard Loan）：</strong>不賣掉核心公司股票，抵押金融資產借低利資金再投資或週轉。</li>
-        </ul>
+    <div data-step="1" style="display:grid; grid-template-columns: 1fr 44px 1fr 44px 1fr 44px 1fr; align-items:stretch; gap:0; margin-bottom:20px;">
+      <div class="sb-card blue" style="padding:18px 20px; border-top-width:9px;">
+        <span class="sb-tag blue" style="align-self:flex-start; margin-bottom:8px;">STEP 1｜源頭</span>
+        <h3 style="font-size:25px; margin-bottom:8px;">🏛️ 政府放水／財政</h3>
+        <p style="font-size:21.5px; line-height:1.45; color:#222;">
+          救市印鈔、公共標案、產業補貼與降息寬鬆——錢不會平均掉在路人頭上。
+        </p>
       </div>
 
-      <div class="sb-card blue">
-        <div style="margin-bottom:12px;">
-          <h3 style="color:var(--blue); margin-bottom:8px;">🛡️ 二、防禦（Defense）</h3>
-          <span class="sb-tag blue">稅務優化與風險 Hedge</span>
-        </div>
-        <ul>
-          <li><strong>下檔與匯率對沖（Hedge）：</strong>多幣別避險、結構性下檔保護，黑天鵝來襲時絕不傷筋動骨。</li>
-          <li><strong>跨國稅務規劃：</strong>合法優化所得稅、遺產稅、贈與稅、資本利得稅與雙重課稅。</li>
-          <li><strong>信託法律防火牆（Trust）：</strong>隔離企業經營負債、商業訴訟、婚姻變故與地緣政治風險。</li>
-        </ul>
+      <div style="display:flex; align-items:center; justify-content:center;">
+        <svg viewBox="0 0 44 40" style="width:44px; height:40px;">
+          <path d="M 4 20 L 34 20 M 24 10 L 36 20 L 24 30" data-draw="1" fill="none" stroke="#E53935" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
       </div>
 
-      <div class="sb-card yellow">
-        <div style="margin-bottom:12px;">
-          <h3 style="color:#8A5D00; margin-bottom:8px;">🏛️ 三、傳承（Legacy）</h3>
-          <span class="sb-tag yellow">讓財富與價值跨代延續</span>
-        </div>
-        <ul>
-          <li><strong>家族治理與股權設計：</strong>閉鎖型控股公司、家族憲法與遺囑分權，防止「兄弟鬩牆分家」。</li>
-          <li><strong>二代接班與財商陪跑：</strong>協助下一代理解資產責任，或安排專業經理人銜接企業轉型。</li>
-          <li><strong>圈層與慈善延續：</strong>頂級教育醫療資源、高資產同溫層人脈與家族慈善基金會。</li>
-        </ul>
+      <div class="sb-card blue" style="padding:18px 20px; border-top-width:9px;">
+        <span class="sb-tag blue" style="align-self:flex-start; margin-bottom:8px;">STEP 2｜必經管線</span>
+        <h3 style="font-size:25px; margin-bottom:8px;">🏢 先經過企業體系</h3>
+        <p style="font-size:21.5px; line-height:1.45; color:#222;">
+          銀行優先放貸給大企業；標案與補貼先流進供應鏈與企業資本支出。
+        </p>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:center;">
+        <svg viewBox="0 0 44 40" style="width:44px; height:40px;">
+          <path d="M 4 20 L 34 20 M 24 10 L 36 20 L 24 30" data-draw="1" fill="none" stroke="#E53935" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="sb-card red" style="padding:18px 20px; border-top-width:9px;">
+        <span class="sb-tag red" style="align-self:flex-start; margin-bottom:8px;">STEP 3｜分配結構</span>
+        <h3 style="font-size:25px; margin-bottom:8px;">👔 企業由富人主宰</h3>
+        <p style="font-size:21.5px; line-height:1.45; color:#222;">
+          員工領<strong>固定薪資</strong>；擴張帶來的超額利潤與估值暴增，歸<strong>大股東與資本方</strong>。
+        </p>
+      </div>
+
+      <div style="display:flex; align-items:center; justify-content:center;">
+        <svg viewBox="0 0 44 40" style="width:44px; height:40px;">
+          <path d="M 4 20 L 34 20 M 24 10 L 36 20 L 24 30" data-draw="1" fill="none" stroke="#E53935" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
+
+      <div class="sb-card red" style="padding:18px 20px; border-top-width:9px; background:#FFF8F8;">
+        <span class="sb-tag red" style="align-self:flex-start; margin-bottom:8px;">STEP 4｜股市歸宿</span>
+        <h3 style="font-size:25px; margin-bottom:8px; color:var(--red);">📈 九成紅利歸頂端</h3>
+        <p style="font-size:21.5px; line-height:1.45; color:#222;">
+          美國 <strong>Top 10% 持有近 90% 股票</strong>（Top 1% 逾一半），股市創高紅利自動流向頂端。
+        </p>
       </div>
     </div>
 
-    <div class="sb-takeaway" data-step="2">
-      一句話點破真相：大眾理財只做了第一欄「成長」的 10%；私人銀行與家族辦公室真正的護城河，<span style="color:#F4B400;">八成藏在「防禦（稅＋Hedge）」與「傳承」裡！</span>
+    <div class="sb-grid-2" data-step="2">
+      <div class="sb-card green" style="justify-content:center;">
+        <h3 style="color:var(--green);">☀️ 景氣好／貨幣寬鬆時：資產倍數拉開</h3>
+        <ul>
+          <li>富人手握企業股權、股票與精華房產，資產隨資金行情<strong>倍數上漲</strong>。</li>
+          <li>一般受薪族薪資緩步微調，等錢流到薪水袋時，房價與資產價格早就先漲完。</li>
+        </ul>
+      </div>
+
+      <div class="sb-card red" style="justify-content:center; background:#FFFDFD;">
+        <h3 style="color:var(--red);">🌧️ 經濟不佳（通膨或衰退）：窮人比富人更痛</h3>
+        <ul>
+          <li><strong>通膨來襲：</strong>基層食衣住行佔所得 <strong>70%+</strong>、無抗通膨資產，購買力縮水；富人房租與企業定價反能轉嫁。</li>
+          <li><strong>景氣衰退：</strong>基層面臨裁員、被迫賤賣資產；富人手握現金與質借額度，反而在崩盤時<strong>低檔抄底</strong>！</li>
+        </ul>
+      </div>
     </div>
   `,
 });

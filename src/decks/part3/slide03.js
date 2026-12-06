@@ -24,9 +24,9 @@ export const slide03 = createBoardSlide({
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
             <h3 style="margin:0; font-size:25px;">📊 霖宏（5464）2025 vs. 2026 單月營收（1–10 月）</h3>
-            <span class="sb-stat-pill" style="font-size:17px; padding:6px 16px;">累計 10.47 億 · YoY +31.1%</span>
+            <span class="sb-stat-pill" style="font-size:19.5px; padding:6px 16px;">累計 10.47 億 · YoY +31.1%</span>
           </div>
-          <div style="font-size:17.5px; color:#66635C; font-weight:600; margin-top:5px;">
+          <div style="font-size:19.5px; color:#66635C; font-weight:600; margin-top:5px;">
             單位：新台幣百萬元（2026/03 起幾乎月月站穩 1 億元大關，明顯跳升）
           </div>
         </div>

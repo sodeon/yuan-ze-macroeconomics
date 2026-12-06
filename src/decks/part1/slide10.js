@@ -1,94 +1,99 @@
-import { createBoardSlide, IMG_BASE } from '../../boardSlide.js';
+import { createBoardSlide } from '../../boardSlide.js';
 
 export const slide10 = createBoardSlide({
   id: 'p1-slide-10',
-  eyebrow: '09 穩健底盤',
+  eyebrow: '09 Entry Gate',
   eyebrowClass: 'blue',
-  time: '5 min',
-  title: '守成派解密：為何穩健目標偏偏鎖在「7% ~ 8%」？',
+  title: '誰才 Qualify 高資產？全球門檻與台灣「12.3 萬人真相」',
   subtitle:
-    '不是隨口喊的數字，而是由「預期通膨 ＋ 每年提領 ＋ 稅費」精算出的家族永續平衡點。',
-  source: '原 Ch10.4 Fisher 方程式（i = r + πᵉ）與 Tobin 貨幣成長模型｜經典 4% Rule 與 72 法則',
+    '私人銀行看的不只是「含自住房的總身家」，更核心的是「可投資金融資產（Investable Assets）」。',
+  source:
+    '資料來源：中信銀 × BCG《臺灣超高資產客群財富洞察報告》、金管會「財管 2.0」認定標準',
   notes: {
     'step-0':
-      '為什麼私行簡報和家族憲法裡，守成派的長期目標總是不約而同鎖在 7% 到 8%？這其實是一道非常優雅的總經算式！',
+      '現在揭曉開場暖身題的答案，同時建立金融界最重要的常識：總身家不等於可投資金融資產。',
     'step-1':
-      '【算給學生看】假設一個家族有 3 億台幣，每年提領 3.5%（約 1,050 萬）當全家生活費，加上 2.5%~3% 預期通膨（守住購買力）與 ~1% 稅負及管理費，合計就是 7%~8%！只要投資組合長期穩穩做到 7~8%，他們就能「每年花一千萬，而且 50 年後實質本金一毛沒少」！同時點破定存 1.7% 扣掉通膨其實是 -0.8%（抱現金＝慢性變窮），以及虧 50% 要漲 100% 才回本的不對稱風險。',
+      '【左側 4 階梯＋台灣 12.3 萬人】全球私行以「可投資金融資產」分 4 階：100 萬美元（約 3,200 萬台幣）才是 HNWI 私行入場券；3,000 萬美元（10 億台幣起跳）是 UHNWI 家族辦公室層級。而台灣淨資產破億高達 12.3 萬人（2029 年預估達 15.5 萬人），淨資產 ≥ 10 億約 8,000 人——相當於每 190 個台灣人就有 1 位億萬富翁！',
     'step-2':
-      '【原 Ch10.4 神級銜接】帶出底部兩位大師：Irving Fisher 的費雪方程式 i = r + πᵉ 提醒我們要看實質報酬，James Tobin 的貨幣成長模型也指出過度抱現金會排擠資本累積——這正是為何有錢人絕不會把幾億現金放銀行定存！',
+      '【金管會財管 2.0】提醒同學：台北很多家庭房子值 4,000 萬，但房子要自己住，不算可投資資產！所以金管會財管 2.0 將「不含自住房的可投資資產 ≥ 1 億台幣」（或該行放 3,000 萬＋1 億聲明）設為富豪戶法定門檻。台灣長期高儲蓄率（s）與出口順差累積出龐大民間資本池。',
   },
   bodyHtml: `
-    <div
-      data-step="1"
-      style="display:flex; align-items:center; justify-content:space-between; gap:12px; background:#FFFFFF; border:3.5px solid var(--blue); border-radius:22px; padding:14px 22px; margin-bottom:16px; flex-shrink:0;"
-    >
-      <div style="flex:1; text-align:center; background:var(--red-soft); border-radius:14px; padding:10px 12px;">
-        <div style="font-size:32px; font-weight:900; color:var(--red);">2.5% ~ 3%</div>
-        <div style="font-size:17.5px; font-weight:700; color:var(--ink); margin-top:2px;">預期通膨（πᵉ）｜守住購買力</div>
-      </div>
-      <div style="font-size:30px; font-weight:900; color:var(--blue);">＋</div>
-      <div style="flex:1; text-align:center; background:var(--blue-soft); border-radius:14px; padding:10px 12px;">
-        <div style="font-size:32px; font-weight:900; color:var(--blue);">3.5% ~ 4%</div>
-        <div style="font-size:17.5px; font-weight:700; color:var(--ink); margin-top:2px;">年度家族提領（4% Rule）</div>
-      </div>
-      <div style="font-size:30px; font-weight:900; color:var(--blue);">＋</div>
-      <div style="flex:0.75; text-align:center; background:var(--bg-paper); border-radius:14px; padding:10px 12px;">
-        <div style="font-size:32px; font-weight:900; color:var(--muted);">~1%</div>
-        <div style="font-size:17.5px; font-weight:700; color:var(--ink); margin-top:2px;">稅負與管理成本</div>
-      </div>
-      <div style="font-size:30px; font-weight:900; color:var(--blue);">＝</div>
-      <div style="flex:1.1; text-align:center; background:var(--yzu-blue); color:#FFFFFF; border-radius:14px; padding:10px 14px;">
-        <div style="font-size:34px; font-weight:900; color:#F4B400;">7% ~ 8%</div>
-        <div style="font-size:17.5px; font-weight:800; margin-top:2px;">本金永不縮水名目報酬門檻</div>
-      </div>
-    </div>
-
-    <div class="sb-grid-2" data-step="1" style="flex:1;">
-      <div class="sb-card" style="padding:18px 24px;">
-        <h3 style="font-size:25px; margin-bottom:10px;">📐 數學的魔力與殘酷</h3>
-        <ul style="gap:9px;">
-          <li style="font-size:20px; line-height:1.45;">
-            <strong>為何不能抱定存（1.7%）？</strong>扣掉 2.5% 通膨實質倒退 <strong style="color:var(--red);">-0.8%</strong>——抱現金等於保證慢慢變窮。
-          </li>
-          <li style="font-size:20px; line-height:1.45;">
-            <strong>72 法則複利：</strong>1 億穩穩 7.5%，約 <strong style="color:var(--blue);">9.6 年自動翻倍變 2 億</strong>。
-          </li>
-          <li style="font-size:20px; line-height:1.45;">
-            <strong>不對稱虧損風險：</strong>1 億虧 50% 剩 5,000 萬，必須大漲 <strong style="color:var(--red);">100%</strong> 才能回本！
-          </li>
-        </ul>
-      </div>
-
-      <div class="sb-card blue" style="padding:18px 24px;">
-        <h3 style="font-size:25px; color:var(--blue); margin-bottom:10px;">🧰 實務如何組出穩健 7% ~ 8%？</h3>
-        <ul style="gap:9px;">
-          <li style="font-size:20px; line-height:1.45;">
-            <strong>投資級債券 / 私募信貸：</strong>提供 <strong>5% ~ 8%</strong> 穩定票息底盤。
-          </li>
-          <li style="font-size:20px; line-height:1.45;">
-            <strong>全球大型龍頭股息 / 指數：</strong>長期名目 <strong>8% ~ 10%</strong> 抗通膨引擎。
-          </li>
-          <li style="font-size:20px; line-height:1.45;">
-            <strong>核心收租不動產 / 基礎建設：</strong>具備通膨轉嫁能力與低相關性，壓低整體波動。
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="sb-grid-2" data-step="2" style="margin-top:14px; flex:0 0 auto;">
-      <div class="sb-portrait" style="padding:10px 18px;">
-        <img src="${IMG_BASE}/people/irving-fisher.jpg" alt="Irving Fisher" style="width:70px; height:70px;" />
+    <div class="sb-grid-2-wide">
+      <div class="sb-card" data-step="1" style="justify-content:space-between;">
         <div>
-          <div class="sb-portrait-name" style="font-size:20px;">Irving Fisher（費雪）</div>
-          <div class="sb-portrait-desc" style="font-size:18px;">原 Ch10.4｜Fisher 方程式 <strong>i = r + πᵉ</strong>：名目報酬須先扣預期通膨。</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <h3 style="margin:0; font-size:27px;">全球私人銀行 4 階梯（可投資金融資產）</h3>
+            <span class="sb-tag blue">Entry Gate = USD 1M</span>
+          </div>
+          <table class="sb-table" style="font-size:21px;">
+            <thead>
+              <tr>
+                <th style="width:24%; padding:11px 14px;">層級</th>
+                <th style="width:23%; padding:11px 14px;">國際門檻（美元）</th>
+                <th style="width:22%; padding:11px 14px;">約合台幣</th>
+                <th style="width:31%; padding:11px 14px;">主要服務模式</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:10px 14px;"><strong>Mass Affluent</strong></td>
+                <td style="padding:10px 14px;">10 萬 ~ 100 萬</td>
+                <td style="padding:10px 14px;">300 萬 ~ 3,000 萬</td>
+                <td style="padding:10px 14px;">銀行財管 VIP、基金 / 保單</td>
+              </tr>
+              <tr style="background:var(--blue-soft);">
+                <td style="padding:10px 14px;"><strong style="color:var(--blue);">HNWI（高資產）</strong></td>
+                <td style="padding:10px 14px;"><strong>100 萬 ~ 500 萬</strong></td>
+                <td style="padding:10px 14px;">3,200 萬 ~ 1.6 億</td>
+                <td style="padding:10px 14px;"><strong>私行入場券</strong>、專屬配置</td>
+              </tr>
+              <tr>
+                <td style="padding:10px 14px;"><strong style="color:var(--blue);">VHNW（極高資產）</strong></td>
+                <td style="padding:10px 14px;"><strong>500 萬 ~ 3,000 萬</strong></td>
+                <td style="padding:10px 14px;">1.6 億 ~ 9.6 億</td>
+                <td style="padding:10px 14px;">客製配置、信託、私募配額</td>
+              </tr>
+              <tr style="background:var(--red-soft);">
+                <td style="padding:10px 14px;"><strong style="color:var(--red);">UHNWI（超高資產）</strong></td>
+                <td style="padding:10px 14px;"><strong style="color:var(--red);">3,000 萬以上</strong></td>
+                <td style="padding:10px 14px;"><strong style="color:var(--red);">10 億起跳</strong></td>
+                <td style="padding:10px 14px;">單一 / 聯合家族辦公室</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sb-kv" style="margin:12px 0 0; border-left:5px solid var(--blue);">
+          <div class="sb-kv-text" style="font-size:21.5px;">
+            <strong>金融界常識：</strong>台北自住房值 4,000 萬不算「可投資資產」——房子要自己住，無法拿去配置債券或私募基金。
+          </div>
         </div>
       </div>
 
-      <div class="sb-portrait" style="padding:10px 18px;">
-        <img src="${IMG_BASE}/people/james-tobin.jpg" alt="James Tobin" style="width:70px; height:70px;" />
-        <div>
-          <div class="sb-portrait-name" style="font-size:20px;">James Tobin（托賓）</div>
-          <div class="sb-portrait-desc" style="font-size:18px;">原 Ch10.4｜Tobin 貨幣成長模型：過度持有現金會排擠實質資本累積。</div>
+      <div style="display:flex; flex-direction:column; gap:18px; min-height:0;">
+        <div class="sb-card blue" data-step="1" style="flex:1.08; justify-content:center;">
+          <h3 style="color:var(--blue); margin-bottom:6px;">🇹🇼 台灣淨資產破億人口</h3>
+          <div style="display:flex; align-items:baseline; gap:14px; margin-bottom:10px;">
+            <div class="sb-big-num" style="color:var(--blue);">12.3 萬人</div>
+            <span class="sb-tag blue">2029 預估 15.5 萬</span>
+          </div>
+          <ul style="gap:8px;">
+            <li style="font-size:22px;">個人淨資產 ≥ 10 億台幣：約 <strong>8,000 人</strong></li>
+            <li style="font-size:22px;">
+              體感換算：<strong style="color:var(--red);">每 190 個台灣人就有 1 位億萬富翁！</strong>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sb-card yellow" data-step="2" style="flex:0.95; justify-content:center; background:#FFFDF5;">
+          <h3 style="color:#8A5D00; margin-bottom:8px;">⚖️ 金管會「財管 2.0」法定門檻</h3>
+          <ul style="gap:8px;">
+            <li style="font-size:21.5px;">可投資金融資產及保險價值淨值 ≥ <strong>新台幣 1 億元</strong>（不含自住房）</li>
+            <li style="font-size:21.5px;">或在該行存放 ≥ <strong>3,000 萬元</strong> ＋ 提供總計 1 億元財力聲明</li>
+          </ul>
+          <div style="margin-top:10px; font-size:21px; font-weight:800; color:#8A5D00;">
+            → 跨過此線，才具資格投資頂級私募商品。
+          </div>
         </div>
       </div>
     </div>

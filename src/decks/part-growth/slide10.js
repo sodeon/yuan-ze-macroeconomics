@@ -31,30 +31,30 @@ export const slide10 = createBoardSlide({
         </thead>
         <tbody>
           <tr>
-            <td><b style="color:var(--red);">1. Harrod-Domar</b><br><span style="font-size:17px; color:var(--muted);">Harrod &amp; Domar</span></td>
+            <td><b style="color:var(--red);">1. Harrod-Domar</b><br><span style="font-size:19px; color:var(--muted);">Harrod &amp; Domar</span></td>
             <td style="font-family:Georgia,serif; font-weight:800; font-size:21px;">g<sub>w</sub> = s / v = n</td>
-            <td><span class="sb-tag red">固定比例</span><br><span style="font-size:17px; display:inline-block; margin-top:4px;">不能替代</span></td>
+            <td><span class="sb-tag red">固定比例</span><br><span style="font-size:19px; display:inline-block; margin-top:4px;">不能替代</span></td>
             <td><b>刃鋒不穩定</b>：稍偏即失業或過熱缺工</td>
             <td><b>Part 2（台灣總經）</b>：詮釋 9.37 兆超額儲蓄 × 少子化缺工矛盾</td>
           </tr>
           <tr>
-            <td><b style="color:var(--blue);">2. Solow-Swan</b><br><span style="font-size:17px; color:var(--muted);">Solow（1987 諾獎）</span></td>
+            <td><b style="color:var(--blue);">2. Solow-Swan</b><br><span style="font-size:19px; color:var(--muted);">Solow（1987 諾獎）</span></td>
             <td style="font-family:Georgia,serif; font-weight:800; font-size:21px;">k̇ = sAf(k)−(n+δ)k</td>
-            <td><span class="sb-tag blue">報酬遞減</span><br><span style="font-size:17px; display:inline-block; margin-top:4px;">MPK 越來越低</span></td>
+            <td><span class="sb-tag blue">報酬遞減</span><br><span style="font-size:19px; display:inline-block; margin-top:4px;">MPK 越來越低</span></td>
             <td><b>收斂至 k*</b>：儲蓄僅水準效果；長期靠外生 A</td>
             <td><b>Part 1（歐美 vs. 亞洲）</b>Lucas Paradox；<b>Part 2</b> 解讀 AI 拉升 TFP</td>
           </tr>
           <tr>
-            <td><b style="color:var(--purple);">3. AK 內生模型</b><br><span style="font-size:17px; color:var(--muted);">Rebelo / 廣義資本</span></td>
+            <td><b style="color:var(--purple);">3. AK 內生模型</b><br><span style="font-size:19px; color:var(--muted);">Rebelo / 廣義資本</span></td>
             <td style="font-family:Georgia,serif; font-weight:800; font-size:21px;">Y = AK<br>g = sA − δ</td>
-            <td><span class="sb-tag purple">報酬固定</span><br><span style="font-size:17px; display:inline-block; margin-top:4px;">不遞減</span></td>
+            <td><span class="sb-tag purple">報酬固定</span><br><span style="font-size:19px; display:inline-block; margin-top:4px;">不遞減</span></td>
             <td><b>永不收斂（發散）</b>：儲蓄具成長率效果、強者恆強</td>
             <td><b>Part 1（錢的流動）</b>Piketty r&gt;g；<b>Part 3</b> 欣興/Ibiden vs. 霖宏護城河</td>
           </tr>
           <tr>
-            <td><b style="color:var(--green);">4. 知識經濟 &amp; Romer</b><br><span style="font-size:17px; color:var(--muted);">Romer（2018 諾獎）</span></td>
+            <td><b style="color:var(--green);">4. 知識經濟 &amp; Romer</b><br><span style="font-size:19px; color:var(--muted);">Romer（2018 諾獎）</span></td>
             <td style="font-family:Georgia,serif; font-weight:800; font-size:21px;">g<sub>A</sub> = θ · γ · N</td>
-            <td><span class="sb-tag green">規模報酬遞增</span><br><span style="font-size:17px; display:inline-block; margin-top:4px;">非敵對＋外溢</span></td>
+            <td><span class="sb-tag green">規模報酬遞增</span><br><span style="font-size:19px; display:inline-block; margin-top:4px;">非敵對＋外溢</span></td>
             <td><b>內生永續成長</b>：研發人力、效率與專利驅動飛輪</td>
             <td><b>Part 2（成本牆與 Frontier）</b>自動化科研、AI 商業模式與少子化破局</td>
           </tr>

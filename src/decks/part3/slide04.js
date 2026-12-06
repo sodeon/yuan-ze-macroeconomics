@@ -29,10 +29,10 @@ export const slide04 = createBoardSlide({
       <div class="sb-card" data-step="1" style="padding:18px 24px 14px; justify-content:space-between;">
         <div>
           <h3 style="margin:0 0 4px; font-size:25px;">📉 三檔高點最大回檔 vs. 12/4 尚未收復跌幅</h3>
-          <div style="font-size:17px; color:#66635C; font-weight:600;">龍頭靠獲利撐腰迅速彈回一半失土；高 Beta 霖宏仍深陷 -68.4% 深淵</div>
+          <div style="font-size:19.5px; color:#66635C; font-weight:600;">龍頭靠獲利撐腰迅速彈回一半失土；高 Beta 霖宏仍深陷 -68.4% 深淵</div>
         </div>
 
-        <svg viewBox="0 0 740 350" style="width:100%; height:auto; display:block;">
+        <svg viewBox="0 0 740 350" style="width:100%; max-height:330px; height:auto; display:block;">
           <!-- Baseline x=190 (0%) to x=670 (-80%) => 6px per 1% -->
           <line x1="190" y1="22" x2="190" y2="308" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
           <line x1="310" y1="22" x2="310" y2="308" stroke="#EFECE6" stroke-width="2" stroke-dasharray="5,4"/>
@@ -71,7 +71,7 @@ export const slide04 = createBoardSlide({
           <text x="610" y="291" font-size="19.5" font-weight="900" fill="#E53935">-68.4%</text>
         </svg>
 
-        <div style="font-size:15.5px; color:#66635C; font-weight:600; line-height:1.4;">
+        <div style="font-size:19px; color:#66635C; font-weight:600; line-height:1.38;">
           淺色條＝11 月盤中最大回檔｜深色條＝截至 12/4 收盤距高點跌幅（Ibiden 採 10 月拆股高點 ¥10,280 起算）
         </div>
       </div>
@@ -81,20 +81,20 @@ export const slide04 = createBoardSlide({
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
             <h3 style="margin:0; font-size:25px; color:#E53935;">🎛️ 課堂互動：高 Beta 下行壓力測試</h3>
-            <span class="sb-stat-pill red" data-role="mkt-label" style="font-size:18px; padding:6px 16px;">大盤回檔：-15%</span>
+            <span class="sb-stat-pill red" data-role="mkt-label" style="font-size:19.5px; padding:6px 16px;">大盤回檔：-15%</span>
           </div>
-          <p style="font-size:18px; color:#66635C; line-height:1.45;">
+          <p style="font-size:19.5px; color:#66635C; line-height:1.42;">
             拖動滑桿或點選情境，模擬「整體股市轉弱」時高 Beta（β）＋缺乏獲利護城河的跌幅放大與<strong>不對稱回本數學</strong>：
           </p>
         </div>
 
-        <div style="margin:8px 0;">
+        <div style="margin:6px 0;">
           <div style="display:flex; align-items:center; gap:14px;">
-            <span style="font-size:18px; font-weight:800; color:#1A1A1A;">0%</span>
+            <span style="font-size:19.5px; font-weight:800; color:#1A1A1A;">0%</span>
             <input type="range" class="sb-slider" data-role="beta-slider" min="0" max="30" step="1" value="15" style="accent-color:#E53935; height:12px;" />
-            <span style="font-size:18px; font-weight:900; color:#E53935;">-30%</span>
+            <span style="font-size:19.5px; font-weight:900; color:#E53935;">-30%</span>
           </div>
-          <div class="sb-preset-row" style="margin-top:10px;">
+          <div class="sb-preset-row" style="margin-top:8px;">
             <button type="button" class="sb-preset-btn" data-preset="0">平靜期 0%</button>
             <button type="button" class="sb-preset-btn" data-preset="10">溫和修正 -10%</button>
             <button type="button" class="sb-preset-btn active" data-preset="15">11月風暴 -15%</button>
@@ -102,27 +102,27 @@ export const slide04 = createBoardSlide({
           </div>
         </div>
 
-        <div class="sb-grid-3" style="gap:14px; flex:0 0 auto;">
-          <div style="background:#FCFBF9; border:2.5px solid #DCD8CE; border-radius:16px; padding:13px 14px; text-align:center;">
-            <div style="font-size:16.5px; font-weight:800; color:#66635C;">大盤基準 (β=1.0)</div>
-            <div data-role="mkt-drop" style="font-size:34px; font-weight:900; color:#1A1A1A; margin:6px 0; font-variant-numeric:tabular-nums;">-15.0%</div>
-            <div style="font-size:16.5px; font-weight:700; color:#66635C;">回本需漲 <strong data-role="mkt-rec" style="color:#1A1A1A;">+17.6%</strong></div>
+        <div class="sb-grid-3" style="gap:12px; flex:0 0 auto;">
+          <div style="background:#FCFBF9; border:2.5px solid #DCD8CE; border-radius:16px; padding:11px 10px; text-align:center;">
+            <div style="font-size:19px; font-weight:800; color:#66635C;">大盤基準 (β=1.0)</div>
+            <div data-role="mkt-drop" style="font-size:34px; font-weight:900; color:#1A1A1A; margin:5px 0; font-variant-numeric:tabular-nums;">-15.0%</div>
+            <div style="font-size:19px; font-weight:700; color:#66635C;">回本需漲 <strong data-role="mkt-rec" style="color:#1A1A1A;">+17.6%</strong></div>
           </div>
 
-          <div style="background:#EAF1FC; border:2.5px solid #BBD3F8; border-radius:16px; padding:13px 14px; text-align:center;">
-            <div style="font-size:16.5px; font-weight:800; color:#1E64D8;">獲利龍頭 (估值底)</div>
-            <div data-role="ldr-drop" style="font-size:34px; font-weight:900; color:#1E64D8; margin:6px 0; font-variant-numeric:tabular-nums;">-24.0%</div>
-            <div style="font-size:16.5px; font-weight:700; color:#1E64D8;">回本需漲 <strong data-role="ldr-rec">+31.6%</strong></div>
+          <div style="background:#EAF1FC; border:2.5px solid #BBD3F8; border-radius:16px; padding:11px 10px; text-align:center;">
+            <div style="font-size:19px; font-weight:800; color:#1E64D8;">獲利龍頭 (估值底)</div>
+            <div data-role="ldr-drop" style="font-size:34px; font-weight:900; color:#1E64D8; margin:5px 0; font-variant-numeric:tabular-nums;">-24.0%</div>
+            <div style="font-size:19px; font-weight:700; color:#1E64D8;">回本需漲 <strong data-role="ldr-rec">+31.6%</strong></div>
           </div>
 
-          <div style="background:#FDECEC; border:3px solid #E53935; border-radius:16px; padding:13px 14px; text-align:center;">
-            <div style="font-size:16.5px; font-weight:900; color:#E53935;">高 Beta 邊際小股</div>
-            <div data-role="lh-drop" style="font-size:34px; font-weight:900; color:#E53935; margin:6px 0; font-variant-numeric:tabular-nums;">-39.0%</div>
-            <div style="font-size:16.5px; font-weight:800; color:#E53935;">回本需漲 <strong data-role="lh-rec">+63.9%</strong></div>
+          <div style="background:#FDECEC; border:3px solid #E53935; border-radius:16px; padding:11px 10px; text-align:center;">
+            <div style="font-size:19px; font-weight:900; color:#E53935;">高 Beta 邊際小股</div>
+            <div data-role="lh-drop" style="font-size:34px; font-weight:900; color:#E53935; margin:5px 0; font-variant-numeric:tabular-nums;">-39.0%</div>
+            <div style="font-size:19px; font-weight:800; color:#E53935;">回本需漲 <strong data-role="lh-rec">+63.9%</strong></div>
           </div>
         </div>
 
-        <div class="sb-kv yellow" data-role="verdict" style="margin:10px 0 0; border-left:6px solid #C98A00; padding:12px 16px; font-size:18px; line-height:1.48; font-weight:600; color:#1A1A1A;">
+        <div class="sb-kv yellow" data-role="verdict" style="margin:8px 0 0; border-left:6px solid #C98A00; padding:10px 16px; font-size:19.5px; line-height:1.42; font-weight:600; color:#1A1A1A;">
           <strong>不對稱殘酷數學：</strong>大盤跌 -15% 時，高 Beta 無獲利小股跌幅擴大至 <strong>-39%</strong>，必須暴漲 <strong>+63.9%</strong> 才能回到原點！（霖宏實戰最大回檔 -72%，需漲 +257% 解套）
         </div>
       </div>

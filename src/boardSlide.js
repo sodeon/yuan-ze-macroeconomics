@@ -37,8 +37,8 @@ export function renderStockSvg(
       const hl = i === highlightIdx;
       return `
         <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${hl ? 8.5 : 6.5}" fill="${color}" stroke="#FFFFFF" stroke-width="3" />
-        <text x="${i === points.length - 1 ? cx - 8 : cx}" y="${cy - 14}" text-anchor="middle" font-size="${hl ? 20 : 18}" font-weight="${hl ? 900 : 700}" fill="${hl ? color : '#1A1A1A'}">${d.l}</text>
-        <text x="${cx.toFixed(1)}" y="${pB + 24}" text-anchor="middle" font-size="17" font-weight="${hl ? 800 : 600}" fill="${hl ? '#1A1A1A' : '#66635C'}">${d.y}</text>
+        <text x="${i === points.length - 1 ? cx - 8 : cx}" y="${cy - 14}" text-anchor="middle" font-size="${hl ? 21 : 19}" font-weight="${hl ? 900 : 700}" fill="${hl ? color : '#1A1A1A'}">${d.l}</text>
+        <text x="${cx.toFixed(1)}" y="${pB + 25}" text-anchor="middle" font-size="18" font-weight="${hl ? 800 : 600}" fill="${hl ? '#1A1A1A' : '#66635C'}">${d.y}</text>
       `;
     })
     .join('');
@@ -54,10 +54,9 @@ export function renderStockSvg(
 }
 
 /**
- * Factory for a 1920×1080 seamless whiteboard slide:
- * - Full-stage SVG hosting Magic-Move Yuan Ze circular logo + 3-color dots (enlarged on cover, corner on inner pages)
- * - Locked 1920×1080 .slide-board inside safe bounds (x: 124..1796, y: 100..960)
- * - Single GSAP 3 timeline with automatic step-0 / step-1 / step-2 reveals + native SVG path drawing
+ * Factory for a 1920×1080 seamless whiteboard slide.
+ * - Classroom version intentionally hides lecture timing badges (kept in drafts/ & docs/).
+ * - Supports `pureImage` mode for full-bleed zero-text visual slides (e.g., Schwab screenshot).
  */
 export function createBoardSlide({
   id,
@@ -65,10 +64,11 @@ export function createBoardSlide({
   eyebrow = '',
   eyebrowClass = 'blue',
   badgeRight = '',
-  time = '',
   subtitle = '',
   source = '',
   isCover = false,
+  pureImage = null,
+  transition = null,
   notes = {},
   bodyHtml = '',
   onMount = null,
@@ -82,16 +82,33 @@ export function createBoardSlide({
   return {
     id,
     title,
+    transition,
     notes: normalizedNotes,
     mount(container) {
-      // 1. Background/overlay 1920x1080 SVG (hosts Magic-Move Yuan Ze brand mark + optional Rough.js accents)
+      // Pure full-bleed image slide (ZERO text, ZERO chrome)
+      if (pureImage) {
+        const board = document.createElement('div');
+        board.className = 'pure-image-board';
+        board.innerHTML = `<img src="${pureImage}" alt="" class="pure-image-el" />`;
+        container.appendChild(board);
+
+        const imgEl = board.querySelector('.pure-image-el');
+        gsap.set(imgEl, { opacity: 0, scale: 0.96 });
+        const tl = gsap.timeline({ paused: true });
+        tl.addLabel('step-0', 0);
+        tl.to(imgEl, { opacity: 1, scale: 1, duration: 0.55, ease: 'power2.out' }, 'step-0+=0.04');
+        tl.addLabel('step-1');
+        return { timeline: tl, labels: ['step-0', 'step-1'], reset: () => {} };
+      }
+
+      // 1. Background/overlay 1920x1080 SVG (hosts Magic-Move Yuan Ze brand mark)
       const svg = createStageSvg(`svg-${id}`);
       container.appendChild(svg);
 
       const brandDots = createBrandDots(svg, {
         id: `${id}-brand-dots`,
         x: 132,
-        y: isCover ? 940 : 956,
+        y: isCover ? 944 : 962,
         r: isCover ? 11 : 7,
         gap: isCover ? 32 : 22,
         showLogo: true,
@@ -103,7 +120,7 @@ export function createBoardSlide({
         renderSvgOverlay(svg);
       }
 
-      // 2. Locked 1920x1080 structured whiteboard layout (strictly inside safe area)
+      // 2. Locked 1920x1080 structured whiteboard layout (NO lecture time badges!)
       const board = document.createElement('div');
       board.className = `slide-board${isCover ? ' is-cover' : ''}`;
       board.innerHTML = `
@@ -111,7 +128,6 @@ export function createBoardSlide({
           <span class="sb-eyebrow ${eyebrowClass}">${eyebrow}</span>
           <div class="sb-header-right">
             ${badgeRight ? `<span class="sb-plug-badge">${badgeRight}</span>` : ''}
-            ${time ? `<span class="sb-time-badge">${time}</span>` : ''}
           </div>
         </div>
         <h1 class="sb-title">${title}</h1>
@@ -121,7 +137,6 @@ export function createBoardSlide({
       `;
       container.appendChild(board);
 
-      // Protect interactive widgets from triggering slide navigation
       board.querySelectorAll('[data-interactive="true"]').forEach((el) => {
         el.addEventListener('click', (e) => e.stopPropagation());
         el.addEventListener('keydown', (e) => e.stopPropagation());

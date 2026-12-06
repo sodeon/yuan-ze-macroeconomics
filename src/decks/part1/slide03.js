@@ -2,89 +2,130 @@ import { createBoardSlide } from '../../boardSlide.js';
 
 export const slide03 = createBoardSlide({
   id: 'p1-slide-03',
-  eyebrow: '02 底層機制',
+  eyebrow: '02 台灣演變',
   eyebrowClass: 'red',
-  time: '5 min',
-  title: '為什麼資本主義下，「錢的流動」必然拉大貧富差距？',
+  title: '台灣貧富差距近 30 年演變：從 16.8 倍擴大至 66.9 倍',
   subtitle:
-    '這不是因為誰比較邪惡，而是現代貨幣與企業體系的「資金管線結構（Cantillon Effect）」決定的必然結果。',
-  source: '資料來源：Federal Reserve DFA / SCF；坎蒂隆效應（Cantillon Effect）與資產價格傳導管道',
+    '三十年間家庭財富差距倍數擴大近四倍，頂端 10% 份額持續爬升、底層 50% 長期停滯在 4%–5%。',
+  source:
+    '資料來源：行政院主計總處歷次《家庭財富分配統計》、World Inequality Database (WID)',
   notes: {
     'step-0':
-      '請同學用「水管」想像總體經濟的錢怎麼流——古典理論假設貨幣中立（錢多一倍、物價薪資一起漲一倍），但現實世界的錢是分層流動的。',
+      '看完靜態橫切面，更關鍵的是看動態趨勢：台灣的財富差距是一直這麼大，還是這二三十年才急劇拉開？',
     'step-1':
-      '【四階段管線】政府印鈔救市、做建設標案或降息放水，錢不會平均掉在每個大二生戶頭，必定先經過大企業與金融體系；企業由大股東與富人主宰，員工領固定薪資、超額利潤與股價估值暴增歸股東；Fed 統計美國 Top 10% 持有近 90% 股票（Top 1% 逾一半），股市大漲九成紅利自動流向頂端！',
+      '【左側兩張趨勢圖】上圖是主計總處五等分位財富倍數：1991 年台灣剛經濟起飛時只有 16.8 倍，到了 2001 年約 26 倍、2011 年約 42 倍、2021 年直接衝上 66.9 倍，三十年擴大將近四倍！下圖對照 WID 台灣財富占比：2000 年代至今 Top 10% 從 ~53% 一路爬升到 ~60.9%，反觀 Bottom 50% 始終被壓在 4%–5% 幾乎動彈不得。',
     'step-2':
-      '【景氣循環不對稱痛感】更殘酷的是景氣反轉時：通膨來襲，基層食衣住行佔所得 70%+、購買力直接腰斬，富人房租與企業定價反而上調；景氣衰退，基層裁員賤賣資產，富人手握現金與質借額度反而趁崩盤低檔抄底！對照原 Ch10.3.2 AK 模型，初期資本優勢會不斷放大。',
+      '【右側三大結構推力】為什麼會這樣？三大結構力量同時作用：第一，都會與科學園區房價翻倍，放大槓桿持有者資產；第二，半導體與 AI 股權紅利高度集中在企業主與核心科技高管；第三，台灣受僱人員報酬占 GDP 份額長期下滑，經濟成長更多流向營業盈餘而非薪資。',
   },
   bodyHtml: `
-    <div data-step="1" style="display:grid; grid-template-columns: 1fr 48px 1fr 48px 1fr 48px 1fr; align-items:stretch; gap:0; margin-bottom:22px;">
-      <div class="sb-card blue" style="padding:18px 20px; border-top-width:9px;">
-        <span class="sb-tag blue" style="align-self:flex-start; margin-bottom:8px;">STEP 1｜源頭</span>
-        <h3 style="font-size:24px; margin-bottom:8px;">🏛️ 政府放水／財政</h3>
-        <p style="font-size:19px; line-height:1.45; color:#333;">
-          救市印鈔、公共工程標案、產業補貼、降息寬鬆——錢不會平均掉在路人頭上。
-        </p>
+    <div class="sb-grid-2-wide">
+      <div class="sb-card" data-step="1" style="justify-content:space-between; gap:14px;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h3 style="margin:0; font-size:26px; color:var(--red);">📈 主計總處：前 20% vs. 後 20% 財富倍數（30 年擴大近 4 倍）</h3>
+          </div>
+          <svg viewBox="0 0 820 218" style="width:100%; height:auto; display:block;">
+            <line x1="72" y1="176" x2="764" y2="176" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" />
+            <line x1="72" y1="126" x2="764" y2="126" stroke="#E5E1D8" stroke-width="1.5" stroke-dasharray="6 6" />
+            <line x1="72" y1="76" x2="764" y2="76" stroke="#E5E1D8" stroke-width="1.5" stroke-dasharray="6 6" />
+            <polygon points="116,176 116,142 324,124 532,92 740,42 740,176" fill="rgba(229,57,53,0.12)" />
+            <path
+              d="M 116 142 L 324 124 L 532 92 L 740 42"
+              data-draw="1"
+              fill="none"
+              stroke="#E53935"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="116" cy="142" r="7.5" fill="#E53935" stroke="#FFFFFF" stroke-width="3" />
+            <text x="116" y="126" text-anchor="middle" font-size="21" font-weight="800" fill="#1A1A1A">16.8 倍</text>
+            <text x="116" y="206" text-anchor="middle" font-size="20" font-weight="700" fill="#66635C">1991</text>
+
+            <circle cx="324" cy="124" r="7.5" fill="#E53935" stroke="#FFFFFF" stroke-width="3" />
+            <text x="324" y="108" text-anchor="middle" font-size="21" font-weight="800" fill="#1A1A1A">~26 倍</text>
+            <text x="324" y="206" text-anchor="middle" font-size="20" font-weight="700" fill="#66635C">2001</text>
+
+            <circle cx="532" cy="92" r="7.5" fill="#E53935" stroke="#FFFFFF" stroke-width="3" />
+            <text x="532" y="76" text-anchor="middle" font-size="21" font-weight="800" fill="#1A1A1A">~42 倍</text>
+            <text x="532" y="206" text-anchor="middle" font-size="20" font-weight="700" fill="#66635C">2011</text>
+
+            <circle cx="740" cy="42" r="9.5" fill="#E53935" stroke="#FFFFFF" stroke-width="3.5" />
+            <text x="724" y="24" text-anchor="middle" font-size="24" font-weight="900" fill="#E53935">66.9 倍</text>
+            <text x="740" y="206" text-anchor="middle" font-size="20" font-weight="900" fill="#1A1A1A">2021</text>
+          </svg>
+        </div>
+
+        <div style="border-top:2.5px dashed var(--border); padding-top:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <h3 style="margin:0; font-size:26px; color:var(--blue);">📊 WID：Top 10% 持續走高 vs. Bottom 50% 長期停滯</h3>
+          </div>
+          <svg viewBox="0 0 820 206" style="width:100%; height:auto; display:block;">
+            <line x1="72" y1="168" x2="764" y2="168" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" />
+            <path
+              d="M 124 66 L 432 54 L 740 40"
+              data-draw="1"
+              fill="none"
+              stroke="#1E64D8"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 124 150 L 432 152 L 740 154"
+              data-draw="1"
+              fill="none"
+              stroke="#757575"
+              stroke-width="4.5"
+              stroke-dasharray="10 7"
+              stroke-linecap="round"
+            />
+
+            <circle cx="124" cy="66" r="7" fill="#1E64D8" stroke="#FFFFFF" stroke-width="3" />
+            <text x="124" y="48" text-anchor="middle" font-size="21" font-weight="800" fill="#1E64D8">~53%</text>
+            <circle cx="432" cy="54" r="7" fill="#1E64D8" stroke="#FFFFFF" stroke-width="3" />
+            <text x="432" y="36" text-anchor="middle" font-size="21" font-weight="800" fill="#1E64D8">~57%</text>
+            <circle cx="740" cy="40" r="8.5" fill="#1E64D8" stroke="#FFFFFF" stroke-width="3" />
+            <text x="720" y="22" text-anchor="middle" font-size="23" font-weight="900" fill="#1E64D8">~60.9%</text>
+            <text x="585" y="74" text-anchor="middle" font-size="20" font-weight="900" fill="#1E64D8">Top 10% 財富占比</text>
+
+            <circle cx="124" cy="150" r="6.5" fill="#757575" stroke="#FFFFFF" stroke-width="2.5" />
+            <circle cx="432" cy="152" r="6.5" fill="#757575" stroke="#FFFFFF" stroke-width="2.5" />
+            <circle cx="740" cy="154" r="7" fill="#E53935" stroke="#FFFFFF" stroke-width="2.5" />
+            <text x="432" y="138" text-anchor="middle" font-size="20" font-weight="800" fill="#66635C">Bottom 50% 停滯於 ~4%–5%（2024：~4.3%）</text>
+
+            <text x="124" y="198" text-anchor="middle" font-size="20" font-weight="700" fill="#66635C">2000s</text>
+            <text x="432" y="198" text-anchor="middle" font-size="20" font-weight="700" fill="#66635C">2015</text>
+            <text x="740" y="198" text-anchor="middle" font-size="20" font-weight="900" fill="#1A1A1A">2024</text>
+          </svg>
+        </div>
       </div>
 
-      <div style="display:flex; align-items:center; justify-content:center;">
-        <svg viewBox="0 0 48 40" style="width:48px; height:40px;">
-          <path d="M 6 20 L 36 20 M 26 10 L 38 20 L 26 30" data-draw="1" fill="none" stroke="#E53935" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </div>
+      <div class="sb-card red" data-step="2" style="justify-content:space-between;">
+        <h3 style="color:var(--red); margin-bottom:10px;">🔍 三大結構推力：為何 30 年越拉越開？</h3>
 
-      <div class="sb-card blue" style="padding:18px 20px; border-top-width:9px;">
-        <span class="sb-tag blue" style="align-self:flex-start; margin-bottom:8px;">STEP 2｜必經管線</span>
-        <h3 style="font-size:24px; margin-bottom:8px;">🏢 先經過企業體系</h3>
-        <p style="font-size:19px; line-height:1.45; color:#333;">
-          銀行優先放貸給信用好的大企業；標案與補貼先流進供應鏈與企業資本支出。
-        </p>
-      </div>
+        <div style="display:flex; flex-direction:column; gap:14px; flex:1; justify-content:center;">
+          <div class="sb-kv red" style="margin:0; border-left:5px solid var(--red); padding:16px 20px;">
+            <div class="sb-kv-label" style="color:var(--red); font-size:22px;">1. 都會與科學園區房價翻倍</div>
+            <div class="sb-kv-text" style="font-size:22px;">
+              雙北、竹北、中科與南科房價長期大漲；早期持房者享房貸槓桿增值，無房受薪族置產門檻大幅墊高。
+            </div>
+          </div>
 
-      <div style="display:flex; align-items:center; justify-content:center;">
-        <svg viewBox="0 0 48 40" style="width:48px; height:40px;">
-          <path d="M 6 20 L 36 20 M 26 10 L 38 20 L 26 30" data-draw="1" fill="none" stroke="#E53935" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </div>
+          <div class="sb-kv blue" style="margin:0; border-left:5px solid var(--blue); padding:16px 20px;">
+            <div class="sb-kv-label" style="color:var(--blue); font-size:22px;">2. 科技／AI 股權紅利高度集中</div>
+            <div class="sb-kv-text" style="font-size:22px;">
+              半導體、IC 設計與 AI 供應鏈市值暴漲，配股與資本利得高度集中於企業大股東與核心高階主管。
+            </div>
+          </div>
 
-      <div class="sb-card red" style="padding:18px 20px; border-top-width:9px;">
-        <span class="sb-tag red" style="align-self:flex-start; margin-bottom:8px;">STEP 3｜分配結構</span>
-        <h3 style="font-size:24px; margin-bottom:8px;">👔 企業由富人主宰</h3>
-        <p style="font-size:19px; line-height:1.45; color:#333;">
-          發給員工的是<strong>固定薪資</strong>；擴張帶來的超額利潤與估值暴增，歸<strong>大股東與資本方</strong>。
-        </p>
-      </div>
-
-      <div style="display:flex; align-items:center; justify-content:center;">
-        <svg viewBox="0 0 48 40" style="width:48px; height:40px;">
-          <path d="M 6 20 L 36 20 M 26 10 L 38 20 L 26 30" data-draw="1" fill="none" stroke="#E53935" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </div>
-
-      <div class="sb-card red" style="padding:18px 20px; border-top-width:9px; background:#FFF8F8;">
-        <span class="sb-tag red" style="align-self:flex-start; margin-bottom:8px;">STEP 4｜股市歸宿</span>
-        <h3 style="font-size:24px; margin-bottom:8px; color:var(--red);">📈 九成紅利歸頂端</h3>
-        <p style="font-size:19px; line-height:1.45; color:#333;">
-          美國 <strong>Top 10% 持有近 90% 股票與基金</strong>（Top 1% 逾一半），股市創高紅利自動流向頂端。
-        </p>
-      </div>
-    </div>
-
-    <div class="sb-grid-2" data-step="2">
-      <div class="sb-card green" style="justify-content:center;">
-        <h3 style="color:var(--green);">☀️ 景氣好／貨幣寬鬆時：資產倍數拉開</h3>
-        <ul>
-          <li>富人手握企業股權、股票與精華房產，資產隨資金行情<strong>倍數上漲</strong>。</li>
-          <li>一般受薪族薪資緩步微調，等錢流到薪水袋時，房價與資產價格早就先漲完。</li>
-        </ul>
-      </div>
-
-      <div class="sb-card red" style="justify-content:center; background:#FFFDFD;">
-        <h3 style="color:var(--red);">🌧️ 經濟不佳（通膨或衰退）：窮人比富人更痛！</h3>
-        <ul>
-          <li><strong>通膨來襲：</strong>基層食衣住行佔所得 <strong>70%+</strong>、無抗通膨資產，購買力腰斬；富人房租與企業定價反能轉嫁上調。</li>
-          <li><strong>景氣衰退：</strong>基層面臨裁員、高息房貸被迫賤賣；富人有現金流與質借額度，反而在崩盤時<strong>低檔抄底優質資產</strong>！</li>
-        </ul>
+          <div class="sb-kv yellow" style="margin:0; border-left:5px solid var(--yzu-yellow); padding:16px 20px;">
+            <div class="sb-kv-label" style="color:#8A5D00; font-size:22px;">3. 受僱薪資占 GDP 份額長期下滑</div>
+            <div class="sb-kv-text" style="font-size:22px;">
+              台灣經濟成長果實更多流向<strong>企業營業盈餘（資本報酬）</strong>，一般受僱勞動薪資占比長期偏低。
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   `,

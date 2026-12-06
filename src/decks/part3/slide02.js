@@ -19,34 +19,34 @@ export const slide02 = createBoardSlide({
   },
   bodyHtml: `
     <!-- Top 3 Brand Chips -->
-    <div class="sb-grid-3" data-step="1" style="flex:0 0 auto; gap:20px; margin-bottom:16px;">
-      <div style="display:flex; align-items:center; gap:14px; background:#FFFFFF; border:2.5px solid #B4E2CB; border-radius:16px; padding:10px 16px;">
-        <div style="width:100px; height:42px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+    <div class="sb-grid-3" data-step="1" style="flex:0 0 auto; gap:18px; margin-bottom:12px;">
+      <div style="display:flex; align-items:center; gap:14px; background:#FFFFFF; border:2.5px solid #B4E2CB; border-radius:16px; padding:8px 14px;">
+        <div style="width:94px; height:42px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
           <img src="${IMG_BASE}/logos/ibiden.svg" alt="Ibiden" style="max-width:100%; max-height:100%; object-fit:contain;" />
         </div>
         <div>
-          <div style="font-size:20px; font-weight:900; color:#1B8A5A;">日本龍頭｜Ibiden (4062.T)</div>
-          <div style="font-size:16.5px; font-weight:600; color:#66635C;">全球頂級 AI GPU 載板霸主 · 市值 ~NT$ 7,500 億</div>
+          <div style="font-size:20.5px; font-weight:900; color:#1B8A5A;">日本龍頭｜Ibiden (4062.T)</div>
+          <div style="font-size:19px; font-weight:600; color:#66635C;">頂級 AI GPU 載板霸主 · 市值 ~7,500 億</div>
         </div>
       </div>
 
-      <div style="display:flex; align-items:center; gap:14px; background:#FFFFFF; border:2.5px solid #BBD3F8; border-radius:16px; padding:10px 16px;">
-        <div style="width:100px; height:42px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+      <div style="display:flex; align-items:center; gap:14px; background:#FFFFFF; border:2.5px solid #BBD3F8; border-radius:16px; padding:8px 14px;">
+        <div style="width:94px; height:42px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
           <img src="${IMG_BASE}/logos/unimicron.svg" alt="欣興" style="max-width:100%; max-height:100%; object-fit:contain;" />
         </div>
         <div>
-          <div style="font-size:20px; font-weight:900; color:#1E64D8;">台灣龍頭｜欣興 (3037.TW)</div>
-          <div style="font-size:16.5px; font-weight:600; color:#66635C;">全球 ABF 載板一哥 · AI 占比逼近 70%</div>
+          <div style="font-size:20.5px; font-weight:900; color:#1E64D8;">台灣龍頭｜欣興 (3037.TW)</div>
+          <div style="font-size:19px; font-weight:600; color:#66635C;">全球 ABF 載板一哥 · AI 占比逼近 70%</div>
         </div>
       </div>
 
-      <div style="display:flex; align-items:center; gap:14px; background:#FFF9F9; border:3px solid #E53935; border-radius:16px; padding:10px 16px;">
-        <div style="width:74px; height:42px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+      <div style="display:flex; align-items:center; gap:14px; background:#FFF9F9; border:3px solid #E53935; border-radius:16px; padding:8px 14px;">
+        <div style="width:72px; height:42px; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
           <img src="${IMG_BASE}/logos/linhorn.jpg" alt="霖宏" style="max-width:100%; max-height:100%; object-fit:contain;" />
         </div>
         <div>
-          <div style="font-size:20px; font-weight:900; color:#E53935;">復盤主角｜霖宏 (5464.TWO)</div>
-          <div style="font-size:16.5px; font-weight:700; color:#8A2422;">中小型硬板廠 · 市值僅 ~NT$ 27 億</div>
+          <div style="font-size:20.5px; font-weight:900; color:#E53935;">復盤主角｜霖宏 (5464.TWO)</div>
+          <div style="font-size:19px; font-weight:700; color:#8A2422;">中小型硬板廠 · 市值僅 ~NT$ 27 億</div>
         </div>
       </div>
     </div>
@@ -58,11 +58,11 @@ export const slide02 = createBoardSlide({
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <span style="font-size:22px; font-weight:900; color:#1A1A1A;">① 2026E 年營收規模</span>
-            <span class="sb-tag" style="background:#EFECE6; color:#55524B; font-size:15px; padding:3px 12px;">台幣億元</span>
+            <span class="sb-tag" style="background:#EFECE6; color:#55524B; font-size:19px; padding:3px 12px;">台幣億元</span>
           </div>
-          <div style="font-size:15.5px; color:#66635C; margin-top:4px; font-weight:600;">Ibiden 採 FY26E 財測 ¥5,650 億換算（1 JPY≈0.21）</div>
+          <div style="font-size:19px; color:#66635C; margin-top:4px; font-weight:600; line-height:1.35;">Ibiden 採 FY26E 財測 ¥5,650 億換算</div>
         </div>
-        <svg viewBox="0 0 460 300" style="width:100%; height:auto; display:block;">
+        <svg viewBox="0 0 460 300" style="width:100%; max-height:305px; height:auto; display:block;">
           <line x1="62" y1="30" x2="62" y2="232" stroke="#D4D0C8" stroke-width="2.2"/>
           <line x1="62" y1="232" x2="442" y2="232" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
           <line x1="62" y1="166" x2="442" y2="166" stroke="#EFECE6" stroke-width="1.8" stroke-dasharray="5,4"/>
@@ -99,11 +99,11 @@ export const slide02 = createBoardSlide({
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <span style="font-size:22px; font-weight:900; color:#1A1A1A;">② 獲利底氣：毛利率與淨利</span>
-            <span class="sb-tag" style="background:#EFECE6; color:#55524B; font-size:15px; padding:3px 12px;">2026 最新</span>
+            <span class="sb-tag" style="background:#EFECE6; color:#55524B; font-size:19px; padding:3px 12px;">2026 最新</span>
           </div>
-          <div style="font-size:15.5px; color:#66635C; margin-top:4px; font-weight:600;">龍頭毛利率近 30% 且獲利暴衝；霖宏仍虧損</div>
+          <div style="font-size:19px; color:#66635C; margin-top:4px; font-weight:600; line-height:1.35;">龍頭毛利率近 30% 且獲利暴衝；霖宏仍虧損</div>
         </div>
-        <svg viewBox="0 0 460 300" style="width:100%; height:auto; display:block;">
+        <svg viewBox="0 0 460 300" style="width:100%; max-height:305px; height:auto; display:block;">
           <line x1="62" y1="30" x2="62" y2="232" stroke="#D4D0C8" stroke-width="2.2"/>
           <line x1="62" y1="232" x2="442" y2="232" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
           <line x1="62" y1="169" x2="442" y2="169" stroke="#EFECE6" stroke-width="1.8" stroke-dasharray="5,4"/>
@@ -140,11 +140,11 @@ export const slide02 = createBoardSlide({
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
             <span style="font-size:22px; font-weight:900; color:#1A1A1A;">③ 2026 歸一化股價走勢</span>
-            <span class="sb-tag" style="background:#EFECE6; color:#55524B; font-size:15px; padding:3px 12px;">年初=100</span>
+            <span class="sb-tag" style="background:#EFECE6; color:#55524B; font-size:19px; padding:3px 12px;">年初=100</span>
           </div>
-          <div style="font-size:15.5px; color:#66635C; margin-top:4px; font-weight:600;">上半年同飆，11 月急殺後龍頭強彈、霖宏打回原形</div>
+          <div style="font-size:19px; color:#66635C; margin-top:4px; font-weight:600; line-height:1.35;">上半年同飆，11 月急殺後龍頭強彈、霖宏打回原形</div>
         </div>
-        <svg viewBox="0 0 460 300" style="width:100%; height:auto; display:block;">
+        <svg viewBox="0 0 460 300" style="width:100%; max-height:305px; height:auto; display:block;">
           <line x1="56" y1="26" x2="56" y2="232" stroke="#D4D0C8" stroke-width="2.2"/>
           <line x1="56" y1="232" x2="444" y2="232" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
           <!-- Y scale: 0..700 -> y = 232 - val*0.294 -->

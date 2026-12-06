@@ -25,7 +25,7 @@ export const slide04 = createBoardSlide({
           <span data-solow="k-pill" class="sb-tag blue">k* = 1.94 ｜ y* = 1.30</span>
         </div>
 
-        <svg data-solow="svg" viewBox="0 0 600 245" style="width:100%; max-height:355px; height:auto; display:block;">
+        <svg data-solow="svg" viewBox="0 0 600 245" style="width:100%; max-height:310px; height:auto; display:block;">
           <!-- Axes -->
           <line x1="56" y1="212" x2="568" y2="212" stroke="#1A1A1A" stroke-width="2.5" />
           <line x1="56" y1="212" x2="56" y2="20" stroke="#1A1A1A" stroke-width="2.5" />
@@ -60,9 +60,9 @@ export const slide04 = createBoardSlide({
         </div>
 
         <div class="sb-preset-row">
-          <button type="button" class="sb-preset-btn active" data-solow-preset="base" style="font-size:16.5px; padding:7px 14px;">基準均衡（s=25%, A=1.0）</button>
-          <button type="button" class="sb-preset-btn" data-solow-preset="save" style="font-size:16.5px; padding:7px 14px;">拼命存錢 s↑（s=42%, A=1.0）</button>
-          <button type="button" class="sb-preset-btn" data-solow-preset="ai" style="font-size:16.5px; padding:7px 14px;">🚀 AI 技術躍升 A↑（s=25%, A=1.45）</button>
+          <button type="button" class="sb-preset-btn active" data-solow-preset="base" style="font-size:19px; padding:7px 14px;">基準均衡（s=25%, A=1.0）</button>
+          <button type="button" class="sb-preset-btn" data-solow-preset="save" style="font-size:19px; padding:7px 14px;">拼命存錢 s↑（s=42%, A=1.0）</button>
+          <button type="button" class="sb-preset-btn" data-solow-preset="ai" style="font-size:19px; padding:7px 14px;">🚀 AI 技術躍升 A↑（s=25%, A=1.45）</button>
         </div>
       </div>
 

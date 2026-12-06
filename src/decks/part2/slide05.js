@@ -13,7 +13,7 @@ export const slide05 = createBoardSlide({
   bodyHtml: `
     <div class="sb-grid-2" data-step="1" style="flex:1; margin-bottom:22px; min-height:0;">
       <div class="sb-card soft" style="background:#FFFFFF; justify-content:center;">
-        <div style="font-size:18px; font-weight:800; color:var(--muted); margin-bottom:6px;">約 1 年前（2025）</div>
+        <div style="font-size:20px; font-weight:800; color:var(--muted); margin-bottom:6px;">約 1 年前（2025）</div>
         <h3 style="margin-bottom:14px;">人類仍是主要撰寫者（Copilot）</h3>
         <ul style="gap:12px;">
           <li>AI 協助補完段落與查詢語法</li>
@@ -22,7 +22,7 @@ export const slide05 = createBoardSlide({
         </ul>
       </div>
       <div class="sb-card red" style="justify-content:center;">
-        <div style="font-size:18px; font-weight:800; color:var(--red); margin-bottom:6px;">現在（2026）</div>
+        <div style="font-size:20px; font-weight:800; color:var(--red); margin-bottom:6px;">現在（2026）</div>
         <h3 style="margin-bottom:14px;">規格與測試驅動（Agentic Coding）</h3>
         <ul style="gap:12px;">
           <li>工程師重心轉向<b>架構設計、需求規格與驗收標準</b></li>

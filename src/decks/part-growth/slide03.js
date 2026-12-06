@@ -25,7 +25,7 @@ export const slide03 = createBoardSlide({
           <span data-hd="status-pill" class="sb-tag red">右傾失衡：儲蓄過剩 × 缺工</span>
         </div>
 
-        <svg data-hd="svg" viewBox="0 0 620 206" style="width:100%; max-height:300px; height:auto; display:block;">
+        <svg data-hd="svg" viewBox="0 0 620 206" style="width:100%; max-height:255px; height:auto; display:block;">
           <!-- Fulcrum -->
           <polygon points="310,122 276,184 344,184" fill="#1A1A1A" />
           <line x1="160" y1="184" x2="460" y2="184" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" />
@@ -61,9 +61,9 @@ export const slide03 = createBoardSlide({
         </div>
 
         <div class="sb-preset-row">
-          <button type="button" class="sb-preset-btn active" data-hd-preset="tw" style="font-size:16px; padding:6px 14px;">🇹🇼 台灣 2026（s=40%, v=4, n=-0.5%）</button>
-          <button type="button" class="sb-preset-btn" data-hd-preset="eq" style="font-size:16px; padding:6px 14px;">⚖️ 課本刃鋒均衡（s=12%, v=4, n=3.0%）</button>
-          <button type="button" class="sb-preset-btn" data-hd-preset="dev" style="font-size:16px; padding:6px 14px;">🌏 高人口開發中國家（s=14%, v=5, n=3.8%）</button>
+          <button type="button" class="sb-preset-btn active" data-hd-preset="tw" style="font-size:19px; padding:7px 14px;">🇹🇼 台灣 2026（s=40%, v=4, n=-0.5%）</button>
+          <button type="button" class="sb-preset-btn" data-hd-preset="eq" style="font-size:19px; padding:7px 14px;">⚖️ 課本刃鋒均衡（s=12%, v=4, n=3.0%）</button>
+          <button type="button" class="sb-preset-btn" data-hd-preset="dev" style="font-size:19px; padding:7px 14px;">🌏 高人口開發中國家（s=14%, v=5, n=3.8%）</button>
         </div>
       </div>
 

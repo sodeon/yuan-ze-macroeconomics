@@ -31,12 +31,12 @@ export const slide05 = createBoardSlide({
 
         <div style="background:var(--bg-paper); border-radius:16px; padding:16px 20px; border:2px solid var(--border);">
           <div style="font-size:19px; font-weight:900; margin-bottom:11px; color:var(--ink);">歷史長期人均產出成長來源拆解（美國實證概念）</div>
-          <div style="display:flex; height:40px; border-radius:999px; overflow:hidden; font-size:18px; font-weight:900; color:#FFFFFF;">
+          <div style="display:flex; height:40px; border-radius:999px; overflow:hidden; font-size:19.5px; font-weight:900; color:#FFFFFF;">
             <div style="width:55%; background:var(--red); display:flex; align-items:center; justify-content:center;">TFP 技術剩餘 A (~55%+)</div>
             <div style="width:30%; background:var(--blue); display:flex; align-items:center; justify-content:center;">資本 K (~30%)</div>
             <div style="width:15%; background:#66635C; display:flex; align-items:center; justify-content:center;">勞動 N</div>
           </div>
-          <div style="font-size:18.5px; font-weight:600; color:var(--muted); margin-top:10px; line-height:1.45;">
+          <div style="font-size:20px; font-weight:600; color:var(--muted); margin-top:10px; line-height:1.45;">
             Solow 坦承 A 是「外生掉下來的禮物」——<b>Part 2 的 AI 革命</b>，正是史上最強一次拉升 A 的實戰現場！
           </div>
         </div>

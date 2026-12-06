@@ -18,10 +18,10 @@ export const slide03 = createBoardSlide({
           「現在的 Claude 感覺就像熱切且博學的研究生，<span style="color:var(--red);">執行力極具天賦（剩糟糕的研究品味，但改善中）</span>——去年還不是如此。」
         </p>
         <div class="sb-portrait red" style="background:var(--bg-paper); border-color:var(--border);">
-          <img src="${IMG_BASE}/people/jascha-sohl-dickstein.jpg" alt="Jascha Sohl-Dickstein" style="width:102px; height:102px;" />
+          <img src="${IMG_BASE}/people/jascha-sohl-dickstein.jpg" alt="Jascha Sohl-Dickstein" />
           <div>
             <div class="sb-portrait-name" style="font-size:25px;">Jascha Sohl-Dickstein</div>
-            <div class="sb-portrait-desc" style="font-size:20px;">擴散模型（Diffusion）共同發明人・前 Google Brain／Anthropic 核心科學家｜預估 AGI 可能在 <b>1～5 年內</b>出現（涵蓋 2028 畢業潮）</div>
+            <div class="sb-portrait-desc">擴散模型（Diffusion）共同發明人・前 Google Brain／Anthropic 核心科學家｜預估 AGI 可能在 <b>1～5 年內</b>出現（涵蓋 2028 畢業潮）</div>
           </div>
         </div>
       </div>

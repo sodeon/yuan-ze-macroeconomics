@@ -2,72 +2,69 @@ import { createBoardSlide, IMG_BASE } from '../../boardSlide.js';
 
 export const slide13 = createBoardSlide({
   id: 'p1-slide-13',
-  eyebrow: '12 總經引擎 II',
-  eyebrowClass: 'green',
-  time: '5 min',
-  title: '資本如何改造實體企業？認識創投（VC）與私募股權（PE）',
+  eyebrow: '11 跨國對比',
+  eyebrowClass: 'yellow',
+  title: '跨國差異：歐美 vs. 台灣／亞洲，完全是兩種遊戲',
   subtitle:
-    '股票市場只是冰山一角——全球無數推動創新與轉型的企業，其實都在「非公開的私募市場」長大或重生。',
-  source: '原 Ch10.1 Schumpeter 創造性破壞 × 原 Ch10.3.2 Paul Romer 內生成長 R&D 模型',
+    '把歐美成熟資本市場放在一起對照台灣與亞洲，一眼看懂世代階段、資產偏好與地緣焦慮的落差。',
+  source:
+    '原 Ch10.2.3 新古典缺陷：Lucas Paradox（盧卡斯悖論）與 10.3.1 非經濟制度因素',
   notes: {
     'step-0':
-      '股票市場只是冰山一角！很多大二生沒聽過私募市場，但它才是推動新產業誕生與老工廠升級的真正資本引擎。',
+      '我們把歐美成熟資本市場併成一組，直接對比台灣與亞洲，差異瞬間超清楚！',
     'step-1':
-      '【銀行 vs VC vs PE 三方分工】商業銀行為了保護存戶，要抵押品、不能承受高倒閉率，絕對不敢借錢給沒獲利的 AI 新創；這時候靠的就是高資產與機構資金組成的創投（VC：0 → 1），提供「輸得起的風險資本」（10 家倒 8 家靠 1 家獨角獸回本），替社會承擔試錯成本！而私募股權（PE：1 → 100）則是收購有現金流但缺效率或面臨接班斷層的企業，導入專業管理與數位轉型，3~7 年改造後再上市或轉售。',
+      '【四維度對比】歐美（不論偏資本市場與慈善節稅的美國，或偏老錢與低波動保本的歐洲）共同點是信任制度、習慣交給 SFO/MFO 專業團隊；而台灣與亞洲大部分是辛苦白手起家的第一代老闆，錢跟工廠綁一起，偏愛摸得到的不動產與高配息，目前正迎來史上最大「一代交棒二代」斷層與地緣政治跨境分散潮（新加坡、日本、美國）。',
     'step-2':
-      '【台灣切身場景＋原 Ch10 兩位大師】台灣現在有大量年賺數億的傳產隱形冠軍，老闆 70 歲想退休但二代不想接工廠——PE 正好扮演「企業重整醫師」，保住技術與就業！這就是課本裡 Schumpeter 說的創造性破壞，與 Paul Romer 說的 R&D 內生成長引擎在真實世界的模樣！',
+      '【Lucas Paradox 盧卡斯悖論】課本新古典理論說資本應該流向缺錢的窮國賺高報酬，但現實恰好相反：亞洲富豪大舉把資金配往制度透明、法治穩健的美、新、瑞、日——對大資本而言，「安全與產權保障」永遠勝過多 2% 的紙上報酬！',
   },
   bodyHtml: `
-    <div class="sb-grid-3" data-step="1" style="flex:1;">
-      <div class="sb-card" style="padding:20px 24px;">
-        <h3 style="margin-bottom:8px;">🏦 商業銀行（傳統放貸）</h3>
-        <span class="sb-tag" style="background:#EFECE5; color:var(--muted); align-self:flex-start; margin-bottom:14px;">安全優先・要抵押品</span>
-        <ul style="gap:10px;">
-          <li style="font-size:20.5px;">服務有廠房、土地與穩定營收的成熟企業。</li>
-          <li style="font-size:20.5px;">賺固定利差、絕不能承受高倒閉率 → <strong style="color:var(--red);">不敢借錢給沒獲利的 AI 新創！</strong></li>
-        </ul>
-      </div>
-
-      <div class="sb-card green" style="padding:20px 24px;">
-        <h3 style="color:var(--green); margin-bottom:8px;">🌱 創投（VC：0 → 1）</h3>
-        <span class="sb-tag green" style="align-self:flex-start; margin-bottom:14px;">高風險・催生新產業</span>
-        <ul style="gap:10px;">
-          <li style="font-size:20.5px;">高資產與機構提供「輸得起的風險資本」。</li>
-          <li style="font-size:20.5px;">投資 AI、生技、硬科技（10 家倒 8 家靠 1 家獨角獸回本）→ <strong style="color:var(--green);">替社會承擔研發試錯成本！</strong></li>
-        </ul>
-      </div>
-
-      <div class="sb-card blue" style="padding:20px 24px;">
-        <h3 style="color:var(--blue); margin-bottom:8px;">🔧 私募股權（PE：1 → 100）</h3>
-        <span class="sb-tag blue" style="align-self:flex-start; margin-bottom:14px;">深度介入・企業改造醫師</span>
-        <ul style="gap:10px;">
-          <li style="font-size:20.5px;">收購有現金流但缺效率，或<strong>二代不接班</strong>的中大型企業。</li>
-          <li style="font-size:20.5px;">導入專業管理、數位轉型與併購整合，<strong>3 ~ 7 年改造後再上市或轉售</strong>。</li>
-        </ul>
-      </div>
+    <div data-step="1" style="flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center;">
+      <table class="sb-table" style="font-size:21px;">
+        <thead>
+          <tr>
+            <th style="width:18%; padding:11px 16px;">比較維度</th>
+            <th style="width:41%; padding:11px 16px; background:var(--yzu-blue);">🌎 歐美（西方成熟資本市場）</th>
+            <th style="width:41%; padding:11px 16px; background:#8A5D00;">🌏 台灣 / 亞洲（企業一代與地緣導向）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="padding:10px 16px;"><strong>財富與世代</strong></td>
+            <td style="padding:10px 16px;">跨代老錢家族與科技金融股權並重，家族治理歷史悠久。</td>
+            <td style="padding:10px 16px;"><strong>第一代創業者佔大宗</strong>（製造、半導體、貿易），個人錢包與公司綁定。</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 16px;"><strong>配置偏好</strong></td>
+            <td style="padding:10px 16px;">信任<strong>金融市場與機構委託</strong>（美偏股與 PE/VC；歐偏瑞士低波動保本）。</td>
+            <td style="padding:10px 16px;">偏愛<strong>不動產、高配息與實體掌握感</strong>，習慣親力親為。</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 16px;"><strong>核心焦慮</strong></td>
+            <td style="padding:10px 16px;">高額遺產稅與資本利得稅、訴訟隔離、跨代資產稀釋。</td>
+            <td style="padding:10px 16px;"><strong style="color:var(--red);">一代交棒二代斷層</strong>、家族分產與高度敏感的<strong style="color:var(--red);">地緣政治風險</strong>。</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 16px;"><strong>特色模式</strong></td>
+            <td style="padding:10px 16px;">成熟家辦（SFO/MFO）、<strong>慈善基金會結合節稅</strong>與百年信託。</td>
+            <td style="padding:10px 16px;"><strong style="color:var(--blue);">跨境資產分散</strong>（星、日、美置產開戶）與企業接班併購顧問。</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
 
     <div
       data-step="2"
-      style="margin-top:16px; background:#FFFFFF; border:3px solid var(--ink); border-radius:22px; padding:14px 22px; display:flex; align-items:center; justify-content:space-between; gap:20px; flex-shrink:0;"
+      style="margin-top:16px; display:flex; align-items:center; justify-content:space-between; gap:24px; background:var(--blue-soft); border:3px solid var(--blue); border-radius:22px; padding:14px 22px; flex-shrink:0;"
     >
-      <div style="flex:1; font-size:20px; line-height:1.45; font-weight:600;">
-        <strong style="color:var(--yzu-blue);">🇹🇼 台灣切身場景：</strong>大量年賺數億的傳產「隱形冠軍」遇上創辦人 70 歲退休、二代不願接工廠——<strong style="color:var(--blue);">PE 私募股權收購並專業化經營，正是保住台灣製造業技術與就業的關鍵資本工具！</strong>
+      <div style="flex:1; font-size:21.5px; line-height:1.45; font-weight:600; color:var(--ink);">
+        <strong style="color:var(--blue);">💡 總經實證｜Lucas Paradox（盧卡斯悖論）：</strong>
+        理論預期資本流向缺錢的開發中國家，但現實中亞洲富豪資金反而逆流向<strong>法治透明的美、星、瑞、日</strong>——<strong style="color:var(--red);">產權安全永遠勝過多 2% 的紙上報酬！</strong>
       </div>
-      <div style="display:flex; gap:14px; flex-shrink:0;">
-        <div class="sb-portrait green" style="padding:10px 14px; gap:12px;">
-          <img src="${IMG_BASE}/people/joseph-schumpeter.jpg" alt="Joseph Schumpeter" style="width:68px; height:68px;" />
-          <div>
-            <div class="sb-portrait-name" style="font-size:18.5px;">Joseph Schumpeter</div>
-            <div class="sb-portrait-desc" style="font-size:16px;">原 Ch10.1｜創造性破壞</div>
-          </div>
-        </div>
-        <div class="sb-portrait" style="padding:10px 14px; gap:12px;">
-          <img src="${IMG_BASE}/people/paul-romer.jpg" alt="Paul Romer" style="width:68px; height:68px;" />
-          <div>
-            <div class="sb-portrait-name" style="font-size:18.5px;">Paul Romer</div>
-            <div class="sb-portrait-desc" style="font-size:16px;">原 Ch10.3｜R&amp;D 內生成長</div>
-          </div>
+      <div class="sb-portrait" style="flex-shrink:0; max-width:520px; padding:12px 18px;">
+        <img src="${IMG_BASE}/people/robert-lucas.jpg" alt="Robert Lucas Jr." />
+        <div>
+          <div class="sb-portrait-name">Robert Lucas Jr.</div>
+          <div class="sb-portrait-desc">1995 諾貝爾經濟學獎｜Lucas Paradox 提出者</div>
         </div>
       </div>
     </div>

@@ -36,17 +36,17 @@ export const slide02 = createBoardSlide({
 
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
           <div class="sb-portrait red" style="padding:11px 14px; gap:12px;">
-            <img src="${IMG_BASE}/people/roy-harrod.jpg" alt="Sir Roy Harrod" style="width:68px; height:68px;" />
+            <img src="${IMG_BASE}/people/roy-harrod.jpg" alt="Sir Roy Harrod" style="width:96px; height:96px;" />
             <div>
-              <div class="sb-portrait-name" style="font-size:19.5px;">Roy Harrod</div>
-              <div class="sb-portrait-desc" style="font-size:16.5px;">牛津大學｜1939 提出 g<sub>w</sub> 與動態不穩定</div>
+              <div class="sb-portrait-name" style="font-size:21px;">Roy Harrod</div>
+              <div class="sb-portrait-desc" style="font-size:19px; line-height:1.35;">牛津大學｜1939 提出 g<sub>w</sub> 與動態不穩定</div>
             </div>
           </div>
           <div class="sb-portrait red" style="padding:11px 14px; gap:12px;">
-            <img src="${IMG_BASE}/people/evsey-domar.jpg" alt="Evsey Domar" style="width:68px; height:68px;" />
+            <img src="${IMG_BASE}/people/evsey-domar.jpg" alt="Evsey Domar" style="width:96px; height:96px;" />
             <div>
-              <div class="sb-portrait-name" style="font-size:19.5px;">Evsey Domar</div>
-              <div class="sb-portrait-desc" style="font-size:16.5px;">MIT｜1946 指出投資具需求與產能雙效</div>
+              <div class="sb-portrait-name" style="font-size:21px;">Evsey Domar</div>
+              <div class="sb-portrait-desc" style="font-size:19px; line-height:1.35;">MIT｜1946 指出投資具需求與產能雙效</div>
             </div>
           </div>
         </div>

@@ -268,5 +268,15 @@
     "source_url": "https://www.hetwebsite.net/het/profiles/domar.htm",
     "image_url": "https://www.hetwebsite.net/het/profiles/image/domar.jpg",
     "status": "ok"
+  },
+  {
+    "slug": "donald-trump",
+    "name": "Donald Trump（唐納・川普）",
+    "role": "高資產單元｜Forbes 富豪榜「繼承＋創業槓桿」雙重代表（Self-Made Score 4/10）",
+    "file": "donald-trump.jpg",
+    "size_kb": 29.0,
+    "source_url": "https://en.wikipedia.org/wiki/Donald_Trump",
+    "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg/330px-Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg",
+    "status": "ok"
   }
 ]

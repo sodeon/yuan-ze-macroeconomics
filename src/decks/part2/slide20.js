@@ -13,10 +13,10 @@ export const slide20 = createBoardSlide({
   bodyHtml: `
     <div style="display:flex; flex-direction:column; gap:22px; flex:1; justify-content:center; min-height:0;">
       <div class="sb-portrait green" data-step="1" style="padding:20px 26px;">
-        <img src="${IMG_BASE}/people/ronald-coase.jpg" alt="Ronald Coase" style="width:94px; height:94px;" />
+        <img src="${IMG_BASE}/people/ronald-coase.jpg" alt="Ronald Coase" />
         <div>
-          <div class="sb-portrait-name" style="font-size:24px;">Ronald Coase（寇斯）｜1991 諾貝爾經濟學獎《廠商的本質》</div>
-          <div class="sb-portrait-desc" style="font-size:20.5px;">企業規模的邊界，取決於「內部管理成本」與「外部市場交易成本」的權衡；當 AI 壓低協調成本，精悍小團隊與一人公司便獲得前所未有的競爭空間。</div>
+          <div class="sb-portrait-name">Ronald Coase（寇斯）｜1991 諾貝爾經濟學獎《廠商的本質》</div>
+          <div class="sb-portrait-desc">企業規模的邊界，取決於「內部管理成本」與「外部市場交易成本」的權衡；當 AI 壓低協調成本，精悍小團隊與一人公司便獲得前所未有的競爭空間。</div>
         </div>
       </div>
       <div class="sb-card" data-step="1" style="padding:26px 34px; flex:1; justify-content:center;">
