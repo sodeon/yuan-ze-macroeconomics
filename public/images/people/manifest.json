@@ -278,5 +278,15 @@
     "source_url": "https://en.wikipedia.org/wiki/Donald_Trump",
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg/330px-Official_Presidential_Portrait_of_President_Donald_J._Trump_%282025%29.jpg",
     "status": "ok"
+  },
+  {
+    "slug": "jeff-bezos",
+    "name": "Jeff Bezos（傑夫・貝佐斯）",
+    "role": "AI 經濟｜Amazon & Blue Origin 創辦人（Risk Capital 風險資本）",
+    "file": "jeff-bezos.jpg",
+    "size_kb": 42.0,
+    "source_url": "https://en.wikipedia.org/wiki/Jeff_Bezos",
+    "image_url": "https://en.wikipedia.org/wiki/Jeff_Bezos",
+    "status": "ok"
   }
 ]
