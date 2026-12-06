@@ -157,6 +157,7 @@ export function createBoardSlide({
   source = '',
   isCover = false,
   pureImage = null,
+  pureImageCaption = '',
   transition = null,
   notes = {},
   bodyHtml = '',
@@ -174,18 +175,30 @@ export function createBoardSlide({
     transition,
     notes: normalizedNotes,
     mount(container) {
-      // Pure full-bleed image slide (ZERO text, ZERO chrome)
+      // Pure full-bleed image slide (optional single-sentence caption for visual showcase slides)
       if (pureImage) {
         const board = document.createElement('div');
         board.className = 'pure-image-board';
-        board.innerHTML = `<img src="${pureImage}" alt="" class="pure-image-el" />`;
+        if (pureImageCaption) {
+          board.style.cssText =
+            'position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; padding:54px 110px 48px;';
+          board.innerHTML = `
+            <img src="${pureImage}" alt="${title || ''}" class="pure-image-el" style="max-width:1680px; max-height:840px; width:auto; height:auto; border-radius:22px; border:5px solid #FFFFFF; box-shadow:0 24px 64px rgba(15,23,42,0.22); object-fit:contain;" />
+            <div class="pure-image-caption" style="font-size:33px; font-weight:800; color:#1A1A1A; text-align:center; max-width:1640px; line-height:1.38; letter-spacing:0.01em;">${pureImageCaption}</div>
+          `;
+        } else {
+          board.innerHTML = `<img src="${pureImage}" alt="" class="pure-image-el" />`;
+        }
         container.appendChild(board);
 
         const imgEl = board.querySelector('.pure-image-el');
+        const capEl = board.querySelector('.pure-image-caption');
         gsap.set(imgEl, { opacity: 0, scale: 0.96 });
+        if (capEl) gsap.set(capEl, { opacity: 0, y: 14 });
         const tl = gsap.timeline({ paused: true });
         tl.addLabel('step-0', 0);
         tl.to(imgEl, { opacity: 1, scale: 1, duration: 0.55, ease: 'power2.out' }, 'step-0+=0.04');
+        if (capEl) tl.to(capEl, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 'step-0+=0.18');
         tl.addLabel('step-1');
         return { timeline: tl, labels: ['step-0', 'step-1'], reset: () => {} };
       }

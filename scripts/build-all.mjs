@@ -18,7 +18,7 @@ const DECKS = [
     id: 'part2-ai',
     entry: 'part2-ai.html',
     label: 'Part 2｜AI 如何影響未來經濟',
-    meta: '27 頁 · 無縫簡報',
+    meta: '29 頁 · 無縫簡報',
     color: '#E53935',
     desc: '台灣 AI 出口 39.2% → Jascha 1~5 年 AGI × /swarm → SF Fed × Indeed → 台灣金融業 20 年 → 資安成本互動滑桿 → Palantir / AppLovin / Duolingo / Lovable & Cursor 實戰 → 一人公司 × 荷蘭病 × Risk Capital × 巴菲特指標 × 30 年 GDP 份額',
   },
