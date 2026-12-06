@@ -96,6 +96,48 @@ const portalHtml = `<!doctype html>
       transition: opacity 0.18s ease, transform 0.16s ease, background 0.16s ease;
     }
     .fs-btn:hover { opacity: 1; background: #FFFFFF; transform: translateY(-1px); }
+    body.is-img-page .fs-btn { opacity: 0; }
+    body.is-img-page .fs-btn:hover { opacity: 0.95; }
+
+    .portal-page {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 28px;
+      transition: opacity 0.35s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      opacity: 0;
+      pointer-events: none;
+      visibility: hidden;
+      transform: translateX(40px);
+    }
+    .portal-page.is-active {
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+      transform: translateX(0);
+    }
+    .portal-page.is-prev {
+      transform: translateX(-40px);
+    }
+    .portal-img-page {
+      padding: 20px 28px;
+      cursor: pointer;
+    }
+    .portal-img-page img {
+      max-width: 96vw;
+      max-height: 94vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 14px;
+      box-shadow: 0 22px 64px rgba(15, 23, 42, 0.18);
+      background: #FFFFFF;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
     .wrap { max-width: 1220px; width: 100%; }
     .head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
     .head img { width: 48px; height: 48px; object-fit: contain; }
@@ -139,37 +181,81 @@ const portalHtml = `<!doctype html>
 </head>
 <body>
   <button type="button" class="fs-btn" id="fs-btn" aria-label="切換全螢幕">⛶ 全螢幕</button>
-  <div class="wrap">
-    <div class="head">
-      <img src="./images/logos/yzu-logo.png" alt="元智大學" />
-      <div class="dots">
-        <i style="background:#004080;"></i>
-        <i style="background:#E51B24;"></i>
-        <i style="background:#F4B400;"></i>
+
+  <section class="portal-page is-active" data-portal-page="0">
+    <div class="wrap">
+      <div class="head">
+        <img src="./images/logos/yzu-logo.png" alt="元智大學" />
+        <div class="dots">
+          <i style="background:#004080;"></i>
+          <i style="background:#E51B24;"></i>
+          <i style="background:#F4B400;"></i>
+        </div>
+      </div>
+      <h1>元智大學大二上・總體經濟學 Ch12</h1>
+      <div class="grid">
+        ${DECKS.map(
+          (d) => `
+          <a class="card" href="./${d.entry}" style="border-top: 10px solid ${d.color};">
+            <div>
+              <span class="pill" style="background:${d.color};">${d.meta}</span>
+              <h2>${d.label}</h2>
+              <p>${d.desc}</p>
+            </div>
+            <div class="go">進入簡報 →</div>
+          </a>`,
+        ).join('')}
+      </div>
+      <div class="tips">
+        <span>⌨️ 快捷鍵：→ / 空白鍵 下一步 · ← 上一步 · Shift+F / Option+Shift+F 全螢幕 · Cmd + / - 縮放 · Tab 總覽 · Shift+H 回入口 · N 講者備忘錄</span>
+        <span>💡 點開任一卡片即可直接進入課堂簡報</span>
       </div>
     </div>
-    <h1>元智大學大二上・總體經濟學 Ch12</h1>
-    <div class="grid">
-      ${DECKS.map(
-        (d) => `
-        <a class="card" href="./${d.entry}" style="border-top: 10px solid ${d.color};">
-          <div>
-            <span class="pill" style="background:${d.color};">${d.meta}</span>
-            <h2>${d.label}</h2>
-            <p>${d.desc}</p>
-          </div>
-          <div class="go">進入簡報 →</div>
-        </a>`,
-      ).join('')}
-    </div>
-    <div class="tips">
-      <span>⌨️ 快捷鍵：→ / 空白鍵 下一步 · ← 上一步 · Shift+F / Option+Shift+F 全螢幕 · Cmd + / - 縮放 · Tab 總覽 · Shift+H 回入口 · N 講者備忘錄</span>
-      <span>💡 點開任一卡片即可直接進入課堂簡報</span>
-    </div>
-  </div>
+  </section>
+
+  <section class="portal-page portal-img-page" data-portal-page="1" aria-label="Textbook 1">
+    <img src="./images/textbook1.png" alt="" />
+  </section>
+
+  <section class="portal-page portal-img-page" data-portal-page="2" aria-label="Textbook 2">
+    <img src="./images/textbook2.png" alt="" />
+  </section>
+
   <script>
     (function () {
       const btn = document.getElementById('fs-btn');
+      const pages = Array.from(document.querySelectorAll('.portal-page'));
+      let pageIdx = 0;
+
+      function setPage(nextIdx) {
+        const clamped = Math.max(0, Math.min(pages.length - 1, nextIdx));
+        pageIdx = clamped;
+        pages.forEach(function (el, i) {
+          el.classList.toggle('is-active', i === pageIdx);
+          el.classList.toggle('is-prev', i < pageIdx);
+        });
+        document.body.classList.toggle('is-img-page', pageIdx > 0);
+        try {
+          const nextHash = pageIdx === 0 ? '' : '#p=' + pageIdx;
+          if (window.location.hash !== nextHash) {
+            history.replaceState(null, '', nextHash || window.location.pathname + window.location.search);
+          }
+        } catch {}
+      }
+
+      const hashMatch = (window.location.hash || '').match(/p=(\d+)/);
+      if (hashMatch) setPage(Number(hashMatch[1]));
+
+      pages.forEach(function (el, idx) {
+        if (idx === 0) return;
+        el.addEventListener('click', function (e) {
+          if (e.target && e.target.closest && e.target.closest('#fs-btn')) return;
+          const vw = window.innerWidth || document.documentElement.clientWidth;
+          if (e.clientX >= vw / 2) setPage(pageIdx + 1);
+          else setPage(pageIdx - 1);
+        });
+      });
+
       function isFs() { return Boolean(document.fullscreenElement || document.webkitFullscreenElement); }
       function syncBtn() { if (btn) btn.textContent = isFs() ? '✕ 退出全螢幕' : '⛶ 全螢幕'; }
       async function toggleFs() {
@@ -185,7 +271,7 @@ const portalHtml = `<!doctype html>
         } catch {}
         syncBtn();
       }
-      btn?.addEventListener('click', toggleFs);
+      btn?.addEventListener('click', function (e) { e.stopPropagation(); toggleFs(); });
       document.addEventListener('fullscreenchange', syncBtn);
       document.addEventListener('webkitfullscreenchange', syncBtn);
       window.addEventListener('keydown', function (e) {
@@ -196,6 +282,17 @@ const portalHtml = `<!doctype html>
           e.preventDefault();
           e.stopPropagation();
           toggleFs();
+          return;
+        }
+        if (e.code === 'ArrowRight' || e.code === 'Space' || e.code === 'PageDown') {
+          e.preventDefault();
+          setPage(pageIdx + 1);
+        } else if (e.code === 'ArrowLeft' || e.code === 'PageUp') {
+          e.preventDefault();
+          setPage(pageIdx - 1);
+        } else if (e.code === 'Home') {
+          e.preventDefault();
+          setPage(0);
         }
       }, { capture: true });
     })();
