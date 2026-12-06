@@ -30,17 +30,12 @@ const DECKS = [
     color: '#635BFF',
     desc: 'PCB 產業金字塔 → 霖宏 vs. 欣興 vs. Ibiden 三聯比較 → 外溢效果月營收拆解 → 11 月急殺 × 互動高 Beta 壓力測試 → 坦誠復盤認錯 → 2027 期中選舉後一年 19 戰 19 勝',
   },
-  {
-    id: 'part-growth',
-    entry: 'part-growth.html',
-    label: 'Part T｜總經補充：四大經濟成長理論',
-    meta: '10 頁 · 無縫簡報',
-    color: '#1B8A5A',
-    desc: 'Harrod-Domar 刃鋒平衡＋台灣高儲蓄互動實驗室 → Solow-Swan 穩定狀態 k* 模擬器與三大缺陷 → AK 模型 Y=AK 與 r>g/AI 飛輪 → 知識經濟圖 10-7/表 10-1 與 Romer 研發三引擎',
-  },
 ];
 
 fs.mkdirSync(DIST, { recursive: true });
+// Remove any stale Part T output from dist/ (Part T stays in drafts/ only)
+const staleGrowth = path.join(DIST, 'part-growth.html');
+if (fs.existsSync(staleGrowth)) fs.unlinkSync(staleGrowth);
 
 for (const deck of DECKS) {
   console.log(`\n=== Building ${deck.entry} (${deck.label}) ===`);
@@ -63,7 +58,7 @@ const portalHtml = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="only light" />
   <meta name="darkreader-lock" />
-  <title>元智大學總體經濟學 Ch12｜無縫互動簡報全套入口（4 獨立 Part）</title>
+  <title>元智大學總體經濟學 Ch12｜無縫互動簡報全套入口</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -77,41 +72,42 @@ const portalHtml = `<!doctype html>
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px 28px;
+      padding: 24px 28px;
     }
-    .wrap { max-width: 1180px; width: 100%; }
-    .head { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
-    .head img { width: 44px; height: 44px; object-fit: contain; }
+    .wrap { max-width: 1220px; width: 100%; }
+    .head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
+    .head img { width: 48px; height: 48px; object-fit: contain; }
     .dots { display: flex; gap: 8px; margin-left: 2px; }
-    .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
-    h1 { margin: 4px 0 4px; font-size: 29px; font-weight: 900; }
-    .sub { margin: 0 0 16px; font-size: 15px; color: #66635C; font-weight: 600; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+    h1 { margin: 6px 0 6px; font-size: 32px; font-weight: 900; }
+    .sub { margin: 0 0 22px; font-size: 16px; color: #66635C; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .card {
       text-decoration: none;
       color: inherit;
       background: #FFFFFF;
       border: 3px solid #1A1A1A;
-      border-radius: 20px;
-      padding: 18px 22px;
-      box-shadow: 5px 5px 0 rgba(26,26,26,0.08);
+      border-radius: 22px;
+      padding: 22px 24px;
+      box-shadow: 6px 6px 0 rgba(26,26,26,0.08);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-height: 290px;
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
-    .card:hover { transform: translateY(-4px); box-shadow: 9px 9px 0 rgba(26,26,26,0.12); }
-    .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; color: #FFFFFF; margin-bottom: 8px; }
-    .card h2 { margin: 0 0 7px; font-size: 20.5px; font-weight: 900; }
-    .card p { margin: 0 0 12px; font-size: 14px; color: #555; line-height: 1.5; }
-    .go { font-size: 14px; font-weight: 900; color: #004080; }
+    .card:hover { transform: translateY(-4px); box-shadow: 10px 10px 0 rgba(26,26,26,0.12); }
+    .pill { display: inline-block; padding: 5px 14px; border-radius: 999px; font-size: 13px; font-weight: 800; color: #FFFFFF; margin-bottom: 12px; }
+    .card h2 { margin: 0 0 10px; font-size: 22px; font-weight: 900; line-height: 1.3; }
+    .card p { margin: 0 0 18px; font-size: 15px; color: #555; line-height: 1.6; }
+    .go { font-size: 15px; font-weight: 900; color: #004080; }
     .tips {
-      margin-top: 16px;
+      margin-top: 22px;
       background: #1A1A1A;
       color: #FFFFFF;
       border-radius: 14px;
-      padding: 11px 18px;
-      font-size: 13.5px;
+      padding: 13px 20px;
+      font-size: 14px;
       font-weight: 700;
       display: flex;
       justify-content: space-between;
@@ -130,8 +126,8 @@ const portalHtml = `<!doctype html>
         <i style="background:#F4B400;"></i>
       </div>
     </div>
-    <h1>元智大學大二上・總體經濟學 Ch12（無縫互動簡報全套）</h1>
-    <p class="sub">四份獨立離線單檔 HTML（1920×1080 鎖定畫布 · 1:1 點狀無限白板水平運鏡 · Magic Move · GSAP 3 分步動畫 · 互動實驗室）</p>
+    <h1>元智大學大二上・總體經濟學 Ch12（無縫互動簡報）</h1>
+    <p class="sub">三份獨立單檔 HTML（1920×1080 鎖定畫布 · 多元白板運鏡 · Magic Move · GSAP 3 分步動畫 · 互動實驗室與演講影片）</p>
     <div class="grid">
       ${DECKS.map(
         (d) => `
@@ -155,4 +151,4 @@ const portalHtml = `<!doctype html>
 
 fs.writeFileSync(path.join(DIST, 'index.html'), portalHtml, 'utf8');
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '', 'utf8');
-console.log('\n✅ Built all 4 standalone seamless decks + dist/index.html launcher!');
+console.log('\n✅ Built all 3 production seamless decks + dist/index.html launcher!');

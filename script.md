@@ -14,8 +14,8 @@
 | **Part 1** | **70 min**（24 頁） | **高資產客戶市場與總經影響**（台美五層貧富差距與 30 年演變 × CEO 薪資落差與 Yale → 錢的流動 × M2 vs. S&P 500 × 現代公司代理制度起源 → 6 種人種與美國運動員破產 → 門檻與純圖 Schwab 實景 → 女性理專直覺測試 → 守成 vs. 進攻 → Forbes 創業 vs. 傳承與川普 → 總經引擎與巴菲特） | [docs/part1-hnw-70min-script.md](./docs/part1-hnw-70min-script.md) | [dist/part1-hnw.html](./dist/part1-hnw.html) | ✅ 獨立無縫單檔已部署至 gh-pages |
 | **Part 2** | **50 min**（27 頁） | **AI 如何影響未來經濟**（台灣 AI 出口 39.2% → Jascha 1~5 年 AGI × `/swarm` → SF Fed/Indeed → ATM vs 馬車夫＋台灣金融業 20 年 → 資安互動滑桿 → Palantir / AppLovin / Duolingo / Lovable & Cursor → 一人公司 × 荷蘭病 × Risk Capital × 巴菲特指標 × 30 年 GDP 份額） | [docs/part2-ai-50min-script.md](./docs/part2-ai-50min-script.md) | [dist/part2-ai.html](./dist/part2-ai.html) | ✅ 獨立無縫單檔已建置並通過 QA |
 | **Part 3** | **15 min**（7 頁） | **收尾實戰復盤：霖宏（5464）近期股價與 2027 展望**（PCB 產業金字塔 → 霖宏 vs. 欣興 vs. Ibiden 三聯比較圖 → 月營收與外溢效果拆解 → 11 月板塊急殺與高 Beta 互動壓力測試 → 老師坦誠復盤認錯 → 美國期中選舉後一年 19 戰 19 勝與「別純信我」） | [docs/part3-linhong-15min-script.md](./docs/part3-linhong-15min-script.md) | [dist/part3-linhong.html](./dist/part3-linhong.html) | ✅ 獨立無縫單檔已建置並通過 QA |
-| **Part T（總經補充）** | **24 min**（10 頁） | **四大經濟成長理論快譯模組**（Harrod-Domar 刃鋒平衡＋台灣高儲蓄互動模擬 → Solow-Swan 穩定狀態 $k^*$ 模擬器與三大缺陷 → AK 模型 $Y=AK$ 曲線對決與 $r>g$/AI 飛輪 → 知識經濟圖 10-7/表 10-1 與 Romer 研發三引擎；每組皆標註可嵌入 Part 1/2/3 位置） | [docs/part-growth-theories-script.md](./docs/part-growth-theories-script.md) | [dist/part-growth.html](./dist/part-growth.html) | ✅ 獨立無縫單檔已建置並通過 QA |
-| **全套總入口** | — | **四份獨立簡報離線入口頁**（一鍵切換各 Part） | — | [dist/index.html](./dist/index.html) | ✅ 已生成 |
+| **Part T（草稿保留）** | **24 min**（10 頁） | **四大經濟成長理論快譯模組**（Harrod-Domar → Solow-Swan → AK 模型 → 知識經濟與 Romer 研發三引擎；僅保留於 `drafts/` 供備用與後續拆頁，不納入正式對外產出） | [docs/part-growth-theories-script.md](./docs/part-growth-theories-script.md) | [drafts/part-growth-theories-slides.html](./drafts/part-growth-theories-slides.html) | 📝 僅保留於 drafts（未上架至 dist） |
+| **全套總入口** | — | **三份正式簡報入口頁**（Part 1 / Part 2 / Part 3 一鍵切換） | — | [dist/index.html](./dist/index.html) | ✅ 已生成並部署 |
 | **彈性 Q&A** | **15 min** | **全課綜合 Q&A、課堂討論與緩衝時間** | — | — | 🟢 預留緩衝 |
 
 ---
