@@ -2,7 +2,7 @@ import { createBoardSlide, IMG_BASE } from '../../boardSlide.js';
 
 export const slide20 = createBoardSlide({
   id: 'p1-slide-20',
-  eyebrow: '18 總經引擎 II',
+  eyebrow: '17 總經引擎',
   eyebrowClass: 'green',
   title: '資本如何改造實體企業？認識創投（VC）與私募股權（PE）',
   subtitle:

@@ -2,7 +2,7 @@ import { createBoardSlide, bindClickVideoModal, IMG_BASE, VIDEO_BASE } from '../
 
 export const slide22 = createBoardSlide({
   id: 'p1-slide-22',
-  eyebrow: '20 價值收束 I',
+  eyebrow: '19 價值收束 I',
   eyebrowClass: 'yellow',
   title: '金錢的邊界：哈佛快樂學教授給年輕人的關鍵洞見',
   subtitle:

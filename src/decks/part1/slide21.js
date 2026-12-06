@@ -2,7 +2,7 @@ import { createBoardSlide, IMG_BASE } from '../../boardSlide.js';
 
 export const slide21 = createBoardSlide({
   id: 'p1-slide-21',
-  eyebrow: '19 客觀反思',
+  eyebrow: '18 客觀反思',
   eyebrowClass: 'red',
   title: '資本引擎的雙面刃：驅動成長，也同時擴大結構裂縫',
   subtitle:

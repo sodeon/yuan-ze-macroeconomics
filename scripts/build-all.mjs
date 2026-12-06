@@ -10,7 +10,7 @@ const DECKS = [
     id: 'part1-hnw',
     entry: 'part1-hnw.html',
     label: 'Part 1｜高資產客戶市場與總經影響',
-    meta: '24 頁',
+    meta: '23 頁',
     color: '#1E64D8',
     desc: '台美貧富差距與 20 年演變 × CEO 薪資落差與 Yale → 錢的流動 × M2 與 S&P 500 × 現代公司代理起源 → 高資產 6 種人種與運動員破產 → 門檻與實景 → 2B 人樣 → 守成 vs. 進攻 → Forbes 創業 vs. 傳承（川普）→ 總經引擎與巴菲特',
   },
@@ -163,7 +163,7 @@ const portalHtml = `<!doctype html>
       ).join('')}
     </div>
     <div class="tips">
-      <span>⌨️ 快捷鍵：→ / 空白鍵 下一步 · ← 上一步 · Shift+F / Option+Shift+F 全螢幕 · Cmd + / - 縮放 · Tab 總覽 · N 講者備忘錄</span>
+      <span>⌨️ 快捷鍵：→ / 空白鍵 下一步 · ← 上一步 · Shift+F / Option+Shift+F 全螢幕 · Cmd + / - 縮放 · Tab 總覽 · Shift+H 回入口 · N 講者備忘錄</span>
       <span>💡 點開任一卡片即可直接進入課堂簡報</span>
     </div>
   </div>

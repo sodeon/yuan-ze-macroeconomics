@@ -2,7 +2,7 @@ import { createBoardSlide, bindClickVideoModal, IMG_BASE, VIDEO_BASE } from '../
 
 export const slide23 = createBoardSlide({
   id: 'p1-slide-23',
-  eyebrow: '21 終極結尾',
+  eyebrow: '20 終極結尾',
   eyebrowClass: 'blue',
   title: '終極結尾：全球最成功投資人，如何衡量人生的成功？',
   subtitle: '看懂整個高資產資本世界之後，別忘了用正確的尺來量自己的人生。',
