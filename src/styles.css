@@ -44,7 +44,7 @@ body:fullscreen,
   color-scheme: only light;
 }
 
-/* 點狀網格鋪滿整個視窗（任何非 16:9 螢幕皆無黑邊，並相容手機／平板動態網址列 100dvh） */
+/* 點狀網格鋪滿整個視窗（任何非 16:9 螢幕皆無黑邊，並支援瀏覽器原生 Cmd+/Cmd- 縮放捲動） */
 .viewport {
   position: relative;
   width: 100vw;
@@ -63,13 +63,35 @@ body:fullscreen,
   background-position: var(--dot-pan-x, 0px) var(--dot-pan-y, 0px);
 }
 
+.viewport.is-zoomed {
+  overflow: auto;
+  align-items: flex-start;
+  justify-content: flex-start;
+  background-attachment: local;
+  cursor: grab;
+}
+
+.viewport.is-zoomed.is-panning {
+  cursor: grabbing;
+}
+
+/* 外層實體尺寸盒：與縮放後的 1920x1080 同寬高，確保放大超過 100% 時可完整捲動四個角落 */
+.stage-sizer {
+  position: relative;
+  flex-shrink: 0;
+  margin: auto;
+  overflow: visible;
+}
+
 /* 絕對鎖定 1920x1080 座標畫布（嚴禁 RWD；透明底板無邊框陰影，融入整片無限白板） */
 .stage {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 1920px;
   height: 1080px;
   flex-shrink: 0;
-  transform-origin: center center;
+  transform-origin: top left;
   overflow: visible;
   background: transparent;
 }

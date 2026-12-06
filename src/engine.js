@@ -20,7 +20,38 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
   const morphOverlay = document.getElementById('morph-overlay');
 
   let currentScale = 1;
+  let currentZoomFactor = 1;
   const bgPanState = { x: 0, y: 0 };
+
+  // Wrap #stage inside .stage-sizer so native browser zoom (Cmd+/Cmd-/Cmd+0) scales cleanly & scrolls when >100%
+  let stageSizerEl = document.getElementById('stage-sizer');
+  if (!stageSizerEl && viewportEl && stageEl && stageEl.parentNode === viewportEl) {
+    stageSizerEl = document.createElement('div');
+    stageSizerEl.id = 'stage-sizer';
+    stageSizerEl.className = 'stage-sizer';
+    viewportEl.insertBefore(stageSizerEl, stageEl);
+    stageSizerEl.appendChild(stageEl);
+  }
+
+  function inferBaseDpr() {
+    const dpr = window.devicePixelRatio || 1;
+    if (window.outerWidth > 0 && window.innerWidth > 0) {
+      const approxZoom = window.outerWidth / window.innerWidth;
+      if (approxZoom >= 0.45 && approxZoom <= 3.5) {
+        const rawBase = dpr / approxZoom;
+        for (const cand of [1, 1.25, 1.5, 1.75, 2, 2.5, 3]) {
+          if (Math.abs(rawBase - cand) < 0.14) return cand;
+        }
+      }
+    }
+    const nearestInt = Math.max(1, Math.round(dpr));
+    if (Math.abs(dpr - nearestInt) < 0.02) return nearestInt;
+    return dpr;
+  }
+
+  let baseDpr = inferBaseDpr();
+  let lastScreenKey = `${window.screen?.width || 0}x${window.screen?.height || 0}`;
+  let lastAnnouncedZoomPct = Math.round(((window.devicePixelRatio || 1) / baseDpr) * 100);
 
   function applyViewportGrid() {
     if (!viewportEl) return;
@@ -33,16 +64,54 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
   }
 
   function scaleStage() {
-    const vw = window.visualViewport?.width || window.innerWidth;
-    const vh = window.visualViewport?.height || window.innerHeight;
-    currentScale = Math.min(vw / STAGE_WIDTH, vh / STAGE_HEIGHT);
+    const screenKey = `${window.screen?.width || 0}x${window.screen?.height || 0}`;
+    if (screenKey !== lastScreenKey) {
+      lastScreenKey = screenKey;
+      baseDpr = inferBaseDpr();
+    }
+
+    const dpr = window.devicePixelRatio || 1;
+    const zoomFactor = Math.max(0.25, Math.min(5, dpr / baseDpr));
+    currentZoomFactor = zoomFactor;
+
+    // Multiply back by zoomFactor so browser Cmd+/Cmd- genuinely magnifies/shrinks the slide instead of being cancelled out
+    const unzoomedVw = window.innerWidth * zoomFactor;
+    const unzoomedVh = window.innerHeight * zoomFactor;
+    currentScale = Math.min(unzoomedVw / STAGE_WIDTH, unzoomedVh / STAGE_HEIGHT);
+
+    if (stageSizerEl) {
+      stageSizerEl.style.width = `${Math.round(STAGE_WIDTH * currentScale)}px`;
+      stageSizerEl.style.height = `${Math.round(STAGE_HEIGHT * currentScale)}px`;
+    }
     stageEl.style.transform = `scale(${currentScale})`;
+
+    const isZoomedIn = zoomFactor > 1.03;
+    if (viewportEl) {
+      const wasZoomed = viewportEl.classList.contains('is-zoomed');
+      viewportEl.classList.toggle('is-zoomed', isZoomedIn);
+      if (wasZoomed && !isZoomedIn) {
+        viewportEl.scrollTo(0, 0);
+      }
+    }
+
+    const zoomPct = Math.round(zoomFactor * 100);
+    if (Math.abs(zoomPct - lastAnnouncedZoomPct) >= 4) {
+      lastAnnouncedZoomPct = zoomPct;
+      if (typeof showToast === 'function') {
+        showToast(
+          zoomPct === 100
+            ? '縮放已還原（100%）'
+            : `頁面縮放：${zoomPct}%（Cmd+0 還原${isZoomedIn ? '・可拖曳捲動' : ''}）`,
+          1600,
+        );
+      }
+    }
+
     applyViewportGrid();
   }
 
   window.addEventListener('resize', scaleStage);
   window.addEventListener('orientationchange', () => setTimeout(scaleStage, 80));
-  window.visualViewport?.addEventListener('resize', scaleStage);
   scaleStage();
 
   // Mount all slides (hidden via visibility: hidden, never display: none)
@@ -733,6 +802,9 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
 
       if (isInteractiveTarget(e.target)) return;
 
+      // Always let native browser shortcuts (Cmd+/Cmd-/Cmd+0 zoom, Cmd+R reload, Cmd+N, etc.) pass through untouched
+      if (e.metaKey || e.ctrlKey) return;
+
       const isAltShiftF =
         e.altKey &&
         e.shiftKey &&
@@ -775,10 +847,60 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
   let touchStartY = 0;
   let suppressClickUntil = 0;
 
+  // Support drag-to-pan when zoomed in (>100%) & prevent scroll from accidentally flipping slides
+  let isPanning = false;
+  let panStartX = 0;
+  let panStartY = 0;
+  let panScrollLeft = 0;
+  let panScrollTop = 0;
+  let panMoved = false;
+
+  viewportEl?.addEventListener(
+    'scroll',
+    () => {
+      if (currentZoomFactor > 1.03) {
+        suppressClickUntil = Date.now() + 260;
+      }
+    },
+    { passive: true },
+  );
+
+  viewportEl?.addEventListener('mousedown', (e) => {
+    if (currentZoomFactor <= 1.03 || e.button !== 0) return;
+    if (isInteractiveTarget(e.target)) return;
+    isPanning = true;
+    panMoved = false;
+    panStartX = e.clientX;
+    panStartY = e.clientY;
+    panScrollLeft = viewportEl.scrollLeft;
+    panScrollTop = viewportEl.scrollTop;
+    viewportEl.classList.add('is-panning');
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isPanning || !viewportEl) return;
+    const dx = e.clientX - panStartX;
+    const dy = e.clientY - panStartY;
+    if (Math.abs(dx) > 6 || Math.abs(dy) > 6) panMoved = true;
+    if (panMoved) {
+      viewportEl.scrollLeft = panScrollLeft - dx;
+      viewportEl.scrollTop = panScrollTop - dy;
+    }
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!isPanning) return;
+    isPanning = false;
+    viewportEl?.classList.remove('is-panning');
+    if (panMoved) {
+      suppressClickUntil = Date.now() + 300;
+    }
+  });
+
   viewportEl?.addEventListener(
     'touchstart',
     (e) => {
-      if (e.touches.length !== 1) return;
+      if (e.touches.length !== 1 || currentZoomFactor > 1.03) return;
       if (e.target instanceof Element && e.target.closest('input[type="range"]')) return;
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
@@ -789,7 +911,7 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
   viewportEl?.addEventListener(
     'touchend',
     (e) => {
-      if (e.changedTouches.length !== 1) return;
+      if (e.changedTouches.length !== 1 || currentZoomFactor > 1.03) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.3) {
