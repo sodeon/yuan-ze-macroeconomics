@@ -1,6 +1,7 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { exportAllPdfs } from './export-pdfs.mjs';
 
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
@@ -302,4 +303,9 @@ const portalHtml = `<!doctype html>
 
 fs.writeFileSync(path.join(DIST, 'index.html'), portalHtml, 'utf8');
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '', 'utf8');
-console.log('\n✅ Built all 3 production seamless decks + dist/index.html launcher!');
+console.log('\n✅ Built all 3 production decks + dist/index.html launcher!');
+
+if (process.env.SKIP_PDF !== '1') {
+  console.log('\n📄 Exporting student PDFs into dist/pdfs/...');
+  await exportAllPdfs();
+}
