@@ -10,7 +10,7 @@ const DECKS = [
     id: 'part1-hnw',
     entry: 'part1-hnw.html',
     label: 'Part 1｜高資產客戶市場與總經影響',
-    meta: '24 頁 · 無縫簡報',
+    meta: '24 頁',
     color: '#1E64D8',
     desc: '台美貧富差距與 20 年演變 × CEO 薪資落差與 Yale → 錢的流動 × M2 與 S&P 500 × 現代公司代理起源 → 高資產 6 種人種與運動員破產 → 門檻與實景 → 2B 人樣 → 守成 vs. 進攻 → Forbes 創業 vs. 傳承（川普）→ 總經引擎與巴菲特',
   },
@@ -18,15 +18,15 @@ const DECKS = [
     id: 'part2-ai',
     entry: 'part2-ai.html',
     label: 'Part 2｜AI 如何影響未來經濟',
-    meta: '29 頁 · 無縫簡報',
+    meta: '29 頁',
     color: '#E53935',
-    desc: '台灣 AI 出口 39.2% → Jascha 1~5 年 AGI × /swarm → SF Fed × Indeed → 台灣金融業 20 年 → 資安成本互動滑桿 → Palantir / AppLovin / Duolingo / Lovable & Cursor 實戰 → 一人公司 × 荷蘭病 × Risk Capital × 巴菲特指標 × 30 年 GDP 份額',
+    desc: '台灣 AI 出口 39.2% → Jascha 1~5 年 AGI × /swarm → SF Fed × Indeed → 台灣金融業 1980–2024 → 資安成本互動滑桿 → Palantir（快閃 × Alex Karp） / AppLovin / Duolingo / Lovable & Cursor 實戰 → 一人公司 × 荷蘭病 × Risk Capital × 巴菲特指標',
   },
   {
     id: 'part3-linhong',
     entry: 'part3-linhong.html',
     label: 'Part 3｜收尾實戰復盤：霖宏（5464）',
-    meta: '7 頁 · 無縫簡報',
+    meta: '7 頁',
     color: '#635BFF',
     desc: 'PCB 產業金字塔 → 霖宏 vs. 欣興 vs. Ibiden 三聯比較 → 外溢效果月營收拆解 → 11 月急殺 × 互動高 Beta 壓力測試 → 坦誠復盤認錯 → 2027 期中選舉後一年 19 戰 19 勝',
   },
@@ -58,9 +58,13 @@ const portalHtml = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="only light" />
   <meta name="darkreader-lock" />
-  <title>元智大學總體經濟學 Ch12｜無縫互動簡報全套入口</title>
+  <title>元智大學總體經濟學 Ch12｜課程簡報入口</title>
   <style>
     * { box-sizing: border-box; }
+    html:fullscreen, body:fullscreen, :fullscreen::backdrop, :-webkit-full-screen::backdrop {
+      background-color: #F8F7F4 !important;
+      color-scheme: only light;
+    }
     body {
       margin: 0;
       min-height: 100vh;
@@ -74,13 +78,30 @@ const portalHtml = `<!doctype html>
       justify-content: center;
       padding: 24px 28px;
     }
+    .fs-btn {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 900;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 2px solid rgba(26, 26, 26, 0.22);
+      background: rgba(255, 255, 255, 0.88);
+      color: #1A1A1A;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      opacity: 0.45;
+      transition: opacity 0.18s ease, transform 0.16s ease, background 0.16s ease;
+    }
+    .fs-btn:hover { opacity: 1; background: #FFFFFF; transform: translateY(-1px); }
     .wrap { max-width: 1220px; width: 100%; }
     .head { display: flex; align-items: center; gap: 14px; margin-bottom: 6px; }
     .head img { width: 48px; height: 48px; object-fit: contain; }
     .dots { display: flex; gap: 8px; margin-left: 2px; }
     .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
-    h1 { margin: 6px 0 6px; font-size: 32px; font-weight: 900; }
-    .sub { margin: 0 0 22px; font-size: 16px; color: #66635C; font-weight: 600; }
+    h1 { margin: 6px 0 24px; font-size: 34px; font-weight: 900; }
     .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
     .card {
       text-decoration: none;
@@ -117,6 +138,7 @@ const portalHtml = `<!doctype html>
   </style>
 </head>
 <body>
+  <button type="button" class="fs-btn" id="fs-btn" aria-label="切換全螢幕">⛶ 全螢幕</button>
   <div class="wrap">
     <div class="head">
       <img src="./images/logos/yzu-logo.png" alt="元智大學" />
@@ -126,8 +148,7 @@ const portalHtml = `<!doctype html>
         <i style="background:#F4B400;"></i>
       </div>
     </div>
-    <h1>元智大學大二上・總體經濟學 Ch12（無縫互動簡報）</h1>
-    <p class="sub">三份獨立單檔 HTML（1920×1080 鎖定畫布 · 多元白板運鏡 · Magic Move · GSAP 3 分步動畫 · 互動實驗室與演講影片）</p>
+    <h1>元智大學大二上・總體經濟學 Ch12</h1>
     <div class="grid">
       ${DECKS.map(
         (d) => `
@@ -137,15 +158,48 @@ const portalHtml = `<!doctype html>
             <h2>${d.label}</h2>
             <p>${d.desc}</p>
           </div>
-          <div class="go">開啟無縫簡報 (${d.entry}) →</div>
+          <div class="go">進入簡報 →</div>
         </a>`,
       ).join('')}
     </div>
     <div class="tips">
-      <span>⌨️ 快捷鍵：→ / 空白鍵 下一步 · ← 上一步 · Shift+F / Option+Shift+F 或右上角按鈕 全螢幕 · Tab 實景總覽 · N 講者備忘錄 · R 重置互動</span>
+      <span>⌨️ 快捷鍵：→ / 空白鍵 下一步 · ← 上一步 · Shift+F / Option+Shift+F 全螢幕 · Cmd + / - 縮放 · Tab 總覽 · N 講者備忘錄</span>
       <span>💡 點開任一卡片即可直接進入課堂簡報</span>
     </div>
   </div>
+  <script>
+    (function () {
+      const btn = document.getElementById('fs-btn');
+      function isFs() { return Boolean(document.fullscreenElement || document.webkitFullscreenElement); }
+      function syncBtn() { if (btn) btn.textContent = isFs() ? '✕ 退出全螢幕' : '⛶ 全螢幕'; }
+      async function toggleFs() {
+        try {
+          if (!isFs()) {
+            const el = document.documentElement;
+            if (el.requestFullscreen) await el.requestFullscreen();
+            else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+          } else {
+            if (document.exitFullscreen) await document.exitFullscreen();
+            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+          }
+        } catch {}
+        syncBtn();
+      }
+      btn?.addEventListener('click', toggleFs);
+      document.addEventListener('fullscreenchange', syncBtn);
+      document.addEventListener('webkitfullscreenchange', syncBtn);
+      window.addEventListener('keydown', function (e) {
+        if (e.metaKey || e.ctrlKey) return;
+        const isAltShiftF = e.altKey && e.shiftKey && (e.code === 'KeyF' || e.key === 'Ï' || e.key === 'ƒ' || (e.key || '').toLowerCase() === 'f');
+        const isShiftF = !e.altKey && e.shiftKey && e.code === 'KeyF';
+        if (isAltShiftF || isShiftF) {
+          e.preventDefault();
+          e.stopPropagation();
+          toggleFs();
+        }
+      }, { capture: true });
+    })();
+  </script>
 </body>
 </html>`;
 
