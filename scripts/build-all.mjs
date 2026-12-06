@@ -207,7 +207,7 @@ const portalHtml = `<!doctype html>
         ).join('')}
       </div>
       <div class="tips">
-        <span>⌨️ 快捷鍵：→ / 空白鍵 下一步 · ← 上一步 · Shift+F / Option+Shift+F 全螢幕 · Cmd + / - 縮放 · Tab 總覽 · Shift+H 回入口 · N 講者備忘錄</span>
+        <span>⌨️ 快捷鍵：→ / 空白鍵 下一步 · ← 上一步 · Shift+F / Option+Shift+F 全螢幕 · Cmd + / - 縮放 · Tab 總覽 · Shift+H 回入口</span>
         <span>💡 點開任一卡片即可直接進入課堂簡報</span>
       </div>
     </div>
