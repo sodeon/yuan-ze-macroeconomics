@@ -159,7 +159,7 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
         ? root.requestFullscreen({ navigationUI: 'hide' })
         : root.webkitRequestFullscreen?.();
       Promise.resolve(req)
-        .then(() => showToast('已進入全螢幕簡報模式（F/Esc 退出 · Tab 總覽 · N 講稿）'))
+        .then(() => showToast('已進入全螢幕簡報模式（Alt+Shift+F 或 Esc 退出 · Tab 總覽 · N 講稿）'))
         .catch(() => showToast('請按瀏覽器全螢幕快捷鍵（Mac: Ctrl+Cmd+F / Win: F11）'));
     } else {
       const exit = document.exitFullscreen
@@ -814,12 +814,12 @@ export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 
       e.preventDefault();
       const last = mountedSlides.length - 1;
       showSlide(last, mountedSlides[last].labels.length - 1, { instant: true });
+    } else if (e.altKey && e.shiftKey && e.code === 'KeyF') {
+      e.preventDefault();
+      toggleFullscreen();
     } else if (e.key === 'n' || e.key === 'N') {
       e.preventDefault();
       speakerNotes.openOrFocus();
-    } else if (e.key === 'f' || e.key === 'F') {
-      e.preventDefault();
-      toggleFullscreen();
     } else if (e.key === 'r' || e.key === 'R') {
       mountedSlides[currentSlideIdx]?.reset();
       showToast('已重置本頁互動狀態', 1400);

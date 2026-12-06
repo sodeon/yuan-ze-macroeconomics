@@ -161,7 +161,7 @@ function toggleFullscreen() {
       ? root.requestFullscreen({ navigationUI: 'hide' })
       : root.webkitRequestFullscreen?.();
     Promise.resolve(req)
-      .then(() => showToast('已進入全螢幕簡報模式（按 F 或 Esc 退出 · 按 Tab 預覽全頁）'))
+      .then(() => showToast('已進入全螢幕簡報模式（按 Alt+Shift+F 或 Esc 退出 · 按 Tab 預覽全頁）'))
       .catch(() => showToast('請按瀏覽器全螢幕快捷鍵（Mac: Ctrl+Cmd+F / Win: F11）'));
   } else {
     const exit = document.exitFullscreen
@@ -867,12 +867,12 @@ window.addEventListener('keydown', (e) => {
     e.preventDefault();
     const last = mountedSlides.length - 1;
     showSlide(last, mountedSlides[last].labels.length - 1, { instant: true });
+  } else if (e.altKey && e.shiftKey && e.code === 'KeyF') {
+    e.preventDefault();
+    toggleFullscreen();
   } else if (e.key === 'n' || e.key === 'N') {
     e.preventDefault();
     speakerNotes.openOrFocus();
-  } else if (e.key === 'f' || e.key === 'F') {
-    e.preventDefault();
-    toggleFullscreen();
   } else if (e.key === 'r' || e.key === 'R') {
     mountedSlides[currentSlideIdx]?.reset();
   }

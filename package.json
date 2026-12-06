@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "node scripts/build-all.mjs",
     "build:all": "node scripts/build-all.mjs",
+    "deploy": "node scripts/deploy-gh-pages.mjs",
     "preview": "vite preview",
     "qa": "node qa/snapshot.js"
   },

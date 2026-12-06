@@ -146,7 +146,7 @@ const portalHtml = `<!doctype html>
       ).join('')}
     </div>
     <div class="tips">
-      <span>⌨️ 操作快捷鍵：→ / 空白鍵 下一步 · ← 上一步 · F 全螢幕簡報 · Tab 全頁實景縮圖總覽 · N 同步講者備忘錄 · R 重置互動</span>
+      <span>⌨️ 操作快捷鍵：→ / 空白鍵 下一步 · ← 上一步 · Alt+Shift+F 全螢幕簡報 · Tab 全頁實景縮圖總覽 · N 同步講者備忘錄 · R 重置互動</span>
       <span>💡 離線課堂直接點開對應 Part 檔案即可</span>
     </div>
   </div>
