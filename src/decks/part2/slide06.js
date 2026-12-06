@@ -34,7 +34,7 @@ export const slide06 = createBoardSlide({
         </div>
       </div>
       <div class="sb-portrait" data-step="2" style="flex-direction:column; text-align:center; padding:34px 32px; height:100%; justify-content:center; border-color:var(--blue); border-width:3.5px;">
-        <img src="${IMG_BASE}/people/erik-brynjolfsson.jpg" alt="Erik Brynjolfsson" style="width:132px; height:132px; border-width:5px;" />
+        <img src="${IMG_BASE}/people/erik-brynjolfsson.jpg" alt="Erik Brynjolfsson" style="width:198px; height:198px; border-width:6px;" />
         <div class="sb-portrait-name" style="font-size:28px; margin-top:12px;">Erik Brynjolfsson</div>
         <div style="font-size:20px; font-weight:800; color:var(--blue); margin-bottom:14px;">Stanford 數位經濟實驗室主任</div>
         <div class="sb-portrait-desc" style="font-size:22px; color:var(--ink); line-height:1.58;">

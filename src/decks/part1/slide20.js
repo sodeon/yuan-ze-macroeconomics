@@ -56,14 +56,14 @@ export const slide20 = createBoardSlide({
       </div>
       <div style="display:flex; gap:14px; flex-shrink:0;">
         <div class="sb-portrait green" style="padding:10px 14px; gap:14px;">
-          <img src="${IMG_BASE}/people/joseph-schumpeter.jpg" alt="Joseph Schumpeter" style="width:100px; height:100px;" />
+          <img src="${IMG_BASE}/people/joseph-schumpeter.jpg" alt="Joseph Schumpeter" style="width:150px; height:150px;" />
           <div>
             <div class="sb-portrait-name" style="font-size:21.5px;">Joseph Schumpeter</div>
             <div class="sb-portrait-desc" style="font-size:21px;">原 Ch10.1｜創造性破壞</div>
           </div>
         </div>
         <div class="sb-portrait" style="padding:10px 14px; gap:14px;">
-          <img src="${IMG_BASE}/people/paul-romer.jpg" alt="Paul Romer" style="width:100px; height:100px;" />
+          <img src="${IMG_BASE}/people/paul-romer.jpg" alt="Paul Romer" style="width:150px; height:150px;" />
           <div>
             <div class="sb-portrait-name" style="font-size:21.5px;">Paul Romer</div>
             <div class="sb-portrait-desc" style="font-size:21px;">原 Ch10.3｜R&amp;D 內生成長</div>

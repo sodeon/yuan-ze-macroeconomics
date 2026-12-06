@@ -25,7 +25,7 @@ export const slide23 = createBoardSlide({
         <img
           src="${IMG_BASE}/people/warren-buffett.jpg"
           alt="Warren Buffett"
-          style="width:120px; height:120px; border-radius:50%; object-fit:cover; object-position:center 16%; border:4.5px solid rgba(255,255,255,0.5); flex-shrink:0;"
+          style="width:180px; height:180px; border-radius:50%; object-fit:cover; object-position:center 16%; border:5px solid rgba(255,255,255,0.5); flex-shrink:0;"
         />
         <div>
           <div style="font-size:28px; font-weight:900; line-height:1.36; margin-bottom:8px;">
@@ -48,7 +48,7 @@ export const slide23 = createBoardSlide({
       >
         <img src="${IMG_BASE}/video-posters/warren-buffett-poster.jpg" alt="Warren Buffett 演講影片縮圖" />
         <span class="sb-video-play-circle">▶</span>
-        <span class="sb-video-pill">點擊播放影片（1:20）</span>
+        <span class="sb-video-pill">點擊播放（1:20・繁中字幕）</span>
       </button>
     </div>
 
@@ -83,7 +83,7 @@ export const slide23 = createBoardSlide({
       triggerSelector: '[data-video-trigger="buffett"]',
       src: `${VIDEO_BASE}/warren-buffett-success.mp4`,
       poster: `${IMG_BASE}/video-posters/warren-buffett-poster.jpg`,
-      title: 'Warren Buffett（巴菲特）談如何衡量人生的成功（原聲演講片段）',
+      title: 'Warren Buffett（巴菲特）談如何衡量人生的成功（原聲演講・繁體中文字幕）',
     });
     return { onSlideLeave: () => vid.close() };
   },

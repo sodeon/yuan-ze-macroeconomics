@@ -27,7 +27,7 @@ export const slide22 = createBoardSlide({
         <img
           src="${IMG_BASE}/people/arthur-brooks.jpg"
           alt="Arthur C. Brooks"
-          style="width:112px; height:112px; border-radius:50%; object-fit:cover; object-position:center 18%; border:4.5px solid var(--yzu-yellow); flex-shrink:0;"
+          style="width:168px; height:168px; border-radius:50%; object-fit:cover; object-position:center 18%; border:5px solid var(--yzu-yellow); flex-shrink:0;"
         />
         <div>
           <div style="font-size:32px; font-weight:900; line-height:1.25; margin-bottom:6px; color:#FFFFFF;">
@@ -50,7 +50,7 @@ export const slide22 = createBoardSlide({
       >
         <img src="${IMG_BASE}/video-posters/arthur-brooks-poster.jpg" alt="Arthur Brooks C-SPAN 影片縮圖" />
         <span class="sb-video-play-circle">▶</span>
-        <span class="sb-video-pill">點擊播放影片（1:49）</span>
+        <span class="sb-video-pill">點擊播放（1:49・繁中字幕）</span>
       </button>
     </div>
 
@@ -104,7 +104,7 @@ export const slide22 = createBoardSlide({
       triggerSelector: '[data-video-trigger="brooks"]',
       src: `${VIDEO_BASE}/arthur-brooks-happiness.mp4`,
       poster: `${IMG_BASE}/video-posters/arthur-brooks-poster.jpg`,
-      title: 'Arthur C. Brooks（哈佛教授）談金錢與快樂：4 種讓錢帶來幸福的方式（C-SPAN）',
+      title: 'Arthur C. Brooks（哈佛教授）談金錢與快樂：4 種讓錢帶來幸福的方式（C-SPAN・繁體中文字幕）',
     });
     return { onSlideLeave: () => vid.close() };
   },

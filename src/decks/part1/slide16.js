@@ -77,7 +77,7 @@ export const slide16 = createBoardSlide({
 
     <div class="sb-grid-2" data-step="2" style="margin-top:14px; flex:0 0 auto;">
       <div class="sb-portrait" style="padding:12px 18px;">
-        <img src="${IMG_BASE}/people/irving-fisher.jpg" alt="Irving Fisher" style="width:100px; height:100px;" />
+        <img src="${IMG_BASE}/people/irving-fisher.jpg" alt="Irving Fisher" style="width:150px; height:150px;" />
         <div>
           <div class="sb-portrait-name" style="font-size:23px;">Irving Fisher（費雪）</div>
           <div class="sb-portrait-desc">原 Ch10.4｜Fisher 方程式 <strong>i = r + πᵉ</strong>：名目報酬須先扣預期通膨。</div>
@@ -85,7 +85,7 @@ export const slide16 = createBoardSlide({
       </div>
 
       <div class="sb-portrait" style="padding:12px 18px;">
-        <img src="${IMG_BASE}/people/james-tobin.jpg" alt="James Tobin" style="width:100px; height:100px;" />
+        <img src="${IMG_BASE}/people/james-tobin.jpg" alt="James Tobin" style="width:150px; height:150px;" />
         <div>
           <div class="sb-portrait-name" style="font-size:23px;">James Tobin（托賓）</div>
           <div class="sb-portrait-desc">原 Ch10.4｜Tobin 貨幣成長模型：過度持有現金會排擠實質資本累積。</div>

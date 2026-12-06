@@ -9,12 +9,12 @@ export const slide08 = createBoardSlide({
   subtitle: '技術進步未必必然減少總就業，關鍵在於它是否擴大了整體經濟的餅',
   source: '理論對接原 Ch10.3.1：Solow 中性技術（資本替代）vs. Harrod 中性技術（勞動擴增）',
   notes:
-    '經濟史給過我們兩種截然不同的劇本。ATM 出現後銀行櫃員沒有消失，因為開分行成本降低、銀行把人力轉向更高附加價值的理財服務；但汽車出現後，馬車夫確實永久退出歷史。接下來我們看台灣金融業過去 20 年的真實數據。',
+    '經濟史給過我們兩種截然不同的劇本。ATM 出現後銀行櫃員沒有消失，因為開分行成本降低、銀行把人力轉向更高附加價值的理財服務；但汽車出現後，馬車夫確實永久退出歷史。接下來我們從 1980 年起看台灣金融業橫跨 45 年的真實數據。',
   bodyHtml: `
     <div class="sb-grid-2" data-step="1" style="flex:1; margin-bottom:22px; min-height:0;">
       <div class="sb-card green" style="justify-content:center;">
         <div class="sb-tag green" style="align-self:flex-start; margin-bottom:12px;">劇本 A｜需求擴大・職務轉型</div>
-        <h3 style="margin-bottom:14px;">ATM 提款機的經驗（1970s–2010s）</h3>
+        <h3 style="margin-bottom:14px;">ATM 提款機的經驗（美 1970s／台 1985 起）</h3>
         <ul style="gap:12px;">
           <li>單一分行所需現金櫃員減少，降低了設立分行的成本</li>
           <li>銀行擴展服務據點，並將人力轉向理財規劃與企業金融</li>
