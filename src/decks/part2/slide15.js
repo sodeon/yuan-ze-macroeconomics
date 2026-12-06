@@ -2,12 +2,21 @@ import { createBoardSlide, renderStockSvg } from '../../boardSlide.js';
 
 const APP_CHART = renderStockSvg(
   [
-    { y: '2023底', v: 39.9, l: '$39.9' },
-    { y: '2024底', v: 323.8, l: '$323.8' },
-    { y: '2025底', v: 673.8, l: '$673.8' },
-    { y: '2026.12', v: 400, l: '~$400 ↓' },
+    { y: '2023底', v: 39.9, l: '$39.9', rev: 18.4, revLabel: '核心 $18.4億' },
+    { y: '2024底', v: 323.8, l: '$323.8', rev: 32.2, revLabel: '核心 $32.2億' },
+    { y: '2025底', v: 673.8, l: '$673.8', rev: 54.8, revLabel: '營收 $54.8億' },
+    { y: '2026.12', v: 400, l: '~$400 ↓', rev: 76.0, revLabel: 'TTM ~$76億' },
   ],
-  { maxVal: 780, color: '#E53935', fillRgba: 'rgba(229,57,53,0.11)', highlightIdx: 3, height: 244 },
+  {
+    maxVal: 780,
+    maxRev: 88,
+    color: '#E53935',
+    revColor: '#1B8A5A',
+    stockLegend: 'APP 股價（美元）',
+    revLegend: '核心廣告／年營收（美元）',
+    highlightIdx: 3,
+    height: 292,
+  },
 );
 
 export const slide15 = createBoardSlide({
@@ -25,10 +34,10 @@ export const slide15 = createBoardSlide({
       <div class="sb-card" data-step="1" style="justify-content:space-between;">
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <h3 style="margin:0;">APP 股價起落軌跡（美元）</h3>
-            <span class="sb-stat-pill red">自高點回檔約 40%</span>
+            <h3 style="margin:0;">APP 股價 × 年營收（美元）</h3>
+            <span class="sb-stat-pill red">營收創高・股價回檔 40%</span>
           </div>
-          <div style="font-size:19px; color:var(--muted); font-weight:600; margin-bottom:10px;">高利潤率曾推升估值急漲，但 2026 年面臨競爭與合規雙重考驗</div>
+          <div style="font-size:19px; color:var(--muted); font-weight:600; margin-bottom:6px;">核心廣告營收連年高成長，但 2026 年估值倍數遭競爭與合規壓縮</div>
         </div>
         ${APP_CHART}
         <div class="sb-kv" style="margin-top:12px; margin-bottom:0;">

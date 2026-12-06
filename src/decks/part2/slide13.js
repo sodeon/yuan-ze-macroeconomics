@@ -2,12 +2,21 @@ import { createBoardSlide, renderStockSvg } from '../../boardSlide.js';
 
 const PLTR_CHART = renderStockSvg(
   [
-    { y: '2023底', v: 17.2, l: '$17.2' },
-    { y: '2024底', v: 75.6, l: '$75.6' },
-    { y: '2025底', v: 177.8, l: '$177.8' },
-    { y: '2026.12', v: 173, l: '~$173' },
+    { y: '2023底', v: 17.2, l: '$17.2', rev: 22.3, revLabel: '營收 $22.3億' },
+    { y: '2024底', v: 75.6, l: '$75.6', rev: 28.7, revLabel: '營收 $28.7億' },
+    { y: '2025底', v: 177.8, l: '$177.8', rev: 44.8, revLabel: '營收 $44.8億' },
+    { y: '2026.12', v: 173, l: '~$173', rev: 85.3, revLabel: '財測 ~$85.3億' },
   ],
-  { maxVal: 215, color: '#1E64D8', fillRgba: 'rgba(30,100,216,0.12)', highlightIdx: 2, height: 248 },
+  {
+    maxVal: 215,
+    maxRev: 98,
+    color: '#1E64D8',
+    revColor: '#1B8A5A',
+    stockLegend: 'PLTR 股價（美元）',
+    revLegend: '年營收（美元）',
+    highlightIdx: 2,
+    height: 292,
+  },
 );
 
 export const slide13 = createBoardSlide({
@@ -25,10 +34,10 @@ export const slide13 = createBoardSlide({
       <div class="sb-card" data-step="1" style="justify-content:space-between;">
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <h3 style="margin:0;">PLTR 股價走勢（2023–2026）</h3>
-            <span class="sb-stat-pill">三年漲幅約 10 倍</span>
+            <h3 style="margin:0;">PLTR 股價 × 年營收（2023–2026）</h3>
+            <span class="sb-stat-pill">股價 10x · 營收 3.8x</span>
           </div>
-          <div style="font-size:19px; color:var(--muted); font-weight:600; margin-bottom:10px;">商業營收加速成長，但本益比與市值也同步來到極高水位</div>
+          <div style="font-size:19px; color:var(--muted); font-weight:600; margin-bottom:6px;">2025 股價先行暴漲 10 倍，2026 營收倍增追上消化高估值</div>
         </div>
         ${PLTR_CHART}
         <div class="sb-kv yellow" style="margin-top:12px; margin-bottom:0;">

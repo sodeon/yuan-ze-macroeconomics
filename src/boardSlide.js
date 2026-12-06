@@ -99,19 +99,38 @@ export function bindClickVideoModal(board, { triggerSelector, src, poster = '', 
 
 /**
  * Shared stock/trend SVG line chart helper (with data-draw="1" so GSAP draws the path natively!)
+ * Supports optional annual revenue bars (`d.rev` + `d.revLabel`, `maxRev`, `revLegend`, `stockLegend`)
+ * rendered behind the stock line for instant Price-vs-Revenue visual comparison.
  */
 export function renderStockSvg(
   points,
-  { maxVal, color = THEME.blue, fillRgba = 'rgba(30,100,216,0.12)', highlightIdx = points.length - 1, height = 176, drawStep = '1' } = {},
+  {
+    maxVal,
+    maxRev = 0,
+    color = THEME.blue,
+    fillRgba = 'rgba(30,100,216,0.12)',
+    revColor = '#1B8A5A',
+    revFill = 'rgba(27,138,90,0.20)',
+    revStroke = 'rgba(27,138,90,0.55)',
+    stockLegend = '股價（美元）',
+    revLegend = '年營收（美元）',
+    highlightIdx = points.length - 1,
+    height = 176,
+    drawStep = '1',
+  } = {},
 ) {
+  const hasRev = points.some((d) => typeof d.rev === 'number' && d.rev > 0);
   const w = 680;
-  const h = height;
-  const pL = 62;
-  const pR = w - 62;
-  const pT = 38;
-  const pB = h - 34;
+  const h = hasRev ? Math.max(height, 286) : height;
+  const pL = 68;
+  const pR = w - 68;
+  const pT = hasRev ? 56 : 38;
+  const pB = hasRev ? h - 62 : h - 34;
   const toX = (i) => pL + ((pR - pL) * i) / Math.max(1, points.length - 1);
   const toY = (v) => pB - (v / (maxVal || 1)) * (pB - pT);
+  const effectiveMaxRev = maxRev || Math.max(...points.map((d) => d.rev || 0), 1) * 1.15;
+  const toRevH = (rv) => ((rv / effectiveMaxRev) * (pB - pT) * 0.78);
+
   const areaPts =
     `${toX(0)},${pB} ` +
     points.map((d, i) => `${toX(i).toFixed(1)},${toY(d.v).toFixed(1)}`).join(' ') +
@@ -119,24 +138,58 @@ export function renderStockSvg(
   const lineD = points
     .map((d, i) => `${i === 0 ? 'M' : 'L'} ${toX(i).toFixed(1)} ${toY(d.v).toFixed(1)}`)
     .join(' ');
+
+  const legendSvg = hasRev
+    ? `
+      <g>
+        <line x1="${pL - 12}" y1="18" x2="${pL + 18}" y2="18" stroke="${color}" stroke-width="5" stroke-linecap="round" />
+        <circle cx="${pL + 3}" cy="18" r="5" fill="${color}" stroke="#FFFFFF" stroke-width="2" />
+        <text x="${pL + 26}" y="24" font-size="17" font-weight="800" fill="${color}">${stockLegend}</text>
+
+        <rect x="${pL + 190}" y="9" width="22" height="17" rx="4" fill="${revFill}" stroke="${revStroke}" stroke-width="2" />
+        <text x="${pL + 220}" y="24" font-size="17" font-weight="800" fill="${revColor}">${revLegend}</text>
+      </g>
+    `
+    : '';
+
+  const revBars = hasRev
+    ? points
+        .map((d, i) => {
+          const cx = toX(i);
+          const bh = Math.max(6, toRevH(d.rev || 0));
+          const by = pB - bh;
+          const bw = 64;
+          return `
+            <rect x="${(cx - bw / 2).toFixed(1)}" y="${by.toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" rx="8" fill="${revFill}" stroke="${revStroke}" stroke-width="2" />
+          `;
+        })
+        .join('')
+    : '';
+
   const dots = points
     .map((d, i) => {
       const cx = toX(i);
       const cy = toY(d.v);
       const hl = i === highlightIdx;
+      const revText = hasRev && d.revLabel
+        ? `<text x="${cx.toFixed(1)}" y="${pB + 50}" text-anchor="middle" font-size="17.5" font-weight="900" fill="${revColor}">${d.revLabel}</text>`
+        : '';
       return `
         <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${hl ? 8.5 : 6.5}" fill="${color}" stroke="#FFFFFF" stroke-width="3" />
-        <text x="${i === points.length - 1 ? cx - 8 : cx}" y="${cy - 14}" text-anchor="middle" font-size="${hl ? 21 : 19}" font-weight="${hl ? 900 : 700}" fill="${hl ? color : '#1A1A1A'}">${d.l}</text>
-        <text x="${cx.toFixed(1)}" y="${pB + 25}" text-anchor="middle" font-size="18" font-weight="${hl ? 800 : 600}" fill="${hl ? '#1A1A1A' : '#66635C'}">${d.y}</text>
+        <text x="${i === points.length - 1 ? cx - 6 : cx}" y="${(cy - 14).toFixed(1)}" text-anchor="middle" font-size="${hl ? 21 : 19}" font-weight="${hl ? 900 : 700}" fill="${hl ? color : '#1A1A1A'}" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">${d.l}</text>
+        <text x="${cx.toFixed(1)}" y="${pB + 26}" text-anchor="middle" font-size="18" font-weight="${hl ? 800 : 600}" fill="${hl ? '#1A1A1A' : '#66635C'}">${d.y}</text>
+        ${revText}
       `;
     })
     .join('');
 
   return `
     <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;">
-      <line x1="${pL - 18}" y1="${pB}" x2="${pR + 18}" y2="${pB}" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" />
-      <polygon points="${areaPts}" fill="${fillRgba}" />
-      <path d="${lineD}" data-draw="${drawStep}" fill="none" stroke="${color}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+      ${legendSvg}
+      ${revBars}
+      ${hasRev ? '' : `<polygon points="${areaPts}" fill="${fillRgba}" />`}
+      <line x1="${pL - 28}" y1="${pB}" x2="${pR + 28}" y2="${pB}" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" />
+      <path d="${lineD}" data-draw="${drawStep}" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
       ${dots}
     </svg>
   `;
