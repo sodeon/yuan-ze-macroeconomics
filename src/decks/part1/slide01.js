@@ -3,13 +3,13 @@ import { createBoardSlide } from '../../boardSlide.js';
 export const slide01 = createBoardSlide({
   id: 'p1-slide-01',
   isCover: true,
-  eyebrow: '元智大學總體經濟學 Ch12｜Part 1',
+  eyebrow: '元智大學總體經濟學 Ch10｜Part 1',
   eyebrowClass: 'blue',
   badgeRight: '高資產客戶市場專題',
   title: '高資產客戶市場與總體經濟影響',
   subtitle:
     '從台美貧富差距、資金管線與公司制度出發，看懂平行金融世界、私募資本引擎與金錢邊界。',
-  source: '元智大學管理學院｜總體經濟學 Ch12 專題｜Part 1：高資產客戶市場與總體經濟影響',
+  source: '元智大學管理學院｜總體經濟學 Ch10 專題｜Part 1：高資產客戶市場與總體經濟影響',
   notes: {
     'step-0':
       '【開場暖身】先拋一個暖身題：「各位大二同學，你們猜台灣淨資產超過新台幣 1 億元的人有多少？1 萬人？5 萬人？還是超過 10 萬人？」先吊胃口，不要急著公布答案。',

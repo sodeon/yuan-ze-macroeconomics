@@ -89,7 +89,7 @@ export default {
       'font-weight': 800,
       'dominant-baseline': 'central',
     });
-    eyebrow.textContent = '元智大學大二上總體經濟學 Ch12 · AI 經濟專題（50 分鐘）';
+    eyebrow.textContent = '元智大學大二上總體經濟學 Ch10 · AI 經濟專題（50 分鐘）';
     headerGroup.appendChild(eyebrow);
 
     const timePill = createPillTag(headerGroup, {

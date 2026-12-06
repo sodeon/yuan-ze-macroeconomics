@@ -8,7 +8,7 @@ export const slide10 = createBoardSlide({
   badgeRight: '📌 全課理論總收斂與嵌入地圖',
   time: '2 min',
   subtitle: '期中期末考一次背熟四套邏輯；實務上看懂台灣高儲蓄、貧富差距、AI 革命與台股護城河',
-  source: '元智大學總體經濟學 Ch12｜本模組（Part T）可獨立講授，亦可依右側欄位拆入 Part 1 / Part 2 / Part 3',
+  source: '元智大學總體經濟學 Ch10｜本模組（Part T）可獨立講授，亦可依右側欄位拆入 Part 1 / Part 2 / Part 3',
   notes: {
     'step-0':
       '最後這張總表幫大家把四大成長理論一次收斂成速查表。',

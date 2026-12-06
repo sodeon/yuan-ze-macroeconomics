@@ -13,7 +13,7 @@ const DIAG_Y_DIST = GRID_STEP * 22; // 616px
 
 const TRANSITION_CYCLE = ['pan-right', 'zoom-dive', 'pan-down', 'diagonal-pan'];
 
-export function mountDeck({ deckId = 'ch12', deckTitle = '元智總體經濟學 Ch12', slides = [], pacing = {} } = {}) {
+export function mountDeck({ deckId = 'ch10', deckTitle = '元智總體經濟學 Ch10', slides = [], pacing = {} } = {}) {
   const viewportEl = document.getElementById('viewport');
   const stageEl = document.getElementById('stage');
   const slidesRoot = document.getElementById('slides-root');

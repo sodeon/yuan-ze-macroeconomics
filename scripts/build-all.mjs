@@ -59,7 +59,7 @@ const portalHtml = `<!doctype html>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="only light" />
   <meta name="darkreader-lock" />
-  <title>元智大學總體經濟學 Ch12｜課程簡報入口</title>
+  <title>元智大學總體經濟學 Ch10｜課程簡報入口</title>
   <style>
     * { box-sizing: border-box; }
     html:fullscreen, body:fullscreen, :fullscreen::backdrop, :-webkit-full-screen::backdrop {
@@ -193,7 +193,7 @@ const portalHtml = `<!doctype html>
           <i style="background:#F4B400;"></i>
         </div>
       </div>
-      <h1>元智大學大二上・總體經濟學 Ch12</h1>
+      <h1>元智大學大二上・總體經濟學 Ch10</h1>
       <div class="grid">
         ${DECKS.map(
           (d) => `

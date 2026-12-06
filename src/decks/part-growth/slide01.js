@@ -3,7 +3,7 @@ import { createBoardSlide } from '../../boardSlide.js';
 export const slide01 = createBoardSlide({
   id: 'pt-slide-01',
   title: '四大經濟成長理論：80 年總經都在回答同一題',
-  eyebrow: '01 獨立模組封面 · 總體經濟學 Ch10 / Ch12',
+  eyebrow: '01 獨立模組封面 · 總體經濟學 Ch10',
   eyebrowClass: 'blue',
   badgeRight: '📌 可拆頁嵌入 Part 1 / 2 / 3',
   time: '1.5 min',

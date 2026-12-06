@@ -3,12 +3,12 @@ import { createBoardSlide } from '../../boardSlide.js';
 export const slide01 = createBoardSlide({
   id: 'p2-slide-01',
   isCover: true,
-  eyebrow: '01 開場 · 總體經濟學 Ch12',
+  eyebrow: '01 開場 · 總體經濟學 Ch10',
   eyebrowClass: 'blue',
   time: '1 min',
   title: 'AI 如何影響未來的經濟？',
   subtitle: '從多代理人協作、工作分工重組與商業成本下降，回到台灣真實的總體經濟處境',
-  source: '元智大學大二上・總體經濟學 Ch12 專題（Part 2 獨立簡報）',
+  source: '元智大學大二上・總體經濟學 Ch10 專題（Part 2 獨立簡報）',
   notes:
     '這節課我們不談抽象的科幻想像，而是用經濟學家的視角，一步步拆解 AI 正在改變的三件事：工作怎麼分、過去不划算的生意怎麼變可行，以及這股浪潮落到台灣身上時，我們面對哪些機會與隱憂。',
   bodyHtml: `
