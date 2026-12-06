@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="supported-color-schemes" content="light" />
+    <meta name="darkreader-lock" />
+    <title>元智總經 Ch10｜Part 2：AI 如何影響未來經濟</title>
+    <script type="module" crossorigin>(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const s of document.querySelectorAll('link[rel="modulepreload"]'))i(s);new MutationObserver(s=>{for(const r of s)if(r.type==="childList")for(const n of r.addedNodes)n.tagName==="LINK"&&n.rel==="modulepreload"&&i(n)}).observe(document,{childList:!0,subtree:!0});function e(s){const r={};return s.integrity&&(r.integrity=s.integrity),s.referrerPolicy&&(r.referrerPolicy=s.referrerPolicy),s.crossOrigin==="use-credentials"?r.credentials="include":s.crossOrigin==="anonymous"?r.credentials="omit":r.credentials="same-origin",r}function i(s){if(s.ep)return;s.ep=!0;const r=e(s);fetch(s.href,r)}})();function Ht(o){if(o===void 0)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return o}function Bs(o,t){o.prototype=Object.create(t.prototype),o.prototype.constructor=o,o.__proto__=t}/*!
+ * GSAP 3.15.1
+ * https://gsap.com
+ *
+ * @license Copyright 2008-2026, GreenSock. All rights reserved.
+ * Subject to the terms at https://gsap.com/standard-license
+ * @author: Jack Doyle, jack@greensock.com
+*/var St={autoSleep:120,force3D:"auto",nullTargetWarn:1,units:{lineHeight:""}},Ee={duration:.5,overwrite:!1,delay:0},Ri,lt,K,Dt=1e8,Y=1/Dt,Ci=Math.PI*2,Yr=Ci/4,Gr=0,js=Math.sqrt,Ur=Math.cos,Xr=Math.sin,at=function(t){return typeof t=="string"},Q=function(t){return typeof t=="function"},Gt=function(t){return typeof t=="number"},Bi=function(t){return typeof t>"u"},Nt=function(t){return typeof t=="object"},gt=function(t){return t!==!1},ji=function(){return typeof window<"u"},We=function(t){return Q(t)||at(t)},Ns=typeof ArrayBuffer=="function"&&ArrayBuffer.isView||function(){},ct=Array.isArray,Kr=/random\([^)]+\)/g,Wr=/,\s*/g,gs=/(?:-?\.?\d|\.)+/gi,qs=/[-+=.]*\d+[.e\-+]*\d*[e\-+]*\d*/g,ge=/[-+=.]*\d+[.e-]*\d*[a-z%]*/g,mi=/[-+=.]*\d+\.?\d*(?:e-|e\+)?\d*/gi,Hs=/[+-]=-?[.\d]+/,Jr=/[^,'"\[\]\s]+/gi,Zr=/^[+\-=e\s\d]*\d+[.\d]*([a-z]*|%)\s*$/i,J,Rt,Si,Ni,Pt={},si={},Vs,Ys=function(t){return(si=xe(t,Pt))&&_t},qi=function(t,e){return console.warn("Invalid property",t,"set to",e,"Missing plugin? gsap.registerPlugin()")},Le=function(t,e){return!e&&console.warn(t)},Gs=function(t,e){return t&&(Pt[t]=e)&&si&&(si[t]=e)||Pt},Me=function(){return 0},Qr={suppressEvents:!0,isStart:!0,kill:!1},Ze={suppressEvents:!0,kill:!1},tn={suppressEvents:!0},Hi={},Jt=[],Pi={},Us,kt={},yi={},bs=30,Qe=[],Vi="",Yi=function(t){var e=t[0],i,s;if(Nt(e)||Q(e)||(t=[t]),!(i=(e._gsap||{}).harness)){for(s=Qe.length;s--&&!Qe[s].targetTest(e););i=Qe[s]}for(s=t.length;s--;)t[s]&&(t[s]._gsap||(t[s]._gsap=new vr(t[s],i)))||t.splice(s,1);return t},le=function(t){return t._gsap||Yi(Et(t))[0]._gsap},Xs=function(t,e,i){return(i=t[e])&&Q(i)?t[e]():Bi(i)&&t.getAttribute&&t.getAttribute(e)||i},bt=function(t,e){return(t=t.split(",")).forEach(e)||t},et=function(t){return Math.round(t*1e5)/1e5||0},W=function(t){return Math.round(t*1e7)/1e7||0},me=function(t,e){var i=e.charAt(0),s=parseFloat(e.substr(2));return t=parseFloat(t),i==="+"?t+s:i==="-"?t-s:i==="*"?t*s:t/s},en=function(t,e){for(var i=e.length,s=0;t.indexOf(e[s])<0&&++s<i;);return s<i},ri=function(){var t=Jt.length,e=Jt.slice(0),i,s;for(Pi={},Jt.length=0,i=0;i<t;i++)s=e[i],s&&s._lazy&&(s.render(s._lazy[0],s._lazy[1],!0)._lazy=0)},Gi=function(t){return!!(t._initted||t._startAt||t.add)},Ks=function(t,e,i,s){Jt.length&&!lt&&ri(),t.render(e,i,!!(lt&&e<0&&Gi(t))),Jt.length&&!lt&&ri()},Ws=function(t){var e=parseFloat(t);return(e||e===0)&&(t+"").match(Jr).length<2?e:at(t)?t.trim():t},Js=function(t){return t},Ft=function(t,e){for(var i in e)i in t||(t[i]=e[i]);return t},sn=function(t){return function(e,i){for(var s in i)s in e||s==="duration"&&t||s==="ease"||(e[s]=i[s])}},xe=function(t,e){for(var i in e)t[i]=e[i];return t},ms=function o(t,e){for(var i in e)i!=="__proto__"&&i!=="constructor"&&i!=="prototype"&&(t[i]=Nt(e[i])?o(t[i]||(t[i]={}),e[i]):e[i]);return t},ni=function(t,e){var i={},s;for(s in t)s in e||(i[s]=t[s]);return i},$e=function(t){var e=t.parent||J,i=t.keyframes?sn(ct(t.keyframes)):Ft;if(gt(t.inherit))for(;e;)i(t,e.vars.defaults),e=e.parent||e._dp;return t},rn=function(t,e){for(var i=t.length,s=i===e.length;s&&i--&&t[i]===e[i];);return i<0},Zs=function(t,e,i,s,r){var n=t[s],a;if(r)for(a=e[r];n&&n[r]>a;)n=n._prev;return n?(e._next=n._next,n._next=e):(e._next=t[i],t[i]=e),e._next?e._next._prev=e:t[s]=e,e._prev=n,e.parent=e._dp=t,e},pi=function(t,e,i,s){i===void 0&&(i="_first"),s===void 0&&(s="_last");var r=e._prev,n=e._next;r?r._next=n:t[i]===e&&(t[i]=n),n?n._prev=r:t[s]===e&&(t[s]=r),e._next=e._prev=e.parent=null},Qt=function(t,e){t.parent&&(!e||t.parent.autoRemoveChildren)&&t.parent.remove&&t.parent.remove(t),t._act=0},de=function(t,e){if(t&&(!e||e._end>t._dur||e._start<0))for(var i=t;i;)i._dirty=1,i=i.parent;return t},nn=function(t){for(var e=t.parent;e&&e.parent;)e._dirty=1,e.totalDuration(),e=e.parent;return t},Fi=function(t,e,i,s){return t._startAt&&(lt?t._startAt.revert(Ze):t.vars.immediateRender&&!t.vars.autoRevert||t._startAt.render(e,!0,s))},an=function o(t){return!t||t._ts&&o(t.parent)},ys=function(t){return t._repeat?we(t._tTime,t=t.duration()+t._rDelay)*t:0},we=function(t,e){var i=Math.floor(t=W(t/e));return t&&i===t?i-1:i},ai=function(t,e){return(t-e._start)*e._ts+(e._ts>=0?0:e._dirty?e.totalDuration():e._tDur)},fi=function(t){return t._end=W(t._start+(t._tDur/Math.abs(t._ts||t._rts||Y)||0))},hi=function(t,e){var i=t._dp;return i&&i.smoothChildTiming&&t._ts&&(t._start=W(i._time-(t._ts>0?e/t._ts:((t._dirty?t.totalDuration():t._tDur)-e)/-t._ts)),fi(t),i._dirty||de(i,t)),t},Qs=function(t,e){var i;if((e._time||!e._dur&&e._initted||e._start<t._time&&(e._dur||!e.add))&&(i=ai(t.rawTime(),e),(!e._dur||qe(0,e.totalDuration(),i)-e._tTime>Y)&&e.render(i,!0)),de(t,e)._dp&&t._initted&&t._time>=t._dur&&t._ts){if(t._dur<t.duration())for(i=t;i._dp;)i.rawTime()>=0&&i.totalTime(i._tTime),i=i._dp;t._zTime=-Y}},Bt=function(t,e,i,s){return e.parent&&Qt(e),e._start=W((Gt(i)?i:!i&&oi(e)&&(!t._last||t._last._start>=t._time)?t._last?t._last._start:t._time:i||t!==J?zt(t,i,e):t._time)+e._delay),e._end=W(e._start+(e.totalDuration()/Math.abs(e.timeScale())||0)),Zs(t,e,"_first","_last",t._sort?"_start":0),oi(e)||(t._recent=e),s||Qs(t,e),t._ts<0&&hi(t,t._tTime),t},tr=function(t,e){return(Pt.ScrollTrigger||qi("scrollTrigger",e))&&Pt.ScrollTrigger.create(e,t)},er=function(t,e,i,s,r){if(Xi(t,e,r),!t._initted)return 1;if(!i&&t._pt&&!lt&&(t._dur&&t.vars.lazy!==!1||!t._dur&&t.vars.lazy)&&Us!==At.frame)return Jt.push(t),t._lazy=[r,s],1},on=function o(t){var e=t.parent;return e&&e._ts&&e._initted&&!e._lock&&(e.rawTime()<0||o(e))},oi=function(t){var e=t.data;return e==="isFromStart"||e==="isStart"},ln=function(t,e,i,s){var r=t.ratio,n=e<0||!e&&(!t._start&&on(t)&&!(!t._initted&&oi(t))||(t._ts<0||t._dp._ts<0)&&!oi(t))?0:1,a=t._rDelay,l=0,c,d,u;if(a&&t._repeat&&(l=qe(0,t._tDur,e),d=we(l,a),t._yoyo&&d&1&&(n=1-n),d!==we(t._tTime,a)&&(r=1-n,t.vars.repeatRefresh&&t._initted&&t.invalidate())),n!==r||lt||s||t._zTime===Y||!e&&t._zTime){if(!t._initted&&er(t,e,s,i,l))return;for(u=t._zTime,t._zTime=e||(i?Y:0),i||(i=e&&!u),t.ratio=n,t._from&&(n=1-n),t._time=0,t._tTime=l,c=t._pt;c;)c.r(n,c.d),c=c._next;e<0&&Fi(t,e,i,!0),t._onUpdate&&!i&&Tt(t,"onUpdate"),l&&t._repeat&&!i&&t.parent&&Tt(t,"onRepeat"),(e>=t._tDur||e<0)&&t.ratio===n&&(n&&Qt(t,1),!i&&!lt&&(Tt(t,n?"onComplete":"onReverseComplete",!0),t._prom&&t._prom()))}else t._zTime||(t._zTime=e)},dn=function(t,e,i){var s;if(i>e)for(s=t._first;s&&s._start<=i;){if(s.data==="isPause"&&s._start>e)return s;s=s._next}else for(s=t._last;s&&s._start>=i;){if(s.data==="isPause"&&s._start<e)return s;s=s._prev}},ke=function(t,e,i,s){var r=t._repeat,n=W(e)||0,a=t._tTime/t._tDur;return a&&!s&&(t._time*=n/t._dur),t._dur=n,t._tDur=r?r<0?1e10:W(n*(r+1)+t._rDelay*r):n,a>0&&!s&&hi(t,t._tTime=t._tDur*a),t.parent&&fi(t),i||de(t.parent,t),t},_s=function(t){return t instanceof vt?de(t):ke(t,t._dur)},cn={_start:0,endTime:Me,totalDuration:Me},zt=function o(t,e,i){var s=t.labels,r=t._recent||cn,n=t.duration()>=Dt?r.endTime(!1):t._dur,a,l,c;return at(e)&&(isNaN(e)||e in s)?(l=e.charAt(0),c=e.substr(-1)==="%",a=e.indexOf("="),l==="<"||l===">"?(a>=0&&(e=e.replace(/=/,"")),(l==="<"?r._start:r.endTime(r._repeat>=0))+(parseFloat(e.substr(1))||0)*(c?(a<0?r:i).totalDuration()/100:1)):a<0?(e in s||(s[e]=n),s[e]):(l=parseFloat(e.charAt(a-1)+e.substr(a+1)),c&&i&&(l=l/100*(ct(i)?i[0]:i).totalDuration()),a>1?o(t,e.substr(0,a-1),i)+l:n+l)):e==null?n:+e},ze=function(t,e,i){var s=Gt(e[1]),r=(s?2:1)+(t<2?0:1),n=e[r],a,l;if(s&&(n.duration=e[1]),n.parent=i,t){for(a=n,l=i;l&&!("immediateRender"in a);)a=l.vars.defaults||{},l=gt(l.vars.inherit)&&l.parent;n.immediateRender=gt(a.immediateRender),t<2?n.runBackwards=1:n.startAt=e[r-1]}return new it(e[0],n,e[r+1])},ie=function(t,e){return t||t===0?e(t):e},qe=function(t,e,i){return i<t?t:i>e?e:i},dt=function(t,e){return!at(t)||!(e=Zr.exec(t))?"":e[1]},un=function(t,e,i){return ie(i,function(s){return qe(t,e,s)})},$i=[].slice,ir=function(t,e){return t&&Nt(t)&&"length"in t&&(!e&&!t.length||t.length-1 in t&&Nt(t[0]))&&!t.nodeType&&t!==Rt},pn=function(t,e,i){return i===void 0&&(i=[]),t.forEach(function(s){var r;return at(s)&&!e||ir(s,1)?(r=i).push.apply(r,Et(s)):i.push(s)})||i},Et=function(t,e,i){return K&&!e&&K.selector?K.selector(t):at(t)&&!i&&(Si||!Ae())?$i.call((e||Ni).querySelectorAll(t),0):ct(t)?pn(t,i):ir(t)?$i.call(t,0):t?[t]:[]},zi=function(t){return t=Et(t)[0]||Le("Invalid scope")||{},function(e){var i=t.current||t.nativeElement||t;return Et(e,i.querySelectorAll?i:i===t?Le("Invalid scope")||Ni.createElement("div"):t)}},sr=function(t){return t.sort(function(){return .5-Math.random()})},rr=function(t){if(Q(t))return t;var e=Nt(t)?t:{each:t},i=ce(e.ease),s=e.from||0,r=parseFloat(e.base)||0,n={},a=s>0&&s<1,l=isNaN(s)||a,c=e.axis,d=s,u=s;return at(s)?d=u={center:.5,edges:.5,end:1}[s]||0:!a&&l&&(d=s[0],u=s[1]),function(f,v,b){var p=(b||e).length,g=n[p],_,y,m,x,w,S,k,T,A;if(!g){if(A=e.grid==="auto"?0:(e.grid||[1,Dt])[1],!A){for(k=-Dt;k<(k=b[A++].getBoundingClientRect().left)&&A<p;);A<p&&A--}for(g=n[p]=[],_=l?Math.min(A,p)*d-.5:s%A,y=A===Dt?0:l?p*u/A-.5:s/A|0,k=0,T=Dt,S=0;S<p;S++)m=S%A-_,x=y-(S/A|0),g[S]=w=c?Math.abs(c==="y"?x:m):js(m*m+x*x),w>k&&(k=w),w<T&&(T=w);s==="random"&&sr(g),g.max=k-T,g.min=T,g.v=p=(parseFloat(e.amount)||parseFloat(e.each)*(A>p?p-1:c?c==="y"?p/A:A:Math.max(A,p/A))||0)*(s==="edges"?-1:1),g.b=p<0?r-p:r,g.u=dt(e.amount||e.each)||0,i=i&&p<0?Tn(i):i}return p=(g[f]-g.min)/g.max||0,W(g.b+(i?i(p):p)*g.v)+g.u}},Di=function(t){var e=Math.pow(10,((t+"").split(".")[1]||"").length);return function(i){var s=W(Math.round(parseFloat(i)/t)*t*e);return(s-s%1)/e+(Gt(i)?0:dt(i))}},nr=function(t,e){var i=ct(t),s,r;return!i&&Nt(t)&&(s=i=t.radius||Dt,t.values?(t=Et(t.values),(r=!Gt(t[0]))&&(s*=s)):t=Di(t.increment)),ie(e,i?Q(t)?function(n){return r=t(n),Math.abs(r-n)<=s?r:n}:function(n){for(var a=parseFloat(r?n.x:n),l=parseFloat(r?n.y:0),c=Dt,d=0,u=t.length,f,v;u--;)r?(f=t[u].x-a,v=t[u].y-l,f=f*f+v*v):f=Math.abs(t[u]-a),f<c&&(c=f,d=u);return d=!s||c<=s?t[d]:n,r||d===n||Gt(n)?d:d+dt(n)}:Di(t))},ar=function(t,e,i,s){return ie(ct(t)?!e:i===!0?!!(i=0):!s,function(){return ct(t)?t[~~(Math.random()*t.length)]:(i=i||1e-5)&&(s=i<1?Math.pow(10,(i+"").length-2):1)&&Math.floor(Math.round((t-i/2+Math.random()*(e-t+i*.99))/i)*i*s)/s})},fn=function(){for(var t=arguments.length,e=new Array(t),i=0;i<t;i++)e[i]=arguments[i];return function(s){return e.reduce(function(r,n){return n(r)},s)}},hn=function(t,e){return function(i){return t(parseFloat(i))+(e||dt(i))}},vn=function(t,e,i){return lr(t,e,0,1,i)},or=function(t,e,i){return ie(i,function(s){return t[~~e(s)]})},gn=function o(t,e,i){var s=e-t;return ct(t)?or(t,o(0,t.length),e):ie(i,function(r){return(s+(r-t)%s)%s+t})},bn=function o(t,e,i){var s=e-t,r=s*2;return ct(t)?or(t,o(0,t.length-1),e):ie(i,function(n){return n=(r+(n-t)%r)%r||0,t+(n>s?r-n:n)})},Ie=function(t){return t.replace(Kr,function(e){var i=e.indexOf("[")+1,s=e.substring(i||7,i?e.indexOf("]"):e.length-1).split(Wr);return ar(i?s:+s[0],i?0:+s[1],+s[2]||1e-5)})},lr=function(t,e,i,s,r){var n=e-t,a=s-i;return ie(r,function(l){return i+((l-t)/n*a||0)})},mn=function o(t,e,i,s){var r=isNaN(t+e)?0:function(v){return(1-v)*t+v*e};if(!r){var n=at(t),a={},l,c,d,u,f;if(i===!0&&(s=1)&&(i=null),n)t={p:t},e={p:e};else if(ct(t)&&!ct(e)){for(d=[],u=t.length,f=u-2,c=1;c<u;c++)d.push(o(t[c-1],t[c]));u--,r=function(b){b*=u;var p=Math.min(f,~~b);return d[p](b-p)},i=e}else s||(t=xe(ct(t)?[]:{},t));if(!d){for(l in e)Ui.call(a,t,l,"get",e[l]);r=function(b){return Ji(b,a)||(n?t.p:t)}}}return ie(i,r)},xs=function(t,e,i){var s=t.labels,r=Dt,n,a,l;for(n in s)a=s[n]-e,a<0==!!i&&a&&r>(a=Math.abs(a))&&(l=n,r=a);return l},Tt=function(t,e,i){var s=t.vars,r=s[e],n=K,a=t._ctx,l,c,d;if(r)return l=s[e+"Params"],c=s.callbackScope||t,i&&Jt.length&&ri(),a&&(K=a),d=l?r.apply(c,l):r.call(c),K=n,d},Pe=function(t){return Qt(t),t.scrollTrigger&&t.scrollTrigger.kill(!!lt),t.progress()<1&&Tt(t,"onInterrupt"),t},be,dr=[],cr=function(t){if(t)if(t=!t.name&&t.default||t,ji()||t.headless){var e=t.name,i=Q(t),s=e&&!i&&t.init?function(){this._props=[]}:t,r={init:Me,render:Ji,add:Ui,kill:Mn,modifier:Ln,rawVars:0},n={targetTest:0,get:0,getSetter:Wi,aliases:{},register:0};if(Ae(),t!==s){if(kt[e])return;Ft(s,Ft(ni(t,r),n)),xe(s.prototype,xe(r,ni(t,n))),kt[s.prop=e]=s,t.targetTest&&(Qe.push(s),Hi[e]=1),e=(e==="css"?"CSS":e.charAt(0).toUpperCase()+e.substr(1))+"Plugin"}Gs(e,s),t.register&&t.register(_t,s,mt)}else dr.push(t)},U=255,Fe={aqua:[0,U,U],lime:[0,U,0],silver:[192,192,192],black:[0,0,0],maroon:[128,0,0],teal:[0,128,128],blue:[0,0,U],navy:[0,0,128],white:[U,U,U],olive:[128,128,0],yellow:[U,U,0],orange:[U,165,0],gray:[128,128,128],purple:[128,0,128],green:[0,128,0],red:[U,0,0],pink:[U,192,203],cyan:[0,U,U],transparent:[U,U,U,0]},_i=function(t,e,i){return t+=t<0?1:t>1?-1:0,(t*6<1?e+(i-e)*t*6:t<.5?i:t*3<2?e+(i-e)*(2/3-t)*6:e)*U+.5|0},ur=function(t,e,i){var s=t?Gt(t)?[t>>16,t>>8&U,t&U]:0:Fe.black,r,n,a,l,c,d,u,f,v,b;if(!s){if(t.substr(-1)===","&&(t=t.substr(0,t.length-1)),Fe[t])s=Fe[t];else if(t.charAt(0)==="#"){if(t.length<6&&(r=t.charAt(1),n=t.charAt(2),a=t.charAt(3),t="#"+r+r+n+n+a+a+(t.length===5?t.charAt(4)+t.charAt(4):"")),t.length===9)return s=parseInt(t.substr(1,6),16),[s>>16,s>>8&U,s&U,parseInt(t.substr(7),16)/255];t=parseInt(t.substr(1),16),s=[t>>16,t>>8&U,t&U]}else if(t.substr(0,3)==="hsl"){if(s=b=t.match(gs),!e)l=+s[0]%360/360,c=+s[1]/100,d=+s[2]/100,n=d<=.5?d*(c+1):d+c-d*c,r=d*2-n,s.length>3&&(s[3]*=1),s[0]=_i(l+1/3,r,n),s[1]=_i(l,r,n),s[2]=_i(l-1/3,r,n);else if(~t.indexOf("="))return s=t.match(qs),i&&s.length<4&&(s[3]=1),s}else s=t.match(gs)||Fe.transparent;s=s.map(Number)}return e&&!b&&(r=s[0]/U,n=s[1]/U,a=s[2]/U,u=Math.max(r,n,a),f=Math.min(r,n,a),d=(u+f)/2,u===f?l=c=0:(v=u-f,c=d>.5?v/(2-u-f):v/(u+f),l=u===r?(n-a)/v+(n<a?6:0):u===n?(a-r)/v+2:(r-n)/v+4,l*=60),s[0]=~~(l+.5),s[1]=~~(c*100+.5),s[2]=~~(d*100+.5)),i&&s.length<4&&(s[3]=1),s},pr=function(t){var e=[],i=[],s=-1;return t.split(Zt).forEach(function(r){var n=r.match(ge)||[];e.push.apply(e,n),i.push(s+=n.length+1)}),e.c=i,e},ws=function(t,e,i){var s="",r=(t+s).match(Zt),n=e?"hsla(":"rgba(",a=0,l,c,d,u;if(!r)return t;if(r=r.map(function(f){return(f=ur(f,e,1))&&n+(e?f[0]+","+f[1]+"%,"+f[2]+"%,"+f[3]:f.join(","))+")"}),i&&(d=pr(t),l=i.c,l.join(s)!==d.c.join(s)))for(c=t.replace(Zt,"1").split(ge),u=c.length-1;a<u;a++)s+=c[a]+(~l.indexOf(a)?r.shift()||n+"0,0,0,0)":(d.length?d:r.length?r:i).shift());if(!c)for(c=t.split(Zt),u=c.length-1;a<u;a++)s+=c[a]+r[a];return s+c[u]},Zt=(function(){var o="(?:\\b(?:(?:rgb|rgba|hsl|hsla)\\(.+?\\))|\\B#(?:[0-9a-f]{3,4}){1,2}\\b",t;for(t in Fe)o+="|"+t+"\\b";return new RegExp(o+")","gi")})(),yn=/hsl[a]?\(/,fr=function(t){var e=t.join(" "),i;if(Zt.lastIndex=0,Zt.test(e))return i=yn.test(e),t[1]=ws(t[1],i),t[0]=ws(t[0],i,pr(t[1])),!0},Oe,At=(function(){var o=Date.now,t=500,e=33,i=o(),s=i,r=1e3/240,n=r,a=[],l,c,d,u,f,v,b=function p(g){var _=o()-s,y=g===!0,m,x,w,S;if((_>t||_<0)&&(i+=_-e),s+=_,w=s-i,m=w-n,(m>0||y)&&(S=++u.frame,f=w-u.time*1e3,u.time=w=w/1e3,n+=m+(m>=r?0:r-m),x=1),y||(l=c(p)),x)for(v=0;v<a.length;v++)a[v](w,f,S,g)};return u={time:0,frame:0,tick:function(){b(!0)},deltaRatio:function(g){return f/(1e3/(g||60))},wake:function(){Vs&&(!Si&&ji()&&(Rt=Si=window,Ni=Rt.document||{},Pt.gsap=_t,(Rt.gsapVersions||(Rt.gsapVersions=[])).push(_t.version),Ys(si||Rt.GreenSockGlobals||!Rt.gsap&&Rt||{}),dr.forEach(cr)),d=typeof requestAnimationFrame<"u"&&requestAnimationFrame,l&&u.sleep(),c=d||function(g){return setTimeout(g,n-u.time*1e3+1|0)},Oe=1,b(2))},sleep:function(){(d?cancelAnimationFrame:clearTimeout)(l),Oe=0,c=Me},lagSmoothing:function(g,_){t=g||1/0,e=Math.min(_||33,t)},fps:function(g){r=1e3/(g||240),n=u.time*1e3+r},add:function(g,_,y){var m=_?function(x,w,S,k){g(x,w,S,k),u.remove(m)}:g;return u.remove(g),a[y?"unshift":"push"](m),Ae(),m},remove:function(g,_){~(_=a.indexOf(g))&&a.splice(_,1)&&v>=_&&v--},_listeners:a},u})(),Ae=function(){return!Oe&&At.wake()},O={},_n=/^[\d.\-M][\d.\-,\s]/,xn=/["']/g,wn=function(t){for(var e={},i=t.substr(1,t.length-3).split(":"),s=i[0],r=1,n=i.length,a,l,c;r<n;r++)l=i[r],a=r!==n-1?l.lastIndexOf(","):l.length,c=l.substr(0,a),e[s]=isNaN(c)?c.replace(xn,"").trim():+c,s=l.substr(a+1).trim();return e},kn=function(t){var e=t.indexOf("(")+1,i=t.indexOf(")"),s=t.indexOf("(",e);return t.substring(e,~s&&s<i?t.indexOf(")",i+1):i)},An=function(t){var e=(t+"").split("("),i=O[e[0]];return i&&e.length>1&&i.config?i.config.apply(null,~t.indexOf("{")?[wn(e[1])]:kn(t).split(",").map(Ws)):O._CE&&_n.test(t)?O._CE("",t):i},Tn=function(t){return function(e){return 1-t(1-e)}},ce=function(t,e){return t&&(Q(t)?t:O[t]||An(t))||e},pe=function(t,e,i,s){i===void 0&&(i=function(l){return 1-e(1-l)}),s===void 0&&(s=function(l){return l<.5?e(l*2)/2:1-e((1-l)*2)/2});var r={easeIn:e,easeOut:i,easeInOut:s},n;return bt(t,function(a){O[a]=Pt[a]=r,O[n=a.toLowerCase()]=i;for(var l in r)O[n+(l==="easeIn"?".in":l==="easeOut"?".out":".inOut")]=O[a+"."+l]=r[l]}),r},hr=function(t){return function(e){return e<.5?(1-t(1-e*2))/2:.5+t((e-.5)*2)/2}},xi=function o(t,e,i){var s=e>=1?e:1,r=(i||(t?.3:.45))/(e<1?e:1),n=r/Ci*(Math.asin(1/s)||0),a=function(d){return d===1?1:s*Math.pow(2,-10*d)*Xr((d-n)*r)+1},l=t==="out"?a:t==="in"?function(c){return 1-a(1-c)}:hr(a);return r=Ci/r,l.config=function(c,d){return o(t,c,d)},l},wi=function o(t,e){e===void 0&&(e=1.70158);var i=function(n){return n?--n*n*((e+1)*n+e)+1:0},s=t==="out"?i:t==="in"?function(r){return 1-i(1-r)}:hr(i);return s.config=function(r){return o(t,r)},s};bt("Linear,Quad,Cubic,Quart,Quint,Strong",function(o,t){var e=t<5?t+1:t;pe(o+",Power"+(e-1),t?function(i){return Math.pow(i,e)}:function(i){return i},function(i){return 1-Math.pow(1-i,e)},function(i){return i<.5?Math.pow(i*2,e)/2:1-Math.pow((1-i)*2,e)/2})});O.Linear.easeNone=O.none=O.Linear.easeIn;pe("Elastic",xi("in"),xi("out"),xi());(function(o,t){var e=1/t,i=2*e,s=2.5*e,r=function(a){return a<e?o*a*a:a<i?o*Math.pow(a-1.5/t,2)+.75:a<s?o*(a-=2.25/t)*a+.9375:o*Math.pow(a-2.625/t,2)+.984375};pe("Bounce",function(n){return 1-r(1-n)},r)})(7.5625,2.75);pe("Expo",function(o){return Math.pow(2,10*(o-1))*o+o*o*o*o*o*o*(1-o)});pe("Circ",function(o){return-(js(1-o*o)-1)});pe("Sine",function(o){return o===1?1:-Ur(o*Yr)+1});pe("Back",wi("in"),wi("out"),wi());O.SteppedEase=O.steps=Pt.SteppedEase={config:function(t,e){t===void 0&&(t=1);var i=1/t,s=t+(e?0:1),r=e?1:0,n=1-Y;return function(a){return((s*qe(0,n,a)|0)+r)*i}}};Ee.ease=O["quad.out"];bt("onComplete,onUpdate,onStart,onRepeat,onReverseComplete,onInterrupt",function(o){return Vi+=o+","+o+"Params,"});var vr=function(t,e){this.id=Gr++,t._gsap=this,this.target=t,this.harness=e,this.get=e?e.get:Xs,this.set=e?e.getSetter:Wi},Re=(function(){function o(e){this.vars=e,this._delay=+e.delay||0,(this._repeat=e.repeat===1/0?-2:e.repeat||0)&&(this._rDelay=e.repeatDelay||0,this._yoyo=!!e.yoyo||!!e.yoyoEase),this._ts=1,ke(this,+e.duration,1,1),this.data=e.data,K&&(this._ctx=K,K.data.push(this)),Oe||At.wake()}var t=o.prototype;return t.delay=function(i){return i||i===0?(this.parent&&this.parent.smoothChildTiming&&this.startTime(this._start+i-this._delay),this._delay=i,this):this._delay},t.duration=function(i){return arguments.length?this.totalDuration(this._repeat>0?i+(i+this._rDelay)*this._repeat:i):this.totalDuration()&&this._dur},t.totalDuration=function(i){return arguments.length?(this._dirty=0,ke(this,this._repeat<0?i:(i-this._repeat*this._rDelay)/(this._repeat+1))):this._tDur},t.totalTime=function(i,s){if(Ae(),!arguments.length)return this._tTime;var r=this._dp;if(r&&r.smoothChildTiming&&this._ts){for(hi(this,i),!r._dp||r.parent||Qs(r,this);r&&r.parent;)r.parent._time!==r._start+(r._ts>=0?r._tTime/r._ts:(r.totalDuration()-r._tTime)/-r._ts)&&r.totalTime(r._tTime,!0),r=r.parent;!this.parent&&this._dp.autoRemoveChildren&&(this._ts>0&&i<this._tDur||this._ts<0&&i>0||!this._tDur&&!i)&&Bt(this._dp,this,this._start-this._delay)}return(this._tTime!==i||!this._dur&&!s||this._initted&&Math.abs(this._zTime)===Y||!this._initted&&this._dur&&i||!i&&!this._initted&&(this.add||this._ptLookup))&&(this._ts||(this._pTime=i),Ks(this,i,s)),this},t.time=function(i,s){return arguments.length?this.totalTime(Math.min(this.totalDuration(),i+ys(this))%(this._dur+this._rDelay)||(i?this._dur:0),s):this._time},t.totalProgress=function(i,s){return arguments.length?this.totalTime(this.totalDuration()*i,s):this.totalDuration()?Math.min(1,this._tTime/this._tDur):this.rawTime()>=0&&this._initted?1:0},t.progress=function(i,s){return arguments.length?this.totalTime(this.duration()*(this._yoyo&&!(this.iteration()&1)?1-i:i)+ys(this),s):this.duration()?Math.min(1,this._time/this._dur):this.rawTime()>0?1:0},t.iteration=function(i,s){var r=this.duration()+this._rDelay;return arguments.length?this.totalTime(this._time+(i-1)*r,s):this._repeat?we(this._tTime,r)+1:1},t.timeScale=function(i,s){if(!arguments.length)return this._rts===-Y?0:this._rts;if(this._rts===i)return this;var r=this.parent&&this._ts?ai(this.parent._time,this):this._tTime,n=this._rts<0;this._rts=+i||0,this._ts=this._ps||i===-Y?0:this._rts;var a=this.totalDuration();return(n!==this._rts<0||r>0&&r<a)&&this.totalTime(qe(-Math.abs(this._delay),a,r),s!==!1),fi(this),nn(this)},t.paused=function(i){if(!arguments.length)return this._ps;if(this._ps!==i)if(this._ps=i,i)this._pTime=this._tTime||Math.max(-this._delay,this.rawTime()),this._ts=this._act=0;else{Ae(),this._ts=this._rts;var s=this.parent&&!this.parent.smoothChildTiming?this.rawTime():this._tTime||this._pTime,r=this.progress()===1&&Math.abs(this._zTime)!==Y,n;if(r)for(this._tTime-=Y,n=this._first;n;){if(!n._dur&&n._zTime<0&&n._ts&&n._start<=s+Y){r=!1;break}n=n._next}this.totalTime(s,r)}return this},t.startTime=function(i){if(arguments.length){this._start=W(i);var s=this.parent||this._dp;return s&&(s._sort||!this.parent)&&Bt(s,this,this._start-this._delay),this}return this._start},t.endTime=function(i){return this._start+(gt(i)?this.totalDuration():this.duration())/Math.abs(this._ts||1)},t.rawTime=function(i){var s=this.parent||this._dp;return s?i&&(!this._ts||this._repeat&&this._time&&this.totalProgress()<1)?this._tTime%(this._dur+this._rDelay):this._ts?ai(s.rawTime(i),this):this._tTime:this._tTime},t.revert=function(i){i===void 0&&(i=tn);var s=lt;return lt=i,Gi(this)&&(this.timeline&&this.timeline.revert(i),this.totalTime(-.01,i.suppressEvents)),this.data!=="nested"&&i.kill!==!1&&this.kill(),lt=s,this},t.globalTime=function(i){for(var s=this,r=arguments.length?i:s.rawTime();s;)r=s._start+r/(Math.abs(s._ts)||1),s=s._dp;return!this.parent&&this._sat?this._sat.globalTime(i):r},t.repeat=function(i){return arguments.length?(this._repeat=i===1/0?-2:i,_s(this)):this._repeat===-2?1/0:this._repeat},t.repeatDelay=function(i){if(arguments.length){var s=this._time;return this._rDelay=i,_s(this),s?this.time(s):this}return this._rDelay},t.yoyo=function(i){return arguments.length?(this._yoyo=i,this):this._yoyo},t.seek=function(i,s){return this.totalTime(zt(this,i),gt(s))},t.restart=function(i,s){return this.play().totalTime(i?-this._delay:0,gt(s)),this._dur||(this._zTime=-Y),this},t.play=function(i,s){return i!=null&&this.seek(i,s),this.reversed(!1).paused(!1)},t.reverse=function(i,s){return i!=null&&this.seek(i||this.totalDuration(),s),this.reversed(!0).paused(!1)},t.pause=function(i,s){return i!=null&&this.seek(i,s),this.paused(!0)},t.resume=function(){return this.paused(!1)},t.reversed=function(i){return arguments.length?(!!i!==this.reversed()&&this.timeScale(-this._rts||(i?-Y:0)),this):this._rts<0},t.invalidate=function(){return this._initted=this._act=0,this._zTime=-Y,this},t.isActive=function(){var i=this.parent||this._dp,s=this._start,r;return!!(!i||this._ts&&this._initted&&i.isActive()&&(r=i.rawTime(!0))>=s&&r<this.endTime(!0)-Y)},t.eventCallback=function(i,s,r){var n=this.vars;return arguments.length>1?(s?(n[i]=s,r&&(n[i+"Params"]=r),i==="onUpdate"&&(this._onUpdate=s)):delete n[i],this):n[i]},t.then=function(i){var s=this,r=s._prom;return new Promise(function(n){var a=Q(i)?i:Js,l=function(){var d=s.then;s.then=null,r&&r(),Q(a)&&(a=a(s))&&(a.then||a===s)&&(s.then=d),n(a),s.then=d};s._initted&&s.totalProgress()===1&&s._ts>=0||!s._tTime&&s._ts<0?l():s._prom=l})},t.kill=function(){Pe(this)},o})();Ft(Re.prototype,{_time:0,_start:0,_end:0,_tTime:0,_tDur:0,_dirty:0,_repeat:0,_yoyo:!1,parent:null,_initted:!1,_rDelay:0,_ts:1,_dp:0,ratio:0,_zTime:-Y,_prom:0,_ps:!1,_rts:1});var vt=(function(o){Bs(t,o);function t(i,s){var r;return i===void 0&&(i={}),r=o.call(this,i)||this,r.labels={},r.smoothChildTiming=!!i.smoothChildTiming,r.autoRemoveChildren=!!i.autoRemoveChildren,r._sort=gt(i.sortChildren),J&&Bt(i.parent||J,Ht(r),s),i.reversed&&r.reverse(),i.paused&&r.paused(!0),i.scrollTrigger&&tr(Ht(r),i.scrollTrigger),r}var e=t.prototype;return e.to=function(s,r,n){return ze(0,arguments,this),this},e.from=function(s,r,n){return ze(1,arguments,this),this},e.fromTo=function(s,r,n,a){return ze(2,arguments,this),this},e.set=function(s,r,n){return r.duration=0,r.parent=this,$e(r).repeatDelay||(r.repeat=0),r.immediateRender=!!r.immediateRender,new it(s,r,zt(this,n),1),this},e.call=function(s,r,n){return Bt(this,it.delayedCall(0,s,r),n)},e.staggerTo=function(s,r,n,a,l,c,d){return n.duration=r,n.stagger=n.stagger||a,n.onComplete=c,n.onCompleteParams=d,n.parent=this,new it(s,n,zt(this,l)),this},e.staggerFrom=function(s,r,n,a,l,c,d){return n.runBackwards=1,$e(n).immediateRender=gt(n.immediateRender),this.staggerTo(s,r,n,a,l,c,d)},e.staggerFromTo=function(s,r,n,a,l,c,d,u){return a.startAt=n,$e(a).immediateRender=gt(a.immediateRender),this.staggerTo(s,r,a,l,c,d,u)},e.render=function(s,r,n){var a=this._time,l=this._dirty?this.totalDuration():this._tDur,c=this._dur,d=s<=0?0:W(s),u=this._zTime<0!=s<0&&(this._initted||!c),f,v,b,p,g,_,y,m,x,w,S,k;if(this!==J&&d>l&&s>=0&&(d=l),d!==this._tTime||n||u){if(a!==this._time&&c&&(d+=this._time-a,s+=this._time-a),f=d,x=this._start,m=this._ts,_=!m,u&&(c||(a=this._zTime),(s||!r)&&(this._zTime=s)),this._repeat){if(S=this._yoyo,g=c+this._rDelay,this._repeat<-1&&s<0)return this.totalTime(g*100+s,r,n);if(f=W(d%g),d===l?(p=this._repeat,f=c):(w=W(d/g),p=~~w,p&&p===w&&(f=c,p--),f>c&&(f=c)),w=we(this._tTime,g),!a&&this._tTime&&w!==p&&this._tTime-w*g-this._dur<=0&&(w=p),S&&p&1&&(f=c-f,k=1),p!==w&&!this._lock){var T=S&&w&1,A=T===(S&&p&1);if(p<w&&(T=!T),a=T?0:d%c?c:d,this._lock=1,this.render(a||(k?0:W(p*g)),r,!c)._lock=0,this._tTime=d,!r&&this.parent&&Tt(this,"onRepeat"),this.vars.repeatRefresh&&!k&&(this.invalidate()._lock=1,w=p),a&&a!==this._time||_!==!this._ts||this.vars.onRepeat&&!this.parent&&!this._act)return this;if(c=this._dur,l=this._tDur,A&&(this._lock=2,a=T?c:-1e-4,this.render(a,!0),this.vars.repeatRefresh&&!k&&this.invalidate()),this._lock=0,!this._ts&&!_)return this}}if(this._hasPause&&!this._forcing&&this._lock<2&&(y=dn(this,W(a),W(f)),y&&(d-=f-(f=y._start))),this._tTime=d,this._time=f,this._act=!!m,this._initted||(this._onUpdate=this.vars.onUpdate,this._initted=1,this._zTime=s,a=0),!a&&d&&c&&!r&&!w&&(Tt(this,"onStart"),this._tTime!==d))return this;if(f>=a&&s>=0)for(v=this._first;v;){if(b=v._next,(v._act||f>=v._start)&&v._ts&&y!==v){if(v.parent!==this)return this.render(s,r,n);if(v.render(v._ts>0?(f-v._start)*v._ts:(v._dirty?v.totalDuration():v._tDur)+(f-v._start)*v._ts,r,n),f!==this._time||!this._ts&&!_){y=0,b&&(d+=this._zTime=-Y);break}}v=b}else{v=this._last;for(var E=s<0?s:f;v;){if(b=v._prev,(v._act||E<=v._end)&&v._ts&&y!==v){if(v.parent!==this)return this.render(s,r,n);if(v.render(v._ts>0?(E-v._start)*v._ts:(v._dirty?v.totalDuration():v._tDur)+(E-v._start)*v._ts,r,n||lt&&Gi(v)),f!==this._time||!this._ts&&!_){y=0,b&&(d+=this._zTime=E?-Y:Y);break}}v=b}}if(y&&!r&&(this.pause(),y.render(f>=a?0:-Y)._zTime=f>=a?1:-1,this._ts))return this._start=x,fi(this),this.render(s,r,n);this._onUpdate&&!r&&Tt(this,"onUpdate",!0),(d===l&&this._tTime>=this.totalDuration()||!d&&a)&&(x===this._start||Math.abs(m)!==Math.abs(this._ts))&&(this._lock||((s||!c)&&(d===l&&this._ts>0||!d&&this._ts<0)&&Qt(this,1),!r&&!(s<0&&!a)&&(d||a||!l)&&(Tt(this,d===l&&s>=0?"onComplete":"onReverseComplete",!0),this._prom&&!(d<l&&this.timeScale()>0)&&this._prom())))}return this},e.add=function(s,r){var n=this;if(Gt(r)||(r=zt(this,r,s)),!(s instanceof Re)){if(ct(s))return s.forEach(function(a){return n.add(a,r)}),this;if(at(s))return this.addLabel(s,r);if(Q(s))s=it.delayedCall(0,s);else return this}return this!==s?Bt(this,s,r):this},e.getChildren=function(s,r,n,a){s===void 0&&(s=!0),r===void 0&&(r=!0),n===void 0&&(n=!0),a===void 0&&(a=-Dt);for(var l=[],c=this._first;c;)c._start>=a&&(c instanceof it?r&&l.push(c):(n&&l.push(c),s&&l.push.apply(l,c.getChildren(!0,r,n)))),c=c._next;return l},e.getById=function(s){for(var r=this.getChildren(1,1,1),n=r.length;n--;)if(r[n].vars.id===s)return r[n]},e.remove=function(s){return at(s)?this.removeLabel(s):Q(s)?this.killTweensOf(s):(s.parent===this&&pi(this,s),s===this._recent&&(this._recent=this._last),de(this))},e.totalTime=function(s,r){return arguments.length?(this._forcing=1,!this._dp&&this._ts&&(this._start=W(At.time-(this._ts>0?s/this._ts:(this.totalDuration()-s)/-this._ts))),o.prototype.totalTime.call(this,s,r),this._forcing=0,this):this._tTime},e.addLabel=function(s,r){return this.labels[s]=zt(this,r),this},e.removeLabel=function(s){return delete this.labels[s],this},e.addPause=function(s,r,n){var a=it.delayedCall(0,r||Me,n);return a.data="isPause",this._hasPause=1,Bt(this,a,zt(this,s))},e.removePause=function(s){var r=this._first;for(s=zt(this,s);r;)r._start===s&&r.data==="isPause"&&Qt(r),r=r._next},e.killTweensOf=function(s,r,n){for(var a=this.getTweensOf(s,n),l=a.length;l--;)Xt!==a[l]&&a[l].kill(s,r);return this},e.getTweensOf=function(s,r){for(var n=[],a=Et(s),l=this._first,c=Gt(r),d;l;)l instanceof it?en(l._targets,a)&&(c?(!Xt||l._initted&&l._ts)&&l.globalTime(0)<=r&&l.globalTime(l.totalDuration())>r:!r||l.isActive())&&n.push(l):(d=l.getTweensOf(a,r)).length&&n.push.apply(n,d),l=l._next;return n},e.tweenTo=function(s,r){r=r||{};var n=this,a=zt(n,s),l=r,c=l.startAt,d=l.onStart,u=l.onStartParams,f=l.immediateRender,v,b=it.to(n,Ft({ease:r.ease||"none",lazy:!1,immediateRender:!1,time:a,overwrite:"auto",duration:r.duration||Math.abs((a-(c&&"time"in c?c.time:n._time))/n.timeScale())||Y,onStart:function(){if(n.pause(),!v){var g=r.duration||Math.abs((a-(c&&"time"in c?c.time:n._time))/n.timeScale());b._dur!==g&&ke(b,g,0,1).render(b._time,!0,!0),v=1}d&&d.apply(b,u||[])}},r));return f?b.render(0):b},e.tweenFromTo=function(s,r,n){return this.tweenTo(r,Ft({startAt:{time:zt(this,s)}},n))},e.recent=function(){return this._recent},e.nextLabel=function(s){return s===void 0&&(s=this._time),xs(this,zt(this,s))},e.previousLabel=function(s){return s===void 0&&(s=this._time),xs(this,zt(this,s),1)},e.currentLabel=function(s){return arguments.length?this.seek(s,!0):this.previousLabel(this._time+Y)},e.shiftChildren=function(s,r,n){n===void 0&&(n=0);var a=this._first,l=this.labels,c;for(s=W(s);a;)a._start>=n&&(a._start+=s,a._end+=s),a=a._next;if(r)for(c in l)l[c]>=n&&(l[c]+=s);return de(this)},e.invalidate=function(s){var r=this._first;for(this._lock=0;r;)r.invalidate(s),r=r._next;return o.prototype.invalidate.call(this,s)},e.clear=function(s){s===void 0&&(s=!0);for(var r=this._first,n;r;)n=r._next,this.remove(r),r=n;return this._dp&&(this._time=this._tTime=this._pTime=0),s&&(this.labels={}),de(this)},e.totalDuration=function(s){var r=0,n=this,a=n._last,l=Dt,c,d,u;if(arguments.length)return n.timeScale((n._repeat<0?n.duration():n.totalDuration())/(n.reversed()?-s:s));if(n._dirty){for(u=n.parent;a;)c=a._prev,a._dirty&&a.totalDuration(),d=a._start,d>l&&n._sort&&a._ts&&!n._lock?(n._lock=1,Bt(n,a,d-a._delay,1)._lock=0):l=d,d<0&&a._ts&&(r-=d,(!u&&!n._dp||u&&u.smoothChildTiming)&&(n._start+=W(d/n._ts),n._time-=d,n._tTime-=d),n.shiftChildren(-d,!1,-1/0),l=0),a._end>r&&a._ts&&(r=a._end),a=c;ke(n,n===J&&n._time>r?n._time:r,1,1),n._dirty=0}return n._tDur},t.updateRoot=function(s){if(J._ts&&(Ks(J,ai(s,J)),Us=At.frame),At.frame>=bs){bs+=St.autoSleep||120;var r=J._first;if((!r||!r._ts)&&St.autoSleep&&At._listeners.length<2){for(;r&&!r._ts;)r=r._next;r||At.sleep()}}},t})(Re);Ft(vt.prototype,{_lock:0,_hasPause:0,_forcing:0});var Cn=function(t,e,i,s,r,n,a){var l=new mt(this._pt,t,e,0,1,_r,null,r),c=0,d=0,u,f,v,b,p,g,_,y;for(l.b=i,l.e=s,i+="",s+="",(_=~s.indexOf("random("))&&(s=Ie(s)),n&&(y=[i,s],n(y,t,e),i=y[0],s=y[1]),f=i.match(mi)||[];u=mi.exec(s);)b=u[0],p=s.substring(c,u.index),v?v=(v+1)%5:p.substr(-5)==="rgba("&&(v=1),b!==f[d++]&&(g=parseFloat(f[d-1])||0,l._pt={_next:l._pt,p:p||d===1?p:",",s:g,c:b.charAt(1)==="="?me(g,b)-g:parseFloat(b)-g,m:v&&v<4?Math.round:0},c=mi.lastIndex);return l.c=c<s.length?s.substring(c,s.length):"",l.fp=a,(Hs.test(s)||_)&&(l.e=0),this._pt=l,l},Ui=function(t,e,i,s,r,n,a,l,c,d){Q(s)&&(s=s(r||0,t,n));var u=t[e],f=i!=="get"?i:Q(u)?c?t[e.indexOf("set")||!Q(t["get"+e.substr(3)])?e:"get"+e.substr(3)](c):t[e]():u,v=Q(u)?c?zn:mr:Ki,b;if(at(s)&&(~s.indexOf("random(")&&(s=Ie(s)),s.charAt(1)==="="&&(b=me(f,s)+(dt(f)||0),(b||b===0)&&(s=b))),!d||f!==s||Ei)return!isNaN(f*s)&&s!==""?(b=new mt(this._pt,t,e,+f||0,s-(f||0),typeof u=="boolean"?En:yr,0,v),c&&(b.fp=c),a&&b.modifier(a,this,t),this._pt=b):(!u&&!(e in t)&&qi(e,s),Cn.call(this,t,e,f,s,v,l||St.stringFilter,c))},Sn=function(t,e,i,s,r){if(Q(t)&&(t=De(t,r,e,i,s)),!Nt(t)||t.style&&t.nodeType||ct(t)||Ns(t))return at(t)?De(t,r,e,i,s):t;var n={},a;for(a in t)n[a]=De(t[a],r,e,i,s);return n},gr=function(t,e,i,s,r,n){var a,l,c,d;if(kt[t]&&(a=new kt[t]).init(r,a.rawVars?e[t]:Sn(e[t],s,r,n,i),i,s,n)!==!1&&(i._pt=l=new mt(i._pt,r,t,0,1,a.render,a,0,a.priority),i!==be))for(c=i._ptLookup[i._targets.indexOf(r)],d=a._props.length;d--;)c[a._props[d]]=l;return a},Xt,Ei,Xi=function o(t,e,i){var s=t.vars,r=s.ease,n=s.startAt,a=s.immediateRender,l=s.lazy,c=s.onUpdate,d=s.runBackwards,u=s.yoyoEase,f=s.keyframes,v=s.autoRevert,b=t._dur,p=t._startAt,g=t._targets,_=t.parent,y=_&&_.data==="nested"?_.vars.targets:g,m=t._overwrite==="auto"&&!Ri,x=t.timeline,w=s.easeReverse||u,S,k,T,A,E,N,R,$,M,D,L,I,G;if(x&&(!f||!r)&&(r="none"),t._ease=ce(r,Ee.ease),t._rEase=w&&(ce(w)||t._ease),t._from=!x&&!!s.runBackwards,t._from&&(t.ratio=1),!x||f&&!s.stagger){if($=g[0]?le(g[0]).harness:0,I=$&&s[$.prop],S=ni(s,Hi),p&&(p._zTime<0&&p.progress(1),e<0&&d&&a&&!v?p.render(-1,!0):p.revert(d&&b?Ze:Qr),p._lazy=0),n){if(Qt(t._startAt=it.set(g,Ft({data:"isStart",overwrite:!1,parent:_,immediateRender:!0,lazy:!p&&gt(l),startAt:null,delay:0,onUpdate:c&&function(){return Tt(t,"onUpdate")},stagger:0},n))),t._startAt._dp=0,t._startAt._sat=t,e<0&&(lt||!a&&!v)&&t._startAt.revert(Ze),a&&b&&e<=0&&i<=0){e&&(t._zTime=e);return}}else if(d&&b&&!p){if(e&&(a=!1),T=Ft({overwrite:!1,data:"isFromStart",lazy:a&&!p&&gt(l),immediateRender:a,stagger:0,parent:_},S),I&&(T[$.prop]=I),Qt(t._startAt=it.set(g,T)),t._startAt._dp=0,t._startAt._sat=t,e<0&&(lt?t._startAt.revert(Ze):t._startAt.render(-1,!0)),t._zTime=e,!a)o(t._startAt,Y,Y);else if(!e)return}for(t._pt=t._ptCache=0,l=b&&gt(l)||l&&!b,k=0;k<g.length;k++){if(E=g[k],R=E._gsap||Yi(g)[k]._gsap,t._ptLookup[k]=D={},Pi[R.id]&&Jt.length&&ri(),L=y===g?k:y.indexOf(E),$&&(M=new $).init(E,I||S,t,L,y)!==!1&&(t._pt=A=new mt(t._pt,E,M.name,0,1,M.render,M,0,M.priority),M._props.forEach(function(It){D[It]=A}),M.priority&&(N=1)),!$||I)for(T in S)kt[T]&&(M=gr(T,S,t,L,E,y))?M.priority&&(N=1):D[T]=A=Ui.call(t,E,T,"get",S[T],L,y,0,s.stringFilter);t._op&&t._op[k]&&t.kill(E,t._op[k]),m&&t._pt&&(Xt=t,J.killTweensOf(E,D,t.globalTime(e)),G=!t.parent,Xt=0),t._pt&&l&&(Pi[R.id]=1)}N&&xr(t),t._onInit&&t._onInit(t)}t._onUpdate=c,t._initted=(!t._op||t._pt)&&!G,f&&e<=0&&x.render(Dt,!0,!0)},Pn=function(t,e,i,s,r,n,a,l){var c=(t._pt&&t._ptCache||(t._ptCache={}))[e],d,u,f,v;if(!c)for(c=t._ptCache[e]=[],f=t._ptLookup,v=t._targets.length;v--;){if(d=f[v][e],d&&d.d&&d.d._pt)for(d=d.d._pt;d&&d.p!==e&&d.fp!==e;)d=d._next;if(!d)return Ei=1,t.vars[e]="+=0",Xi(t,a),Ei=0,l?Le(e+" not eligible for reset. Try splitting into individual properties"):1;c.push(d)}for(v=c.length;v--;)u=c[v],d=u._pt||u,d.s=(s||s===0)&&!r?s:d.s+(s||0)+n*d.c,d.c=i-d.s,u.e&&(u.e=et(i)+dt(u.e)),u.b&&(u.b=d.s+dt(u.b))},Fn=function(t,e){var i=t[0]?le(t[0]).harness:0,s=i&&i.aliases,r,n,a,l;if(!s)return e;r=xe({},e);for(n in s)if(n in r)for(l=s[n].split(","),a=l.length;a--;)r[l[a]]=r[n];return r},$n=function(t,e,i,s){var r=e.ease||s||"power1.inOut",n,a;if(ct(e))a=i[t]||(i[t]=[]),e.forEach(function(l,c){return a.push({t:c/(e.length-1)*100,v:l,e:r})});else for(n in e)a=i[n]||(i[n]=[]),n==="ease"||a.push({t:parseFloat(t),v:e[n],e:r})},De=function(t,e,i,s,r){return Q(t)?t.call(e,i,s,r):at(t)&&~t.indexOf("random(")?Ie(t):t},li=Vi+"repeat,repeatDelay,yoyo,repeatRefresh,yoyoEase,easeReverse,autoRevert",br={};bt(li+",id,stagger,delay,duration,paused,scrollTrigger",function(o){return br[o]=1});li=li.split(",");var it=(function(o){Bs(t,o);function t(i,s,r,n){var a;typeof s=="number"&&(r.duration=s,s=r,r=null),a=o.call(this,n?s:$e(s))||this;var l=a.vars,c=l.duration,d=l.delay,u=l.immediateRender,f=l.stagger,v=l.overwrite,b=l.keyframes,p=l.defaults,g=l.scrollTrigger,_=s.parent||J,y=(ct(i)||Ns(i)?Gt(i[0]):"length"in s)?[i]:Et(i),m,x,w,S,k,T,A,E;if(a._targets=y.length?Yi(y):Le("GSAP target "+i+" not found. https://gsap.com",!St.nullTargetWarn)||[],a._ptLookup=[],a._overwrite=v,b||f||We(c)||We(d)){s=a.vars;var N=s.easeReverse||s.yoyoEase;if(m=a.timeline=new vt({data:"nested",defaults:p||{},targets:_&&_.data==="nested"?_.vars.targets:y}),m.kill(),m.parent=m._dp=Ht(a),m._start=0,f||We(c)||We(d)){if(S=y.length,A=f&&rr(f),Nt(f))for(k in f)~li.indexOf(k)&&(E||(E={}),E[k]=f[k]);for(x=0;x<S;x++)w=ni(s,br),w.stagger=0,N&&(w.easeReverse=N),E&&xe(w,E),T=y[x],w.duration=+De(c,Ht(a),x,T,y),w.delay=(+De(d,Ht(a),x,T,y)||0)-a._delay,!f&&S===1&&w.delay&&(a._delay=d=w.delay,a._start+=d,w.delay=0),m.to(T,w,A?A(x,T,y):0),m._ease=O.none;m.duration()?c=d=0:a.timeline=0}else if(b){$e(Ft(m.vars.defaults,{ease:"none"})),m._ease=ce(b.ease||s.ease||"none");var R=0,$,M,D;if(ct(b))b.forEach(function(L){return m.to(y,L,">")}),m.duration();else{w={};for(k in b)k==="ease"||k==="easeEach"||$n(k,b[k],w,b.easeEach);for(k in w)for($=w[k].sort(function(L,I){return L.t-I.t}),R=0,x=0;x<$.length;x++)M=$[x],D={ease:M.e,duration:(M.t-(x?$[x-1].t:0))/100*c},D[k]=M.v,m.to(y,D,R),R+=D.duration;m.duration()<c&&m.to({},{duration:c-m.duration()})}}c||a.duration(c=m.duration())}else a.timeline=0;return v===!0&&!Ri&&(Xt=Ht(a),J.killTweensOf(y),Xt=0),Bt(_,Ht(a),r),s.reversed&&a.reverse(),s.paused&&a.paused(!0),(u||!c&&!b&&a._start===W(_._time)&&gt(u)&&an(Ht(a))&&_.data!=="nested")&&(a._tTime=-Y,a.render(Math.max(0,-d)||0)),g&&tr(Ht(a),g),a}var e=t.prototype;return e.render=function(s,r,n){var a=this._time,l=this._tDur,c=this._dur,d=s<0,u=s>l-Y&&!d?l:s<Y?0:s,f,v,b,p,g,_,y,m;if(!c)ln(this,s,r,n);else if(u!==this._tTime||!s||n||!this._initted&&this._tTime||this._startAt&&this._zTime<0!==d||this._lazy){if(f=u,m=this.timeline,this._repeat){if(p=c+this._rDelay,this._repeat<-1&&d)return this.totalTime(p*100+s,r,n);if(f=W(u%p),u===l?(b=this._repeat,f=c):(g=W(u/p),b=~~g,b&&b===g?(f=c,b--):f>c&&(f=c)),_=this._yoyo&&b&1,_&&(f=c-f),g=we(this._tTime,p),f===a&&!n&&this._initted&&b===g)return this._tTime=u,this;b!==g&&this.vars.repeatRefresh&&!_&&!this._lock&&f!==p&&this._initted&&(this._lock=n=1,this.render(W(p*b),!0).invalidate()._lock=0)}if(!this._initted){if(er(this,d?s:f,n,r,u))return this._tTime=0,this;if(a!==this._time&&!(n&&this.vars.repeatRefresh&&b!==g))return this;if(c!==this._dur)return this.render(s,r,n)}if(this._rEase){var x=f<a;if(x!==this._inv){var w=x?a:c-a;this._inv=x,this._from&&(this.ratio=1-this.ratio),this._invRatio=this.ratio,this._invTime=a,this._invRecip=w?(x?-1:1)/w:0,this._invScale=x?-this.ratio:1-this.ratio,this._invEase=x?this._rEase:this._ease}this.ratio=y=this._invRatio+this._invScale*this._invEase((f-this._invTime)*this._invRecip)}else this.ratio=y=this._ease(f/c);if(this._from&&(this.ratio=y=1-y),this._tTime=u,this._time=f,!this._act&&this._ts&&(this._act=1,this._lazy=0),!a&&u&&!r&&!g&&(Tt(this,"onStart"),this._tTime!==u))return this;for(v=this._pt;v;)v.r(y,v.d),v=v._next;m&&m.render(s<0?s:m._dur*m._ease(f/this._dur),r,n)||this._startAt&&(this._zTime=s),this._onUpdate&&!r&&(d&&Fi(this,s,r,n),Tt(this,"onUpdate")),this._repeat&&b!==g&&this.vars.onRepeat&&!r&&this.parent&&Tt(this,"onRepeat"),(u===this._tDur||!u)&&this._tTime===u&&(d&&!this._onUpdate&&Fi(this,s,!0,!0),(s||!c)&&(u===this._tDur&&this._ts>0||!u&&this._ts<0)&&Qt(this,1),!r&&!(d&&!a)&&(u||a||_)&&(Tt(this,u===l?"onComplete":"onReverseComplete",!0),this._prom&&!(u<l&&this.timeScale()>0)&&this._prom()))}return this},e.targets=function(){return this._targets},e.invalidate=function(s){return(!s||!this.vars.runBackwards)&&(this._startAt=0),this._pt=this._op=this._onUpdate=this._lazy=this.ratio=0,this._ptLookup=[],this.timeline&&this.timeline.invalidate(s),o.prototype.invalidate.call(this,s)},e.resetTo=function(s,r,n,a,l){Oe||At.wake(),this._ts||this.play();var c=Math.min(this._dur,(this._dp._time-this._start)*this._ts),d;return this._initted||Xi(this,c),d=this._ease(c/this._dur),Pn(this,s,r,n,a,d,c,l)?this.resetTo(s,r,n,a,1):(hi(this,0),this.parent||Zs(this._dp,this,"_first","_last",this._dp._sort?"_start":0),this.render(0))},e.kill=function(s,r){if(r===void 0&&(r="all"),!s&&(!r||r==="all"))return this._lazy=this._pt=0,this.parent?Pe(this):this.scrollTrigger&&this.scrollTrigger.kill(!!lt),this;if(this.timeline){var n=this.timeline.totalDuration();return this.timeline.killTweensOf(s,r,Xt&&Xt.vars.overwrite!==!0)._first||Pe(this),this.parent&&n!==this.timeline.totalDuration()&&ke(this,this._dur*this.timeline._tDur/n,0,1),this}var a=this._targets,l=s?Et(s):a,c=this._ptLookup,d=this._pt,u,f,v,b,p,g,_;if((!r||r==="all")&&rn(a,l))return r==="all"&&(this._pt=0),Pe(this);for(u=this._op=this._op||[],r!=="all"&&(at(r)&&(p={},bt(r,function(y){return p[y]=1}),r=p),r=Fn(a,r)),_=a.length;_--;)if(~l.indexOf(a[_])){f=c[_],r==="all"?(u[_]=r,b=f,v={}):(v=u[_]=u[_]||{},b=r);for(p in b)g=f&&f[p],g&&((!("kill"in g.d)||g.d.kill(p)===!0)&&pi(this,g,"_pt"),delete f[p]),v!=="all"&&(v[p]=1)}return this._initted&&!this._pt&&d&&Pe(this),this},t.to=function(s,r){return new t(s,r,arguments[2])},t.from=function(s,r){return ze(1,arguments)},t.delayedCall=function(s,r,n,a){return new t(r,0,{immediateRender:!1,lazy:!1,overwrite:!1,delay:s,onComplete:r,onReverseComplete:r,onCompleteParams:n,onReverseCompleteParams:n,callbackScope:a})},t.fromTo=function(s,r,n){return ze(2,arguments)},t.set=function(s,r){return r.duration=0,r.repeatDelay||(r.repeat=0),new t(s,r)},t.killTweensOf=function(s,r,n){return J.killTweensOf(s,r,n)},t})(Re);Ft(it.prototype,{_targets:[],_lazy:0,_startAt:0,_op:0,_onInit:0});bt("staggerTo,staggerFrom,staggerFromTo",function(o){it[o]=function(){var t=new vt,e=$i.call(arguments,0);return e.splice(o==="staggerFromTo"?5:4,0,0),t[o].apply(t,e)}});var Ki=function(t,e,i){return t[e]=i},mr=function(t,e,i){return t[e](i)},zn=function(t,e,i,s){return t[e](s.fp,i)},Dn=function(t,e,i){return t.setAttribute(e,i)},Wi=function(t,e){return Q(t[e])?mr:Bi(t[e])&&t.setAttribute?Dn:Ki},yr=function(t,e){return e.set(e.t,e.p,Math.round((e.s+e.c*t)*1e6)/1e6,e)},En=function(t,e){return e.set(e.t,e.p,!!(e.s+e.c*t),e)},_r=function(t,e){var i=e._pt,s="";if(!t&&e.b)s=e.b;else if(t===1&&e.e)s=e.e;else{for(;i;)s=i.p+(i.m?i.m(i.s+i.c*t):Math.round((i.s+i.c*t)*1e4)/1e4)+s,i=i._next;s+=e.c}e.set(e.t,e.p,s,e)},Ji=function(t,e){for(var i=e._pt;i;)i.r(t,i.d),i=i._next},Ln=function(t,e,i,s){for(var r=this._pt,n;r;)n=r._next,r.p===s&&r.modifier(t,e,i),r=n},Mn=function(t){for(var e=this._pt,i,s;e;)s=e._next,e.p===t&&!e.op||e.op===t?pi(this,e,"_pt"):e.dep||(i=1),e=s;return!i},In=function(t,e,i,s){s.mSet(t,e,s.m.call(s.tween,i,s.mt),s)},xr=function(t){for(var e=t._pt,i,s,r,n;e;){for(i=e._next,s=r;s&&s.pr>e.pr;)s=s._next;(e._prev=s?s._prev:n)?e._prev._next=e:r=e,(e._next=s)?s._prev=e:n=e,e=i}t._pt=r},mt=(function(){function o(e,i,s,r,n,a,l,c,d){this.t=i,this.s=r,this.c=n,this.p=s,this.r=a||yr,this.d=l||this,this.set=c||Ki,this.pr=d||0,this._next=e,e&&(e._prev=this)}var t=o.prototype;return t.modifier=function(i,s,r){this.mSet=this.mSet||this.set,this.set=In,this.m=i,this.mt=r,this.tween=s},o})();bt(Vi+"parent,duration,ease,delay,overwrite,runBackwards,startAt,yoyo,immediateRender,repeat,repeatDelay,data,paused,reversed,lazy,callbackScope,stringFilter,id,yoyoEase,stagger,inherit,repeatRefresh,keyframes,autoRevert,scrollTrigger,easeReverse",function(o){return Hi[o]=1});Pt.TweenMax=Pt.TweenLite=it;Pt.TimelineLite=Pt.TimelineMax=vt;J=new vt({sortChildren:!1,defaults:Ee,autoRemoveChildren:!0,id:"root",smoothChildTiming:!0});St.stringFilter=fr;var ue=[],ti={},On=[],ks=0,Rn=0,ki=function(t){return(ti[t]||On).map(function(e){return e()})},Be=function(){var t=Date.now(),e=[];t-ks>2&&(ki("matchMediaInit"),ue.forEach(function(i){var s=i.queries,r=i.conditions,n,a,l,c;for(a in s)n=Rt.matchMedia(s[a]).matches,n&&(l=1),n!==r[a]&&(r[a]=n,c=1);c&&(i.revert(),l&&e.push(i))}),ki("matchMediaRevert"),e.forEach(function(i){return i.onMatch(i,function(s){return i.add(null,s)})}),ks=t,ki("matchMedia"))},wr=(function(){function o(e,i){this.selector=i&&zi(i),this.data=[],this._r=[],this.isReverted=!1,this.id=Rn++,e&&this.add(e)}var t=o.prototype;return t.add=function(i,s,r){Q(i)&&(r=s,s=i,i=Q);var n=this,a=function(){var c=K,d=n.selector,u;return c&&c!==n&&c.data.push(n),r&&(n.selector=zi(r)),K=n,u=s.apply(n,arguments),Q(u)&&n._r.push(u),K=c,n.selector=d,n.isReverted=!1,u};return n.last=a,i===Q?a(n,function(l){return n.add(null,l)}):i?n[i]=a:a},t.ignore=function(i){var s=K;K=null,i(this),K=s},t.getTweens=function(){var i=[];return this.data.forEach(function(s){return s instanceof o?i.push.apply(i,s.getTweens()):s instanceof it&&!(s.parent&&s.parent.data==="nested")&&i.push(s)}),i},t.clear=function(){this._r.length=this.data.length=0},t.kill=function(i,s){var r=this;if(i?(function(){for(var a=r.getTweens(),l=r.data.length,c;l--;)c=r.data[l],c.data==="isFlip"&&(c.revert(),c.getChildren(!0,!0,!1).forEach(function(d){return a.splice(a.indexOf(d),1)}));for(a.map(function(d){return{g:d._dur||d._delay||d._sat&&!d._sat.vars.immediateRender?d.globalTime(0):-1/0,t:d}}).sort(function(d,u){return u.g-d.g||-1/0}).forEach(function(d){return d.t.revert(i)}),l=r.data.length;l--;)c=r.data[l],c instanceof vt?c.data!=="nested"&&(c.scrollTrigger&&c.scrollTrigger.revert(),c.kill()):!(c instanceof it)&&c.revert&&c.revert(i);r._r.forEach(function(d){return d(i,r)}),r.isReverted=!0})():this.data.forEach(function(a){return a.kill&&a.kill()}),this.clear(),s){for(var n=ue.length;n--;)ue[n].id===this.id&&ue.splice(n,1);this._mqs&&this._mqs.forEach(function(a){return a.removeListener?a.removeListener(Be):a.removeEventListener("change",Be)}),this._mqs=null}},t.revert=function(i){this.kill(i||{})},o})(),Bn=(function(){function o(e){this.contexts=[],this.scope=e,K&&K.data.push(this)}var t=o.prototype;return t.add=function(i,s,r){Nt(i)||(i={matches:i});var n=new wr(0,r||this.scope),a=n.conditions={},l,c,d;K&&!n.selector&&(n.selector=K.selector),this.contexts.push(n),s=n.add("onMatch",s),n.queries=i;for(c in i)c==="all"?d=1:(l=Rt.matchMedia(i[c]),l&&(ue.indexOf(n)<0&&ue.push(n),(a[c]=l.matches)&&(d=1),l.addListener?l.addListener(Be):l.addEventListener("change",Be),(n._mqs||(n._mqs=[])).push(l)));return d&&s(n,function(u){return n.add(null,u)}),this},t.revert=function(i){this.kill(i||{})},t.kill=function(i){this.contexts.forEach(function(s){return s.kill(i,!0)})},o})(),di={registerPlugin:function(){for(var t=arguments.length,e=new Array(t),i=0;i<t;i++)e[i]=arguments[i];e.forEach(function(s){return cr(s)})},timeline:function(t){return new vt(t)},getTweensOf:function(t,e){return J.getTweensOf(t,e)},getProperty:function(t,e,i,s){at(t)&&(t=Et(t)[0]);var r=le(t||{}).get,n=i?Js:Ws;return i==="native"&&(i=""),t&&(e?n((kt[e]&&kt[e].get||r)(t,e,i,s)):function(a,l,c){return n((kt[a]&&kt[a].get||r)(t,a,l,c))})},quickSetter:function(t,e,i){if(t=Et(t),t.length>1){var s=t.map(function(d){return _t.quickSetter(d,e,i)}),r=s.length;return function(d){for(var u=r;u--;)s[u](d)}}t=t[0]||{};var n=kt[e],a=le(t),l=a.harness&&(a.harness.aliases||{})[e]||e,c=n?function(d){var u=new n;be._pt=0,u.init(t,i?d+i:d,be,0,[t]),u.render(1,u),be._pt&&Ji(1,be)}:a.set(t,l);return n?c:function(d){return c(t,l,i?d+i:d,a,1)}},quickTo:function(t,e,i){var s,r=_t.to(t,Ft((s={},s[e]="+=0.1",s.paused=!0,s.stagger=0,s),i||{})),n=function(l,c,d){return r.resetTo(e,l,c,d)};return n.tween=r,n},isTweening:function(t){return J.getTweensOf(t,!0).length>0},defaults:function(t){return t&&t.ease&&(t.ease=ce(t.ease,Ee.ease)),ms(Ee,t||{})},config:function(t){return ms(St,t||{})},registerEffect:function(t){var e=t.name,i=t.effect,s=t.plugins,r=t.defaults,n=t.extendTimeline;(s||"").split(",").forEach(function(a){return a&&!kt[a]&&!Pt[a]&&Le(e+" effect requires "+a+" plugin.")}),yi[e]=function(a,l,c){return i(Et(a),Ft(l||{},r),c)},n&&(vt.prototype[e]=function(a,l,c){return this.add(yi[e](a,Nt(l)?l:(c=l)&&{},this),c)})},registerEase:function(t,e){O[t]=ce(e)},parseEase:function(t,e){return arguments.length?ce(t,e):O},getById:function(t){return J.getById(t)},exportRoot:function(t,e){t===void 0&&(t={});var i=new vt(t),s,r;for(i.smoothChildTiming=gt(t.smoothChildTiming),J.remove(i),i._dp=0,i._time=i._tTime=J._time,s=J._first;s;)r=s._next,(e||!(!s._dur&&s instanceof it&&s.vars.onComplete===s._targets[0]))&&Bt(i,s,s._start-s._delay),s=r;return Bt(J,i,0),i},context:function(t,e){return t?new wr(t,e):K},matchMedia:function(t){return new Bn(t)},matchMediaRefresh:function(){return ue.forEach(function(t){var e=t.conditions,i,s;for(s in e)e[s]&&(e[s]=!1,i=1);i&&t.revert()})||Be()},addEventListener:function(t,e){var i=ti[t]||(ti[t]=[]);~i.indexOf(e)||i.push(e)},removeEventListener:function(t,e){var i=ti[t],s=i&&i.indexOf(e);s>=0&&i.splice(s,1)},utils:{wrap:gn,wrapYoyo:bn,distribute:rr,random:ar,snap:nr,normalize:vn,getUnit:dt,clamp:un,splitColor:ur,toArray:Et,selector:zi,mapRange:lr,pipe:fn,unitize:hn,interpolate:mn,shuffle:sr},install:Ys,effects:yi,ticker:At,updateRoot:vt.updateRoot,plugins:kt,globalTimeline:J,core:{PropTween:mt,globals:Gs,Tween:it,Timeline:vt,Animation:Re,getCache:le,_removeLinkedListItem:pi,reverting:function(){return lt},context:function(t){return t&&K&&(K.data.push(t),t._ctx=K),K},suppressOverwrites:function(t){return Ri=t}}};bt("to,from,fromTo,delayedCall,set,killTweensOf",function(o){return di[o]=it[o]});At.add(vt.updateRoot);be=di.to({},{duration:0});var jn=function(t,e){for(var i=t._pt;i&&i.p!==e&&i.op!==e&&i.fp!==e;)i=i._next;return i},Nn=function(t,e){var i=t._targets,s,r,n;for(s in e)for(r=i.length;r--;)n=t._ptLookup[r][s],n&&(n=n.d)&&(n._pt&&(n=jn(n,s)),n&&n.modifier&&n.modifier(e[s],t,i[r],s))},Ai=function(t,e){return{name:t,headless:1,rawVars:1,init:function(s,r,n){n._onInit=function(a){var l,c;if(at(r)&&(l={},bt(r,function(d){return l[d]=1}),r=l),e){l={};for(c in r)l[c]=e(r[c]);r=l}Nn(a,r)}}}},_t=di.registerPlugin({name:"attr",init:function(t,e,i,s,r){var n,a,l;this.tween=i;for(n in e)l=t.getAttribute(n)||"",a=this.add(t,"setAttribute",(l||0)+"",e[n],s,r,0,0,n),a.op=n,a.b=l,this._props.push(n)},render:function(t,e){for(var i=e._pt;i;)lt?i.set(i.t,i.p,i.b,i):i.r(t,i.d),i=i._next}},{name:"endArray",headless:1,init:function(t,e){for(var i=e.length;i--;)this.add(t,i,t[i]||0,e[i],0,0,0,0,0,1)}},Ai("roundProps",Di),Ai("modifiers"),Ai("snap",nr))||di;it.version=vt.version=_t.version="3.15.1";Vs=1;ji()&&Ae();O.Power0;O.Power1;O.Power2;O.Power3;O.Power4;O.Linear;O.Quad;O.Cubic;O.Quart;O.Quint;O.Strong;O.Elastic;O.Back;O.SteppedEase;O.Bounce;O.Sine;O.Expo;O.Circ;/*!
+ * CSSPlugin 3.15.1
+ * https://gsap.com
+ *
+ * Copyright 2008-2026, GreenSock. All rights reserved.
+ * Subject to the terms at https://gsap.com/standard-license
+ * @author: Jack Doyle, jack@greensock.com
+*/var As,Kt,ye,Zi,oe,Ts,Qi,qn=function(){return typeof window<"u"},Ut={},ae=180/Math.PI,_e=Math.PI/180,he=Math.atan2,Cs=1e8,ts=/([A-Z])/g,Hn=/(left|right|width|margin|padding|x)/i,Vn=/[\s,\(]\S/,jt={autoAlpha:"opacity,visibility",scale:"scaleX,scaleY",alpha:"opacity"},Li=function(t,e){return e.set(e.t,e.p,Math.round((e.s+e.c*t)*1e4)/1e4+e.u,e)},Yn=function(t,e){return e.set(e.t,e.p,t===1?e.e:Math.round((e.s+e.c*t)*1e4)/1e4+e.u,e)},Gn=function(t,e){return e.set(e.t,e.p,t?Math.round((e.s+e.c*t)*1e4)/1e4+e.u:e.b,e)},Un=function(t,e){return e.set(e.t,e.p,t===1?e.e:t?Math.round((e.s+e.c*t)*1e4)/1e4+e.u:e.b,e)},Xn=function(t,e){var i=e.s+e.c*t;e.set(e.t,e.p,~~(i+(i<0?-.5:.5))+e.u,e)},kr=function(t,e){return e.set(e.t,e.p,t?e.e:e.b,e)},Ar=function(t,e){return e.set(e.t,e.p,t!==1?e.b:e.e,e)},Kn=function(t,e,i){return t.style[e]=i},Wn=function(t,e,i){return t.style.setProperty(e,i)},Jn=function(t,e,i){return t._gsap[e]=i},Zn=function(t,e,i){return t._gsap.scaleX=t._gsap.scaleY=i},Qn=function(t,e,i,s,r){var n=t._gsap;n.scaleX=n.scaleY=i,n.renderTransform(r,n)},ta=function(t,e,i,s,r){var n=t._gsap;n[e]=i,n.renderTransform(r,n)},Z="transform",yt=Z+"Origin",ea=function o(t,e){var i=this,s=this.target,r=s.style,n=s._gsap;if(t in Ut&&r){if(this.tfm=this.tfm||{},t!=="transform")t=jt[t]||t,~t.indexOf(",")?t.split(",").forEach(function(a){return i.tfm[a]=Vt(s,a)}):this.tfm[t]=n.x?n[t]:Vt(s,t),t===yt&&(this.tfm.zOrigin=n.zOrigin);else return jt.transform.split(",").forEach(function(a){return o.call(i,a,e)});if(this.props.indexOf(Z)>=0)return;n.svg&&(this.svgo=s.getAttribute("data-svg-origin"),this.props.push(yt,e,"")),t=Z}(r||e)&&this.props.push(t,e,r[t])},Tr=function(t){t.translate&&(t.removeProperty("translate"),t.removeProperty("scale"),t.removeProperty("rotate"))},ia=function(){var t=this.props,e=this.target,i=e.style,s=e._gsap,r,n;for(r=0;r<t.length;r+=3)t[r+1]?t[r+1]===2?e[t[r]](t[r+2]):e[t[r]]=t[r+2]:t[r+2]?i[t[r]]=t[r+2]:i.removeProperty(t[r].substr(0,2)==="--"?t[r]:t[r].replace(ts,"-$1").toLowerCase());if(this.tfm){for(n in this.tfm)s[n]=this.tfm[n];s.svg&&(s.renderTransform(),e.setAttribute("data-svg-origin",this.svgo||"")),r=Qi(),(!r||!r.isStart)&&!i[Z]&&(Tr(i),s.zOrigin&&i[yt]&&(i[yt]+=" "+s.zOrigin+"px",s.zOrigin=0,s.renderTransform()),s.uncache=1)}},Cr=function(t,e){var i={target:t,props:[],revert:ia,save:ea};return t._gsap||_t.core.getCache(t),e&&t.style&&t.nodeType&&e.split(",").forEach(function(s){return i.save(s)}),i},Sr,Mi=function(t,e){var i=Kt.createElementNS?Kt.createElementNS((e||"http://www.w3.org/1999/xhtml").replace(/^https/,"http"),t):Kt.createElement(t);return i&&i.style?i:Kt.createElement(t)},Ct=function o(t,e,i){var s=getComputedStyle(t);return s[e]||s.getPropertyValue(e.replace(ts,"-$1").toLowerCase())||s.getPropertyValue(e)||!i&&o(t,Te(e)||e,1)||""},Ss="O,Moz,ms,Ms,Webkit".split(","),Te=function(t,e,i){var s=e||oe,r=s.style,n=5;if(t in r&&!i)return t;for(t=t.charAt(0).toUpperCase()+t.substr(1);n--&&!(Ss[n]+t in r););return n<0?null:(n===3?"ms":n>=0?Ss[n]:"")+t},Ii=function(){qn()&&window.document&&(As=window,Kt=As.document,ye=Kt.documentElement,oe=Mi("div")||{style:{}},Mi("div"),Z=Te(Z),yt=Z+"Origin",oe.style.cssText="border-width:0;line-height:0;position:absolute;padding:0",Sr=!!Te("perspective"),Qi=_t.core.reverting,Zi=1)},Ps=function(t){var e=t.ownerSVGElement,i=Mi("svg",e&&e.getAttribute("xmlns")||"http://www.w3.org/2000/svg"),s=t.cloneNode(!0),r;s.style.display="block",i.appendChild(s),ye.appendChild(i);try{r=s.getBBox()}catch{}return i.removeChild(s),ye.removeChild(i),r},Fs=function(t,e){for(var i=e.length;i--;)if(t.hasAttribute(e[i]))return t.getAttribute(e[i])},Pr=function(t){var e,i;try{e=t.getBBox()}catch{e=Ps(t),i=1}return e&&(e.width||e.height)||i||(e=Ps(t)),e&&!e.width&&!e.x&&!e.y?{x:+Fs(t,["x","cx","x1"])||0,y:+Fs(t,["y","cy","y1"])||0,width:0,height:0}:e},Fr=function(t){return!!(t.getCTM&&(!t.parentNode||t.ownerSVGElement)&&Pr(t))},te=function(t,e){if(e){var i=t.style,s;e in Ut&&e!==yt&&(e=Z),i.removeProperty?(s=e.substr(0,2),(s==="ms"||e.substr(0,6)==="webkit")&&(e="-"+e),i.removeProperty(s==="--"?e:e.replace(ts,"-$1").toLowerCase())):i.removeAttribute(e)}},Wt=function(t,e,i,s,r,n){var a=new mt(t._pt,e,i,0,1,n?Ar:kr);return t._pt=a,a.b=s,a.e=r,t._props.push(i),a},$s={deg:1,rad:1,turn:1},sa={grid:1,flex:1},ee=function o(t,e,i,s){var r=parseFloat(i)||0,n=(i+"").trim().substr((r+"").length)||"px",a=oe.style,l=Hn.test(e),c=t.tagName.toLowerCase()==="svg",d=(c?"client":"offset")+(l?"Width":"Height"),u=100,f=s==="px",v=s==="%",b,p,g,_;if(s===n||!r||$s[s]||$s[n])return r;if(n!=="px"&&!f&&(r=o(t,e,i,"px")),_=t.getCTM&&Fr(t),(v||n==="%")&&(Ut[e]||~e.indexOf("adius")))return b=_?t.getBBox()[l?"width":"height"]:t[d],et(v?r/b*u:r/100*b);if(a[l?"width":"height"]=u+(f?n:s),p=s!=="rem"&&~e.indexOf("adius")||s==="em"&&t.appendChild&&!c?t:t.parentNode,_&&(p=(t.ownerSVGElement||{}).parentNode),(!p||p===Kt||!p.appendChild)&&(p=Kt.body),g=p._gsap,g&&v&&g.width&&l&&g.time===At.time&&!g.uncache)return et(r/g.width*u);if(v&&(e==="height"||e==="width")){var y=t.style[e];t.style[e]=u+s,b=t[d],y?t.style[e]=y:te(t,e)}else(v||n==="%")&&!sa[Ct(p,"display")]&&(a.position=Ct(t,"position")),p===t&&(a.position="static"),p.appendChild(oe),b=oe[d],p.removeChild(oe),a.position="absolute";return l&&v&&(g=le(p),g.time=At.time,g.width=p[d]),et(f?b*r/u:b&&r?u/b*r:0)},Vt=function(t,e,i,s){var r;return Zi||Ii(),e in jt&&e!=="transform"&&(e=jt[e],~e.indexOf(",")&&(e=e.split(",")[0])),Ut[e]&&e!=="transform"?(r=Ne(t,s),r=e!=="transformOrigin"?r[e]:r.svg?r.origin:ui(Ct(t,yt))+" "+r.zOrigin+"px"):(r=t.style[e],(!r||r==="auto"||s||~(r+"").indexOf("calc("))&&(r=ci[e]&&ci[e](t,e,i)||Ct(t,e)||Xs(t,e)||(e==="opacity"?1:0))),i&&!~(r+"").trim().indexOf(" ")?ee(t,e,r,i)+i:r},ra=function(t,e,i,s){if(!i||i==="none"){var r=Te(e,t,1),n=r&&Ct(t,r,1);n&&n!==i?(e=r,i=n):e==="borderColor"&&(i=Ct(t,"borderTopColor"))}var a=new mt(this._pt,t.style,e,0,1,_r),l=0,c=0,d,u,f,v,b,p,g,_,y,m,x,w;if(a.b=i,a.e=s,i+="",s+="",s.substring(0,6)==="var(--"&&(s=Ct(t,s.substring(4,s.indexOf(")")))),s==="auto"&&(p=t.style[e],t.style[e]=s,s=Ct(t,e)||s,p?t.style[e]=p:te(t,e)),d=[i,s],fr(d),i=d[0],s=d[1],f=i.match(ge)||[],w=s.match(ge)||[],w.length){for(;u=ge.exec(s);)g=u[0],y=s.substring(l,u.index),b?b=(b+1)%5:(y.substr(-5)==="rgba("||y.substr(-5)==="hsla(")&&(b=1),g!==(p=f[c++]||"")&&(v=parseFloat(p)||0,x=p.substr((v+"").length),g.charAt(1)==="="&&(g=me(v,g)+x),_=parseFloat(g),m=g.substr((_+"").length),l=ge.lastIndex-m.length,m||(m=m||St.units[e]||x,l===s.length&&(s+=m,a.e+=m)),x!==m&&(v=ee(t,e,p,m)||0),a._pt={_next:a._pt,p:y||c===1?y:",",s:v,c:_-v,m:b&&b<4||e==="zIndex"?Math.round:0});a.c=l<s.length?s.substring(l,s.length):""}else a.r=e==="display"&&s==="none"?Ar:kr;return Hs.test(s)&&(a.e=0),this._pt=a,a},zs={top:"0%",bottom:"100%",left:"0%",right:"100%",center:"50%"},na=function(t){var e=t.split(" "),i=e[0],s=e[1]||"50%";return(i==="top"||i==="bottom"||s==="left"||s==="right")&&(t=i,i=s,s=t),e[0]=zs[i]||i,e[1]=zs[s]||s,e.join(" ")},aa=function(t,e){if(e.tween&&e.tween._time===e.tween._dur){var i=e.t,s=i.style,r=e.u,n=i._gsap,a,l,c;if(r==="all"||r===!0)s.cssText="",l=1;else for(r=r.split(","),c=r.length;--c>-1;)a=r[c],Ut[a]&&(l=1,a=a==="transformOrigin"?yt:Z),te(i,a);l&&(te(i,Z),n&&(n.svg&&i.removeAttribute("transform"),s.scale=s.rotate=s.translate="none",Ne(i,1),n.uncache=1,Tr(s)))}},ci={clearProps:function(t,e,i,s,r){if(r.data!=="isFromStart"){var n=t._pt=new mt(t._pt,e,i,0,0,aa);return n.u=s,n.pr=-10,n.tween=r,t._props.push(i),1}}},je=[1,0,0,1,0,0],$r={},zr=function(t){return t==="matrix(1, 0, 0, 1, 0, 0)"||t==="none"||!t},Ds=function(t){var e=Ct(t,Z);return zr(e)?je:e.substr(7).match(qs).map(et)},es=function(t,e){var i=t._gsap||le(t),s=t.style,r=Ds(t),n,a,l,c;return i.svg&&t.getAttribute("transform")?(l=t.transform.baseVal.consolidate().matrix,r=[l.a,l.b,l.c,l.d,l.e,l.f],r.join(",")==="1,0,0,1,0,0"?je:r):(r===je&&!t.offsetParent&&t!==ye&&!i.svg&&(l=s.display,s.display="block",n=t.parentNode,(!n||!t.offsetParent&&!t.getBoundingClientRect().width)&&(c=1,a=t.nextElementSibling,ye.appendChild(t)),r=Ds(t),l?s.display=l:te(t,"display"),c&&(a?n.insertBefore(t,a):n?n.appendChild(t):ye.removeChild(t))),e&&r.length>6?[r[0],r[1],r[4],r[5],r[12],r[13]]:r)},Oi=function(t,e,i,s,r,n){var a=t._gsap,l=r||es(t,!0),c=a.xOrigin||0,d=a.yOrigin||0,u=a.xOffset||0,f=a.yOffset||0,v=l[0],b=l[1],p=l[2],g=l[3],_=l[4],y=l[5],m=e.split(" "),x=parseFloat(m[0])||0,w=parseFloat(m[1])||0,S,k,T,A;i?l!==je&&(k=v*g-b*p)&&(T=x*(g/k)+w*(-p/k)+(p*y-g*_)/k,A=x*(-b/k)+w*(v/k)-(v*y-b*_)/k,x=T,w=A):(S=Pr(t),x=S.x+(~m[0].indexOf("%")?x/100*S.width:x),w=S.y+(~(m[1]||m[0]).indexOf("%")?w/100*S.height:w)),s||s!==!1&&a.smooth?(_=x-c,y=w-d,a.xOffset=u+(_*v+y*p)-_,a.yOffset=f+(_*b+y*g)-y):a.xOffset=a.yOffset=0,a.xOrigin=x,a.yOrigin=w,a.smooth=!!s,a.origin=e,a.originIsAbsolute=!!i,t.style[yt]="0px 0px",n&&(Wt(n,a,"xOrigin",c,x),Wt(n,a,"yOrigin",d,w),Wt(n,a,"xOffset",u,a.xOffset),Wt(n,a,"yOffset",f,a.yOffset)),t.setAttribute("data-svg-origin",x+" "+w)},Ne=function(t,e){var i=t._gsap||new vr(t);if("x"in i&&!e&&!i.uncache)return i;var s=t.style,r=i.scaleX<0,n="px",a="deg",l=getComputedStyle(t),c=Ct(t,yt)||"0",d,u,f,v,b,p,g,_,y,m,x,w,S,k,T,A,E,N,R,$,M,D,L,I,G,It,xt,ft,Ot,He,Lt,wt;return d=u=f=p=g=_=y=m=x=0,v=b=1,i.svg=!!(t.getCTM&&Fr(t)),l.translate&&((l.translate!=="none"||l.scale!=="none"||l.rotate!=="none")&&(s[Z]=(l.translate!=="none"?"translate3d("+(l.translate+" 0 0").split(" ").slice(0,3).join(", ")+") ":"")+(l.rotate!=="none"?"rotate("+l.rotate+") ":"")+(l.scale!=="none"?"scale("+l.scale.split(" ").join(",")+") ":"")+(l[Z]!=="none"?l[Z]:"")),s.scale=s.rotate=s.translate="none"),k=es(t,i.svg),i.svg&&(i.uncache?(G=t.getBBox(),c=i.xOrigin-G.x+"px "+(i.yOrigin-G.y)+"px",I=""):I=!e&&t.getAttribute("data-svg-origin"),Oi(t,I||c,!!I||i.originIsAbsolute,i.smooth!==!1,k)),w=i.xOrigin||0,S=i.yOrigin||0,k!==je&&(N=k[0],R=k[1],$=k[2],M=k[3],d=D=k[4],u=L=k[5],k.length===6?(v=Math.sqrt(N*N+R*R),b=Math.sqrt(M*M+$*$),p=N||R?he(R,N)*ae:0,y=$||M?he($,M)*ae+p:0,y&&(b*=Math.abs(Math.cos(y*_e))),i.svg&&(d-=w-(w*N+S*$),u-=S-(w*R+S*M))):(wt=k[6],He=k[7],xt=k[8],ft=k[9],Ot=k[10],Lt=k[11],d=k[12],u=k[13],f=k[14],T=he(wt,Ot),g=T*ae,T&&(A=Math.cos(-T),E=Math.sin(-T),I=D*A+xt*E,G=L*A+ft*E,It=wt*A+Ot*E,xt=D*-E+xt*A,ft=L*-E+ft*A,Ot=wt*-E+Ot*A,Lt=He*-E+Lt*A,D=I,L=G,wt=It),T=he(-$,Ot),_=T*ae,T&&(A=Math.cos(-T),E=Math.sin(-T),I=N*A-xt*E,G=R*A-ft*E,It=$*A-Ot*E,Lt=M*E+Lt*A,N=I,R=G,$=It),T=he(R,N),p=T*ae,T&&(A=Math.cos(T),E=Math.sin(T),I=N*A+R*E,G=D*A+L*E,R=R*A-N*E,L=L*A-D*E,N=I,D=G),g&&Math.abs(g)+Math.abs(p)>359.9&&(g=p=0,_=180-_),v=et(Math.sqrt(N*N+R*R+$*$)),b=et(Math.sqrt(L*L+wt*wt)),T=he(D,L),y=Math.abs(T)>2e-4?T*ae:0,x=Lt?1/(Lt<0?-Lt:Lt):0),i.svg&&(I=t.getAttribute("transform"),i.forceCSS=t.setAttribute("transform","")||!zr(Ct(t,Z)),I&&t.setAttribute("transform",I))),Math.abs(y)>90&&Math.abs(y)<270&&(r?(v*=-1,y+=p<=0?180:-180,p+=p<=0?180:-180):(b*=-1,y+=y<=0?180:-180)),e=e||i.uncache,i.x=d-((i.xPercent=d&&(!e&&i.xPercent||(Math.round(t.offsetWidth/2)===Math.round(-d)?-50:0)))?t.offsetWidth*i.xPercent/100:0)+n,i.y=u-((i.yPercent=u&&(!e&&i.yPercent||(Math.round(t.offsetHeight/2)===Math.round(-u)?-50:0)))?t.offsetHeight*i.yPercent/100:0)+n,i.z=f+n,i.scaleX=et(v),i.scaleY=et(b),i.rotation=et(p)+a,i.rotationX=et(g)+a,i.rotationY=et(_)+a,i.skewX=y+a,i.skewY=m+a,i.transformPerspective=x+n,(i.zOrigin=parseFloat(c.split(" ")[2])||!e&&i.zOrigin||0)&&(s[yt]=ui(c)),i.xOffset=i.yOffset=0,i.force3D=St.force3D,i.renderTransform=i.svg?la:Sr?Dr:oa,i.uncache=0,i},ui=function(t){return(t=t.split(" "))[0]+" "+t[1]},Ti=function(t,e,i){var s=dt(e);return et(parseFloat(e)+parseFloat(ee(t,"x",i+"px",s)))+s},oa=function(t,e){e.z="0px",e.rotationY=e.rotationX="0deg",e.force3D=0,Dr(t,e)},se="0deg",Se="0px",re=") ",Dr=function(t,e){var i=e||this,s=i.xPercent,r=i.yPercent,n=i.x,a=i.y,l=i.z,c=i.rotation,d=i.rotationY,u=i.rotationX,f=i.skewX,v=i.skewY,b=i.scaleX,p=i.scaleY,g=i.transformPerspective,_=i.force3D,y=i.target,m=i.zOrigin,x="",w=_==="auto"&&t&&t!==1||_===!0;if(m&&(u!==se||d!==se)){var S=parseFloat(d)*_e,k=Math.sin(S),T=Math.cos(S),A;S=parseFloat(u)*_e,A=Math.cos(S),n=Ti(y,n,k*A*-m),a=Ti(y,a,-Math.sin(S)*-m),l=Ti(y,l,T*A*-m+m)}g!==Se&&(x+="perspective("+g+re),(s||r)&&(x+="translate("+s+"%, "+r+"%) "),(w||n!==Se||a!==Se||l!==Se)&&(x+=l!==Se||w?"translate3d("+n+", "+a+", "+l+") ":"translate("+n+", "+a+re),c!==se&&(x+="rotate("+c+re),d!==se&&(x+="rotateY("+d+re),u!==se&&(x+="rotateX("+u+re),(f!==se||v!==se)&&(x+="skew("+f+", "+v+re),(b!==1||p!==1)&&(x+="scale("+b+", "+p+re),y.style[Z]=x||"translate(0, 0)"},la=function(t,e){var i=e||this,s=i.xPercent,r=i.yPercent,n=i.x,a=i.y,l=i.rotation,c=i.skewX,d=i.skewY,u=i.scaleX,f=i.scaleY,v=i.target,b=i.xOrigin,p=i.yOrigin,g=i.xOffset,_=i.yOffset,y=i.forceCSS,m=parseFloat(n),x=parseFloat(a),w,S,k,T,A;l=parseFloat(l),c=parseFloat(c),d=parseFloat(d),d&&(d=parseFloat(d),c+=d,l+=d),l||c?(l*=_e,c*=_e,w=Math.cos(l)*u,S=Math.sin(l)*u,k=Math.sin(l-c)*-f,T=Math.cos(l-c)*f,c&&(d*=_e,A=Math.tan(c-d),A=Math.sqrt(1+A*A),k*=A,T*=A,d&&(A=Math.tan(d),A=Math.sqrt(1+A*A),w*=A,S*=A)),w=et(w),S=et(S),k=et(k),T=et(T)):(w=u,T=f,S=k=0),(m&&!~(n+"").indexOf("px")||x&&!~(a+"").indexOf("px"))&&(m=ee(v,"x",n,"px"),x=ee(v,"y",a,"px")),(b||p||g||_)&&(m=et(m+b-(b*w+p*k)+g),x=et(x+p-(b*S+p*T)+_)),(s||r)&&(A=v.getBBox(),m=et(m+s/100*A.width),x=et(x+r/100*A.height)),A="matrix("+w+","+S+","+k+","+T+","+m+","+x+")",v.setAttribute("transform",A),y&&(v.style[Z]=A)},da=function(t,e,i,s,r){var n=360,a=at(r),l=parseFloat(r)*(a&&~r.indexOf("rad")?ae:1),c=l-s,d=s+c+"deg",u,f;return a&&(u=r.split("_")[1],u==="short"&&(c%=n,c!==c%(n/2)&&(c+=c<0?n:-n)),u==="cw"&&c<0?c=(c+n*Cs)%n-~~(c/n)*n:u==="ccw"&&c>0&&(c=(c-n*Cs)%n-~~(c/n)*n)),t._pt=f=new mt(t._pt,e,i,s,c,Yn),f.e=d,f.u="deg",t._props.push(i),f},Es=function(t,e){for(var i in e)t[i]=e[i];return t},ca=function(t,e,i){var s=Es({},i._gsap),r="perspective,force3D,transformOrigin,svgOrigin",n=i.style,a,l,c,d,u,f,v,b;s.svg?(c=i.getAttribute("transform"),i.setAttribute("transform",""),n[Z]=e,a=Ne(i,1),te(i,Z),i.setAttribute("transform",c)):(c=getComputedStyle(i)[Z],n[Z]=e,a=Ne(i,1),n[Z]=c);for(l in Ut)c=s[l],d=a[l],c!==d&&r.indexOf(l)<0&&(v=dt(c),b=dt(d),u=v!==b?ee(i,l,c,b):parseFloat(c),f=parseFloat(d),t._pt=new mt(t._pt,a,l,u,f-u,Li),t._pt.u=b||0,t._props.push(l));Es(a,s)};bt("padding,margin,Width,Radius",function(o,t){var e="Top",i="Right",s="Bottom",r="Left",n=(t<3?[e,i,s,r]:[e+r,e+i,s+i,s+r]).map(function(a){return t<2?o+a:"border"+a+o});ci[t>1?"border"+o:o]=function(a,l,c,d,u){var f,v;if(arguments.length<4)return f=n.map(function(b){return Vt(a,b,c)}),v=f.join(" "),v.split(f[0]).length===5?f[0]:v;f=(d+"").split(" "),v={},n.forEach(function(b,p){return v[b]=f[p]=f[p]||f[(p-1)/2|0]}),a.init(l,v,u)}});var Er={name:"css",register:Ii,targetTest:function(t){return t.style&&t.nodeType},init:function(t,e,i,s,r){var n=this._props,a=t.style,l=i.vars.startAt,c,d,u,f,v,b,p,g,_,y,m,x,w,S,k,T,A;Zi||Ii(),this.styles=this.styles||Cr(t),T=this.styles.props,this.tween=i;for(p in e)if(p!=="autoRound"&&(d=e[p],!(kt[p]&&gr(p,e,i,s,t,r)))){if(v=typeof d,b=ci[p],v==="function"&&(d=d.call(i,s,t,r),v=typeof d),v==="string"&&~d.indexOf("random(")&&(d=Ie(d)),b)b(this,t,p,d,i)&&(k=1);else if(p.substr(0,2)==="--")c=(getComputedStyle(t).getPropertyValue(p)+"").trim(),d+="",Zt.lastIndex=0,Zt.test(c)||(g=dt(c),_=dt(d),_?g!==_&&(c=ee(t,p,c,_)+_):g&&(d+=g)),this.add(a,"setProperty",c,d,s,r,0,0,p),n.push(p),T.push(p,0,a[p]);else if(v!=="undefined"){if(l&&p in l?(c=typeof l[p]=="function"?l[p].call(i,s,t,r):l[p],at(c)&&~c.indexOf("random(")&&(c=Ie(c)),dt(c+"")||c==="auto"||(c+=St.units[p]||dt(Vt(t,p))||""),(c+"").charAt(1)==="="&&(c=Vt(t,p))):c=Vt(t,p),f=parseFloat(c),y=v==="string"&&d.charAt(1)==="="&&d.substr(0,2),y&&(d=d.substr(2)),u=parseFloat(d),p in jt&&(p==="autoAlpha"&&(f===1&&Vt(t,"visibility")==="hidden"&&u&&(f=0),T.push("visibility",0,a.visibility),Wt(this,a,"visibility",f?"inherit":"hidden",u?"inherit":"hidden",!u)),p!=="scale"&&p!=="transform"&&(p=jt[p],~p.indexOf(",")&&(p=p.split(",")[0]))),m=p in Ut,m){if(this.styles.save(p),A=d,v==="string"&&d.substring(0,6)==="var(--"){if(d=Ct(t,d.substring(4,d.indexOf(")"))),d.substring(0,5)==="calc("){var E=t.style.perspective;t.style.perspective=d,d=Ct(t,"perspective"),E?t.style.perspective=E:te(t,"perspective")}u=parseFloat(d)}if(x||(w=t._gsap,w.renderTransform&&!e.parseTransform||Ne(t,e.parseTransform),S=e.smoothOrigin!==!1&&w.smooth,x=this._pt=new mt(this._pt,a,Z,0,1,w.renderTransform,w,0,-1),x.dep=1),p==="scale")this._pt=new mt(this._pt,w,"scaleY",w.scaleY,(y?me(w.scaleY,y+u):u)-w.scaleY||0,Li),this._pt.u=0,n.push("scaleY",p),p+="X";else if(p==="transformOrigin"){T.push(yt,0,a[yt]),d=na(d),w.svg?Oi(t,d,0,S,0,this):(_=parseFloat(d.split(" ")[2])||0,_!==w.zOrigin&&Wt(this,w,"zOrigin",w.zOrigin,_),Wt(this,a,p,ui(c),ui(d)));continue}else if(p==="svgOrigin"){Oi(t,d,1,S,0,this);continue}else if(p in $r){da(this,w,p,f,y?me(f,y+d):d);continue}else if(p==="smoothOrigin"){Wt(this,w,"smooth",w.smooth,d);continue}else if(p==="force3D"){w[p]=d;continue}else if(p==="transform"){ca(this,d,t);continue}}else p in a||(p=Te(p)||p);if(m||(u||u===0)&&(f||f===0)&&!Vn.test(d)&&p in a)g=(c+"").substr((f+"").length),u||(u=0),_=dt(d)||(p in St.units?St.units[p]:g),g!==_&&(f=ee(t,p,c,_)),this._pt=new mt(this._pt,m?w:a,p,f,(y?me(f,y+u):u)-f,!m&&(_==="px"||p==="zIndex")&&e.autoRound!==!1?Xn:Li),this._pt.u=_||0,m&&A!==d?(this._pt.b=c,this._pt.e=A,this._pt.r=Un):g!==_&&_!=="%"&&(this._pt.b=c,this._pt.r=Gn);else if(p in a)ra.call(this,t,p,c,y?y+d:d);else if(p in t)this.add(t,p,c||t[p],y?y+d:d,s,r);else if(p!=="parseTransform"){qi(p,d);continue}m||(p in a?T.push(p,0,a[p]):typeof t[p]=="function"?T.push(p,2,t[p]()):T.push(p,1,c||t[p])),n.push(p)}}k&&xr(this)},render:function(t,e){if(e.tween._time||!Qi())for(var i=e._pt;i;)i.r(t,i.d),i=i._next;else e.styles.revert()},get:Vt,aliases:jt,getSetter:function(t,e,i){var s=jt[e];return s&&s.indexOf(",")<0&&(e=s),e in Ut&&e!==yt&&(t._gsap.x||Vt(t,"x"))?i&&Ts===i?e==="scale"?Zn:Jn:(Ts=i||{})&&(e==="scale"?Qn:ta):t.style&&!Bi(t.style[e])?Kn:~e.indexOf("-")?Wn:Wi(t,e)},core:{_removeProperty:te,_getMatrix:es}};_t.utils.checkPrefix=Te;_t.core.getStyleSaver=Cr;(function(o,t,e,i){var s=bt(o+","+t+","+e,function(r){Ut[r]=1});bt(t,function(r){St.units[r]="deg",$r[r]=1}),jt[s[13]]=o+","+t,bt(i,function(r){var n=r.split(":");jt[n[1]]=s[n[0]]})})("x,y,z,scale,scaleX,scaleY,xPercent,yPercent","rotation,rotationX,rotationY,skewX,skewY","transform,transformOrigin,svgOrigin,force3D,smoothOrigin,transformPerspective","0:translateX,1:translateY,2:translateZ,8:rotate,8:rotationZ,8:rotateZ,9:rotateX,10:rotateY");bt("x,y,z,top,right,bottom,left,width,height,fontSize,padding,margin,perspective",function(o){St.units[o]="px"});_t.registerPlugin(Er);var nt=_t.registerPlugin(Er)||_t;nt.core.Tween;function ua(o){let t=null,e=0,i=!1,s=null;const r=u=>{const f=String(Math.floor(u/60)).padStart(2,"0"),v=String(u%60).padStart(2,"0");return`${f}:${v}`};function n(){if(!t||t.closed)return;const u=t.document.getElementById("sn-clock"),f=t.document.getElementById("sn-timer-toggle");u&&(u.textContent=r(e)),f&&(f.textContent=i?"暫停計時":"開始計時")}function a(){i?(i=!1,clearInterval(s),s=null):(i=!0,s=setInterval(()=>{e+=1,n()},1e3)),n()}function l(){e=0,n()}function c(){if(!t||t.closed)return;const u=t.document,f=o.getState(),v=o.slidesMeta(),b=v[f.slideIndex];if(!b)return;const p=u.getElementById("sn-progress"),g=u.getElementById("sn-title"),_=u.getElementById("sn-step"),y=u.getElementById("sn-note"),m=u.getElementById("sn-next"),x=String(f.slideIndex+1).padStart(2,"0"),w=String(v.length).padStart(2,"0");p&&(p.textContent=`Slide ${x} / ${w}`),g&&(g.textContent=b.title),_&&(_.textContent=`${f.label}（Step ${f.stepIndex} / ${b.labels.length-1}）`);const S=b.notes&&b.notes[f.label]||"（此步驟尚未填寫講稿，可於 slide 模組的 notes 欄位或 script.md 補充）";y&&(y.textContent=S);let k="已達最後一個步驟";if(f.stepIndex+1<b.labels.length){const T=b.labels[f.stepIndex+1],A=b.notes?.[T]||"進入下一個動畫狀態";k=`下一步（${T}）：${A}`}else if(f.slideIndex+1<v.length){const T=v[f.slideIndex+1];k=`下一頁（${T.id}）：${T.title}`}m&&(m.textContent=k),n()}function d(){return t&&!t.closed?(t.focus(),c(),t):(t=window.open("","yuan-ze-ch12-speaker-notes","width=660,height=780,menubar=no,toolbar=no,location=no,status=no"),t?(t.document.open(),t.document.write(`<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>講者備忘錄｜Speaker Notes</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #141414;
+      color: #F8F7F4;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-height: 100vh;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #2e2e2e;
+      padding-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #E53935;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #sn-clock {
+      font-size: 28px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+    button {
+      border: 1px solid #444;
+      background: #242424;
+      color: #F8F7F4;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    button:hover { background: #333; }
+    button.primary { background: #E53935; border-color: #E53935; }
+    h1 { margin: 0; font-size: 24px; }
+    .step-meta { color: #a8a8a8; font-size: 15px; font-weight: 600; }
+    .note-card {
+      flex: 1;
+      background: #1e1e1e;
+      border: 1px solid #303030;
+      border-radius: 14px;
+      padding: 22px;
+      font-size: 22px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+    .next-card {
+      background: #1a1a1a;
+      border-left: 4px solid #E53935;
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: #d0d0d0;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .controls {
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .controls button { flex: 1; padding: 12px; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <span id="sn-progress" class="badge">Slide 01 / 01</span>
+    <div class="timer-box">
+      <span id="sn-clock">00:00</span>
+      <button id="sn-timer-toggle" type="button">開始計時</button>
+      <button id="sn-timer-reset" type="button">歸零</button>
+    </div>
+  </div>
+  <div>
+    <h1 id="sn-title">簡報標題</h1>
+    <div id="sn-step" class="step-meta">step-0</div>
+  </div>
+  <div id="sn-note" class="note-card"></div>
+  <div id="sn-next" class="next-card"></div>
+  <div class="controls">
+    <button id="sn-prev" type="button">← 上一步 (PageUp)</button>
+    <button id="sn-next-btn" class="primary" type="button">下一步 (PageDown) →</button>
+  </div>
+</body>
+</html>`),t.document.close(),t.document.getElementById("sn-prev")?.addEventListener("click",()=>o.prev()),t.document.getElementById("sn-next-btn")?.addEventListener("click",()=>o.next()),t.document.getElementById("sn-timer-toggle")?.addEventListener("click",()=>a()),t.document.getElementById("sn-timer-reset")?.addEventListener("click",()=>l()),t.addEventListener("keydown",u=>{u.code==="ArrowRight"||u.code==="Space"||u.code==="PageDown"?(u.preventDefault(),o.next()):(u.code==="ArrowLeft"||u.code==="PageUp")&&(u.preventDefault(),o.prev())}),t.addEventListener("beforeunload",()=>{clearInterval(s),s=null,i=!1}),c(),t):null)}return{openOrFocus:d,sync:c,isOpen:()=>!!(t&&!t.closed)}}const ne=1920,ve=1080,Yt=28,Ls=Yt*68,Ms=Yt*38,Is=Yt*42,Os=Yt*22,Rs=["pan-right","zoom-dive","pan-down","diagonal-pan"];function pa({deckId:o="ch10",deckTitle:t="元智總體經濟學 Ch10",slides:e=[],pacing:i={}}={}){const s=document.getElementById("viewport"),r=document.getElementById("stage"),n=document.getElementById("slides-root"),a=document.getElementById("morph-overlay");let l=1,c=1;const d={x:0,y:0};let u=document.getElementById("stage-sizer");!u&&s&&r&&r.parentNode===s&&(u=document.createElement("div"),u.id="stage-sizer",u.className="stage-sizer",s.insertBefore(u,r),u.appendChild(r));function f(){const h=window.devicePixelRatio||1;if(window.outerWidth>0&&window.innerWidth>0){const P=window.outerWidth/window.innerWidth;if(P>=.45&&P<=3.5){const z=h/P;for(const F of[1,1.25,1.5,1.75,2,2.5,3])if(Math.abs(z-F)<.14)return F}}const C=Math.max(1,Math.round(h));return Math.abs(h-C)<.02?C:h}let v=f(),b=`${window.screen?.width||0}x${window.screen?.height||0}`,p=Math.round((window.devicePixelRatio||1)/v*100);function g(){if(!s)return;const h=Yt*l,C=Math.max(1,1.5*l);s.style.setProperty("--dot-size",`${h}px`),s.style.setProperty("--dot-r",`${C}px`),s.style.setProperty("--dot-pan-x",`${d.x*l}px`),s.style.setProperty("--dot-pan-y",`${d.y*l}px`)}function _(){const h=`${window.screen?.width||0}x${window.screen?.height||0}`;h!==b&&(b=h,v=f());const C=window.devicePixelRatio||1,P=Math.max(.25,Math.min(5,C/v));c=P;const z=window.innerWidth*P,F=window.innerHeight*P;l=Math.min(z/ne,F/ve),u&&(u.style.width=`${Math.round(ne*l)}px`,u.style.height=`${Math.round(ve*l)}px`),r.style.transform=`scale(${l})`;const B=P>1.03;if(s){const ut=s.classList.contains("is-zoomed");s.classList.toggle("is-zoomed",B),ut&&!B&&s.scrollTo(0,0)}const V=Math.round(P*100);Math.abs(V-p)>=4&&(p=V,typeof L=="function"&&L(V===100?"縮放已還原（100%）":`頁面縮放：${V}%（Cmd+0 還原${B?"・可拖曳捲動":""}）`,1600)),g()}window.addEventListener("resize",_),window.addEventListener("orientationchange",()=>setTimeout(_,80)),_();const y=e.map((h,C)=>{const P=document.createElement("section");P.className="slide-container";const z=h.id||`slide-${String(C+1).padStart(2,"0")}`;P.dataset.slideId=z,n.appendChild(P);const F=h.mount(P),B=F.labels&&F.labels.length?F.labels:["step-0"],V=i[z]||h.pacing||{},ut=(V.stops||B).filter(X=>B.includes(X));let ht=ut.length?ut:[B[B.length-1]],ot=null;V.autoPlayFrom!==void 0?ot=V.autoPlayFrom&&B.includes(V.autoPlayFrom)&&V.autoPlayFrom!==ht[0]?V.autoPlayFrom:null:!V.stops&&B.length>=2&&B[0]==="step-0"&&(ot="step-0",ht=B.slice(1));const $t=V.autoPlayDuration??.85;return F.timeline.seek(ot||ht[0],!1),{id:z,title:h.title||z,transition:h.transition||null,notes:h.notes||F.notes||{},container:P,timeline:F.timeline,rawLabels:B,labels:ht,autoPlayFrom:ot,autoPlayDuration:$t,videoStepLabel:F.videoStepLabel||null,onStepEnter:F.onStepEnter||(()=>{}),onSlideLeave:F.onSlideLeave||(()=>{}),toggleVideoPlay:F.toggleVideoPlay||null,reset:F.reset||(()=>{})}});let m=0,x=0,w=null,S=!1,k=0,T=null,A=null,E=null,N=null,R=null;const $=`yz_ch12_deck_pos_${o}`;function M(h,C){try{sessionStorage.setItem($,JSON.stringify({slideIdx:h,stepIdx:C}))}catch{}try{const P=`#s=${h+1}&p=${C}`;window.location.hash!==P&&history.replaceState(null,"",P)}catch{}}function D(){const C=(window.location.hash||"").match(/s=(\d+)(?:&p=(\d+))?/);if(C){const P=Math.max(0,Math.min(y.length-1,Number(C[1])-1)),z=C[2]!==void 0?Number(C[2]):0;return{slideIdx:P,stepIdx:z}}try{const P=sessionStorage.getItem($);if(P){const z=JSON.parse(P);if(Number.isInteger(z?.slideIdx))return{slideIdx:Math.max(0,Math.min(y.length-1,z.slideIdx)),stepIdx:Math.max(0,Number(z.stepIdx)||0)}}}catch{}return{slideIdx:0,stepIdx:0}}function L(h,C=2400){A||(A=document.createElement("div"),A.className="deck-toast",A.setAttribute("aria-live","polite"),document.body.appendChild(A)),A.textContent=h,A.classList.add("is-visible"),clearTimeout(E),E=setTimeout(()=>{A?.classList.remove("is-visible")},C)}function I(){return!!(document.fullscreenElement||document.webkitFullscreenElement)}function G(){if(I()){const h=document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen?.();Promise.resolve(h).catch(()=>{})}else{const h=document.documentElement,C=h.requestFullscreen?h.requestFullscreen({navigationUI:"hide"}):h.webkitRequestFullscreen?.();Promise.resolve(C).then(()=>L("已進入全螢幕簡報模式（Shift+F / Esc 退出 · Tab 總覽 · N 講稿）")).catch(()=>L("請點右上角「⛶ 全螢幕」按鈕，或使用瀏覽器全螢幕（Mac: Cmd+Ctrl+F / Vivaldi: Cmd+F11）"))}}function It(){window.location.href="./index.html"}const xt=document.createElement("a");xt.href="./index.html",xt.className="deck-home-btn",xt.dataset.interactive="true",xt.setAttribute("title","回到課程入口頁（Shift+H）"),xt.textContent="← 入口頁",xt.addEventListener("click",h=>{h.stopPropagation()}),document.body.appendChild(xt);const ft=document.createElement("button");ft.type="button",ft.className="deck-fs-btn",ft.dataset.interactive="true",ft.setAttribute("title","切換全螢幕（Shift+F / Option+Shift+F）"),ft.textContent="⛶ 全螢幕",ft.addEventListener("click",h=>{h.stopPropagation(),G()}),document.body.appendChild(ft);function Ot(){const h=I();document.body.classList.toggle("is-fullscreen",h),ft.textContent=h?"✕ 退出全螢幕":"⛶ 全螢幕",h||(document.body.classList.remove("cursor-idle"),clearTimeout(N)),_()}document.addEventListener("fullscreenchange",Ot),document.addEventListener("webkitfullscreenchange",Ot),window.addEventListener("mousemove",()=>{I()&&(document.body.classList.remove("cursor-idle"),clearTimeout(N),N=setTimeout(()=>{I()&&!S&&document.body.classList.add("cursor-idle")},2400))});function He(){if(T)return T;const h=document.createElement("div");return h.id="slide-overview-modal",h.className="slide-overview-overlay",h.setAttribute("role","dialog"),h.setAttribute("aria-label","所有投影片預覽"),h.dataset.interactive="true",h.innerHTML=`
+      <div class="slide-overview-header">
+        <div class="slide-overview-title">
+          <img src="./images/logos/yzu-logo.png" alt="元智大學" />
+          <span>${t}｜投影片總覽（共 ${y.length} 頁）</span>
+          <a href="./index.html" class="overview-home-btn" data-interactive="true" title="回到課程入口頁（Shift+H）">← 回到課程入口</a>
+        </div>
+        <div class="slide-overview-hints">
+          <span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> 選擇</span>
+          <span><kbd>Enter</kbd> 或點選跳頁</span>
+          <span><kbd>Shift+H</kbd> 回入口</span>
+          <span><kbd>Tab</kbd> / <kbd>Esc</kbd> 關閉</span>
+        </div>
+      </div>
+      <div class="slide-overview-grid" id="slide-overview-grid"></div>
+    `,h.addEventListener("click",C=>{C.stopPropagation(),C.target===h&&Ce()}),document.body.appendChild(h),T=h,h}function Lt(){const C=He().querySelector("#slide-overview-grid");C.innerHTML="",y.forEach((P,z)=>{const F=document.createElement("button");F.type="button",F.className="slide-thumb-card",F.dataset.slideIndex=String(z),F.dataset.interactive="true",z===m&&F.classList.add("is-current"),z===k&&F.classList.add("is-selected");const B=document.createElement("div");B.className="slide-thumb-preview";const V=P.timeline.time(),ut=P.labels[P.labels.length-1];z!==m&&ut&&P.timeline.seek(ut,!1);const ht=document.createElement("div");ht.className="slide-thumb-stage";const ot=P.container.querySelector("svg.slide-svg");if(ot){const tt=ot.cloneNode(!0);tt.removeAttribute("id"),tt.querySelectorAll("[id]").forEach(qt=>{const st=qt.getAttribute("id"),q=`thumb-${z}-${st}`;qt.setAttribute("id",q),tt.querySelectorAll(`[clip-path="url(#${st})"]`).forEach(rt=>{rt.setAttribute("clip-path",`url(#${q})`)})}),ht.appendChild(tt)}const $t=P.container.querySelector(".slide-board, .pure-image-board");if($t){const tt=$t.cloneNode(!0);tt.querySelectorAll("[id]").forEach(qt=>qt.removeAttribute("id")),ht.appendChild(tt)}B.appendChild(ht),z!==m&&P.timeline.seek(V,!1);const X=document.createElement("div");X.className="slide-thumb-meta",X.innerHTML=`
+        <span class="slide-thumb-num">${String(z+1).padStart(2,"0")}</span>
+        <span class="slide-thumb-label">${P.title}</span>
+      `,F.appendChild(B),F.appendChild(X),F.addEventListener("click",tt=>{tt.stopPropagation(),Ce(),Mt(z,0,{instant:!0})}),C.appendChild(F)}),requestAnimationFrame(()=>{C.querySelectorAll(".slide-thumb-preview").forEach(P=>{const z=P.clientWidth||300,F=P.querySelector(".slide-thumb-stage");F&&(F.style.transform=`scale(${z/ne})`)})})}function wt(h){if(k=Math.max(0,Math.min(y.length-1,h)),!T)return;T.querySelectorAll(".slide-thumb-card").forEach((P,z)=>{P.classList.toggle("is-selected",z===k),z===k&&P.scrollIntoView({block:"nearest",behavior:"smooth"})})}function Rr(){k=m,Lt(),S=!0,T.classList.add("is-open"),document.body.classList.remove("cursor-idle"),wt(m)}function Ce(){S=!1,T?.classList.remove("is-open")}function ns(){S?Ce():Rr()}function as(){M(m,x),w?.sync()}function os(h){const C=r.getBoundingClientRect(),P=h.getBoundingClientRect(),z=ne/(C.width||ne),F=ve/(C.height||ve);return{x:(P.left-C.left)*z,y:(P.top-C.top)*F,width:P.width*z,height:P.height*F}}function ls(h){const C=getComputedStyle(h);if(C.visibility==="hidden"||Number(C.opacity)<.08)return!1;const P=h.getBoundingClientRect();return P.width>.5&&P.height>.5}function ds(){if(!R)return;const{tl:h,hiddenEls:C,prevSlide:P,targetSlide:z,targetLabel:F}=R;h?.kill(),C.forEach(({el:B,prevVis:V})=>{B.style.visibility=V}),a&&(a.innerHTML="");for(const B of[P,z])B&&(B.container.classList.remove("is-transitioning"),nt.set(B.container,{clearProps:"x,y,scale,rotation,opacity"}));z&&F&&(nt.killTweensOf(z.timeline),z.timeline.seek(F,!1),z.container.classList.add("is-active")),R=null}function Br(h,C,P){if(P?.transition)return P.transition;const z=Math.min(h,C);return Rs[z%Rs.length]}function jr(h,C,P,z,F,B,V){ds(),h.onSlideLeave(),nt.killTweensOf(h.timeline),nt.killTweensOf(C.timeline);const ut=F&&C.autoPlayFrom?C.autoPlayFrom:P;C.timeline.seek(ut,!1),h.container.classList.remove("is-active"),h.container.classList.add("is-transitioning"),C.container.classList.add("is-transitioning"),nt.set(h.container,{x:0,y:0,scale:1,rotation:0,opacity:1}),nt.set(C.container,{x:0,y:0,scale:1,rotation:0,opacity:1});const ht=[],ot=new Map;h.container.querySelectorAll("[data-morph-id]").forEach(q=>{ls(q)&&ot.set(q.dataset.morphId,q)}),C.container.querySelectorAll("[data-morph-id]").forEach(q=>{const rt=q.dataset.morphId,pt=ot.get(rt);pt&&ls(q)&&ht.push({id:rt,type:q.dataset.morphType||pt.dataset.morphType||"group",fromEl:pt,toEl:q,fromBox:os(pt),toBox:os(q)})});const $t=Br(B,V,C),X=$t==="zoom-dive"?.72:.78,tt="power3.inOut",qt=[],st=nt.timeline({onComplete:()=>{qt.forEach(({el:q,prevVis:rt})=>{q.style.visibility=rt}),a&&(a.innerHTML=""),h.container.classList.remove("is-transitioning"),C.container.classList.remove("is-transitioning"),C.container.classList.add("is-active"),nt.set([h.container,C.container],{clearProps:"x,y,scale,rotation,opacity"}),R=null,ut!==P?C.timeline.tweenTo(P,{duration:C.autoPlayDuration,ease:"power2.inOut",onComplete:()=>C.onStepEnter(P,{instant:!1})}):C.onStepEnter(P,{instant:!1})}});if(ht.forEach(({fromEl:q,toEl:rt,fromBox:pt,toBox:fe})=>{qt.push({el:q,prevVis:q.style.visibility}),qt.push({el:rt,prevVis:rt.style.visibility}),q.style.visibility="hidden",rt.style.visibility="hidden";const Ke=q.cloneNode(!0);Ke.style.visibility="visible",Ke.removeAttribute("id"),a.appendChild(Ke);const Nr=fe.x-pt.x,qr=fe.y-pt.y,Hr=pt.width>0?fe.width/pt.width:1,Vr=pt.height>0?fe.height/pt.height:1;st.to(Ke,{x:`+=${Nr}`,y:`+=${qr}`,scaleX:Hr,scaleY:Vr,svgOrigin:`${pt.x} ${pt.y}`,duration:X,ease:tt},0)}),$t==="pan-down"){const q=z>0?ve:-ve,rt=z>0?-Ms:Ms;st.to(d,{y:d.y+rt,duration:X,ease:tt,onUpdate:g},0),st.to(h.container,{y:-q,opacity:.25,duration:X,ease:tt},0),st.fromTo(C.container,{y:q,opacity:.72},{y:0,opacity:1,duration:X,ease:tt},0)}else if($t==="zoom-dive"){const q=z>0?-Yt*18:Yt*18,rt=z>0?-Yt*10:Yt*10;st.to(d,{x:d.x+q,y:d.y+rt,duration:X,ease:tt,onUpdate:g},0),z>0?(st.to(h.container,{scale:1.09,opacity:0,duration:X*.68,ease:"power2.in"},0),st.fromTo(C.container,{scale:.87,opacity:0},{scale:1,opacity:1,duration:X*.78,ease:"power3.out"},X*.2)):(st.to(h.container,{scale:.89,opacity:0,duration:X*.68,ease:"power2.in"},0),st.fromTo(C.container,{scale:1.09,opacity:0},{scale:1,opacity:1,duration:X*.78,ease:"power3.out"},X*.2))}else if($t==="diagonal-pan"){const q=z>0?1280:-1280,rt=z>0?640:-640,pt=z>0?-Is:Is,fe=z>0?-Os:Os;st.to(d,{x:d.x+pt,y:d.y+fe,duration:X,ease:tt,onUpdate:g},0),st.to(h.container,{x:-q,y:-rt,scale:.94,opacity:0,duration:X,ease:tt},0),st.fromTo(C.container,{x:q,y:rt,scale:.94,opacity:.25},{x:0,y:0,scale:1,opacity:1,duration:X,ease:tt},0)}else{const q=z>0?ne:-ne,rt=z>0?-Ls:Ls;st.to(d,{x:d.x+rt,duration:X,ease:tt,onUpdate:g},0),st.to(h.container,{x:-q,opacity:.3,duration:X,ease:tt},0),st.fromTo(C.container,{x:q,opacity:.78},{x:0,opacity:1,duration:X,ease:tt},0)}R={tl:st,hiddenEls:qt,prevSlide:h,targetSlide:C,targetLabel:P}}function Mt(h,C=0,{instant:P=!1,autoPlay:z=!1}={}){if(h<0||h>=y.length)return!1;const F=y[h],B=Math.max(0,Math.min(C,F.labels.length-1)),V=F.labels[B],ut=m,ht=h!==ut;if(ds(),ht){const ot=y[ut];if(m=h,x=B,P||!ot)ot&&(ot.onSlideLeave(),nt.killTweensOf(ot.timeline),ot.container.classList.remove("is-active")),nt.killTweensOf(F.timeline),F.container.classList.add("is-active"),F.timeline.seek(V,!1),F.onStepEnter(V,{instant:!0});else{const $t=h>ut?1:-1,X=$t>0&&B===0&&!!F.autoPlayFrom;jr(ot,F,V,$t,X,ut,h)}return as(),!0}return F.container.classList.add("is-active"),x=B,nt.killTweensOf(F.timeline),P?(F.timeline.seek(V,!1),F.onStepEnter(V,{instant:!0})):z&&F.autoPlayFrom?(F.timeline.seek(F.autoPlayFrom,!1),F.timeline.tweenTo(V,{duration:F.autoPlayDuration,ease:"power2.inOut",onComplete:()=>F.onStepEnter(V,{instant:!1})})):F.timeline.tweenTo(V,{duration:.54,ease:"power2.inOut",onComplete:()=>F.onStepEnter(V,{instant:!1})}),as(),!0}function Ve(){const h=y[m];return h?x+1<h.labels.length?Mt(m,x+1):m+1<y.length?Mt(m+1,0):!1:!1}function Ye(){if(!y[m])return!1;if(x>0)return Mt(m,x-1);if(m>0){const C=y[m-1];return Mt(m-1,C.labels.length-1)}return!1}function gi(h){return h instanceof Element?!!h.closest('input, textarea, select, button, a, [contenteditable="true"], [data-interactive="true"]'):!1}const bi={deckId:o,deckTitle:t,getState:()=>({slideIndex:m,stepIndex:x,slideId:y[m]?.id,label:y[m]?.labels[x]}),slidesMeta:()=>y.map((h,C)=>({index:C,id:h.id,title:h.title,labels:h.labels,notes:h.notes})),goTo:(h,C=0,P={})=>Mt(h,C,P),next:Ve,prev:Ye,toggleFullscreen:G,toggleOverview:ns,goHome:It,openSpeakerNotes:()=>w?.openOrFocus()};w=ua(bi),window.__DECK__=bi,window.addEventListener("keydown",h=>{if(h.code==="Tab"){h.preventDefault(),ns();return}if(S){const z=T?.querySelector("#slide-overview-grid"),F=z?Math.max(1,Math.floor((z.clientWidth-64)/322)):4;if(h.code==="Escape")h.preventDefault(),Ce();else if(!h.ctrlKey&&!h.metaKey&&!h.altKey&&h.shiftKey&&h.code==="KeyH")h.preventDefault(),It();else if(h.code==="ArrowRight")h.preventDefault(),wt(k+1);else if(h.code==="ArrowLeft")h.preventDefault(),wt(k-1);else if(h.code==="ArrowDown")h.preventDefault(),wt(k+F);else if(h.code==="ArrowUp")h.preventDefault(),wt(k-F);else if(h.code==="Enter"||h.code==="Space"){h.preventDefault();const B=k;Ce(),Mt(B,0,{instant:!0})}return}if(gi(h.target)||h.metaKey||h.ctrlKey)return;const C=h.altKey&&h.shiftKey&&(h.code==="KeyF"||h.key==="Ï"||h.key==="ƒ"||h.key.toLowerCase()==="f"),P=!h.ctrlKey&&!h.metaKey&&!h.altKey&&h.shiftKey&&h.code==="KeyF";if(C||P){h.preventDefault(),h.stopPropagation(),G();return}if(!h.ctrlKey&&!h.metaKey&&!h.altKey&&h.shiftKey&&h.code==="KeyH"){h.preventDefault(),h.stopPropagation(),It();return}if(h.code==="ArrowRight"||h.code==="Space"||h.code==="PageDown")h.preventDefault(),Ve();else if(h.code==="ArrowLeft"||h.code==="PageUp")h.preventDefault(),Ye();else if(h.code==="Home")h.preventDefault(),Mt(0,0,{instant:!0});else if(h.code==="End"){h.preventDefault();const z=y.length-1;Mt(z,y[z].labels.length-1,{instant:!0})}else h.key==="n"||h.key==="N"?(h.preventDefault(),w.openOrFocus()):(h.key==="r"||h.key==="R")&&(y[m]?.reset(),L("已重置本頁互動狀態",1400))},{capture:!0});let cs=0,us=0,Ge=0,Ue=!1,ps=0,fs=0,hs=0,vs=0,Xe=!1;if(s?.addEventListener("scroll",()=>{c>1.03&&(Ge=Date.now()+260)},{passive:!0}),s?.addEventListener("mousedown",h=>{c<=1.03||h.button!==0||gi(h.target)||(Ue=!0,Xe=!1,ps=h.clientX,fs=h.clientY,hs=s.scrollLeft,vs=s.scrollTop,s.classList.add("is-panning"))}),window.addEventListener("mousemove",h=>{if(!Ue||!s)return;const C=h.clientX-ps,P=h.clientY-fs;(Math.abs(C)>6||Math.abs(P)>6)&&(Xe=!0),Xe&&(s.scrollLeft=hs-C,s.scrollTop=vs-P)}),window.addEventListener("mouseup",()=>{Ue&&(Ue=!1,s?.classList.remove("is-panning"),Xe&&(Ge=Date.now()+300))}),s?.addEventListener("touchstart",h=>{h.touches.length!==1||c>1.03||h.target instanceof Element&&h.target.closest('input[type="range"]')||(cs=h.touches[0].clientX,us=h.touches[0].clientY)},{passive:!0}),s?.addEventListener("touchend",h=>{if(h.changedTouches.length!==1||c>1.03)return;const C=h.changedTouches[0].clientX-cs,P=h.changedTouches[0].clientY-us;Math.abs(C)>=48&&Math.abs(C)>Math.abs(P)*1.3&&(Ge=Date.now()+400,C<0?Ve():Ye())},{passive:!0}),s?.addEventListener("click",h=>{if(Date.now()<Ge||gi(h.target))return;const C=window.innerWidth||document.documentElement.clientWidth;h.clientX>=C/2?Ve():Ye()}),y.length>0){const h=D();h.slideIdx===0&&h.stepIdx===0?Mt(0,0,{autoPlay:!0}):Mt(h.slideIdx,h.stepIdx,{instant:!0})}return bi}const fa="http://www.w3.org/2000/svg",ei={blue:"#1E64D8",yzuBlue:"#004080",yzuRed:"#E51B24",yzuYellow:"#F4B400"};function ha(o,{id:t="brand-dots",x:e=136,y:i=952,r:s=7,gap:r=22,showLogo:n=!0}={}){const a=ii("g",{id:t,"data-component":"brand-dots"});let l=e;if(n){const d=Math.round(s*5.2);a.appendChild(ii("image",{x:e-6,y:i-d/2,width:d,height:d,href:"./images/logos/yzu-logo.png",preserveAspectRatio:"xMidYMid meet"})),l=e-6+d+16}return[ei.yzuBlue,ei.yzuRed,ei.yzuYellow].forEach((d,u)=>{a.appendChild(ii("circle",{cx:l+u*r,cy:i,r:s,fill:d}))}),o.appendChild(a),a}function ii(o,t={}){const e=document.createElementNS(fa,o);for(const[i,s]of Object.entries(t))s!=null&&e.setAttribute(i,String(s));return e}function va(o){return ii("svg",{id:o,class:"slide-svg",viewBox:"0 0 1920 1080",width:"1920",height:"1080"})}function ga(o){const t=o.getTotalLength();return o.style.strokeDasharray=`${t}`,o.style.strokeDashoffset=`${t}`,{pathEl:o,len:t}}const j="./images",is="./videos";function ss(o,{triggerSelector:t,src:e,poster:i="",title:s=""}={}){const r=o.querySelector(t);if(!r)return{close:()=>{}};let n=null,a=null;function l(){if(n)return n;n=document.createElement("div"),n.className="sb-video-modal",n.dataset.interactive="true",n.innerHTML=`
+      <div class="sb-video-dialog" data-interactive="true">
+        <div class="sb-video-head">
+          <div class="sb-video-title">🎬 ${s}</div>
+          <button type="button" class="sb-video-close" data-interactive="true">✕ 關閉影片 (Esc)</button>
+        </div>
+        <video class="sb-video-el" src="${e}" ${i?`poster="${i}"`:""} controls playsinline preload="metadata" data-interactive="true"></video>
+      </div>
+    `,a=n.querySelector("video");const u=n.querySelector(".sb-video-close");return n.addEventListener("click",f=>{f.stopPropagation(),f.target===n&&d()}),n.querySelector(".sb-video-dialog").addEventListener("click",f=>f.stopPropagation()),u.addEventListener("click",f=>{f.stopPropagation(),d()}),document.body.appendChild(n),n}function c(){l(),n.classList.add("is-open");try{a.currentTime=0}catch{}a.muted=!1;const u=a.play();u&&typeof u.catch=="function"&&u.catch(()=>{})}function d(){!n||!n.classList.contains("is-open")||(n.classList.remove("is-open"),a&&a.pause())}return r.addEventListener("click",u=>{u.stopPropagation(),c()}),window.addEventListener("keydown",u=>{!n||!n.classList.contains("is-open")||(u.code==="Escape"?(u.preventDefault(),u.stopPropagation(),d()):u.code==="Space"&&(u.preventDefault(),u.stopPropagation(),a.paused?a.play().catch(()=>{}):a.pause()))},{capture:!0}),{open:c,close:d}}function Lr(o,{maxVal:t,maxRev:e=0,color:i=ei.blue,fillRgba:s="rgba(30,100,216,0.12)",revColor:r="#1B8A5A",revFill:n="rgba(27,138,90,0.20)",revStroke:a="rgba(27,138,90,0.55)",stockLegend:l="股價（美元）",revLegend:c="年營收（美元）",highlightIdx:d=o.length-1,height:u=176,drawStep:f="1"}={}){const v=o.some($=>typeof $.rev=="number"&&$.rev>0),b=680,p=v?Math.max(u,286):u,g=68,_=b-68,y=v?56:38,m=v?p-62:p-34,x=$=>g+(_-g)*$/Math.max(1,o.length-1),w=$=>m-$/(t||1)*(m-y),S=e||Math.max(...o.map($=>$.rev||0),1)*1.15,k=$=>$/S*(m-y)*.78,T=`${x(0)},${m} `+o.map(($,M)=>`${x(M).toFixed(1)},${w($.v).toFixed(1)}`).join(" ")+` ${x(o.length-1)},${m}`,A=o.map(($,M)=>`${M===0?"M":"L"} ${x(M).toFixed(1)} ${w($.v).toFixed(1)}`).join(" "),E=v?`
+      <g>
+        <line x1="${g-12}" y1="18" x2="${g+18}" y2="18" stroke="${i}" stroke-width="5" stroke-linecap="round" />
+        <circle cx="${g+3}" cy="18" r="5" fill="${i}" stroke="#FFFFFF" stroke-width="2" />
+        <text x="${g+26}" y="24" font-size="17" font-weight="800" fill="${i}">${l}</text>
+
+        <rect x="${g+190}" y="9" width="22" height="17" rx="4" fill="${n}" stroke="${a}" stroke-width="2" />
+        <text x="${g+220}" y="24" font-size="17" font-weight="800" fill="${r}">${c}</text>
+      </g>
+    `:"",N=v?o.map(($,M)=>{const D=x(M),L=Math.max(6,k($.rev||0)),I=m-L,G=64;return`
+            <rect x="${(D-G/2).toFixed(1)}" y="${I.toFixed(1)}" width="${G}" height="${L.toFixed(1)}" rx="8" fill="${n}" stroke="${a}" stroke-width="2" />
+          `}).join(""):"",R=o.map(($,M)=>{const D=x(M),L=w($.v),I=M===d,G=v&&$.revLabel?`<text x="${D.toFixed(1)}" y="${m+50}" text-anchor="middle" font-size="17.5" font-weight="900" fill="${r}">${$.revLabel}</text>`:"";return`
+        <circle cx="${D.toFixed(1)}" cy="${L.toFixed(1)}" r="${I?8.5:6.5}" fill="${i}" stroke="#FFFFFF" stroke-width="3" />
+        <text x="${M===o.length-1?D-6:D}" y="${(L-14).toFixed(1)}" text-anchor="middle" font-size="${I?21:19}" font-weight="${I?900:700}" fill="${I?i:"#1A1A1A"}" paint-order="stroke" stroke="#FFFFFF" stroke-width="6" stroke-linejoin="round">${$.l}</text>
+        <text x="${D.toFixed(1)}" y="${m+26}" text-anchor="middle" font-size="18" font-weight="${I?800:600}" fill="${I?"#1A1A1A":"#66635C"}">${$.y}</text>
+        ${G}
+      `}).join("");return`
+    <svg viewBox="0 0 ${b} ${p}" style="width:100%; height:auto; display:block;">
+      ${E}
+      ${N}
+      ${v?"":`<polygon points="${T}" fill="${s}" />`}
+      <line x1="${g-28}" y1="${m}" x2="${_+28}" y2="${m}" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" />
+      <path d="${A}" data-draw="${f}" fill="none" stroke="${i}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+      ${R}
+    </svg>
+  `}function H({id:o,title:t,eyebrow:e="",eyebrowClass:i="blue",badgeRight:s="",subtitle:r="",source:n="",isCover:a=!1,pureImage:l=null,pureImageCaption:c="",transition:d=null,notes:u={},bodyHtml:f="",onMount:v=null,renderSvgOverlay:b=null}){return{id:o,title:t,transition:d,notes:typeof u=="string"?{"step-0":u,"step-1":u,"step-2":u}:u,mount(g){if(l){const D=document.createElement("div");D.className="pure-image-board",c?(D.style.cssText="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:26px; padding:54px 110px 48px;",D.innerHTML=`
+            <img src="${l}" alt="${t||""}" class="pure-image-el" style="max-width:1680px; max-height:840px; width:auto; height:auto; border-radius:22px; border:5px solid #FFFFFF; box-shadow:0 24px 64px rgba(15,23,42,0.22); object-fit:contain;" />
+            <div class="pure-image-caption" style="font-size:33px; font-weight:800; color:#1A1A1A; text-align:center; max-width:1640px; line-height:1.38; letter-spacing:0.01em;">${c}</div>
+          `):D.innerHTML=`<img src="${l}" alt="" class="pure-image-el" />`,g.appendChild(D);const L=D.querySelector(".pure-image-el"),I=D.querySelector(".pure-image-caption");nt.set(L,{opacity:0,scale:.96}),I&&nt.set(I,{opacity:0,y:14});const G=nt.timeline({paused:!0});return G.addLabel("step-0",0),G.to(L,{opacity:1,scale:1,duration:.55,ease:"power2.out"},"step-0+=0.04"),I&&G.to(I,{opacity:1,y:0,duration:.45,ease:"power2.out"},"step-0+=0.18"),G.addLabel("step-1"),{timeline:G,labels:["step-0","step-1"],reset:()=>{}}}const _=va(`svg-${o}`);g.appendChild(_);const y=ha(_,{id:`${o}-brand-dots`,x:132,y:a?944:962,r:a?11:7,gap:a?32:22,showLogo:!0});y.setAttribute("data-morph-id","brand-dots"),y.setAttribute("data-morph-type","group"),typeof b=="function"&&b(_);const m=document.createElement("div");m.className=`slide-board${a?" is-cover":""}`,m.innerHTML=`
+        <div class="sb-header">
+          <span class="sb-eyebrow ${i}">${e}</span>
+          <div class="sb-header-right">
+            ${s?`<span class="sb-plug-badge">${s}</span>`:""}
+          </div>
+        </div>
+        <h1 class="sb-title">${t}</h1>
+        ${r?`<p class="sb-sub">${r}</p>`:""}
+        <div class="sb-body">${f}</div>
+        <div class="sb-footer-source">${n}</div>
+      `,g.appendChild(m),m.querySelectorAll('[data-interactive="true"]').forEach(D=>{D.addEventListener("click",L=>L.stopPropagation()),D.addEventListener("keydown",L=>L.stopPropagation())});let x=()=>{},w=()=>{};if(typeof v=="function"){const D=v(m,_);typeof D=="function"?x=D:D&&(typeof D.reset=="function"&&(x=D.reset),typeof D.onSlideLeave=="function"&&(w=D.onSlideLeave))}const S=[...m.querySelectorAll('[data-step="1"]'),..._.querySelectorAll('[data-step="1"]')],k=[...m.querySelectorAll('[data-step="2"]'),..._.querySelectorAll('[data-step="2"]')],T=[...m.querySelectorAll('path[data-draw="1"]'),..._.querySelectorAll('path[data-draw="1"]')],A=[...m.querySelectorAll('path[data-draw="2"]'),..._.querySelectorAll('path[data-draw="2"]')],E=D=>D.map(L=>{try{return ga(L)}catch{return null}}).filter(Boolean),N=E(T),R=E(A);S.length&&nt.set(S,{opacity:0,y:26}),k.length&&nt.set(k,{opacity:0,y:24});const $=nt.timeline({paused:!0});$.addLabel("step-0",0);const M=["step-0"];if((S.length||N.length)&&(S.length&&$.to(S,{opacity:1,y:0,duration:.52,stagger:.08,ease:"power2.out"},"step-0+=0.04"),N.length&&$.to(N.map(D=>D.pathEl),{strokeDashoffset:0,duration:.72,stagger:.08,ease:"power2.out"},"step-0+=0.14"),$.addLabel("step-1"),M.push("step-1")),k.length||R.length){const D=M[M.length-1];k.length&&$.to(k,{opacity:1,y:0,duration:.5,stagger:.08,ease:"power2.out"},`${D}+=0.04`),R.length&&$.to(R.map(L=>L.pathEl),{strokeDashoffset:0,duration:.7,stagger:.08,ease:"power2.out"},`${D}+=0.1`),$.addLabel("step-2"),M.push("step-2")}return{timeline:$,labels:M,reset:x,onSlideLeave:w}}}}const ba=H({id:"p2-slide-01",isCover:!0,eyebrow:"01 開場 · 總體經濟學 Ch10",eyebrowClass:"blue",title:"AI 如何影響未來的經濟？",subtitle:"從多代理人協作、工作分工重組與商業成本下降，回到台灣真實的總體經濟處境",source:"元智大學大二上・總體經濟學 Ch10 專題（Part 2 獨立簡報）",notes:"這節課我們不談抽象的科幻想像，而是用經濟學家的視角，一步步拆解 AI 正在改變的三件事：工作怎麼分、過去不划算的生意怎麼變可行，以及這股浪潮落到台灣身上時，我們面對哪些機會與隱憂。",bodyHtml:`
+    <div class="sb-grid-4" style="margin-top:24px; flex:1; align-items:stretch;">
+      <div class="sb-card red" data-step="1">
+        <div style="font-size:20px; font-weight:800; color:var(--red); margin-bottom:10px;">Part A · 現場觀察</div>
+        <h3>技術走得多快</h3>
+        <p style="margin-top:6px;">從 Jascha 的演講、2025→2027 演進，到一個指令啟動多代理人團隊。</p>
+      </div>
+      <div class="sb-card blue" data-step="1">
+        <div style="font-size:20px; font-weight:800; color:var(--blue); margin-bottom:10px;">Part B · 第一層變化</div>
+        <h3>對既有工作的影響</h3>
+        <p style="margin-top:6px;">聯準會與 Indeed 的就業數據、職涯階梯斷裂，以及 ATM 與馬車夫的歷史對照。</p>
+      </div>
+      <div class="sb-card green" data-step="1">
+        <div style="font-size:20px; font-weight:800; color:var(--green); margin-bottom:10px;">Part C · 第二層變化</div>
+        <h3>成本門檻下移</h3>
+        <p style="margin-top:6px;">從資安經濟邏輯與互動滑桿談起，誠實拆解四家代表企業的商業模式、成績與爭議。</p>
+      </div>
+      <div class="sb-card yellow" data-step="1">
+        <div style="font-size:20px; font-weight:800; color:var(--yellow); margin-bottom:10px;">Part D · 台灣處境</div>
+        <h3>一人團隊與台灣數據</h3>
+        <p style="margin-top:6px;">一人公司興起、台灣版荷蘭病、Risk Capital 解方與台美巴菲特指標思辨。</p>
+      </div>
+    </div>
+    <div class="sb-takeaway" data-step="2" style="margin-top:26px;">
+      這堂課想陪大家一起想清楚的問題：當「執行的成本」大幅下降，哪些工作會改變？台灣與你們的位置又在哪裡？
+    </div>
+  `}),ma=[{y:"2022",v:647,p:"13.5%",h:78,c:"#9E9A90"},{y:"2023",v:834,p:"19.3%",h:102,c:"#66635C"},{y:"2024",v:1325,p:"27.9%",h:162,c:"#1E64D8"},{y:"2025",v:2512,p:"39.2%",h:294,c:"#E53935"}],ya=H({id:"p2-slide-02",eyebrow:"02 台灣出口觀察 · 財政部海關統計",eyebrowClass:"blue",title:"這不是遙遠的矽谷話題：AI 已改寫台灣的出口結構",subtitle:"短短三年間，台灣資通與視聽產品出口額成長近 4 倍，2025 年占比升至 39.2%",source:"資料來源：財政部關務署《海關進出口貿易統計》（2022–2025 全年出口總值）",notes:"我們先從台灣自己的帳本看起。2022 年時，台灣資通與視聽產品（以伺服器與網通為主）出口約 647 億美元、占總出口 13.5%；到 2025 年已上升至 2,512 億美元、占比 39.2%，首度成為台灣最大的出口類別。",bodyHtml:`
+    <div class="sb-grid-2-wide" style="align-items:stretch;">
+      <div class="sb-card" data-step="1" style="justify-content:center;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+          <h3 style="margin:0;">台灣「資通與視聽產品」出口金額與占比</h3>
+          <span class="sb-stat-pill">2022 → 2025 成長 3.9 倍</span>
+        </div>
+        <svg viewBox="0 0 860 410" style="width:100%; height:auto; display:block;">
+          <line x1="60" y1="350" x2="820" y2="350" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round" />
+          ${ma.map((o,t)=>{const e=112+t*182,i=350-o.h;return`
+              <rect x="${e}" y="${i}" width="110" height="${o.h}" rx="14" fill="${o.c}" />
+              <text x="${e+55}" y="${i-34}" text-anchor="middle" font-size="24" font-weight="900" fill="${o.c}">$${o.v.toLocaleString()}億</text>
+              <text x="${e+55}" y="${i-10}" text-anchor="middle" font-size="19" font-weight="800" fill="#66635C">占 ${o.p}</text>
+              <text x="${e+55}" y="388" text-anchor="middle" font-size="22" font-weight="${t===3?900:700}" fill="#1A1A1A">${o.y}</text>
+            `}).join("")}
+        </svg>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:24px;" data-step="2">
+        <div class="sb-card red" style="flex:1; justify-content:center;">
+          <div style="font-size:20px; font-weight:800; color:var(--red);">2025 年出口結構轉折</div>
+          <div class="sb-big-num" style="color:var(--red); margin:12px 0;">39.2%</div>
+          <p>以 AI 伺服器為主的資通產品，首度超越傳統電子零組件，成為台灣出口最主要的推力。</p>
+        </div>
+        <div class="sb-card soft" style="flex:1; justify-content:center;">
+          <h3 style="font-size:26px; margin-bottom:10px;">與總經課本的直接連結</h3>
+          <p>在 GDP 恆等式 <b>Y = C + I + G + (X − M)</b> 中，AI 已是左右台灣外貿、投資與分配的核心變數。</p>
+        </div>
+      </div>
+    </div>
+  `}),_a=H({id:"p2-slide-03",eyebrow:"03 Part A · Stanford 演講觀察 × 演進節奏",eyebrowClass:"red",title:"參與並跟上 AI 的發展，一點也不輕鬆",subtitle:"研究者的坦誠觀察：模型執行力進步極快，正從單次任務走向 24 小時員工與多代理人協作",source:"來源：Jascha Sohl-Dickstein（擴散模型共同發明人・Anthropic 核心科學家）2026 Physics & AI 演講",notes:"我們從第一線科學家 Jascha 的演講談起。點選左下影片縮圖即可播放他談「AGI 何時到來（舊金山 AI 圈共識 1～5 年）」與「Claude 像極具天賦的研究生、只剩研究品味還不夠——但一年前並非如此、一年後也將改變」的完整實錄（含繁中字幕）。",bodyHtml:`
+    <div class="sb-grid-2-wide" style="align-items:stretch;">
+      <div class="sb-card red" data-step="1" style="justify-content:space-between; gap:18px;">
+        <div class="sb-tag red" style="align-self:flex-start;">演講洞察（預估 1～5 年 AGI · 點擊播放實錄）</div>
+        <p style="font-size:28px; font-weight:800; line-height:1.54; color:var(--ink); margin:4px 0;">
+          「現在的 Claude 感覺就像熱切且博學的研究生，<span style="color:var(--red);">執行力極具天賦（剩糟糕的研究品味，但改善中）</span>——去年還不是如此。」
+        </p>
+        <div style="display:flex; align-items:stretch; gap:18px;">
+          <div class="sb-portrait red" style="flex:1; min-width:0; background:var(--bg-paper); border-color:var(--border); padding:14px 16px;">
+            <img src="${j}/people/jascha-sohl-dickstein.jpg" alt="Jascha Sohl-Dickstein" />
+            <div>
+              <div class="sb-portrait-name" style="font-size:24px;">Jascha Sohl-Dickstein</div>
+              <div class="sb-portrait-desc" style="font-size:18.5px; line-height:1.45;">擴散模型共同發明人・前 Google Brain／Anthropic 核心科學家｜預估 AGI 可能在 <b>1～5 年內</b>出現</div>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="sb-video-trigger"
+            data-video-trigger="jascha"
+            data-interactive="true"
+            aria-label="播放 Jascha Sohl-Dickstein 演講影片（含繁體中文字幕）"
+            style="width:284px; height:164px; border-color:rgba(229,57,53,0.75); align-self:center;"
+          >
+            <img src="${j}/video-posters/jascha-poster.jpg" alt="Jascha Sohl-Dickstein 演講影片縮圖" />
+            <span class="sb-video-play-circle">▶</span>
+            <span class="sb-video-pill">點擊播放（3:37・繁中字幕）</span>
+          </button>
+        </div>
+      </div>
+      <div class="sb-card purple" data-step="2" style="justify-content:space-between;">
+        <h3 style="color:var(--purple); margin-bottom:14px;">AI 能力演進的三個階段</h3>
+        <div style="display:flex; flex-direction:column; gap:20px; flex:1; justify-content:center;">
+          <div class="sb-evo-step">
+            <span class="sb-evo-year" style="background:#66635C;">2025</span>
+            <div>
+              <div style="font-size:26px; font-weight:900;">完成一件事</div>
+              <div style="font-size:19.5px; color:var(--muted); font-weight:600; margin-top:4px;">單點問答、寫一段程式、潤飾一份簡報</div>
+            </div>
+          </div>
+          <div class="sb-evo-step">
+            <span class="sb-evo-year" style="background:var(--blue);">2026</span>
+            <div>
+              <div style="font-size:26px; font-weight:900;">24 小時員工</div>
+              <div style="font-size:19.5px; color:var(--muted); font-weight:600; margin-top:4px;">能承接端到端任務，持續執行測試與回報</div>
+            </div>
+          </div>
+          <div class="sb-evo-step hi">
+            <span class="sb-evo-year" style="background:var(--purple);">2027</span>
+            <div>
+              <div style="font-size:26px; font-weight:900; color:var(--purple);">朝向多代理人的 Team 前進</div>
+              <div style="font-size:19.5px; color:var(--ink); font-weight:600; margin-top:4px;">多個專長不同的代理人平行分工、互相檢查</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `,onMount(o){const t=ss(o,{triggerSelector:'[data-video-trigger="jascha"]',src:`${is}/jascha-agi-taste.mp4`,poster:`${j}/video-posters/jascha-poster.jpg`,title:"Jascha Sohl-Dickstein 談 AGI 時程（1～5 年）與 Claude 研究品味（繁體中文字幕）"});return{onSlideLeave:()=>t.close()}}}),xa=H({id:"p2-slide-04",eyebrow:"04 Part A · 多代理人協作實例",eyebrowClass:"purple",title:"/swarm：一個指令，就能啟動多代理人平行協作團隊",subtitle:"2026 年 11 月的實際進展——一個人負責提出方向與問題，背後由不同角色的代理人分工完成",source:"來源：The Antigravity Team（Nov 10, 2026）《Gemini 4 Carbon and /swarm》",notes:"這已經不是遙遠的未來想像。2026 年 11 月出現的 /swarm 工作流，只要下達一個研究指令（例如評估科技股與再生能源基金的配置與風險），系統就會自動派出協調者、數據分析、壓力測試與合規檢查等不同代理人平行處理。",bodyHtml:`
+    <div style="display:flex; flex-direction:column; gap:16px; flex:1; min-height:0;">
+      <div data-step="1" style="display:flex; align-items:center; justify-content:space-between; background:#FFFFFF; border:3px solid var(--border); border-radius:20px; padding:12px 24px; flex-shrink:0;">
+        <div style="display:flex; align-items:center; gap:20px;">
+          <span style="border:3.5px solid var(--red); color:var(--red); font-weight:900; font-size:27px; padding:5px 22px; border-radius:999px;">/swarm</span>
+          <img src="${j}/mfb/gemini-swarm-header.jpg" alt="Gemini 4 Carbon and /swarm" style="height:64px; width:auto; object-fit:contain;" />
+        </div>
+        <span class="sb-tag purple" style="font-size:19px;">Nov 10, 2026 實務案例</span>
+      </div>
+      <div data-step="2" style="flex:1; min-height:0; background:#1A1A1A; border-radius:22px; overflow:hidden; border:3.5px solid var(--ink); display:flex; align-items:center; justify-content:center;">
+        <img src="${j}/mfb/gemini-swarm.jpg" alt="Gemini Swarm 多代理人協同系統" style="width:100%; height:100%; object-fit:contain; display:block;" />
+      </div>
+    </div>
+  `}),wa=H({id:"p2-slide-05",eyebrow:"05 Part A · 軟體開發的轉折",eyebrowClass:"red",title:"為什麼「寫程式」最先被改寫？（驗證迴圈定律）",subtitle:"短短一年間，許多頂尖工程師已從「逐行審查程式碼」轉為「專注定義規格與驗收測試」",source:"核心觀察：凡是能自動測試、客觀判定對錯（驗證迴圈最短）的工作，最容易被 AI 接手",notes:"過去我們以為高薪的軟體工程師最不容易被取代，結果剛好相反。一年前大神還會逐行看程式碼，今年像 Claude Code 作者 Boris Cherny 與 Karpathy 已經把大量實作交給模型。原因很單純：寫程式有編譯器與單元測試，對錯一跑就知道——驗證迴圈越短的工作，變化來得越早。",bodyHtml:`
+    <div class="sb-grid-2" data-step="1" style="flex:1; margin-bottom:22px; min-height:0;">
+      <div class="sb-card soft" style="background:#FFFFFF; justify-content:center;">
+        <div style="font-size:20px; font-weight:800; color:var(--muted); margin-bottom:6px;">約 1 年前（2025）</div>
+        <h3 style="margin-bottom:14px;">人類仍是主要撰寫者（Copilot）</h3>
+        <ul style="gap:12px;">
+          <li>AI 協助補完段落與查詢語法</li>
+          <li>資深工程師仍會<b>逐行閱讀並審查（Code Review）</b>每段邏輯</li>
+          <li>產出速度主要取決於人類閱讀與修改的節奏</li>
+        </ul>
+      </div>
+      <div class="sb-card red" style="justify-content:center;">
+        <div style="font-size:20px; font-weight:800; color:var(--red); margin-bottom:6px;">現在（2026）</div>
+        <h3 style="margin-bottom:14px;">規格與測試驅動（Agentic Coding）</h3>
+        <ul style="gap:12px;">
+          <li>工程師重心轉向<b>架構設計、需求規格與驗收標準</b></li>
+          <li>AI 代理可自主撰寫、編譯、修錯並反覆跑測試</li>
+          <li><b>關鍵規律</b>：編譯器讓程式具備最短的「驗證迴圈」</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sb-grid-2" data-step="2" style="flex:0 0 auto;">
+      <div class="sb-portrait">
+        <img src="${j}/people/boris-cherny.jpg" alt="Boris Cherny" />
+        <div>
+          <div class="sb-portrait-name">Boris Cherny｜Claude Code 創造者</div>
+          <div class="sb-portrait-desc">分享其近期個人專案幾乎全由 AI 撰寫程式碼，人類專注於系統設計與驗證。</div>
+        </div>
+      </div>
+      <div class="sb-portrait green">
+        <img src="${j}/people/andrej-karpathy.jpg" alt="Andrej Karpathy" />
+        <div>
+          <div class="sb-portrait-name">Andrej Karpathy｜前 Tesla AI 總監</div>
+          <div class="sb-portrait-desc">提出「Vibe Coding」概念：以自然語言描述意圖，重點回到問題定義與品味。</div>
+        </div>
+      </div>
+    </div>
+  `}),ka=H({id:"p2-slide-06",eyebrow:"06 Part B · 聯準會與就業平台實證",eyebrowClass:"blue",title:"舊金山聯準會 × Indeed：資深與初階職缺的明顯分化",subtitle:"AI 並不是平均地減少所有工作，而是同時拉高資深需求、壓縮中初階職缺",source:"資料來源：Federal Reserve Bank of San Francisco × Indeed Hiring Lab 經濟學家對談",notes:"來看央行與求職平台的實證數據。舊金山聯準會近期與 Indeed 經濟學家對談指出，軟體工程師的招募出現明顯分化：有經驗的資深工程師需求增加 20% 到 25%，但中階與初階職缺反而減少了 4%。",bodyHtml:`
+    <div class="sb-grid-2-wide" style="align-items:stretch;">
+      <div class="sb-card" data-step="1" style="justify-content:center;">
+        <h3 style="margin-bottom:28px;">軟體工程職缺年變動（SF Fed × Indeed）</h3>
+        <div class="sb-hbar-row">
+          <div class="sb-hbar-head">
+            <span>資深軟體工程師（Experienced）</span>
+            <span style="color:var(--green); font-size:28px;">+20% ～ +25%</span>
+          </div>
+          <div class="sb-hbar-track"><div class="sb-hbar-fill" style="width:88%; background:var(--green);"></div></div>
+        </div>
+        <div class="sb-hbar-row" style="margin-top:28px;">
+          <div class="sb-hbar-head">
+            <span>中階與初階工程師（Intermediate &amp; Beginner）</span>
+            <span style="color:var(--red); font-size:28px;">−4%</span>
+          </div>
+          <div class="sb-hbar-track"><div class="sb-hbar-fill" style="width:20%; background:var(--red);"></div></div>
+        </div>
+        <div class="sb-kv blue" style="margin-top:24px; margin-bottom:0;">
+          <div class="sb-kv-label" style="color:var(--blue);">經濟學解讀（互補 vs. 替代）</div>
+          <div class="sb-kv-text">對能定義問題與把關品質的資深者，AI 是放大產出的互補工具；對高度標準化的初階執行工作，AI 則產生明顯的替代壓力。</div>
+        </div>
+      </div>
+      <div class="sb-portrait" data-step="2" style="flex-direction:column; text-align:center; padding:34px 32px; height:100%; justify-content:center; border-color:var(--blue); border-width:3.5px;">
+        <img src="${j}/people/erik-brynjolfsson.jpg" alt="Erik Brynjolfsson" style="width:198px; height:198px; border-width:6px;" />
+        <div class="sb-portrait-name" style="font-size:28px; margin-top:12px;">Erik Brynjolfsson</div>
+        <div style="font-size:20px; font-weight:800; color:var(--blue); margin-bottom:14px;">Stanford 數位經濟實驗室主任</div>
+        <div class="sb-portrait-desc" style="font-size:22px; color:var(--ink); line-height:1.58;">
+          「技術進步的方向決定了分配結果：當 AI 輔助高階判斷時，高階人才更具槓桿；當它直接取代標準任務時，衝擊最先落在初階職位。」
+        </div>
+      </div>
+    </div>
+  `}),Aa=H({id:"p2-slide-07",eyebrow:"07 Part B · 結構課題",eyebrowClass:"red",title:"值得留意的長期隱憂：職涯階梯斷裂與「自我蒸餾」",subtitle:"當企業減少招募初階新人來「邊做邊學」，未來有經驗的資深人才要從哪裡培養？",source:"對應原 Ch10.3：人力資本 H 與「邊做邊學（Learning by Doing）」的累積機制",notes:"這對大學生是最切身的一題。過去大家進公司，是靠第 1 階、第 2 階的實作慢慢累積成資深專家；如果初階練功的台階被抽掉了，同時資深者在日常使用 AI 的過程中，又不斷把自己的判斷邏輯回饋給模型（自我蒸餾），大學四年的學習重心就必須提早調整。",bodyHtml:`
+    <div class="sb-grid-2" style="align-items:stretch;">
+      <div class="sb-card red" data-step="1" style="justify-content:center;">
+        <h3 style="margin-bottom:20px;">職涯階梯的斷層（Career Ladder）</h3>
+        <div style="display:flex; flex-direction:column; gap:18px;">
+          <div style="background:var(--green-soft); border:3px solid var(--green); border-radius:18px; padding:18px 24px; display:flex; justify-content:space-between; align-items:center; font-size:22px;">
+            <b>第 3 階｜資深專家／系統架構</b>
+            <span class="sb-tag green">需求 +20~25%</span>
+          </div>
+          <div style="background:var(--red-soft); border:3px dashed var(--red); border-radius:18px; padding:18px 24px; display:flex; justify-content:space-between; align-items:center; font-size:22px;">
+            <b>第 2 階｜中階實作與模組整合</b>
+            <span class="sb-tag red">職缺縮減 −4%</span>
+          </div>
+          <div style="background:#F3F1EC; border:3px dashed var(--red); border-radius:18px; padding:18px 24px; display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:22px;">
+            <b>第 1 階｜新鮮人基礎作業區</b>
+            <span class="sb-tag red">自動化優先替代</span>
+          </div>
+        </div>
+      </div>
+      <div class="sb-card blue" data-step="2" style="justify-content:space-between;">
+        <div>
+          <h3 style="margin-bottom:16px;">矽谷現象：「自我蒸餾（Self-Distillation）」</h3>
+          <ul style="gap:16px;">
+            <li>專家每天修正 AI 產出、寫下回饋的過程，客觀上也在幫下一代模型累積判斷經驗。</li>
+            <li>只靠年資與熟悉固定流程建立的優勢，折舊速度正明顯加快。</li>
+          </ul>
+        </div>
+        <div class="sb-kv yellow" style="margin-top:24px; margin-bottom:0; border:3px solid var(--yzu-yellow); padding:18px 22px;">
+          <div class="sb-kv-label" style="color:var(--yellow); font-size:21px;">停下來想一想</div>
+          <div class="sb-kv-text" style="font-size:22px;">你原本想像畢業後的第一份工作裡，有多少比例屬於「規則明確、有標準答案」的任務？</div>
+        </div>
+      </div>
+    </div>
+  `}),Ta=H({id:"p2-slide-08",eyebrow:"08 Part B · 經濟史對照",eyebrowClass:"blue",title:"總經經典問題：AI 會像「ATM 機」，還是「汽車取代馬車夫」？",subtitle:"技術進步未必必然減少總就業，關鍵在於它是否擴大了整體經濟的餅",source:"理論對接原 Ch10.3.1：Solow 中性技術（資本替代）vs. Harrod 中性技術（勞動擴增）",notes:"經濟史給過我們兩種截然不同的劇本。ATM 出現後銀行櫃員沒有消失，因為開分行成本降低、銀行把人力轉向更高附加價值的理財服務；但汽車出現後，馬車夫確實永久退出歷史。接下來我們從 1980 年起看台灣金融業橫跨 45 年的真實數據。",bodyHtml:`
+    <div class="sb-grid-2" data-step="1" style="flex:1; margin-bottom:22px; min-height:0;">
+      <div class="sb-card green" style="justify-content:center;">
+        <div class="sb-tag green" style="align-self:flex-start; margin-bottom:12px;">劇本 A｜需求擴大・職務轉型</div>
+        <h3 style="margin-bottom:14px;">ATM 提款機的經驗（美 1970s／台 1985 起）</h3>
+        <ul style="gap:12px;">
+          <li>單一分行所需現金櫃員減少，降低了設立分行的成本</li>
+          <li>銀行擴展服務據點，並將人力轉向理財規劃與企業金融</li>
+          <li>當整體金融產值擴大，從業總人數反而穩步成長</li>
+        </ul>
+      </div>
+      <div class="sb-card red" style="justify-content:center;">
+        <div class="sb-tag red" style="align-self:flex-start; margin-bottom:12px;">劇本 B｜純粹替代・產業退場</div>
+        <h3 style="margin-bottom:14px;">汽車取代馬車夫（1900–1930）</h3>
+        <ul style="gap:12px;">
+          <li>內燃機在速度、成本與載重上全面超越馬匹</li>
+          <li>沒有衍生出需要馬車夫承接的新型高階任務</li>
+          <li>原職務在二十年間幾乎完全退出勞動市場</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sb-grid-2" data-step="2" style="flex:0 0 auto;">
+      <div class="sb-portrait">
+        <img src="${j}/people/daron-acemoglu.jpg" alt="Daron Acemoglu" />
+        <div>
+          <div class="sb-portrait-name">Daron Acemoglu｜2024 諾貝爾經濟學獎</div>
+          <div class="sb-portrait-desc">核心分野在於技術是「單純省人力（So-so Automation）」，還是創造了「需要人類的新任務」。</div>
+        </div>
+      </div>
+      <div class="sb-portrait yellow">
+        <img src="${j}/people/robert-solow.jpg" alt="Robert Solow" />
+        <div>
+          <div class="sb-portrait-name">Robert Solow｜1987 諾貝爾經濟學獎</div>
+          <div class="sb-portrait-desc">長期工資與就業取決於技術進步能否提高人類勞動的邊際生產力。</div>
+        </div>
+      </div>
+    </div>
+  `}),rs=[{y:"1980",yearNum:1980,emp:8.7,gdp:.11,atm:"起步期"},{y:"1985",yearNum:1985,emp:12.1,gdp:.17,atm:"大幅出現"},{y:"1990",yearNum:1990,emp:22,gdp:.42,atm:"約0.3萬台"},{y:"1995",yearNum:1995,emp:31.1,gdp:.65,atm:"0.95萬台"},{y:"2000",yearNum:2e3,emp:36.7,gdp:.83,atm:"1.49萬台"},{y:"2010",yearNum:2010,emp:38.8,gdp:.98,atm:"2.61萬台"},{y:"2024",yearNum:2024,emp:43.5,gdp:1.65,atm:"3.31萬台"}],vi=o=>120+(o-1980)/44*1320,Mr=o=>332-o/48*252,Ir=o=>332-o/1.85*252,Ca=rs.map((o,t)=>`${t===0?"M":"L"} ${vi(o.yearNum).toFixed(1)} ${Mr(o.emp).toFixed(1)}`).join(" "),Sa=rs.map((o,t)=>`${t===0?"M":"L"} ${vi(o.yearNum).toFixed(1)} ${Ir(o.gdp).toFixed(1)}`).join(" "),Je=vi(1985),Pa=H({id:"p2-slide-09",eyebrow:"09 台灣金融業實證 · 1980–2024 長期檢驗",eyebrowClass:"green",title:"台灣金融業 1980–2024：1985 年 ATM 大幅出現後，就業反而增 5 倍",subtitle:"自 1980 起算：ATM 從起步普及至 3.31 萬台，金融保險就業人數（8.7萬 → 43.5萬）隨名目產值（0.11兆 → 1.65兆）同步擴張",source:"資料來源：主計總處《人力資源調查》《國民所得統計》（1998年前含不動產口徑）、財政部／金管會銀行局 ATM 統計（1980–2024）",notes:"把時間軸拉回 1980 年最清楚！台灣在 1985 年前後開始大幅裝設 ATM、1987 年啟用財金跨行連線，機器從幾乎為零暴增到 3.31 萬台；但金融保險業就業人數不但沒被消滅，反而從 1980 年的 8.7 萬人成長 5 倍到 43.5 萬人，與名目產值從 0.11 兆成長到 1.65 兆元高度同步。決定行業總人數的，往往不是機器變多，而是產業總產值有沒有繼續擴大。",bodyHtml:`
+    <div class="sb-card" data-step="1" style="flex:1; justify-content:space-between; padding:24px 32px;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; gap:28px; align-items:center; font-size:21px; font-weight:800;">
+          <span style="color:var(--blue);">━ 金融保險就業人數（8.7萬 → 43.5萬人）</span>
+          <span style="color:var(--green);">━ 金融保險業名目 GDP（0.11兆 → 1.65兆元）</span>
+        </div>
+        <span class="sb-stat-pill green">1980 → 2024 · 就業 5 倍 · ATM 3.31萬台</span>
+      </div>
+      <svg viewBox="0 0 1560 442" style="width:100%; height:auto; margin:4px 0; display:block;">
+        ${[0,1,2,3].map(o=>{const t=356-o*88;return`<line x1="88" y1="${t}" x2="1485" y2="${t}" stroke="${o===0?"#1A1A1A":"#DCD8CE"}" stroke-width="${o===0?3.5:2}" stroke-dasharray="${o===0?"":"8 8"}" />`}).join("")}
+
+        \x3C!-- 1985 台灣 ATM 大幅出現里程碑 -->
+        <line x1="${Je.toFixed(1)}" y1="54" x2="${Je.toFixed(1)}" y2="356" stroke="#E53935" stroke-width="3.5" stroke-dasharray="9 7" />
+        <rect x="${(Je-26).toFixed(1)}" y="12" width="446" height="42" rx="21" fill="#FDECEC" stroke="#E53935" stroke-width="2.5" />
+        <text x="${(Je+197).toFixed(1)}" y="40" text-anchor="middle" font-size="19.5" font-weight="900" fill="#E53935">1985 台灣 ATM 大幅出現（1987 跨行連線）</text>
+
+        <path d="${Ca}" data-draw="1" fill="none" stroke="#1E64D8" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="${Sa}" data-draw="1" fill="none" stroke="#1B8A5A" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+        ${rs.map(o=>{const t=vi(o.yearNum),e=Mr(o.emp),i=Ir(o.gdp),s=-18,r=o.yearNum<=1985?28:31;return`
+            <circle cx="${t.toFixed(1)}" cy="${e.toFixed(1)}" r="9.5" fill="#1E64D8" stroke="#FFFFFF" stroke-width="3.5" />
+            <text x="${t.toFixed(1)}" y="${(e+s).toFixed(1)}" text-anchor="middle" font-size="21" font-weight="900" fill="#1E64D8" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round">${o.emp}萬</text>
+            <circle cx="${t.toFixed(1)}" cy="${i.toFixed(1)}" r="9.5" fill="#1B8A5A" stroke="#FFFFFF" stroke-width="3.5" />
+            <text x="${t.toFixed(1)}" y="${(i+r).toFixed(1)}" text-anchor="middle" font-size="20" font-weight="900" fill="#1B8A5A" paint-order="stroke" stroke="#FFFFFF" stroke-width="7" stroke-linejoin="round">${o.gdp}兆</text>
+            <text x="${t.toFixed(1)}" y="394" text-anchor="middle" font-size="22" font-weight="900" fill="${o.y==="1985"?"#E53935":"#1A1A1A"}">${o.y}</text>
+            <text x="${t.toFixed(1)}" y="424" text-anchor="middle" font-size="17.5" font-weight="800" fill="${o.y==="1985"?"#E53935":"#66635C"}">${o.y==="1980"||o.y==="1985"?"ATM "+o.atm:o.atm}</text>
+          `}).join("")}
+      </svg>
+      <div class="sb-takeaway" data-step="2" style="margin-top:0;">
+        實證啟示：單一職務會轉型，但產業總人數長期與「整體經濟產值」高度相關。
+      </div>
+    </div>
+  `}),Fa=H({id:"p2-slide-10",eyebrow:"10 Part C · 資安經濟不等式 × Live 互動滑桿",eyebrowClass:"red",badgeRight:"互動模擬 · R 重置",title:"第二層視角：從「資安（Security）」看經濟不等式如何翻轉",subtitle:"資安設計的原則不是「絕對無法破解」，而是「破解成本遠高於利益」——拖動滑桿見證同一條成本曲線如何改寫攻防與商機",source:"參考：IBM X-Force 威脅情報 × 熊彼特創造性破壞概念（原 Ch10.1）",notes:"現在進入第二層。資安本質上是一道經濟題：只要讓攻擊者投入的成本遠高於戰利品，系統在實務上就是安全的。現場可以分三步拖動滑桿：停在 100% 時資安安全、長尾服務虧錢；拉到 25% 時左邊資安先破防（成本跌破 15 萬）、右邊商機還在虧錢；拉到 5% 時右邊瞬間解鎖正利潤！同一套邊際成本下降邏輯，在暗面打破資安保護牆，在明面則催生過去不划算的新商業模式。",bodyHtml:`
+    <div style="display:flex; flex-direction:column; gap:18px; flex:1; min-height:0;">
+      <div class="sb-card dark" data-step="1" data-interactive="true" style="padding:18px 28px; flex-direction:row; align-items:center; justify-content:space-between; gap:30px; flex-shrink:0;">
+        <div style="min-width:440px;">
+          <div style="font-size:19.5px; color:#86EFAC; font-weight:800; letter-spacing:0.6px;">LIVE 互動模擬（拖曳滑桿或點擊情境按鈕）</div>
+          <div style="font-size:25px; font-weight:900; margin-top:4px;">AI 認知執行成本：<span id="p2-sim-val" style="color:#86EFAC;">100%（傳統人力時代）</span></div>
+        </div>
+        <div class="sb-sim-ctrl" style="flex:1;">
+          <input type="range" id="p2-sim-slider" class="sb-slider" min="5" max="100" value="100" step="5" style="accent-color:#22C55E;" />
+          <div style="display:flex; justify-content:space-between; font-size:19px; color:#D4D0C8; font-weight:700;">
+            <span>← 5%（AI 邊際成本趨近於零）</span>
+            <span>50%</span>
+            <span>100%（傳統純人力） →</span>
+          </div>
+        </div>
+        <div class="sb-preset-row" style="margin-top:0; flex-shrink:0;">
+          <button type="button" class="sb-preset-btn active" data-preset="100">100% 傳統</button>
+          <button type="button" class="sb-preset-btn" data-preset="25">25% 破防</button>
+          <button type="button" class="sb-preset-btn" data-preset="5">5% AI 解鎖</button>
+        </div>
+      </div>
+
+      <div class="sb-grid-2" data-step="1" style="flex:1; min-height:0;">
+        <div class="sb-card blue" id="p2-sim-sec-card" style="justify-content:space-between;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="sb-tag blue" id="p2-sim-sec-tag">視角 A · 資安平衡</span>
+            <span class="sb-stat-pill green" id="p2-sim-sec-badge">安全（駭了不划算）</span>
+          </div>
+          <div id="p2-sim-sec-ineq" style="background:var(--blue-soft); border-radius:18px; padding:16px 20px; text-align:center; font-size:28px; font-weight:900; color:var(--blue); margin:10px 0;">
+            Cost(50萬) ≫ Value(15萬)
+          </div>
+          <p id="p2-sim-sec-desc">尋找漏洞與客製社交工程需資深人力投入數週，攻擊成本 <b>50 萬元</b> &gt; 戰利品 <b>15 萬元</b>，中小型目標因「不划算」而相對安全。</p>
+          <div style="font-size:20px; font-weight:800; color:var(--muted); margin-top:8px;" id="p2-sim-sec-math">攻擊預期淨利：<b style="color:var(--green);">−35.0 萬元</b></div>
+        </div>
+
+        <div class="sb-card soft" id="p2-sim-biz-card" style="justify-content:space-between; border-color:var(--border);">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="sb-tag yellow" id="p2-sim-biz-tag">視角 B · 長尾商業點子</span>
+            <span class="sb-stat-pill yellow" id="p2-sim-biz-badge">封存（做起來虧錢）</span>
+          </div>
+          <div id="p2-sim-biz-ineq" style="background:var(--bg-paper); border-radius:18px; padding:16px 20px; text-align:center; font-size:28px; font-weight:900; color:var(--muted); margin:10px 0;">
+            Cost(20萬/年) ＞ 願付(2萬/年)
+          </div>
+          <p id="p2-sim-biz-desc">替一般人量身配置專屬顧問、語音家教或客製軟體成本 <b>20 萬元/年</b> &gt; 市場願付價格 <b>2 萬元/年</b>，過去算盤打不平。</p>
+          <div style="font-size:20px; font-weight:800; color:var(--muted); margin-top:8px;" id="p2-sim-biz-math">單客服務淨利：<b style="color:var(--red);">−18.0 萬元/年</b></div>
+        </div>
+      </div>
+
+      <div class="sb-portrait dark" data-step="2" style="flex-shrink:0;">
+        <img src="${j}/people/joseph-schumpeter.jpg" alt="Joseph Schumpeter" />
+        <div>
+          <div class="sb-portrait-name">Joseph Schumpeter（熊彼特）｜創造性破壞</div>
+          <div class="sb-portrait-desc">同樣是「邊際成本下降」，在暗面打破原有的資安門檻，在明面則讓許多過去「有想法、但做起來太貴」的商業模式首次變得可行。</div>
+        </div>
+      </div>
+    </div>
+  `,onMount(o){const t=o.querySelector("#p2-sim-slider"),e=o.querySelector("#p2-sim-val"),i=o.querySelector("#p2-sim-sec-card"),s=o.querySelector("#p2-sim-sec-badge"),r=o.querySelector("#p2-sim-sec-ineq"),n=o.querySelector("#p2-sim-sec-desc"),a=o.querySelector("#p2-sim-sec-math"),l=o.querySelector("#p2-sim-biz-card"),c=o.querySelector("#p2-sim-biz-badge"),d=o.querySelector("#p2-sim-biz-ineq"),u=o.querySelector("#p2-sim-biz-desc"),f=o.querySelector("#p2-sim-biz-math"),v=[...o.querySelectorAll("[data-preset]")];o.querySelectorAll('[data-interactive="true"]').forEach(p=>{p.addEventListener("pointerdown",g=>g.stopPropagation()),p.addEventListener("touchstart",g=>g.stopPropagation(),{passive:!0})});function b(p){const g=p/100,_=+(50*g).toFixed(1),m=+(15-_).toFixed(1),x=+(20*g).toFixed(1),S=+(2-x).toFixed(1);let k="過渡期（AI 輔助加速）";p>=85?k="傳統人力時代":p<=10?k="AI 邊際成本趨近於零":p<=30&&(k="自動化攻擊跨越門檻"),e.textContent=`${p}%（${k}）`,e.style.color=p<=10?"#4ADE80":p<=30?"#FBBF24":"#86EFAC",m>0?(i.className="sb-card red",s.className="sb-stat-pill red",s.textContent="破防！（自動化攻擊有利可圖）",r.style.background="var(--red-soft)",r.style.color="var(--red)",r.textContent=`Cost(${_}萬) ≪ Value(15萬)`,n.innerHTML=`AI 全天候掃描弱點並生成逼真誘餌，攻擊成本驟降至 <b>${_} 萬元</b> &lt; 戰利品 <b>15 萬元</b>，過去安全的長尾目標全面暴露！`,a.innerHTML=`攻擊預期淨利：<b style="color:var(--red);">+${m.toFixed(1)} 萬元（防線失守）</b>`):(i.className="sb-card blue",s.className="sb-stat-pill green",s.textContent="安全（駭了不划算）",r.style.background="var(--blue-soft)",r.style.color="var(--blue)",r.textContent=`Cost(${_}萬) ${m<-10?"≫":"≥"} Value(15萬)`,n.innerHTML=`尋找漏洞與客製攻擊仍需投入 <b>${_} 萬元</b> ≥ 潛在戰利品 <b>15 萬元</b>，理性攻擊者不會對中小型目標下手。`,a.innerHTML=`攻擊預期淨利：<b style="color:var(--green);">${m.toFixed(1)} 萬元</b>`),S>=0?(l.className="sb-card green",l.style.borderColor="",c.className="sb-stat-pill green",c.textContent="商業解鎖！（新市場誕生）",d.style.background="var(--green-soft)",d.style.color="var(--green)",d.textContent=`Cost(${x}萬/年) ≤ 願付(2萬/年)`,u.innerHTML=`AI 將個人化服務成本壓低至 <b>${x} 萬元/年</b> ≤ 願付價格 <b>2 萬元/年</b>——過去算盤打不平的長尾需求全部轉為正利潤！`,f.innerHTML=`單客服務淨利：<b style="color:var(--green);">+${S.toFixed(1)} 萬元/年（Missing Market 爆發）</b>`):(l.className="sb-card soft",l.style.borderColor="var(--border)",c.className="sb-stat-pill yellow",c.textContent="封存（做起來虧錢）",d.style.background="var(--bg-paper)",d.style.color="var(--muted)",d.textContent=`Cost(${x}萬/年) ＞ 願付(2萬/年)`,u.innerHTML=`替一般人配置專屬顧問、語音家教或客製軟體成本仍要 <b>${x} 萬元/年</b> &gt; 願付價格 <b>2 萬元/年</b>，商業上尚未成立。`,f.innerHTML=`單客服務淨利：<b style="color:var(--red);">${S.toFixed(1)} 萬元/年</b>`),v.forEach(T=>T.classList.toggle("active",Number(T.dataset.preset)===p))}return t.addEventListener("input",()=>b(Number(t.value))),v.forEach(p=>{p.addEventListener("click",g=>{g.stopPropagation();const _=Number(p.dataset.preset);t.value=String(_),b(_)})}),b(100),{reset(){t.value="100",b(100)}}}}),$a=H({id:"p2-slide-11",eyebrow:"11 Part C · 缺失市場（Missing Markets）",eyebrowClass:"green",title:"第二層的商業機會：點子早就存在，只是過去不划算",subtitle:"當認知與執行的邊際成本（MC）跌破市場願付價格，原本空白的長尾需求開始浮現",source:"經濟學原理：邊際成本曲線大幅下移，使原本 MC > P 的缺失市場開始出現正利潤",notes:"很多未來的機會並不是憑空發明的新點子，而是大家十年前就想過、但過去雇用人力來做完全不划算的生意。接下來我們不喊口號，而是仔細看四家真實企業：看他們怎麼賺錢，也誠實看他們的估值爭議與回檔風險。",bodyHtml:`
+    <div class="sb-card" data-step="1" style="flex:1; justify-content:center; padding:30px 36px;">
+      <div style="display:grid; grid-template-columns:1fr 160px 1fr; gap:26px; align-items:center;">
+        <div class="sb-card soft" style="background:var(--bg-paper);">
+          <div class="sb-tag red" style="align-self:flex-start; margin-bottom:12px;">過去（人工執行成本高）</div>
+          <h3 style="margin-bottom:14px;">需求存在，但算盤打不平</h3>
+          <ul style="gap:12px;">
+            <li>替企業量身串接所有內部資料：顧問費太高</li>
+            <li>針對億級手遊玩家即時出價：人工顧不來</li>
+            <li>給每位學習者 1 對 1 外師口說：收費太貴</li>
+            <li>替小店家客製專屬小工具：外包太耗時</li>
+          </ul>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:20px; font-weight:900; color:var(--green); margin-bottom:8px;">邊際成本下移</div>
+          <div style="font-size:48px; font-weight:900; color:var(--green); line-height:1.15;">MC<br/>↓<br/>P</div>
+        </div>
+        <div class="sb-card green" style="background:var(--green-soft);">
+          <div class="sb-tag green" style="align-self:flex-start; margin-bottom:12px;">現在（逐一檢視正反面）</div>
+          <h3 style="color:var(--green); margin-bottom:14px;">四家值得細看的真實案例</h3>
+          <ul style="gap:12px;">
+            <li><b>Palantir</b>：企業資料軟體化 × 散戶熱潮</li>
+            <li><b>AppLovin</b>：手遊廣告競價 × 近期大跌原因</li>
+            <li><b>Duolingo</b>：AI 課程與家教 × 轉型代價</li>
+            <li><b>Lovable / Cursor</b>：軟體開發門檻下降</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="sb-takeaway" data-step="2">
+      接下來我們不只看成功數字，也一起看這些公司面臨的爭議、競爭與回檔風險。
+    </div>
+  `}),za=H({id:"p2-slide-12",eyebrow:"12 企業案例 1（上）· Palantir 商業模式",eyebrowClass:"blue",title:"Palantir（PLTR）：把高門檻的企業資料顧問軟體化",subtitle:"透過 AIP Ontology 將企業零散的工廠、物流與醫療資料轉成 AI 可理解的模型，縮短導入週期",source:"企業業務整理：Palantir AIP（Artificial Intelligence Platform）與 Ontology 語意架構",notes:"第一家看 Palantir。過去大企業或政府單位內部資料各自為政，想建立即時決策系統往往要養顧問團隊駐點半年。Palantir 把這套經驗抽象成 Ontology 語意層，讓 AI 代理能直接理解企業流程，透過幾天期的 Bootcamp 協助客戶上線，逐步從高人力服務轉向高毛利軟體平台。",bodyHtml:`
+    <div class="sb-grid-2-biz">
+      <div data-step="1" style="display:flex; flex-direction:column; gap:14px; min-height:0;">
+        <div class="sb-biz-header">
+          <div class="sb-biz-brand">
+            <div class="sb-biz-logo"><img src="${j}/logos/palantir.svg" alt="Palantir" /></div>
+            <div>
+              <div class="sb-biz-title">Palantir Technologies</div>
+              <div class="sb-biz-sub">NASDAQ: PLTR｜企業與政府資料決策平台</div>
+            </div>
+          </div>
+        </div>
+        <div class="sb-kv red" style="margin:0;">
+          <div class="sb-kv-label" style="color:var(--red);">過去的瓶頸</div>
+          <div class="sb-kv-text">企業的 ERP、工廠機台、倉儲與客服資料格式彼此不相通，想做跨部門自動決策，過去得靠昂貴的客製專案與駐點工程師花數月串接。</div>
+        </div>
+        <div class="sb-kv green" style="margin:0;">
+          <div class="sb-kv-label" style="color:var(--green);">AIP 如何改變成本結構？</div>
+          <div class="sb-kv-text">先用 <b>Ontology（本體論模型）</b> 定義公司裡的「訂單、庫存、產線」關係，再讓 AI 代理在權限範圍內即時分析與建議行動，大幅縮短部署時間。</div>
+        </div>
+        <div class="sb-kv blue" style="margin-top:auto; margin-bottom:0;">
+          <div class="sb-kv-label" style="color:var(--blue);">主要客戶群</div>
+          <div class="sb-kv-text">早期以美國國防與情報機構起家，近年快速拓展至美國商業客戶（航空製造、醫療體系、能源與大型零售供應鏈）。</div>
+        </div>
+      </div>
+      <div class="sb-art-frame" data-step="2">
+        <img src="${j}/biz/palantir-biz.jpg" alt="Palantir AIP 架構圖" style="flex:1; min-height:0;" />
+        <div class="sb-art-cap">商業架構示意：分散的企業資料 → AIP Ontology 語意核心 → 協助即時決策</div>
+      </div>
+    </div>
+  `}),Da=Lr([{y:"2023底",v:17.2,l:"$17.2",rev:22.3,revLabel:"營收 $22.3億"},{y:"2024底",v:75.6,l:"$75.6",rev:28.7,revLabel:"營收 $28.7億"},{y:"2025底",v:177.8,l:"$177.8",rev:44.8,revLabel:"營收 $44.8億"},{y:"2026.12",v:173,l:"~$173",rev:85.3,revLabel:"財測 ~$85.3億"}],{maxVal:215,maxRev:98,color:"#1E64D8",revColor:"#1B8A5A",stockLegend:"PLTR 股價（美元）",revLegend:"年營收（美元）",highlightIdx:2,height:292}),Ea=H({id:"p2-slide-13",eyebrow:"13 企業案例 1（下）· 市場定價與韓國散戶現象",eyebrowClass:"blue",title:"Palantir 的另一面：股價十倍上漲與韓國散戶的狂熱",subtitle:"一家偏 B2B 與國防的企業軟體公司，竟在首爾開潮牌快閃店、讓韓國散戶投入逾 58 億美元",source:"資料來源：韓國預託結算院（KSD / SEIBro）、Korea Herald、Palantir 官方公告（2025–2026）",notes:"看股票不能只看商業模式，也要看籌碼與市場情緒。Palantir 股價從 2023 底的 17 美元漲到 170 美元以上，背後有一股非常有意思的力量——韓國散戶（西學螞蟻）。根據韓國預託結算院 KSD 統計，韓國散戶持有 PLTR 金額突破 58.5 億美元，每逢回檔反而大舉逢低買進；Palantir 甚至兩度在首爾聖水洞、漢南洞開周邊快閃店，限量外套幾小時完售。這提醒我們：股價裡同時包含基本面，也包含極高的信仰溢價。",bodyHtml:`
+    <div class="sb-grid-2" style="align-items:stretch;">
+      <div class="sb-card" data-step="1" style="justify-content:space-between;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="margin:0;">PLTR 股價 × 年營收（2023–2026）</h3>
+            <span class="sb-stat-pill">股價 10x · 營收 3.8x</span>
+          </div>
+          <div style="font-size:19px; color:var(--muted); font-weight:600; margin-bottom:6px;">2025 股價先行暴漲 10 倍，2026 營收倍增追上消化高估值</div>
+        </div>
+        ${Da}
+        <div class="sb-kv yellow" style="margin-top:12px; margin-bottom:0;">
+          <div class="sb-kv-label" style="color:var(--yellow);">投資思考</div>
+          <div class="sb-kv-text">好公司不等於任何價格都便宜：當股價高度仰賴市場期待，估值波動風險也隨之放大。</div>
+        </div>
+      </div>
+      <div class="sb-card blue" data-step="2" style="justify-content:space-between;">
+        <h3 style="color:var(--blue); margin-bottom:10px;">🇰🇷 韓國散戶「西學螞蟻」的具體證據</h3>
+        <div style="display:flex; flex-direction:column; gap:14px; flex:1; justify-content:center;">
+          <div class="sb-kv blue" style="margin:0;">
+            <div class="sb-kv-label" style="color:var(--blue);">① KSD 持股金額突破 58.5 億美元</div>
+            <div class="sb-kv-text">據韓國預託結算院（KSD）統計，韓國個人投資人持有 Palantir 規模躍居海外熱門美股前段班，與 Tesla、Nvidia 並列核心愛股，每次拉回皆見大舉逢低承接。</div>
+          </div>
+          <div class="sb-kv green" style="margin:0;">
+            <div class="sb-kv-label" style="color:var(--green);">② 首爾聖水洞快閃店（2025.10）</div>
+            <div class="sb-kv-text">Palantir 在首爾開設首間海外周邊快閃店，兩天吸引近 <b>5,000 人</b>朝聖，CEO Alex Karp 親自現身；韓國迅速成為美國以外第二大周邊市場。</div>
+          </div>
+          <div class="sb-kv purple" style="margin:0;">
+            <div class="sb-kv-label" style="color:var(--purple);">③ 漢南洞二度快閃（2026.10）</div>
+            <div class="sb-kv-text">以「Sovereign AI」為題推出韓國限定外套與高爾夫風格周邊，開賣數小時即完售——罕見地把 B2B 軟體做成了粉絲經濟。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `}),La=H({id:"p2-slide-13a",title:"Palantir 首爾聖水洞快閃店排隊現場",pureImage:`${j}/biz/palantir-seoul-popup.jpg`,pureImageCaption:"2025 年 10 月，這家 B2B 國防與企業軟體公司在首爾聖水洞開快閃店，數千名韓國散戶排滿整條街朝聖。",notes:"讓大家直接看 2025 年 10 月首爾聖水洞的現場畫面：左邊是 Palantir 的周邊快閃店，右邊整條巷子排滿韓國散戶與粉絲——你能想像一家賣政府與企業軟體的公司，排隊陣仗像潮牌發售嗎？"}),Ma=H({id:"p2-slide-13b",title:"Palantir CEO Alex Karp 與韓國粉絲自拍合照",pureImage:`${j}/biz/palantir-karp-fans.jpg`,pureImageCaption:"執行長 Alex Karp 戴著 Palantir 鴨舌帽驚喜現身快閃店，像偶像般與韓國散戶粉絲比 YA 合照。",notes:"更驚人的是這張：Palantir 執行長 Alex Karp 親自飛來首爾、戴著自家 Logo 鴨舌帽，站在店裡跟韓國散戶投資人比 YA 自拍——這就是資本市場裡「信仰溢價」最真實的樣子。"}),Ia=H({id:"p2-slide-13c",eyebrow:"Palantir 執行長特寫 · NYT DealBook 專訪",eyebrowClass:"purple",title:"Alex Karp 談閱讀障礙：無法照劇本走，反而逼出獨立思考",subtitle:"當 AI 越來越精通世上所有標準劇本（Playbook），「不照劇本思考」反而成為最稀缺的優勢",source:"來源：The New York Times DealBook Summit 專訪（Alex Karp｜Palantir 共同創辦人暨執行長）",notes:"介紹完 Palantir 的商業模式與首爾快閃熱潮，最後花一分半鐘看執行長 Alex Karp 自己在紐約時報 DealBook 峰會的真實告白。他從小有嚴重閱讀障礙（Dyslexia），過去一直藏在心裡，卻認為這是塑造他一生的關鍵——因為閱讀障礙讓他根本照不了任何標準劇本，被迫用完全獨立於他人的方式思考。這正好呼應整個 AI 時代給大二生的核心提醒：AI 最擅長照劇本做到滿分，而人類真正的護城河是跳脫劇本的獨立判斷！",bodyHtml:`
+    <div
+      class="sb-card dark"
+      data-step="1"
+      style="flex:0 0 auto; flex-direction:row; align-items:center; justify-content:space-between; gap:26px; padding:20px 28px; margin-bottom:20px;"
+    >
+      <div style="display:flex; align-items:center; gap:26px; flex:1; min-width:0;">
+        <img
+          src="${j}/people/alex-karp.jpg"
+          alt="Alex Karp"
+          style="width:162px; height:162px; border-radius:50%; object-fit:cover; object-position:center 18%; border:5px solid var(--yzu-yellow); flex-shrink:0;"
+        />
+        <div>
+          <div style="font-size:29px; font-weight:900; line-height:1.38; margin-bottom:8px; color:#FFFFFF;">
+            「如果你有嚴重閱讀障礙，你根本照不了任何劇本——世上沒有閱讀障礙者能精通的標準劇本，<span style="color:#F4B400;">因此我們學會了自由思考。</span>」
+          </div>
+          <div style="font-size:19.5px; color:#D4D0C8; font-style:italic; line-height:1.35; margin-bottom:6px;">
+            “If you are massively dyslexic, you cannot play a playbook. There is no playbook a dyslexic can master — and therefore we learn to think freely.”
+          </div>
+          <div style="font-size:20px; font-weight:800; color:#93C5FD;">
+            — Alex Karp｜Palantir 共同創辦人暨 CEO（NYT DealBook Summit）
+          </div>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="sb-video-trigger"
+        data-video-trigger="karp-dyslexia"
+        data-interactive="true"
+        aria-label="播放 Alex Karp 談閱讀障礙專訪影片（含繁體中文字幕）"
+        style="width:300px; height:170px;"
+      >
+        <img src="${j}/video-posters/alex-karp-dyslexia-poster.jpg" alt="Alex Karp 談閱讀障礙專訪影片縮圖" />
+        <span class="sb-video-play-circle">▶</span>
+        <span class="sb-video-pill">點擊播放（1:27・繁中字幕）</span>
+      </button>
+    </div>
+
+    <div class="sb-grid-2" data-step="2" style="flex:1;">
+      <div class="sb-card purple" style="justify-content:center;">
+        <h3 style="color:var(--purple); margin-bottom:12px;">🧠 閱讀障礙帶來的反直覺優勢</h3>
+        <ul style="gap:12px;">
+          <li><strong>與文字保持距離：</strong>一般人讀越多書越容易被既定框架同化；他反而被迫用自己的方式重新推演世界。</li>
+          <li><strong>反劇本公司（Anti-Playbook）：</strong>從 Ontology 到 Bootcamp，Palantir 幾乎每個關鍵決策起初都被市場罵「愚蠢」。</li>
+        </ul>
+      </div>
+      <div class="sb-card green" style="justify-content:center;">
+        <h3 style="color:var(--green); margin-bottom:12px;">🎓 給 AI 時代大二生的啟發</h3>
+        <ul style="gap:12px;">
+          <li><strong>AI 是地表最強「照劇本」機器：</strong>凡是寫在教科書與 SOP 裡的標準解法，模型都能秒殺。</li>
+          <li><strong>獨立思考才是稀缺資產：</strong>把劣勢轉化為獨特視角、敢於質疑主流共識，才是下一代真正難以被取代的價值。</li>
+        </ul>
+      </div>
+    </div>
+  `,onMount(o){const t=ss(o,{triggerSelector:'[data-video-trigger="karp-dyslexia"]',src:`${is}/alex-karp-dyslexia.mp4`,poster:`${j}/video-posters/alex-karp-dyslexia-poster.jpg`,title:"Alex Karp（Palantir CEO）談閱讀障礙與獨立思考（NYT DealBook・繁體中文字幕）"});return{onSlideLeave:()=>t.close()}}}),Oa=H({id:"p2-slide-14",eyebrow:"14 企業案例 2（上）· AppLovin 客戶與投放實景",eyebrowClass:"green",title:"AppLovin（APP）：它的客戶是誰？廣告實際投放在哪裡？",subtitle:"你玩免費手機遊戲時為了多一條命看的 30 秒廣告，背後經常就是 AppLovin 的競價系統",source:"業務架構：AppLovin MAX（流量聚合中介）＋ Axon AI（即時出價演算法）",notes:"很多同學聽過 AppLovin 股價漲很多，卻不知道它到底賣什麼。看右邊三支手機畫面就懂了：當你玩免費消消樂或休閒手遊，想多領金幣而點開的 30 秒獎勵影片、過關跳出的迷你試玩廣告，以及近年新增的 App 內電商購物卡，就是它的實體投放場域。它把全球數十萬款 App 的零碎廣告版位聚合起來，用 Axon AI 在毫秒間幫廣告主找到最可能付費的人。",bodyHtml:`
+    <div class="sb-grid-2-biz">
+      <div data-step="1" style="display:flex; flex-direction:column; gap:14px; min-height:0;">
+        <div class="sb-biz-header">
+          <div class="sb-biz-brand">
+            <div class="sb-biz-logo"><img src="${j}/logos/applovin.png" alt="AppLovin" /></div>
+            <div>
+              <div class="sb-biz-title">AppLovin</div>
+              <div class="sb-biz-sub">NASDAQ: APP｜行動 App 廣告競價平台</div>
+            </div>
+          </div>
+        </div>
+        <div class="sb-kv green" style="margin:0;">
+          <div class="sb-kv-label" style="color:var(--green);">誰付錢給它？（廣告主客戶）</div>
+          <div class="sb-kv-text"><b>① 全球手遊與行動 App 開發商</b>（核心大宗，追求精準買到願意課金的玩家）；<b>② 電商與 D2C 消費品牌</b>（近年重點拓展的新客戶群）。</div>
+        </div>
+        <div class="sb-kv blue" style="margin:0;">
+          <div class="sb-kv-label" style="color:var(--blue);">廣告實際出現在哪裡？（版位來源）</div>
+          <div class="sb-kv-text">透過自家 <b>MAX 中介平台</b>串接全球數十萬款免費休閒手遊與工具 App，把玩家過關或領獎勵時的零碎注意力，即時拍賣給出價最划算的廣告主。</div>
+        </div>
+        <div class="sb-kv" style="margin-top:auto; margin-bottom:0; border:2px solid var(--border);">
+          <div class="sb-kv-label" style="color:var(--ink);">AI 扮演的角色（Axon 引擎）</div>
+          <div class="sb-kv-text">過去人工投手只顧得起大品牌；Axon AI 在毫秒內依裝置與行為訊號預測轉化率，自動出價並從結果持續微調。</div>
+        </div>
+      </div>
+      <div class="sb-art-frame" data-step="2">
+        <img src="${j}/biz/applovin-placements.jpg" alt="AppLovin 廣告實體投放場景" style="flex:1; min-height:0;" />
+        <div class="sb-art-cap">實際投放場景：免費手遊 30 秒獎勵影片、可互動試玩廣告（Playable Ad）、App 內電商購物卡</div>
+      </div>
+    </div>
+  `}),Ra=Lr([{y:"2023底",v:39.9,l:"$39.9",rev:18.4,revLabel:"核心 $18.4億"},{y:"2024底",v:323.8,l:"$323.8",rev:32.2,revLabel:"核心 $32.2億"},{y:"2025底",v:673.8,l:"$673.8",rev:54.8,revLabel:"營收 $54.8億"},{y:"2026.12",v:400,l:"~$400 ↓",rev:76,revLabel:"TTM ~$76億"}],{maxVal:780,maxRev:88,color:"#E53935",revColor:"#1B8A5A",stockLegend:"APP 股價（美元）",revLegend:"核心廣告／年營收（美元）",highlightIdx:3,height:292}),Ba=H({id:"p2-slide-15",eyebrow:"15 企業案例 2（下）· AppLovin 近期大幅回檔的真實原因",eyebrowClass:"red",title:"AppLovin 為什麼近期大跌？看懂 AI 明星股背後的四重風險",subtitle:"股價從 $673.8 高點大幅回落至 ~$400——當一家公司利潤極高時，競爭、法務與信任檢驗也會跟著到來",source:"資料來源：公開市場資訊、Muddy Waters 放空報告、舊金山法院裁決與 2025–2026 財經報導",notes:"既然是大學總經課，我們不能只挑漲的講。AppLovin 從 2025 底的 673.8 美元大幅回落到 400 美元附近，背後有四個具體原因：第一，Meta 與 Unity 兩大對手正面夾擊；第二，AppLovin 控告 Unity 蒐集競價資料，但法院駁回緊急禁制令引發護城河疑慮；第三，先前的 Muddy Waters 放空報告質疑其資料追蹤合規與電商增量成效，加上 SEC 審查與集體訴訟；第四，漲多後的高 Beta 估值修正。",bodyHtml:`
+    <div class="sb-grid-2" style="align-items:stretch;">
+      <div class="sb-card" data-step="1" style="justify-content:space-between;">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <h3 style="margin:0;">APP 股價 × 年營收（美元）</h3>
+            <span class="sb-stat-pill red">營收創高・股價回檔 40%</span>
+          </div>
+          <div style="font-size:19px; color:var(--muted); font-weight:600; margin-bottom:6px;">核心廣告營收連年高成長，但 2026 年估值倍數遭競爭與合規壓縮</div>
+        </div>
+        ${Ra}
+        <div class="sb-kv" style="margin-top:12px; margin-bottom:0;">
+          <div class="sb-kv-label" style="color:var(--ink);">公司方立場</div>
+          <div class="sb-kv-text">管理層否認放空指控，強調核心手遊與電商營收及現金流仍維持高成長，多空雙方分歧劇烈。</div>
+        </div>
+      </div>
+      <div class="sb-card red" data-step="2" style="justify-content:space-between;">
+        <h3 style="color:var(--red); margin-bottom:10px;">近期股價大幅回檔的四個主因</h3>
+        <div style="display:flex; flex-direction:column; gap:11px; flex:1; justify-content:center;">
+          <div class="sb-kv red" style="margin:0; padding:11px 16px;">
+            <div class="sb-kv-label" style="color:var(--red);">① Meta 與 Unity 正面競爭加劇</div>
+            <div class="sb-kv-text" style="font-size:19.5px;">Meta 強化 iOS 廣告 AI 競價力道；對手 Unity 的 Vector 廣告平台快速成長，市場擔憂 AppLovin 的抽成率受壓。</div>
+          </div>
+          <div class="sb-kv yellow" style="margin:0; padding:11px 16px;">
+            <div class="sb-kv-label" style="color:var(--yellow);">② 競價資料法律戰失利</div>
+            <div class="sb-kv-text" style="font-size:19.5px;">AppLovin 控告 Unity 透過 SDK 取得 MAX 拍賣價格資料，但舊金山法院駁回緊急禁制令，引發數據護城河鬆動擔憂。</div>
+          </div>
+          <div class="sb-kv blue" style="margin:0; padding:11px 16px;">
+            <div class="sb-kv-label" style="color:var(--blue);">③ 放空報告與 SEC 監管陰影</div>
+            <div class="sb-kv-text" style="font-size:19.5px;">Muddy Waters 等機構曾質疑其跨平台追蹤合規性與電商真實增量（指逾半為再行銷），並伴隨 SEC 調查消息。</div>
+          </div>
+          <div class="sb-kv" style="margin:0; padding:11px 16px;">
+            <div class="sb-kv-label" style="color:var(--ink);">④ 高估值遇上軟體股修正</div>
+            <div class="sb-kv-text" style="font-size:19.5px;">累計漲幅過大、高 Beta 體質在科技軟體族群轉弱時，面臨明顯的獲利了結賣壓。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  `}),ja=H({id:"p2-slide-16",eyebrow:"16 企業案例 3（上）· Duolingo 具體 AI 產品",eyebrowClass:"green",title:"Duolingo（DUOL）：AI 實際改寫了哪些學習體驗？",subtitle:"過去 12 年人工做出 100 門課，導入生成式 AI 後不到 1 年就建出 148 門新課程，並推出即時視訊口說",source:"資料來源：Duolingo 產品發布與公開財報資料（2025–2026）",notes:"第三家來看大家手機裡可能裝過的 Duolingo。我們講具體一點：它的 AI 應用不只是一個抽象口號，而是落在三個具體產品功能——跟角色 Lily 即時視訊練口說、答錯時即時拆解文法原因、以及用生成式 AI 在一年內做出 148 門過去根本回不了本的小語種課程。",bodyHtml:`
+    <div class="sb-grid-2-biz">
+      <div data-step="1" style="display:flex; flex-direction:column; gap:14px; min-height:0;">
+        <div class="sb-biz-header">
+          <div class="sb-biz-brand">
+            <div class="sb-biz-logo"><img src="${j}/logos/duolingo.svg" alt="Duolingo" /></div>
+            <div>
+              <div class="sb-biz-title">Duolingo 多鄰國</div>
+              <div class="sb-biz-sub">NASDAQ: DUOL｜語言學習平台</div>
+            </div>
+          </div>
+          <span class="sb-stat-pill green">1 年新增 148 門課</span>
+        </div>
+        <div class="sb-kv green" style="margin:0;">
+          <div class="sb-kv-label" style="color:var(--green);">① Video Call with Lily（AI 即時視訊口說）</div>
+          <div class="sb-kv-text">Duolingo Max 旗艦功能：讓用戶與經典角色 Lily 進行即時語音視訊對話，系統會依你的 CEFR 語言程度自然調整語速與難度。</div>
+        </div>
+        <div class="sb-kv blue" style="margin:0;">
+          <div class="sb-kv-label" style="color:var(--blue);">② Explain My Answer（即時文法拆解）</div>
+          <div class="sb-kv-text">過去練習答錯只能看標準答案；導入 LLM 後，點一下就能針對你的具體錯句解釋背後語法邏輯，接近私人助教的回饋。</div>
+        </div>
+        <div class="sb-kv yellow" style="margin-top:auto; margin-bottom:0;">
+          <div class="sb-kv-label" style="color:var(--yellow);">③ 148 門長尾課程量產</div>
+          <div class="sb-kv-text">過去 <b>12 年</b>靠人工團隊才累積 100 門課；改用 AI 生成題庫、翻譯與語音流程後，<b>不到 1 年就推出 148 門</b>新語種組合課程。</div>
+        </div>
+      </div>
+      <div class="sb-art-frame" data-step="2">
+        <img src="${j}/biz/duolingo-biz.jpg" alt="Duolingo AI 家教意象圖" style="flex:1; min-height:0;" />
+        <div class="sb-art-cap">產品演進意象：從單向選擇題 App，走向 1 對 1 口說互動與大量長尾課程生成</div>
+      </div>
+    </div>
+  `}),Na=H({id:"p2-slide-17",eyebrow:"17 企業案例 3（下）· Duolingo 財務表現與轉型代價",eyebrowClass:"green",title:"Duolingo 的另一面：營收破 10 億美元背後的成本與公關風波",subtitle:"AI 確實推高了營收與高階訂閱，但也同步帶來算力毛利壓力與用戶反彈——這才是真實的企業轉型",source:"資料來源：Duolingo 公開財報、TechCrunch 報導（2025.04 AI-First 內部信爭議與毛利率變動）",notes:"同樣我們看 Duolingo 的正反兩面。正面來看，營收突破 10.4 億美元、日活用戶 6,490 萬、付費訂戶 1,310 萬，高階方案 Max 拉高了客單價。但反面代價也很真實：第一，即時語音視訊的 AI 推論非常吃算力，讓毛利率一度從 73% 掉到 71.1%；第二，2025 年 4 月執行長發出 AI-first 宣言、宣布縮減外包人力與限制徵才，引發不少忠實用戶反感甚至退訂抗議。轉型從來不是只有好消息。",bodyHtml:`
+    <div style="display:flex; flex-direction:column; gap:24px; flex:1; min-height:0;">
+      <div class="sb-kpi-grid" data-step="1" style="margin-top:0;">
+        <div class="sb-kpi-tile" style="background:#FFFFFF; border:3px solid var(--green); padding:24px 18px;">
+          <div class="sb-kpi-val" style="font-size:48px;">$10.4 億</div>
+          <div class="sb-kpi-lbl" style="font-size:20px; margin-top:6px;">年營收規模（美元）</div>
+        </div>
+        <div class="sb-kpi-tile" style="background:#FFFFFF; border:3px solid var(--blue); padding:24px 18px;">
+          <div class="sb-kpi-val" style="font-size:48px; color:var(--blue);">6,490 萬</div>
+          <div class="sb-kpi-lbl" style="font-size:20px; margin-top:6px;">每日活躍用戶（DAU）</div>
+        </div>
+        <div class="sb-kpi-tile" style="background:#FFFFFF; border:3px solid var(--yzu-yellow); padding:24px 18px;">
+          <div class="sb-kpi-val" style="font-size:48px; color:var(--yellow);">1,310 萬</div>
+          <div class="sb-kpi-lbl" style="font-size:20px; margin-top:6px;">付費訂閱用戶（含 Max 高階方案）</div>
+        </div>
+      </div>
+      <div class="sb-grid-2" data-step="2">
+        <div class="sb-card yellow" style="justify-content:center;">
+          <h3 style="color:var(--yellow); margin-bottom:16px;">代價 ①：AI 推論成本壓抑短期毛利</h3>
+          <ul style="gap:14px;">
+            <li>傳統選擇題 App 的邊際伺服器成本極低；但 <b>Video Call with Lily</b> 涉及即時語音辨識、模型對話與動畫生成，算力消耗明顯提高。</li>
+            <li>財報顯示，Duolingo 毛利率曾由 <b>73.0% 短期下滑至 71.1%</b>，直到模型最佳化與降價後才逐步緩解。</li>
+          </ul>
+        </div>
+        <div class="sb-card red" style="justify-content:center;">
+          <h3 style="color:var(--red); margin-bottom:16px;">代價 ②：「AI-First」宣言引發用戶反彈</h3>
+          <ul style="gap:14px;">
+            <li>2025 年 4 月執行長 Luis von Ahn 公開宣布轉型「AI-first」，逐步以 AI 取代外包課程編寫並收緊增員。</li>
+            <li>公告引發社群強烈批評，許多忠實用戶刻意中斷多年的連勝紀錄（Streak）並退訂抗議，公司事後也坦言溝通方式欠缺同理心。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  `}),qa=H({id:"p2-slide-18",eyebrow:"18 企業案例 4 · 軟體開發平權",eyebrowClass:"blue",title:"Lovable & Cursor：當開發軟體的門檻大幅下降",subtitle:"過去做一個客製小工具往往得外包數十萬元；現在個人用自然語言就能快速做出可用原型",source:"市場數據：Lovable ARR 達 $6 億美元、Cursor（Anysphere）ARR 達 $40 億美元（2026）",notes:"最後一組企業案例是 Lovable 與 Cursor。過去中小企業或個人有很多細碎的數位需求，卻請不起工程師開發；這類工具讓軟體製作門檻大幅下移，讓一人就能快速把想法變成能運行的產品，也因此創造出極快的訂閱營收成長。",bodyHtml:`
+    <div class="sb-grid-2-biz">
+      <div data-step="1" style="display:flex; flex-direction:column; gap:14px; min-height:0;">
+        <div class="sb-biz-header">
+          <div class="sb-biz-brand">
+            <div class="sb-biz-logo"><img src="${j}/logos/lovable.png" alt="Lovable" /></div>
+            <div class="sb-biz-logo"><img src="${j}/logos/cursor.svg" alt="Cursor" /></div>
+            <div>
+              <div class="sb-biz-title">Lovable &amp; Cursor</div>
+              <div class="sb-biz-sub">AI 軟體生成與輔助開發工具代表</div>
+            </div>
+          </div>
+        </div>
+        <div class="sb-kv red" style="margin:0;">
+          <div class="sb-kv-label" style="color:var(--red);">過去的門檻</div>
+          <div class="sb-kv-text">中小店家與個人有許多微小的流程痛點（預約、內部表單、分析工具），但外包開發費用高、維護更貴，長期只能靠手工處理。</div>
+        </div>
+        <div class="sb-kv green" style="margin:0;">
+          <div class="sb-kv-label" style="color:var(--green);">Vibe Coding 帶來的改變</div>
+          <div class="sb-kv-text">不懂寫程式的人也能透過自然語言描述需求、反覆修改，把開發原型的時間從幾個月壓縮到幾天甚至幾小時。</div>
+        </div>
+        <div class="sb-card soft" style="padding:18px 24px; margin-top:auto;">
+          <div class="sb-hbar-row" style="margin-bottom:14px;">
+            <div class="sb-hbar-head" style="font-size:20px;"><span>Lovable（無碼 AI 應用生成）</span><span style="color:var(--blue);">$6 億美元 ARR</span></div>
+            <div class="sb-hbar-track" style="height:22px;"><div class="sb-hbar-fill" style="width:18%; background:var(--blue);"></div></div>
+          </div>
+          <div class="sb-hbar-row" style="margin-bottom:0;">
+            <div class="sb-hbar-head" style="font-size:20px;"><span>Cursor（AI 程式開發環境）</span><span style="color:var(--green);">$40 億美元 ARR</span></div>
+            <div class="sb-hbar-track" style="height:22px;"><div class="sb-hbar-fill" style="width:100%; background:var(--green);"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="sb-art-frame" data-step="2">
+        <img src="${j}/biz/vibe-coding-biz.jpg" alt="Vibe Coding 一人團隊意象圖" style="flex:1; min-height:0;" />
+        <div class="sb-art-cap">開發方式轉變：一個人提出構想與規格，由多個 AI 助手分工完成介面與邏輯</div>
+      </div>
+    </div>
+  `}),Ha=H({id:"p2-slide-19",eyebrow:"19 進行式 · 一人公司的興起",eyebrowClass:"purple",title:"利用 AI，「一人創造一個 Team 的價值」已是進行式",subtitle:"美國千萬美元單人企業 2023–2025 成長近三倍；在台灣，也有越來越多年輕人走向精悍的一人事業",source:"來源：《天下雜誌》「一人公司」專題報導、台灣實戰案例（侯智薰）",notes:"把前面看到的 /swarm 與低門檻開發工具合起來看，已經開始改變創業型態。《天下雜誌》整理指出，美國營收破千萬美元的單人企業兩年內成長近三倍，創辦人多為 Z 世代；在台灣也有像侯智薰這樣不靠大辦公室、靠系統與工具做到千萬營收的一人公司案例。",bodyHtml:`
+    <div class="sb-grid-2" style="align-items:stretch;">
+      <div class="sb-card" data-step="1" style="padding:22px 24px; justify-content:space-between;">
+        <div class="sb-tag red" style="align-self:flex-start; margin-bottom:10px;">《天下雜誌》專題觀察</div>
+        <div style="border:2px solid var(--border); border-radius:16px; overflow:hidden; background:#FFFFFF; flex:1; min-height:0; display:flex; align-items:center; justify-content:center;">
+          <img src="${j}/mfb/cw-solopreneur.jpg" alt="天下雜誌 一人公司報導" style="width:100%; height:100%; object-fit:contain; display:block;" />
+        </div>
+        <div class="sb-kv blue" style="margin-top:14px; margin-bottom:0;">
+          <div class="sb-kv-label" style="color:var(--blue);">值得關注的趨勢</div>
+          <div class="sb-kv-text">美國營收突破千萬美元的單人企業在 <b>2023 至 2025 年成長近三倍</b>——不雇用大量員工也能建立具規模的事業，正在從例外變成常態。</div>
+        </div>
+      </div>
+      <div class="sb-card" data-step="2" style="padding:22px 24px; justify-content:space-between;">
+        <div class="sb-tag green" style="align-self:flex-start; margin-bottom:10px;">台灣在地案例</div>
+        <div style="border:2px solid var(--border); border-radius:16px; overflow:hidden; background:#FFFFFF; flex:1; min-height:0; display:flex; align-items:center; justify-content:center;">
+          <img src="${j}/mfb/hou-solopreneur.jpg" alt="侯智薰 一人公司案例" style="width:100%; height:100%; object-fit:contain; display:block;" />
+        </div>
+        <div style="font-size:20px; font-weight:700; color:var(--muted); margin-top:12px; text-align:center;">
+          把重複性流程交給工具與自動化，一個人也能承擔過去小型團隊的營運量。
+        </div>
+      </div>
+    </div>
+  `}),Va=H({id:"p2-slide-20",eyebrow:"20 制度經濟學視角 · 交易成本",eyebrowClass:"green",title:"用經濟學解釋：寇斯（Coase）的交易成本與人效變化",subtitle:"當 AI 把內部溝通與外部協調成本大幅壓低，小而精的團隊開始創造驚人的人均產值",source:"理論對接：Ronald Coase《廠商的本質》（1937）× 2026 企業人均年產值比較",notes:"用 1991 年諾貝爾經濟學獎得主寇斯的理論來看就非常清楚：公司之所以存在，是因為去市場上找人簽約協調的「交易成本」太高。當 AI 把這層協調成本壓低，傳統大型組織的中層摩擦力反而成了負擔，像 Cursor 僅約 300 人就能支撐 40 億美元 ARR，人均產值達到傳統財星 500 強的 26 倍。",bodyHtml:`
+    <div style="display:flex; flex-direction:column; gap:22px; flex:1; justify-content:center; min-height:0;">
+      <div class="sb-portrait green" data-step="1" style="padding:20px 26px;">
+        <img src="${j}/people/ronald-coase.jpg" alt="Ronald Coase" />
+        <div>
+          <div class="sb-portrait-name">Ronald Coase（寇斯）｜1991 諾貝爾經濟學獎《廠商的本質》</div>
+          <div class="sb-portrait-desc">企業規模的邊界，取決於「內部管理成本」與「外部市場交易成本」的權衡；當 AI 壓低協調成本，精悍小團隊與一人公司便獲得前所未有的競爭空間。</div>
+        </div>
+      </div>
+      <div class="sb-card" data-step="1" style="padding:26px 34px; flex:1; justify-content:center;">
+        <h3 style="margin-bottom:22px;">每位員工年均產值對比（Revenue per Employee）</h3>
+        <div class="sb-hbar-row">
+          <div class="sb-hbar-head"><span>傳統財星 500 強企業平均</span><span style="color:var(--muted);">約 $50 萬美元 / 人</span></div>
+          <div class="sb-hbar-track"><div class="sb-hbar-fill" style="width:4%; background:#8E8A80;"></div></div>
+        </div>
+        <div class="sb-hbar-row">
+          <div class="sb-hbar-head"><span>Lovable（約 146 人創 $4 億階段）</span><span style="color:var(--blue);">約 $270 萬美元 / 人（5.4 倍）</span></div>
+          <div class="sb-hbar-track"><div class="sb-hbar-fill" style="width:20%; background:var(--blue);"></div></div>
+        </div>
+        <div class="sb-hbar-row" style="margin-bottom:0;">
+          <div class="sb-hbar-head"><span>Cursor（約 300 人創 $40 億 ARR）</span><span style="color:var(--green); font-size:26px;">約 $1,330 萬美元 / 人（26 倍）</span></div>
+          <div class="sb-hbar-track"><div class="sb-hbar-fill" style="width:100%; background:var(--green);"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-takeaway" data-step="2">
+      對照過去：傳統軟體公司做到 40 億美元年營收往往需要上萬人；AI 時代的組織形態正在改寫。
+    </div>
+  `}),Ya=H({id:"p2-slide-21",eyebrow:"21 台灣結構觀察（一）· 荷蘭病與鮑莫成本病",eyebrowClass:"red",title:"「12% vs. 61%」的台灣結構：為何人均 GDP 走高，多數人卻無感？",subtitle:"台灣人均 GDP 已超越日韓、邁向 4.5 萬美元，但高科技紅利與大多數就業人口之間存在明顯落差",source:"資料來源：主計總處《國民所得統計》《人力資源調查》《受僱員工薪資調查》（2025–2026）",notes:"把鏡頭拉回台灣。2025 年台灣人均 GDP 約 3.95 萬美元超越日韓，2026 年站上 4.5 至 4.6 萬美元。但為什麼多數人覺得無感？因為撐起近四成 GDP 的電子與 ICT 製造業高度自動化，只占約 12% 就業人口；而 61% 的台灣勞工在內需服務業。這正是經濟學裡經典的「荷蘭病」加上「鮑莫成本病」。",bodyHtml:`
+    <div class="sb-grid-2-wide" style="align-items:stretch;">
+      <div class="sb-card" data-step="1" style="justify-content:space-between;">
+        <div>
+          <h3 style="margin-bottom:6px;">GDP 貢獻與就業人數的結構落差</h3>
+          <div style="font-size:19.5px; color:var(--muted); font-weight:600; margin-bottom:20px;">2025 人均 GDP 約 $3.95 萬超車日韓；2026 站上 $4.5～4.6 萬美元</div>
+        </div>
+        <div class="sb-hbar-row">
+          <div class="sb-hbar-head">
+            <span>電子零組件與 ICT 製造業（製造業占 GDP 約 38.5%）</span>
+            <span style="color:var(--blue); font-size:26px;">約占 12% 就業</span>
+          </div>
+          <div class="sb-hbar-track" style="height:34px;"><div class="sb-hbar-fill" style="width:12%; background:var(--blue);"></div></div>
+          <div style="font-size:19px; font-weight:700; color:var(--blue); margin-top:8px;">2025 全時年薪中位數：電子零組件 107.7 萬｜電腦光學 104.6 萬（製造業總人數連 6 年微降）</div>
+        </div>
+        <div class="sb-hbar-row" style="margin-top:22px; margin-bottom:0;">
+          <div class="sb-hbar-head">
+            <span>內需服務業（餐飲、零售、民生與支援服務）</span>
+            <span style="color:var(--red); font-size:26px;">占約 61% 就業</span>
+          </div>
+          <div class="sb-hbar-track" style="height:34px;"><div class="sb-hbar-fill" style="width:61%; background:var(--red);"></div></div>
+          <div style="font-size:19px; font-weight:700; color:var(--red); margin-top:8px;">2025 年薪中位數：服務業整體 57.7 萬｜住宿餐飲 47.6 萬（僅金融保險 114.3 萬破百萬）</div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:22px;" data-step="2">
+        <div class="sb-card red" style="flex:1; justify-content:center;">
+          <h3 style="color:var(--red); font-size:27px;">荷蘭病（Dutch Disease）</h3>
+          <p style="margin-top:8px;">單一強勢出口產業吸引大量資本、電力與頂尖人才，推升匯率與資產價格，使其他產業相對承壓。</p>
+        </div>
+        <div class="sb-card yellow" style="flex:1; justify-content:center;">
+          <h3 style="color:var(--yellow); font-size:27px;">鮑莫成本病（Baumol&apos;s Cost Disease）</h3>
+          <p style="margin-top:8px;">製造業生產力快速提升，但 61% 勞工所在的傳統服務業效率改善緩慢——如何把 AI 導入服務業，是縮小落差的關鍵。</p>
+        </div>
+      </div>
+    </div>
+  `}),Ga=H({id:"p2-slide-22",eyebrow:"22 給元智同學的一封信 · Risk Capital 的 AI 解方",eyebrowClass:"green",title:"台灣不容易拿到 Risk Capital，但在 AI 時代，你們有了新的路",subtitle:"誠實面對台灣早期創投稀缺的現實——當開發與試錯成本驟降，你不必再等別人點頭才能開始",source:"寫給大二同學：台灣資金結構偏保守，但 AI 第一次把「啟動門檻」拉到個人可負擔的範圍",notes:"這一頁我想很真誠地跟大家聊一件事。很多有想法的台灣年輕人常覺得挫折：矽谷有很多願意陪你賠錢試錯的 Risk Capital（風險資本），但台灣資金習慣流向成熟硬體、房地產或高股息 ETF，早期創業確實很難募資。但這也是 AI 時代最讓人感到希望的地方——過去沒有三千萬你組不起團隊，現在一兩個人就能做出產品、直接用客戶現金流養活自己，甚至跨海對接全球市場。不要因為台灣環境保守，就先替自己畫地自限。",bodyHtml:`
+    <div style="display:flex; flex-direction:column; gap:20px; flex:1; min-height:0;">
+      <div class="sb-kv" data-step="1" style="background:#FFFFFF; border:3px solid var(--border); margin:0; padding:16px 24px; flex-shrink:0;">
+        <div class="sb-kv-label" style="color:var(--muted);">先誠實看見現實</div>
+        <div class="sb-kv-text" style="font-size:22px;">台灣的資本文化偏向穩健配息、硬體製造與不動產，早期願意承擔高失敗率的 <b>Risk Capital（風險資本）</b> 確實比美國稀缺許多。</div>
+      </div>
+      <div class="sb-grid-3" data-step="1" style="flex:1;">
+        <div class="sb-card green">
+          <div class="sb-tag green" style="align-self:flex-start; margin-bottom:12px;">解方 01</div>
+          <h3 style="font-size:26px;">把啟動成本降到接近零<br/>（靠現金流長大）</h3>
+          <p style="margin-top:10px;">過去做產品得先募資養十人團隊；現在一兩個人善用 AI 工具就能完成原型與上線，用第一批付費用戶的營收養活自己（Bootstrapping），不再非靠創投不可。</p>
+        </div>
+        <div class="sb-card blue">
+          <div class="sb-tag blue" style="align-self:flex-start; margin-bottom:12px;">解方 02</div>
+          <h3 style="font-size:26px;">市場面向全球<br/>資本自然會跨海而來</h3>
+          <p style="margin-top:10px;">軟體、跨境金流與網路社群沒有國界。當你的產品在海外已有真實付費用戶與成長曲線，就能直接對接 YC、國際天使或海外早期資本，不必受限本地池子。</p>
+        </div>
+        <div class="sb-card yellow">
+          <div class="sb-tag yellow" style="align-self:flex-start; margin-bottom:12px;">解方 03</div>
+          <h3 style="font-size:26px;">從身邊 61% 的服務業<br/>找到第一個真實客戶</h3>
+          <p style="margin-top:10px;">台灣有滿滿還沒數位化的診所、餐飲、工廠與中小企業。不需要一開始就做宏大題目——先認真幫身邊一位老闆省下每天兩小時，就是最紮實的起點。</p>
+        </div>
+      </div>
+      <div class="sb-takeaway yellow" data-step="2" style="margin-top:0;">
+        給在座各位：你們生在一個「不需要大資本、也能用好奇心與品味動手做東西」的年代——趁還在大學、試錯成本最低的時候，放心去試一次。
+      </div>
+    </div>
+  `}),Ua=H({id:"p2-slide-22a",eyebrow:"延伸影音 · Jeff Bezos 談 Risk Capital（NYT DealBook）",eyebrowClass:"blue",title:"Jeff Bezos：美國科技稱霸的真正秘密，80% 來自 Risk Capital",subtitle:"不是銀行體系（歐洲銀行也很好），而是「願為只有 10% 成功率的點子，押注五千萬美元種子資金」的風險資本",source:"來源：The New York Times DealBook Summit 專訪（Jeff Bezos｜Amazon 創辦人・Blue Origin 創辦人）",notes:"承接上一頁台灣不容易拿到 Risk Capital 的現實，花一分鐘看 Amazon 創辦人 Jeff Bezos 在紐約時報 DealBook 峰會上怎麼講這件事。他直言：為什麼大型科技巨頭幾乎都誕生在美國？十分裡有八分是因為美國有全世界最強的 Risk Capital（風險資本）體系——這跟銀行體系無關，歐洲的銀行一樣很發達；差別在於，在美國你可以為一個「只有 10% 成功機率」的瘋狂點子募到 5,000 萬美元種子輪，因為背後的投資人算的是「整體期望值（Expected Value）為正」。這正好把我們 Part 1 講的「銀行 vs. 創投分工」跟 Part 2 台灣的處境串成一條線！",bodyHtml:`
+    <div
+      class="sb-card dark"
+      data-step="1"
+      style="flex:0 0 auto; flex-direction:row; align-items:center; justify-content:space-between; gap:26px; padding:20px 28px; margin-bottom:20px;"
+    >
+      <div style="display:flex; align-items:center; gap:26px; flex:1; min-width:0;">
+        <img
+          src="${j}/people/jeff-bezos.jpg"
+          alt="Jeff Bezos"
+          style="width:162px; height:162px; border-radius:50%; object-fit:cover; object-position:center 18%; border:5px solid var(--yzu-yellow); flex-shrink:0;"
+        />
+        <div>
+          <div style="font-size:28px; font-weight:900; line-height:1.38; margin-bottom:8px; color:#FFFFFF;">
+            「不是銀行體系——歐洲的銀行也很好。差別在於你能募到 5,000 萬美元種子資金，去做一件<span style="color:#F4B400;">只有 10% 成功率</span>的事，因為整體期望值仍是正的。」
+          </div>
+          <div style="font-size:19px; color:#D4D0C8; font-style:italic; line-height:1.35; margin-bottom:6px;">
+            “It’s not the banking system — Europe has a good banking system. Here you can raise $50M of seed capital for something with a 10% chance of working, because the expected value is still positive.”
+          </div>
+          <div style="font-size:20px; font-weight:800; color:#93C5FD;">
+            — Jeff Bezos｜Amazon 創辦人（NYT DealBook Summit）
+          </div>
+        </div>
+      </div>
+      <button
+        type="button"
+        class="sb-video-trigger"
+        data-video-trigger="bezos-risk-capital"
+        data-interactive="true"
+        aria-label="播放 Jeff Bezos 談 Risk Capital 專訪影片（含繁體中文字幕）"
+        style="width:300px; height:170px;"
+      >
+        <img src="${j}/video-posters/jeff-bezos-risk-capital-poster.jpg" alt="Jeff Bezos 談 Risk Capital 專訪影片縮圖" />
+        <span class="sb-video-play-circle">▶</span>
+        <span class="sb-video-pill">點擊播放（1:12・繁中字幕）</span>
+      </button>
+    </div>
+
+    <div class="sb-grid-2" data-step="2" style="flex:1;">
+      <div class="sb-card blue" style="justify-content:center;">
+        <h3 style="color:var(--blue); margin-bottom:12px;">🏦 呼應 Part 1：為什麼「好銀行」換不到科技巨頭？</h3>
+        <ul style="gap:12px;">
+          <li><strong>銀行看下檔風險：</strong>放款頂多賺固定利息，承擔不起 90% 的倒閉率，因此歐洲與台灣的好銀行都只敢借給成熟資產。</li>
+          <li><strong>Risk Capital 看正期望值：</strong>10 家倒 9 家沒關係，只要 1 家成長 100 倍，整體期望值仍大幅為正——這套制度極難被他國複製。</li>
+        </ul>
+      </div>
+      <div class="sb-card green" style="justify-content:center;">
+        <h3 style="color:var(--green); margin-bottom:12px;">🇹🇼 台灣與大二生的兩層反思</h3>
+        <ul style="gap:12px;">
+          <li><strong>總經層面：</strong>一個國家的創新速度，不只看人才與技術，更取決於金融體系有沒有「輸得起」的風險資本池。</li>
+          <li><strong>個人行動：</strong>既然台灣難以複製矽谷式 $50M 種子輪，AI 讓個人用極低成本試錯、直接靠全球營收成長，正是台灣年輕人繞過資本短板的新槓桿。</li>
+        </ul>
+      </div>
+    </div>
+  `,onMount(o){const t=ss(o,{triggerSelector:'[data-video-trigger="bezos-risk-capital"]',src:`${is}/jeff-bezos-risk-capital.mp4`,poster:`${j}/video-posters/jeff-bezos-risk-capital-poster.jpg`,title:"Jeff Bezos 談為何 Risk Capital 是美國成功的關鍵（NYT DealBook・繁體中文字幕）"});return{onSlideLeave:()=>t.close()}}});function Or(o,{maxVal:t,color:e,fillRgba:i,highlightIdx:s=o.length-1,refLine:r=100,refLabel:n=""}){const v=m=>56+608*m/(o.length-1),b=m=>178-m/t*140,p=`${v(0)},178 `+o.map((m,x)=>`${v(x).toFixed(1)},${b(m.v).toFixed(1)}`).join(" ")+` ${v(o.length-1)},178`,g=o.map((m,x)=>`${x===0?"M":"L"} ${v(x).toFixed(1)} ${b(m.v).toFixed(1)}`).join(" "),_=b(r),y=o.map((m,x)=>{const w=v(x),S=b(m.v),k=x===s;return`
+        <circle cx="${w.toFixed(1)}" cy="${S.toFixed(1)}" r="${k?8.5:6}" fill="${e}" stroke="#FFFFFF" stroke-width="3" />
+        <text x="${x===o.length-1?w-8:w}" y="${(S-14).toFixed(1)}" text-anchor="middle" font-size="${k?20:18}" font-weight="${k?900:700}" fill="${k?e:"#1A1A1A"}">${m.l}</text>
+        <text x="${w.toFixed(1)}" y="202" text-anchor="middle" font-size="17" font-weight="${k?800:600}" fill="${k?"#1A1A1A":"#66635C"}">${m.y}</text>
+      `}).join("");return`
+    <svg viewBox="0 0 720 212" style="width:100%; height:auto; display:block;">
+      <line x1="40" y1="${_.toFixed(1)}" x2="680" y2="${_.toFixed(1)}" stroke="#9E9A90" stroke-width="2.2" stroke-dasharray="8 6" />
+      <text x="676" y="${(_-8).toFixed(1)}" text-anchor="end" font-size="16" font-weight="800" fill="#757575">${n}</text>
+      <line x1="38" y1="178" x2="682" y2="178" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" />
+      <polygon points="${p}" fill="${i}" />
+      <path d="${g}" data-draw="1" fill="none" stroke="${e}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+      ${y}
+    </svg>
+  `}const Xa=Or([{y:"2000",v:75,l:"75%"},{y:"2008前",v:180,l:"180%"},{y:"2015",v:170,l:"170%"},{y:"2020",v:245,l:"245%"},{y:"2023",v:275,l:"275%"},{y:"2026",v:385,l:"~385%"}],{maxVal:450,color:"#E53935",fillRgba:"rgba(229,57,53,0.11)",highlightIdx:5,refLine:100,refLabel:"傳統 100% 參考線"}),Ka=Or([{y:"2000",v:148,l:"148%"},{y:"2008前",v:110,l:"110%"},{y:"2015",v:125,l:"125%"},{y:"2020",v:195,l:"195%"},{y:"2024",v:212,l:"212%"},{y:"2026",v:235,l:"~235%"}],{maxVal:450,color:"#1E64D8",fillRgba:"rgba(30,100,216,0.11)",highlightIdx:5,refLine:100,refLabel:"同軸 100% 參考線"}),Wa=H({id:"p2-slide-23",eyebrow:"23 台灣結構觀察（二）· 巴菲特指標雙圖與思辨",eyebrowClass:"yellow",title:"巴菲特指標（總市值 ÷ GDP）：台灣 vs. 美國，這套指標還有效嗎？",subtitle:"台美兩地指標皆處於歷史高位（台灣約 380%+、美國約 235%），正好用來練習批判思考經濟指標的限制",source:"資料來源：財經M平方（MacroMicro）、證交所、Wilshire 5000 / US BEA GDP 歷史數據（2000–2026）",notes:"這頁把台灣與美國過去 26 年的巴菲特指標並排來看。傳統課本寫超過 100% 就偏貴，但你會發現 2020 年後台美雙雙遠超這條線，台灣甚至來到 380% 以上。課堂上我們不急著下結論，而是練習思考兩邊的論點：這指標在跨國供應鏈與 AI 時代是不是結構性失真了？或者它仍在提醒我們集中度與回檔的財富風險？",bodyHtml:`
+    <div style="display:flex; flex-direction:column; gap:18px; flex:1; min-height:0;">
+      <div class="sb-grid-2" data-step="1" style="flex:0 0 auto;">
+        <div class="sb-card soft" style="padding:18px 22px; background:#FFFFFF;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span style="font-size:21px; font-weight:900; color:var(--red);">🇹🇼 台灣巴菲特指標（總市值 ÷ 台灣 GDP）</span>
+            <span class="sb-tag red">2026 約 380%+</span>
+          </div>
+          ${Xa}
+        </div>
+        <div class="sb-card soft" style="padding:18px 22px; background:#FFFFFF;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <span style="font-size:21px; font-weight:900; color:var(--blue);">🇺🇸 美國巴菲特指標（Wilshire 5000 ÷ 美國 GDP）</span>
+            <span class="sb-tag blue">2026 約 235%</span>
+          </div>
+          ${Ka}
+        </div>
+      </div>
+      <div class="sb-grid-2" data-step="2" style="flex:1;">
+        <div class="sb-card blue" style="padding:20px 26px; justify-content:center;">
+          <h3 style="color:var(--blue); font-size:25px; margin-bottom:10px;">觀點 A：為什麼這指標在今天「可能失真」？</h3>
+          <ul style="gap:8px;">
+            <li style="font-size:20.5px;"><b>口徑錯配</b>：上市企業（尤其台積電與美股科技巨頭）賺的是<b>全球營收</b>，分母卻只算單一國家一年內的 GDP。</li>
+            <li style="font-size:20.5px;"><b>折現與利潤結構改變</b>：資本市場提早折現 AI 未來現金流，且長期 QE 墊高了全球資產估值中樞。</li>
+          </ul>
+        </div>
+        <div class="sb-card red" style="padding:20px 26px; justify-content:center;">
+          <h3 style="color:var(--red); font-size:25px; margin-bottom:10px;">觀點 B：為什麼它依然有「風險提醒」價值？</h3>
+          <ul style="gap:8px;">
+            <li style="font-size:20.5px;"><b>高度集中風險</b>：台股單一權值占比逾 40%，評價處於歷史相對高緣，對單一產業景氣循環極為敏感。</li>
+            <li style="font-size:20.5px;"><b>財富效應放大</b>：當市值接近 GDP 的 4 倍，股市只要修正 20%，蒸發的帳面財富便逼近一整年 GDP。</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  `}),Ja=H({id:"p2-slide-24",eyebrow:"24 台灣結構觀察（三）· 製造與軟體的落差",eyebrowClass:"green",title:"台灣的結構反差：製造業占 GDP 38.5%，但軟體案例多在歐美",subtitle:"台灣在物理製造做到世界一流，而我們這堂課討論的 AI 應用與軟體企業，幾乎全數來自海外",source:"資料來源：主計總處（台灣製造業占 GDP 約 38.5%，相較美、英、法等國均低於 12%）",notes:"把今天的觀察做個對照：台灣製造業占 GDP 高達 38.5%，在已開發經濟體裡非常罕見，這是上一代累積下來的深厚實力。但回頭看今天聊的 Palantir、AppLovin、Duolingo、Lovable、Cursor，沒有一家在台灣。這正好指出了你們這一代可以著力的互補空間。",bodyHtml:`
+    <div class="sb-grid-2" data-step="1" style="align-items:stretch;">
+      <div class="sb-card blue" style="justify-content:space-between;">
+        <div>
+          <div class="sb-tag blue" style="margin-bottom:14px;">台灣累積三十年的強項</div>
+          <h3>製造業占 GDP 約 38.5%</h3>
+          <p style="margin-top:12px;">美、英、法等經濟體的製造業占比多低於 <b>12%</b>；台灣靠著極高的工程紀律與資本投入，成為全球 AI 硬體供應鏈不可或缺的一環。</p>
+        </div>
+        <div class="sb-kv blue" style="margin-bottom:0;">
+          <div class="sb-kv-label" style="color:var(--blue);">結構上的限制</div>
+          <div class="sb-kv-text">重資本製造高度仰賴廠房、電力與少數高階工程師，較難直接轉化為內需服務業的廣泛升級。</div>
+        </div>
+      </div>
+      <div class="sb-card green" style="justify-content:space-between;">
+        <div>
+          <div class="sb-tag green" style="margin-bottom:14px;">歐美吃下的另一塊拼圖</div>
+          <h3>第二層 AI 應用與軟體溢價</h3>
+          <p style="margin-top:12px;">Palantir、AppLovin、Duolingo、Lovable 與 Cursor 賺取的是「低邊際成本、面向全球用戶」的軟體與商業設計溢價。</p>
+        </div>
+        <div class="sb-kv green" style="margin-bottom:0;">
+          <div class="sb-kv-label" style="color:var(--green);">留給下一代的空間</div>
+          <div class="sb-kv-text">當 AI 降低了寫程式與跨語言的門檻，台灣年輕人有機會在「產業理解、產品品味與服務業應用」走出第二條成長曲線。</div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-takeaway" data-step="2">
+      上一代把實體製造做到極致；下一代的課題，是把 AI 應用帶進服務業與全球軟體市場。
+    </div>
+  `}),Za=H({id:"p2-slide-26",eyebrow:"25 總結 · 給大二生的三個方向",eyebrowClass:"yellow",title:"總結：當執行變得容易，哪些能力反而更值得花時間累積？",subtitle:"回到開場 Jascha 提到的 Taste——不必焦慮於跟模型比速度，把力氣放在真正稀缺的地方",source:"課堂收斂：品味（Taste）× 驗證與擔責 × 人際信任與長期資本觀念",notes:"最後留給大家三個很務實的方向：第一，多觀察真實世界、培養發現好問題的品味；第二，練習檢查與驗證 AI 產出的能力，成為敢為結果負責的人；第三，珍惜人與人之間的信任，並提早建立正確的長期投資與資本觀念。",bodyHtml:`
+    <div class="sb-grid-3" data-step="1" style="margin-bottom:22px;">
+      <div class="sb-card green">
+        <div class="sb-tag green" style="align-self:flex-start; margin-bottom:14px;">01 問題意識</div>
+        <h3>品味與判斷力<br/>（Taste）</h3>
+        <p style="margin-top:12px;">模型可以很快給出十種答案，但「哪個問題真正值得做？什麼設計真正體貼使用者？」依然高度依賴人類的經驗與感受。</p>
+      </div>
+      <div class="sb-card blue">
+        <div class="sb-tag blue" style="align-self:flex-start; margin-bottom:14px;">02 品質把關</div>
+        <h3>驗證與承擔責任<br/>（Verification）</h3>
+        <p style="margin-top:12px;">當產出變得廉價，能設計檢核標準、看出隱蔽錯誤，並願意為最終結果簽字負責的人，會越來越受重用。</p>
+      </div>
+      <div class="sb-card yellow">
+        <div class="sb-tag yellow" style="align-self:flex-start; margin-bottom:14px;">03 長期累積</div>
+        <h3>人際信任與資本觀念</h3>
+        <p style="margin-top:12px;">真實的人際合作與信任無法被複製；同時在年輕時就建立紀律的理財與資本配置觀念，讓時間站在自己這一邊。</p>
+      </div>
+    </div>
+    <div class="sb-portrait green" data-step="2" style="flex-shrink:0; padding:18px 26px;">
+      <img src="${j}/people/jascha-sohl-dickstein.jpg" alt="Jascha Sohl-Dickstein" />
+      <div>
+        <div class="sb-portrait-name">呼應開場：Jascha Sohl-Dickstein 的提醒</div>
+        <div class="sb-portrait-desc">不必跟 AI 比誰背得多、寫得快——從大學時期開始，練習當提出好問題的人、懂驗證把關的人，也是願意動手解決身邊小問題的人。</div>
+      </div>
+    </div>
+  `}),Qa=H({id:"p2-slide-27",eyebrow:"26 附錄 · 原 Ch10 理論對照",eyebrowClass:"blue",title:"附錄：這堂 AI 專題與原 Ch10《經濟成長理論》對照表",subtitle:"保留原教案的核心總經直覺與模型脈絡，將較繁瑣的微積分推導留給課本自修",source:"留給課本自修：Harrod-Domar 刃鋒均衡推導、Peacock/Sato 政府投資微分方程、Solow Bernoulli 證明",notes:"這頁方便大家課後複習與對照教科書章節，所有原 Ch10 的經濟直覺都已經融入今天討論的真實案例裡。",bodyHtml:`
+    <div data-step="1" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <table class="sb-table">
+        <thead>
+          <tr>
+            <th style="width:31%;">課堂討論主題</th>
+            <th style="width:30%;">對應原 Ch10 / 總經理論</th>
+            <th style="width:39%;">核心經濟直覺（免微積分版）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. /swarm 協作與寫程式轉型</td>
+            <td><span class="sb-tag red">Schumpeter 創造性破壞（10.1）</span></td>
+            <td>驗證迴圈最短的工作最先重組，舊流程逐步被新分工替代。</td>
+          </tr>
+          <tr>
+            <td>2. SF Fed × Indeed 與台灣金融業數據</td>
+            <td><span class="sb-tag blue">Harrod vs. Solow 中性技術（10.3.1）</span></td>
+            <td>技術若能擴大產值與互補，總就業可成長；純替代則壓縮勞動需求。</td>
+          </tr>
+          <tr>
+            <td>3. 職涯階梯斷裂與初階實作減少</td>
+            <td><span class="sb-tag yellow">人力資本 H &amp; 邊做邊學（10.3.1–2）</span></td>
+            <td>初階實作機會縮減，促使教育與企業重新設計人才養成路徑。</td>
+          </tr>
+          <tr>
+            <td>4. 資安門檻翻轉與四家企業案例</td>
+            <td><span class="sb-tag green">邊際成本下移 &amp; Missing Markets</span></td>
+            <td>執行成本下降打開過去不划算的長尾市場，同時伴隨競爭與合規挑戰。</td>
+          </tr>
+          <tr>
+            <td>5. 一人公司與 Cursor 人均產值</td>
+            <td><span class="sb-tag purple">Coase 交易成本理論（廠商本質）</span></td>
+            <td>內外部協調成本下降，讓精悍團隊與一人事業具備新的規模彈性。</td>
+          </tr>
+          <tr>
+            <td>6. 荷蘭病、台美巴菲特指標與 GDP 分配</td>
+            <td><span class="sb-tag red">結構失衡 × 估值思辨 × AK 模型</span></td>
+            <td>出口強勢與資本集中並存，同時檢視經濟指標在跨國時代的侷限。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sb-takeaway blue" data-step="2" style="margin-top:20px;">
+      欲深入公式推導與動態模擬，請直接銜接獨立補充單元：Part T《四大經濟成長理論互動實驗室》。
+    </div>
+  `}),to=[ba,ya,_a,xa,wa,ka,Aa,Ta,Pa,Fa,$a,za,Ea,La,Ma,Ia,Oa,Ba,ja,Na,qa,Ha,Va,Ya,Ga,Ua,Wa,Ja,Za,Qa];pa({deckId:"part2-ai",deckTitle:"Part 2｜AI 如何影響未來經濟",slides:to});</script>
+    <style rel="stylesheet" crossorigin>:root{color-scheme:only light;forced-color-adjust:none;--bg-paper: #f8f7f4;--dot-color: #d4d0c8;--ink: #1a1a1a;--accent-red: #e53935;--muted-gray: #757575;--white: #ffffff;--accent-blue: #1e64d8;--accent-green: #1b8a5a;--font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif}*,*:before,*:after{box-sizing:border-box}html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;color-scheme:only light;forced-color-adjust:none;background-color:#f8f7f4!important;font-family:var(--font-sans);color:#1a1a1a;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}html:fullscreen,body:fullscreen,:fullscreen::backdrop,:-webkit-full-screen::backdrop{background-color:#f8f7f4!important;color-scheme:only light}.viewport{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;display:flex;align-items:center;justify-content:center;background-color:var(--bg-paper);background-image:radial-gradient(var(--dot-color) var(--dot-r, 1.5px),transparent var(--dot-r, 1.5px));background-size:var(--dot-size, 28px) var(--dot-size, 28px);background-position:var(--dot-pan-x, 0px) var(--dot-pan-y, 0px)}.viewport.is-zoomed{overflow:auto;align-items:flex-start;justify-content:flex-start;background-attachment:local;cursor:grab}.viewport.is-zoomed.is-panning{cursor:grabbing}.stage-sizer{position:relative;flex-shrink:0;margin:auto;overflow:visible}.stage{position:absolute;top:0;left:0;width:1920px;height:1080px;flex-shrink:0;transform-origin:top left;overflow:visible;background:transparent}.slides-root{position:relative;width:1920px;height:1080px}.slide-container{position:absolute;inset:0;width:1920px;height:1080px;visibility:hidden;opacity:0;pointer-events:none}.slide-container.is-active{visibility:visible;opacity:1;pointer-events:auto}.slide-container.is-transitioning{visibility:visible;pointer-events:none}.morph-overlay{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none;z-index:25;overflow:visible}.slide-svg{display:block;width:1920px;height:1080px}.interactive-layer{position:absolute;inset:0;width:1920px;height:1080px;pointer-events:none}.interactive-layer [data-interactive=true]{pointer-events:auto}body.is-fullscreen.cursor-idle,body.is-fullscreen.cursor-idle *{cursor:none!important}.deck-home-btn,.deck-fs-btn{position:fixed;top:14px;z-index:880;border:2px solid rgba(26,26,26,.22);background:#ffffffeb;color:#1a1a1a;font-family:var(--font-sans);font-size:13.5px;font-weight:800;padding:7px 14px;border-radius:999px;text-decoration:none;cursor:pointer;box-shadow:0 6px 18px #0000001f;opacity:.22;transition:opacity .18s ease,transform .16s ease,background .16s ease}.deck-home-btn{left:16px}.deck-fs-btn{right:16px}.deck-home-btn:hover,.deck-fs-btn:hover{opacity:1;background:#004080;color:#fff;border-color:#004080;transform:translateY(-1px)}body.is-fullscreen .deck-home-btn,body.is-fullscreen .deck-fs-btn{opacity:0}body.is-fullscreen .deck-home-btn:hover,body.is-fullscreen .deck-fs-btn:hover{opacity:.92}.overview-home-btn{display:inline-flex;align-items:center;margin-left:8px;padding:6px 14px;border-radius:999px;background:#ffffff24;border:1.5px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-size:13.5px;font-weight:800;transition:background .16s ease,border-color .16s ease}.overview-home-btn:hover{background:#f4b400;border-color:#f4b400;color:#1a1a1a}.pure-image-board{position:absolute;inset:0;width:1920px;height:1080px;display:flex;align-items:center;justify-content:center;padding:36px;z-index:5}.pure-image-el{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:18px;box-shadow:0 22px 60px #1a1a1a24;display:block}.deck-toast{position:fixed;bottom:28px;left:50%;transform:translate(-50%) translateY(14px);background:#1a1a1ae6;color:#fff;font-size:14px;font-weight:700;padding:10px 22px;border-radius:999px;letter-spacing:.3px;box-shadow:0 12px 32px #00000038;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:950}.deck-toast.is-visible{opacity:1;transform:translate(-50%) translateY(0)}.slide-overview-overlay{position:fixed;inset:0;z-index:900;background:#18181be0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:flex;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s ease,visibility .2s ease}.slide-overview-overlay.is-open{opacity:1;visibility:visible;pointer-events:auto}.slide-overview-header{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;flex-shrink:0}.slide-overview-title{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:800}.slide-overview-title img{width:28px;height:28px;object-fit:contain}.slide-overview-hints{display:flex;align-items:center;gap:12px;font-size:13px;color:#d4d0c8}.slide-overview-hints kbd{background:#ffffff24;color:#fff;padding:3px 8px;border-radius:6px;font-family:inherit;font-weight:700;margin-right:4px}.slide-overview-grid{flex:1;overflow-y:auto;padding:26px 32px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;align-content:start}.slide-thumb-card{background:#27272a;border:2.5px solid rgba(255,255,255,.12);border-radius:14px;overflow:hidden;cursor:pointer;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;display:flex;flex-direction:column;height:236px;text-align:left;padding:0;color:#fff;font-family:inherit}.slide-thumb-card:hover{transform:translateY(-3px);border-color:#f4b400;box-shadow:0 14px 32px #00000059}.slide-thumb-card.is-current{border-color:#1e64d8;box-shadow:0 0 0 3px #1e64d873}.slide-thumb-card.is-selected{border-color:#f4b400;box-shadow:0 0 0 3px #f4b4008c}.slide-thumb-preview{position:relative;width:100%;height:186px;flex-shrink:0;background:#f8f7f4;background-image:radial-gradient(#d4d0c8 1px,transparent 1px);background-size:14px 14px;overflow:hidden;pointer-events:none}.slide-thumb-preview svg{width:100%;height:100%;display:block}.slide-thumb-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:top left;pointer-events:none}:root{--yzu-blue: #004080;--yzu-red: #e51b24;--yzu-yellow: #f4b400;--blue: #1e64d8;--blue-soft: #eaf1fc;--red: #e53935;--red-soft: #fdecec;--green: #1b8a5a;--green-soft: #e7f5ee;--yellow: #b88200;--yellow-soft: #fef7e0;--purple: #635bff;--purple-soft: #f1f0ff;--border: #dcd8ce;--muted: #66635c}.slide-board{position:absolute;inset:0;width:1920px;height:1080px;padding:96px 124px 146px;display:flex;flex-direction:column;pointer-events:auto;z-index:4}.slide-board.is-cover{padding-bottom:162px}.slide-svg{position:absolute;inset:0;z-index:6;pointer-events:none}.sb-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-shrink:0}.sb-header-right{display:flex;align-items:center;gap:12px}.sb-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 24px;border-radius:999px;font-size:22px;font-weight:800;color:#fff;background:var(--yzu-blue)}.sb-eyebrow.red{background:var(--red)}.sb-eyebrow.green{background:var(--green)}.sb-eyebrow.blue{background:var(--blue)}.sb-eyebrow.yellow{background:var(--yzu-yellow);color:var(--ink)}.sb-eyebrow.purple{background:var(--purple)}.sb-eyebrow.ink{background:var(--ink)}.sb-plug-badge{font-size:18px;font-weight:800;color:var(--yzu-blue);background:var(--blue-soft);border:2px solid #b7d0f7;padding:6px 18px;border-radius:999px}.sb-time-badge{font-size:19px;font-weight:800;color:var(--ink);background:var(--bg-paper);border:3px solid var(--ink);padding:6px 20px;border-radius:999px}.sb-title{font-size:50px;font-weight:900;line-height:1.18;margin:0 0 8px;letter-spacing:-.6px;color:var(--ink);flex-shrink:0}.sb-sub{font-size:25.5px;font-weight:500;color:var(--muted);margin:0 0 18px;line-height:1.36;flex-shrink:0}.sb-body{flex:1;display:flex;flex-direction:column;min-height:0}.sb-footer-source{position:absolute;right:124px;bottom:94px;font-size:19.5px;font-weight:600;color:var(--muted);text-align:right;max-width:1320px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.slide-board.is-cover .sb-footer-source{bottom:118px}.sb-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:30px;flex:1;min-height:0}.sb-grid-2-wide{display:grid;grid-template-columns:1.16fr .84fr;gap:30px;flex:1;min-height:0}.sb-grid-2-left{display:grid;grid-template-columns:.86fr 1.14fr;gap:30px;flex:1;min-height:0}.sb-grid-2-biz{display:grid;grid-template-columns:1.06fr .94fr;gap:30px;flex:1;min-height:0}.sb-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;flex:1;min-height:0}.sb-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.sb-card{background:#fff;border:3.5px solid var(--ink);border-radius:26px;padding:24px 28px;box-shadow:7px 7px #1a1a1a14;display:flex;flex-direction:column;min-height:0}.sb-card.soft{border-color:var(--border);box-shadow:none}.sb-card.blue{border-color:var(--blue);border-top:11px solid var(--blue)}.sb-card.red{border-color:var(--red);border-top:11px solid var(--red)}.sb-card.green{border-color:var(--green);border-top:11px solid var(--green)}.sb-card.yellow{border-color:var(--yzu-yellow);border-top:11px solid var(--yzu-yellow)}.sb-card.purple{border-color:var(--purple);border-top:11px solid var(--purple)}.sb-card.dark{background:var(--ink);color:#fff;border-color:var(--ink)}.sb-card h3{margin:0 0 11px;font-size:30px;font-weight:900;line-height:1.26}.sb-card p,.sb-card li{font-size:24px;line-height:1.48;margin:0;font-weight:500}.sb-card ul{margin:0;padding-left:26px;display:flex;flex-direction:column;gap:9px}.sb-takeaway{margin-top:18px;background:var(--ink);color:#fff;border-radius:20px;padding:16px 28px;font-size:23px;font-weight:800;text-align:center;flex-shrink:0}.sb-takeaway.yellow{background:var(--yellow-soft);color:var(--ink);border:3px solid var(--yzu-yellow)}.sb-takeaway.red{background:var(--red-soft);color:#9c1a18;border:3px solid var(--red)}.sb-takeaway.blue{background:var(--blue-soft);color:var(--yzu-blue);border:3px solid var(--blue)}.sb-takeaway.green{background:var(--green-soft);color:#105a3b;border:3px solid var(--green)}.sb-portrait{display:flex;align-items:center;gap:20px;background:#fff;border:3px solid var(--border);border-radius:22px;padding:12px 20px}.sb-portrait.dark{background:var(--ink);color:#fff;border-color:var(--ink)}.sb-portrait img{width:162px;height:162px;border-radius:50%;object-fit:cover;object-position:top center;border:5px solid var(--yzu-blue);flex-shrink:0;background:#eceae4}.sb-portrait.red img{border-color:var(--red)}.sb-portrait.green img{border-color:var(--green)}.sb-portrait.yellow img{border-color:var(--yzu-yellow)}.sb-portrait.purple img{border-color:var(--purple)}.sb-portrait-name{font-size:24.5px;font-weight:900;margin-bottom:4px}.sb-portrait-desc{font-size:21px;color:var(--muted);line-height:1.4;font-weight:600}.sb-portrait.dark .sb-portrait-desc{color:#d4d0c8}.sb-kv{background:var(--bg-paper);border-radius:16px;padding:13px 18px;margin-bottom:8px}.sb-kv.red{background:var(--red-soft)}.sb-kv.green{background:var(--green-soft)}.sb-kv.blue{background:var(--blue-soft)}.sb-kv.yellow{background:var(--yellow-soft)}.sb-kv.purple{background:var(--purple-soft)}.sb-kv-label{font-size:20.5px;font-weight:900;margin-bottom:4px;letter-spacing:.2px}.sb-kv-text{font-size:22.5px;font-weight:600;line-height:1.42;color:var(--ink)}.sb-tag{display:inline-block;padding:5px 16px;border-radius:999px;font-size:19.5px;font-weight:800}.sb-tag.red{background:var(--red-soft);color:var(--red)}.sb-tag.blue{background:var(--blue-soft);color:var(--blue)}.sb-tag.green{background:var(--green-soft);color:var(--green)}.sb-tag.yellow{background:var(--yellow-soft);color:var(--yellow)}.sb-tag.purple{background:var(--purple-soft);color:var(--purple)}.sb-stat-pill{display:inline-block;padding:8px 20px;border-radius:999px;font-size:20px;font-weight:900;color:#fff;background:var(--blue)}.sb-stat-pill.red{background:var(--red)}.sb-stat-pill.green{background:var(--green)}.sb-stat-pill.purple{background:var(--purple)}.sb-stat-pill.yellow{background:var(--yzu-yellow);color:var(--ink)}.sb-big-num{font-size:62px;font-weight:900;line-height:1.05;letter-spacing:-1.5px}.sb-formula{background:var(--bg-paper);border:3px solid var(--ink);border-radius:20px;padding:15px 22px;text-align:center;font-family:Georgia,Times New Roman,"Noto Serif TC",serif;font-size:32px;font-weight:700;color:var(--ink)}.sb-formula.blue{background:var(--blue-soft);border-color:var(--blue);color:var(--yzu-blue)}.sb-formula.red{background:var(--red-soft);border-color:var(--red);color:#a61b1b}.sb-formula.green{background:var(--green-soft);border-color:var(--green);color:#105a3b}.sb-formula.purple{background:var(--purple-soft);border-color:var(--purple);color:#3d35b8}.sb-formula-sub{font-family:var(--font-sans);font-size:18px;font-weight:700;color:var(--muted);margin-top:6px}.sb-table{width:100%;border-collapse:collapse;font-size:21.5px;background:#fff;border-radius:20px;overflow:hidden;border:3px solid var(--ink)}.sb-table th{background:var(--ink);color:#fff;padding:13px 18px;text-align:left;font-weight:800}.sb-table td{padding:12px 18px;border-bottom:1.5px solid var(--border);font-weight:600;line-height:1.38;vertical-align:middle}.sb-table tr:nth-child(2n) td{background:#faf9f6}.sb-table tr:last-child td{border-bottom:none}.sb-hbar-row{margin-bottom:18px}.sb-hbar-head{display:flex;justify-content:space-between;font-size:22px;font-weight:800;margin-bottom:8px}.sb-hbar-track{height:28px;background:#eae6dc;border-radius:999px;overflow:hidden}.sb-hbar-fill{height:100%;border-radius:999px}.sb-biz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.sb-biz-brand{display:flex;align-items:center;gap:16px}.sb-biz-logo{width:66px;height:66px;background:#fff;border:3px solid var(--border);border-radius:16px;padding:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}.sb-biz-logo img{max-width:100%;max-height:100%;object-fit:contain}.sb-biz-title{font-size:31px;font-weight:900;line-height:1.18}.sb-biz-sub{font-size:19px;font-weight:700;color:var(--muted);margin-top:3px}.sb-art-frame{background:#f8f7f4;border:3px solid var(--border);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;flex:1;min-height:0}.sb-art-frame img{width:100%;height:100%;object-fit:contain;background:#f8f7f4;display:block}.sb-art-cap{font-size:18px;font-weight:800;color:var(--muted);text-align:center;padding:8px 16px;background:#fff;border-top:2px solid var(--border);flex-shrink:0}.sb-kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}.sb-kpi-tile{background:var(--bg-paper);border:2px solid var(--border);border-radius:18px;padding:16px 14px;text-align:center}.sb-kpi-val{font-size:34px;font-weight:900;color:var(--green)}.sb-kpi-lbl{font-size:18px;font-weight:700;color:var(--muted);margin-top:4px}.sb-evo-step{display:flex;align-items:center;gap:18px;padding:16px 22px;border-radius:20px;background:var(--bg-paper);border:3px solid var(--border)}.sb-evo-step.hi{background:var(--purple-soft);border-color:var(--purple)}.sb-evo-year{font-size:25px;font-weight:900;padding:7px 18px;border-radius:999px;color:#fff;background:var(--ink);flex-shrink:0}.sb-sim-ctrl{display:flex;flex-direction:column;gap:6px}.sb-sim-head{display:flex;justify-content:space-between;align-items:baseline;font-size:20px;font-weight:800}.sb-sim-val{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--blue)}.sb-slider{width:100%;accent-color:var(--yzu-blue);cursor:pointer;height:10px}.sb-preset-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.sb-preset-btn{border:2.5px solid var(--ink);background:#fff;color:var(--ink);font-family:inherit;font-size:17.5px;font-weight:800;padding:7px 16px;border-radius:999px;cursor:pointer;transition:all .14s ease}.sb-preset-btn:hover{background:var(--ink);color:#fff}.sb-preset-btn.active{background:var(--yzu-blue);border-color:var(--yzu-blue);color:#fff}.sb-video-trigger{position:relative;width:280px;height:158px;border-radius:18px;overflow:hidden;border:3.5px solid rgba(255,255,255,.55);background:#0b0d12;padding:0;cursor:pointer;flex-shrink:0;box-shadow:0 12px 30px #00000059;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.sb-video-trigger:hover{transform:scale(1.035);border-color:var(--yzu-yellow);box-shadow:0 16px 38px #00000073}.sb-video-trigger img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.84);transition:filter .18s ease}.sb-video-trigger:hover img{filter:brightness(.95)}.sb-video-play-circle{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:60px;height:60px;border-radius:50%;background:#e51b24f0;border:3px solid #ffffff;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;padding-left:4px;box-shadow:0 8px 22px #00000073}.sb-video-pill{position:absolute;left:10px;right:10px;bottom:10px;background:#0f172ae0;color:#fff;font-family:var(--font-sans);font-size:16.5px;font-weight:800;padding:5px 10px;border-radius:999px;text-align:center;white-space:nowrap}.sb-video-modal{position:fixed;inset:0;z-index:980;background:#0c0e14e6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:28px}.sb-video-modal.is-open{display:flex}.sb-video-dialog{width:min(1240px,92vw);background:#111318;border:2.5px solid rgba(255,255,255,.22);border-radius:22px;overflow:hidden;box-shadow:0 28px 80px #000000a6;display:flex;flex-direction:column}.sb-video-head{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:#181b22;color:#fff;border-bottom:1px solid rgba(255,255,255,.12)}.sb-video-title{font-size:19px;font-weight:800}.sb-video-close{border:1.5px solid rgba(255,255,255,.3);background:#ffffff1a;color:#fff;font-family:var(--font-sans);font-size:15px;font-weight:800;padding:7px 16px;border-radius:999px;cursor:pointer}.sb-video-close:hover{background:var(--yzu-red);border-color:var(--yzu-red)}.sb-video-el{width:100%;aspect-ratio:16 / 9;max-height:78vh;background:#000;display:block}.slide-thumb-meta{padding:11px 14px;display:flex;align-items:center;gap:10px;background:#1f1f23}.slide-thumb-num{flex-shrink:0;font-size:12px;font-weight:800;background:#004080;color:#fff;padding:3px 9px;border-radius:999px}.slide-thumb-card.is-current .slide-thumb-num{background:#e51b24}.slide-thumb-label{font-size:13.5px;font-weight:700;color:#f4f4f5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>
+  </head>
+  <body>
+    <main id="viewport" class="viewport">
+      <div id="stage" class="stage" aria-live="polite">
+        <div id="slides-root" class="slides-root"></div>
+        <svg id="morph-overlay" class="morph-overlay" viewBox="0 0 1920 1080" width="1920" height="1080" aria-hidden="true"></svg>
+      </div>
+    </main>
+  </body>
+</html>
