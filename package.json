@@ -6,7 +6,8 @@
   "description": "元智大學總體經濟學（大二上，3×50min）— AI 輔助無縫互動式向量簡報 (Vite + Vanilla JS + SVG + GSAP 3)",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build-all.mjs",
+    "build:all": "node scripts/build-all.mjs",
     "preview": "vite preview",
     "qa": "node qa/snapshot.js"
   },

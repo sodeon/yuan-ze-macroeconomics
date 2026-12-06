@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="only light" />
   <meta name="supported-color-schemes" content="light" />
   <meta name="darkreader-lock" />
-  <title>元智總經 Ch12｜AI 如何影響未來經濟（24 頁精簡高呼吸感・投影片版）</title>
+  <title>元智總經 Ch12｜AI 如何影響未來經濟（27 頁課堂投影片版）</title>
   <style>
     :root {
       color-scheme: only light;
@@ -23,13 +23,13 @@
       --yzu-yellow: #F4B400;
       --blue: #1E64D8;
       --blue-soft: #EAF1FC;
-      --red: #E53935;
+      --red: #D93834;
       --red-soft: #FDECEC;
       --green: #1B8A5A;
       --green-soft: #E7F5EE;
-      --yellow: #B88200;
+      --yellow: #A97700;
       --yellow-soft: #FEF7E0;
-      --purple: #635BFF;
+      --purple: #5B53E8;
       --purple-soft: #F1F0FF;
       --font: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -56,7 +56,7 @@
     /* App Layout */
     .app {
       display: grid;
-      grid-template-columns: 276px 1fr;
+      grid-template-columns: 280px 1fr;
       grid-template-rows: 52px 1fr;
       height: 100vh;
       width: 100vw;
@@ -125,9 +125,8 @@
       font-size: 11px;
       font-weight: 800;
       color: var(--muted);
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       padding: 12px 10px 6px;
-      text-transform: uppercase;
     }
     .nav-item {
       width: 100%;
@@ -138,7 +137,7 @@
       background: transparent;
       border: 1.5px solid transparent;
       border-radius: 10px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       margin-bottom: 4px;
       cursor: pointer;
       font-family: inherit;
@@ -161,7 +160,7 @@
       margin-top: 1px;
     }
     .nav-item.active .nav-num { background: var(--yzu-blue); color: #FFFFFF; }
-    .nav-title { font-size: 12.6px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+    .nav-title { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.35; }
     .nav-time { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
     /* Stage Wrapper */
@@ -243,11 +242,11 @@
     }
 
     .s-title {
-      font-size: 33px;
+      font-size: 32px;
       font-weight: 900;
-      line-height: 1.2;
+      line-height: 1.22;
       margin: 0 0 6px;
-      letter-spacing: -0.4px;
+      letter-spacing: -0.35px;
       color: var(--ink);
       flex-shrink: 0;
     }
@@ -256,7 +255,7 @@
       font-weight: 500;
       color: var(--muted);
       margin: 0 0 15px;
-      line-height: 1.38;
+      line-height: 1.4;
       flex-shrink: 0;
     }
 
@@ -316,9 +315,9 @@
     }
 
     /* Layout Primitives */
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; flex: 1; min-height: 0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; min-height: 0; }
     .grid-2-wide { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 24px; flex: 1; min-height: 0; }
-    .grid-2-biz { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 24px; flex: 1; min-height: 0; }
+    .grid-2-biz { display: grid; grid-template-columns: 1.04fr 0.96fr; gap: 24px; flex: 1; min-height: 0; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; flex: 1; min-height: 0; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 
@@ -341,12 +340,12 @@
 
     .card h3 {
       margin: 0 0 10px;
-      font-size: 20px;
-      font-weight: 900;
-      line-height: 1.3;
+      font-size: 19.5px;
+      font-weight: 800;
+      line-height: 1.32;
     }
     .card p, .card li {
-      font-size: 16px;
+      font-size: 15.8px;
       line-height: 1.58;
       margin: 0;
       font-weight: 500;
@@ -364,13 +363,13 @@
       background: var(--ink);
       color: #FFFFFF;
       border-radius: 14px;
-      padding: 13px 20px;
-      font-size: 16.5px;
-      font-weight: 800;
+      padding: 13px 22px;
+      font-size: 16px;
+      font-weight: 700;
       text-align: center;
       flex-shrink: 0;
     }
-    .takeaway.yellow { background: var(--yellow-soft); color: var(--ink); border: 2px solid var(--yzu-yellow); }
+    .takeaway.warm { background: var(--yellow-soft); color: var(--ink); border: 2px solid var(--yzu-yellow); }
 
     /* Portrait Card */
     .portrait-card {
@@ -395,16 +394,16 @@
     .portrait-card.red img { border-color: var(--red); }
     .portrait-card.green img { border-color: var(--green); }
     .portrait-card.yellow img { border-color: var(--yzu-yellow); }
-    .portrait-name { font-size: 16.5px; font-weight: 900; margin-bottom: 3px; }
-    .portrait-desc { font-size: 14.5px; color: var(--muted); line-height: 1.45; }
+    .portrait-name { font-size: 16.5px; font-weight: 800; margin-bottom: 3px; }
+    .portrait-desc { font-size: 14.5px; color: var(--muted); line-height: 1.48; }
     .portrait-card.dark .portrait-desc { color: #D4D0C8; }
 
-    /* Company Hero Card */
+    /* Company Header */
     .biz-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
     .biz-brand { display: flex; align-items: center; gap: 12px; }
     .biz-logo-box {
@@ -425,10 +424,10 @@
 
     .stat-pill {
       display: inline-block;
-      padding: 6px 14px;
+      padding: 5px 14px;
       border-radius: 999px;
-      font-size: 14px;
-      font-weight: 900;
+      font-size: 13.5px;
+      font-weight: 800;
       color: #FFFFFF;
       background: var(--blue);
     }
@@ -456,7 +455,7 @@
     }
     .biz-art-cap {
       font-size: 12.5px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--muted);
       text-align: center;
       padding: 6px 12px;
@@ -467,17 +466,18 @@
     .kv-box {
       background: var(--bg);
       border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 6px;
+      padding: 11px 15px;
+      margin-bottom: 8px;
     }
     .kv-box.red { background: var(--red-soft); }
     .kv-box.green { background: var(--green-soft); }
     .kv-box.blue { background: var(--blue-soft); }
     .kv-box.yellow { background: var(--yellow-soft); }
-    .kv-label { font-size: 12.5px; font-weight: 900; margin-bottom: 3px; letter-spacing: 0.3px; }
-    .kv-text { font-size: 14.5px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+    .kv-box.purple { background: var(--purple-soft); }
+    .kv-label { font-size: 12.8px; font-weight: 800; margin-bottom: 3px; letter-spacing: 0.2px; }
+    .kv-text { font-size: 14.8px; font-weight: 500; line-height: 1.48; color: var(--ink); }
 
-    .big-num { font-size: 42px; font-weight: 900; line-height: 1.05; letter-spacing: -1px; }
+    .big-num { font-size: 40px; font-weight: 900; line-height: 1.08; letter-spacing: -0.8px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 8px; }
     .kpi-tile {
       background: var(--bg);
@@ -486,7 +486,7 @@
       padding: 12px 10px;
       text-align: center;
     }
-    .kpi-val { font-size: 25px; font-weight: 900; color: var(--green); }
+    .kpi-val { font-size: 24px; font-weight: 900; color: var(--green); }
     .kpi-lbl { font-size: 12.5px; font-weight: 700; color: var(--muted); margin-top: 3px; }
 
     .hbar-row { margin-bottom: 14px; }
@@ -496,7 +496,7 @@
 
     .clean-table { width: 100%; border-collapse: collapse; font-size: 14px; background: #FFFFFF; border-radius: 14px; overflow: hidden; border: 2px solid var(--ink); }
     .clean-table th { background: var(--ink); color: #FFFFFF; padding: 10px 15px; text-align: left; font-weight: 800; }
-    .clean-table td { padding: 10px 15px; border-bottom: 1px solid var(--border); font-weight: 600; line-height: 1.38; }
+    .clean-table td { padding: 10px 15px; border-bottom: 1px solid var(--border); font-weight: 600; line-height: 1.4; }
     .clean-table tr:nth-child(even) td { background: #FAF9F6; }
     .tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; }
     .tag.red { background: var(--red-soft); color: var(--red); }
@@ -505,7 +505,6 @@
     .tag.yellow { background: var(--yellow-soft); color: var(--yellow); }
     .tag.purple { background: var(--purple-soft); color: var(--purple); }
 
-    /* Evolution Stepper (MFB P2) */
     .evo-step {
       display: flex;
       align-items: center;
@@ -611,11 +610,11 @@
         <button class="btn" id="btn-sidebar">☰ 目錄</button>
         <div class="brand">
           <img id="topbar-logo" src="../public/images/logos/yzu-logo.png" alt="元智大學" />
-          元智總經 Ch12 <span>AI 如何影響未來經濟（24 頁精簡投影片版）</span>
+          元智總經 Ch12 <span>AI 如何影響未來經濟（27 頁課堂投影片版）</span>
         </div>
       </div>
       <div class="topbar-right">
-        <span class="counter-pill" id="counter">01 / 24</span>
+        <span class="counter-pill" id="counter">01 / 27</span>
         <button class="btn" id="btn-prev">← 上一頁</button>
         <button class="btn" id="btn-next">下一頁 →</button>
         <button class="btn" id="btn-overview">⊞ 全頁預覽 (Tab)</button>
@@ -642,7 +641,7 @@
     <div class="ov-header">
       <div class="ov-header-left">
         <img id="ov-logo" src="../public/images/logos/yzu-logo.png" alt="元智大學" />
-        <span>投影片總覽（共 24 頁 · 一頁一焦點）</span>
+        <span>投影片總覽（共 27 頁 · 一頁一焦點）</span>
       </div>
       <div style="font-size:13px; color:#D4D4D8;">方向鍵選擇 · Enter 或點擊跳頁 · Tab / Esc 關閉</div>
     </div>
@@ -654,85 +653,90 @@
     document.getElementById('topbar-logo').src = `${IMG}/logos/yzu-logo.png`;
     document.getElementById('ov-logo').src = `${IMG}/logos/yzu-logo.png`;
 
-    function stockSvg(points, { maxVal, color, fillRgba, highlightIdx = points.length - 1, height = 118 } = {}) {
-      const w = 480, h = height;
-      const pL = 46, pR = w - 46, pT = 28, pB = h - 26;
+    function stockSvg(points, { maxVal, color, fillRgba, highlightIdx = points.length - 1, height = 132, refLine = null, refLabel = '' } = {}) {
+      const w = 500, h = height;
+      const pL = 44, pR = w - 44, pT = 28, pB = h - 26;
       const toX = (i) => pL + ((pR - pL) * i) / (points.length - 1);
       const toY = (v) => pB - (v / maxVal) * (pB - pT);
       const areaPts = `${toX(0)},${pB} ` + points.map((d, i) => `${toX(i)},${toY(d.v)}`).join(' ') + ` ${toX(points.length - 1)},${pB}`;
       const lineD = points.map((d, i) => `${i === 0 ? 'M' : 'L'} ${toX(i)} ${toY(d.v)}`).join(' ');
+      const refMarkup = refLine !== null
+        ? `<line x1="${pL - 12}" y1="${toY(refLine)}" x2="${pR + 12}" y2="${toY(refLine)}" stroke="#9E9A90" stroke-width="1.5" stroke-dasharray="6 5" />
+           <text x="${pR + 10}" y="${toY(refLine) - 5}" text-anchor="end" font-size="11.5" font-weight="700" fill="#757575">${refLabel}</text>`
+        : '';
       const dots = points.map((d, i) => {
         const cx = toX(i), cy = toY(d.v), hl = i === highlightIdx;
         return `
-          <circle cx="${cx}" cy="${cy}" r="${hl ? 6.5 : 5}" fill="${color}" stroke="#FFFFFF" stroke-width="2.2" />
-          <text x="${i === points.length - 1 ? cx - 6 : cx}" y="${cy - 11}" text-anchor="middle" font-size="${hl ? 15 : 13.5}" font-weight="${hl ? 900 : 700}" fill="${hl ? color : '#1A1A1A'}">${d.l}</text>
-          <text x="${cx}" y="${pB + 18}" text-anchor="middle" font-size="13" font-weight="${hl ? 800 : 600}" fill="${hl ? '#1A1A1A' : '#66635C'}">${d.y}</text>
+          <circle cx="${cx}" cy="${cy}" r="${hl ? 6 : 4.5}" fill="${color}" stroke="#FFFFFF" stroke-width="2" />
+          <text x="${i === points.length - 1 ? cx - 6 : cx}" y="${cy - 10}" text-anchor="middle" font-size="${hl ? 14 : 12.5}" font-weight="${hl ? 900 : 700}" fill="${hl ? color : '#1A1A1A'}">${d.l}</text>
+          <text x="${cx}" y="${pB + 18}" text-anchor="middle" font-size="12.5" font-weight="${hl ? 800 : 600}" fill="${hl ? '#1A1A1A' : '#66635C'}">${d.y}</text>
         `;
       }).join('');
       return `
         <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;">
-          <line x1="${pL - 16}" y1="${pB}" x2="${pR + 16}" y2="${pB}" stroke="#1A1A1A" stroke-width="2" />
+          ${refMarkup}
+          <line x1="${pL - 14}" y1="${pB}" x2="${pR + 14}" y2="${pB}" stroke="#1A1A1A" stroke-width="2" />
           <polygon points="${areaPts}" fill="${fillRgba}" />
-          <path d="${lineD}" fill="none" stroke="${color}" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="${lineD}" fill="none" stroke="${color}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
           ${dots}
         </svg>
       `;
     }
 
     const SLIDES = [
-      // === PART A: 開場、警鐘與 /swarm ===
+      // === PART A: 開場、AI 演進與工作變遷 ===
       {
-        section: 'Part A · 警鐘與多代理人爆發',
-        eyebrow: '01 開場封面 · 總體經濟學 Ch12',
+        section: 'Part A · 開場與技術演進',
+        eyebrow: '01 開場 · 總體經濟學 Ch12',
         eyebrowClass: 'blue',
         time: '1 min',
-        title: 'AI 如何影響未來經濟？',
-        sub: '從「/swarm 專家軍隊」、「低階替代」與「成本牆倒塌」，直擊台灣總體經濟的四大結構真相',
-        source: '元智大學大二上・總體經濟學 Ch12 專題（Part 2 獨立簡報檔）',
-        notes: '歡迎來到這堂 AI 經濟專題！今天不空談科幻，我們從最前沿的多代理人軍隊出發，拆解工作替代與成本翻轉的四大企業案例，最後用台灣官方最新的四大總經大數字（超額儲蓄流向台股、荷蘭病、巴菲特指標思辨、軟硬反差）串回整學期主線。',
+        title: 'AI 如何影響未來的經濟？',
+        sub: '從多代理人協作、工作分工重組與商業成本下降，回到台灣真實的總體經濟處境',
+        source: '元智大學大二上・總體經濟學 Ch12 專題（Part 2 獨立簡報）',
+        notes: '這節課我們不談抽象的科幻想像，而是用經濟學家的視角，一步步拆解 AI 正在改變的三件事：工作怎麼分、過去不划算的生意怎麼變可行，以及這股浪潮落到台灣身上時，我們面對哪些機會與隱憂。',
         html: () => `
           <div class="grid-4" style="margin-top:14px;">
             <div class="card red">
-              <div style="font-size:13px; font-weight:900; color:var(--red); margin-bottom:6px;">PART A · 警鐘與演進</div>
-              <h3>1~5 年 AGI × /swarm</h3>
-              <p>Jascha 談品味、2025→2027 演進、一個指令叫出專家軍隊。</p>
+              <div style="font-size:12.5px; font-weight:800; color:var(--red); margin-bottom:6px;">Part A · 現場觀察</div>
+              <h3>技術走得多快</h3>
+              <p>從 Jascha 的演講、2025→2027 演進，到一個指令啟動多代理人團隊。</p>
             </div>
             <div class="card blue">
-              <div style="font-size:13px; font-weight:900; color:var(--blue); margin-bottom:6px;">PART B · 第一層衝擊</div>
-              <h3>存量工作替代</h3>
-              <p>聯準會 × Indeed 實證、職涯階梯斷裂、ATM 機 vs. 馬車夫。</p>
+              <div style="font-size:12.5px; font-weight:800; color:var(--blue); margin-bottom:6px;">Part B · 第一層變化</div>
+              <h3>對既有工作的影響</h3>
+              <p>聯準會與 Indeed 的就業數據、職涯階梯斷裂，以及 ATM 與馬車夫的歷史對照。</p>
             </div>
             <div class="card green">
-              <div style="font-size:13px; font-weight:900; color:var(--green); margin-bottom:6px;">PART C · 第二層機會</div>
-              <h3>成本牆倒塌</h3>
-              <p>從資安不等式翻轉，看 4 家長尾真企業與專屬商業模式圖。</p>
+              <div style="font-size:12.5px; font-weight:800; color:var(--green); margin-bottom:6px;">Part C · 第二層變化</div>
+              <h3>成本門檻下移</h3>
+              <p>從資安經濟邏輯談起，誠實拆解四家代表企業的商業模式、成績與爭議。</p>
             </div>
             <div class="card yellow">
-              <div style="font-size:13px; font-weight:900; color:var(--yellow); margin-bottom:6px;">PART D · 台灣總經透視</div>
-              <h3>一人團隊 × 台灣數據</h3>
-              <p>一人公司爆發、9.37 兆超額儲蓄、荷蘭病、巴菲特指標與軟硬反差。</p>
+              <div style="font-size:12.5px; font-weight:800; color:var(--yellow); margin-bottom:6px;">Part D · 台灣處境</div>
+              <h3>一人團隊與台灣數據</h3>
+              <p>一人公司興起、台灣版荷蘭病、Risk Capital 解方與台美巴菲特指標思辨。</p>
             </div>
           </div>
           <div class="takeaway" style="margin-top:auto;">
-            核心命題：當「認知執行的邊際成本」趨近於零，工作、企業規模與台灣的財富流向將如何重洗？
+            這堂課想陪大家一起想清楚的問題：當「執行的成本」大幅下降，哪些工作會改變？台灣與你們的位置又在哪裡？
           </div>
         `,
       },
       {
-        section: 'Part A · 警鐘與多代理人爆發',
-        eyebrow: '02 台灣出口實證 · 財政部海關統計',
-        eyebrowClass: 'red',
+        section: 'Part A · 開場與技術演進',
+        eyebrow: '02 台灣出口觀察 · 財政部海關統計',
+        eyebrowClass: 'blue',
         time: '2 min',
-        title: '這不是遙遠的矽谷新聞：AI 正重寫台灣出口引擎',
-        sub: '短短三年，台灣資通與視聽產品（AI 伺服器）出口額暴衝近 4 倍，占比飆至 39.2%！',
+        title: '這不是遙遠的矽谷話題：AI 已改寫台灣的出口結構',
+        sub: '短短三年間，台灣資通與視聽產品出口額成長近 4 倍，2025 年占比升至 39.2%',
         source: '資料來源：財政部關務署《海關進出口貿易統計》（2022–2025 全年出口總值）',
-        notes: '先看台灣自己家的帳本！2022 年 ChatGPT 還沒問世前，台灣資通與視聽產品出口只有 647 億美元、占總出口 13.5%；到 2025 年暴衝到 2,512 億美元、占比高達 39.2%，首度躍居台灣第一大出口品項！',
+        notes: '我們先從台灣自己的帳本看起。2022 年時，台灣資通與視聽產品（以伺服器與網通為主）出口約 647 億美元、占總出口 13.5%；到 2025 年已上升至 2,512 億美元、占比 39.2%，首度成為台灣最大的出口類別。',
         html: () => `
           <div class="grid-2-wide" style="align-items:center;">
             <div class="card" style="height:100%; justify-content:center;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                 <h3 style="margin:0;">台灣「資通與視聽產品」出口金額與占比</h3>
-                <span class="stat-pill red">3 年暴衝 3.9 倍！</span>
+                <span class="stat-pill blue">2022 → 2025 成長 3.9 倍</span>
               </div>
               <svg viewBox="0 0 600 280" style="width:100%; height:auto;">
                 <line x1="46" y1="236" x2="570" y2="236" stroke="#1A1A1A" stroke-width="2.5" />
@@ -740,7 +744,7 @@
                   { y: '2022', v: 647, p: '13.5%', h: 52, c: '#9E9A90' },
                   { y: '2023', v: 834, p: '19.3%', h: 68, c: '#66635C' },
                   { y: '2024', v: 1325, p: '27.9%', h: 108, c: '#1E64D8' },
-                  { y: '2025 (AI 爆發)', v: 2512, p: '39.2%', h: 198, c: '#E53935' },
+                  { y: '2025', v: 2512, p: '39.2%', h: 198, c: '#D93834' },
                 ].map((d, i) => {
                   const x = 86 + i * 126;
                   const top = 236 - d.h;
@@ -755,64 +759,64 @@
             </div>
             <div style="display:flex; flex-direction:column; gap:16px;">
               <div class="card red" style="padding:20px 22px;">
-                <div style="font-size:14px; font-weight:800; color:var(--red);">2025 歷史里程碑</div>
+                <div style="font-size:13.5px; font-weight:800; color:var(--red);">2025 年出口結構轉折</div>
                 <div class="big-num" style="color:var(--red); margin:6px 0;">39.2%</div>
-                <p>資通與視聽產品（AI 伺服器／算力模組）首度超越傳統電子零組件，成為台灣最大出口火車頭。</p>
+                <p>以 AI 伺服器為主的資通產品，首度超越傳統電子零組件，成為台灣出口最主要的推力。</p>
               </div>
               <div class="card soft" style="padding:18px 22px;">
-                <h3 style="font-size:18px; margin-bottom:6px;">AI 直接改寫總經恆等式</h3>
-                <p>Y = C + I + G + (X − M) 裡，台灣出口引擎正被 AI 全面重寫，也將一路傳導到儲蓄、股市與薪資結構。</p>
+                <h3 style="font-size:18px; margin-bottom:6px;">與總經課本的直接連結</h3>
+                <p>在 GDP 恆等式 Y = C + I + G + (X − M) 中，AI 已是左右台灣外貿、投資與分配的核心變數。</p>
               </div>
             </div>
           </div>
         `,
       },
       {
-        section: 'Part A · 警鐘與多代理人爆發',
-        eyebrow: '03 Part A · Stanford HAI 洞察 × AI 演進路徑',
+        section: 'Part A · 開場與技術演進',
+        eyebrow: '03 Part A · Stanford HAI 觀察 × 演進節奏',
         eyebrowClass: 'red',
         time: '2.5 min',
-        title: '參與跟上 AI 的發展，一點也不輕鬆（1~5 年 AGI）',
-        sub: '除了「研究品味（Taste）」還在追趕，AI 執行力已像極具天賦的研究生——且正從單兵跨進團隊！',
+        title: '參與並跟上 AI 的發展，一點也不輕鬆',
+        sub: '研究者的坦誠觀察：模型執行力進步極快，正從單次任務走向 24 小時員工與多代理人協作',
         source: '來源：Jascha Sohl-Dickstein（擴散模型共同發明人・Anthropic 核心科學家）Stanford HAI 演講',
-        notes: '這頁整合了 Jascha 在 Stanford 人為本人工智慧研究院的震撼原話與未來三年的演進路徑：他形容現在的模型就像「熱切且博學的研究生、執行力極具天賦，只剩研究品味還不夠但正在改善——而且去年還不是如此」，同時預警 AGI 在 1~5 年內發生（剛好涵蓋大家 2028 年畢業！）。看右邊的演進速度：2025 完成一件事、2026 變 24 小時員工、2027 直接邁向多代理人 Team！',
+        notes: '我們從第一線科學家 Jascha 在 Stanford HAI 的分享談起。他對模型現況的形容非常傳神：「像一位熱切且博學的研究生，執行力很有天賦，只剩研究品味還不夠，但也在改善中——去年還不是如此。」他也認為 AGI 有機會在 1 到 5 年內到來，剛好涵蓋大家 2028 年畢業的時間點。',
         html: () => `
           <div class="grid-2-wide" style="align-items:stretch;">
             <div class="card red" style="justify-content:space-between;">
-              <div class="tag red" style="align-self:flex-start;">Stanford HAI 演講原話（1～5 年 AGI 視窗）</div>
-              <p style="font-size:20px; font-weight:800; line-height:1.55; color:var(--ink); margin:12px 0;">
+              <div class="tag red" style="align-self:flex-start;">Stanford HAI 演講洞察（預估 1～5 年 AGI）</div>
+              <p style="font-size:19.5px; font-weight:700; line-height:1.6; color:var(--ink); margin:12px 0;">
                 「現在的 Claude 感覺就像熱切且博學的研究生，<span style="color:var(--red);">執行力極具天賦（剩糟糕的研究品味，但改善中）</span>——去年還不是如此。」
               </p>
               <div class="portrait-card red" style="background:var(--bg); border-color:var(--border);">
                 <img src="${IMG}/people/jascha-sohl-dickstein.jpg" alt="Jascha Sohl-Dickstein" style="width:74px; height:74px;" />
                 <div>
                   <div class="portrait-name">Jascha Sohl-Dickstein</div>
-                  <div class="portrait-desc">擴散模型（Diffusion）共同發明人・前 Google Brain／Anthropic 核心科學家｜預估 AGI 在 <b>1～5 年內</b>（涵蓋 2028 大學畢業）</div>
+                  <div class="portrait-desc">擴散模型（Diffusion）共同發明人・前 Google Brain／Anthropic 核心科學家｜預估 AGI 可能在 <b>1～5 年內</b>出現（涵蓋 2028 畢業潮）</div>
                 </div>
               </div>
             </div>
             <div class="card purple" style="justify-content:space-between;">
-              <h3 style="color:var(--purple); margin-bottom:10px;">🚀 AI 演進路徑（三年三級跳）</h3>
+              <h3 style="color:var(--purple); margin-bottom:10px;">AI 能力演進的三個階段</h3>
               <div style="display:flex; flex-direction:column; gap:14px; flex:1; justify-content:center;">
                 <div class="evo-step">
                   <span class="evo-year" style="background:#66635C;">2025</span>
                   <div>
-                    <div style="font-size:19px; font-weight:900;">完成一件事</div>
-                    <div style="font-size:13.5px; color:var(--muted); font-weight:600;">單點問答、寫一段程式、潤飾一份報告</div>
+                    <div style="font-size:18.5px; font-weight:800;">完成一件事</div>
+                    <div style="font-size:13.5px; color:var(--muted); font-weight:600;">單點問答、寫一段程式、潤飾一份簡報</div>
                   </div>
                 </div>
                 <div class="evo-step">
                   <span class="evo-year" style="background:var(--blue);">2026</span>
                   <div>
-                    <div style="font-size:19px; font-weight:900;">24 小時員工</div>
-                    <div style="font-size:13.5px; color:var(--muted); font-weight:600;">自主執行端到端任務、日夜跑測試與回報</div>
+                    <div style="font-size:18.5px; font-weight:800;">24 小時員工</div>
+                    <div style="font-size:13.5px; color:var(--muted); font-weight:600;">能承接端到端任務，持續執行測試與回報</div>
                   </div>
                 </div>
                 <div class="evo-step hi">
                   <span class="evo-year" style="background:var(--purple);">2027</span>
                   <div>
-                    <div style="font-size:19px; font-weight:900; color:var(--purple);">朝向多代理人的 Team 前進</div>
-                    <div style="font-size:13.5px; color:var(--ink); font-weight:700;">平行協作、分工推理、互相驗證的專家軍隊！</div>
+                    <div style="font-size:18.5px; font-weight:800; color:var(--purple);">朝向多代理人的 Team 前進</div>
+                    <div style="font-size:13.5px; color:var(--ink); font-weight:600;">多個專長不同的代理人平行分工、互相檢查</div>
                   </div>
                 </div>
               </div>
@@ -821,22 +825,22 @@
         `,
       },
       {
-        section: 'Part A · 警鐘與多代理人爆發',
-        eyebrow: '04 Part A · 2026 實戰震撼',
+        section: 'Part A · 開場與技術演進',
+        eyebrow: '04 Part A · 多代理人協作實例',
         eyebrowClass: 'purple',
         time: '2 min',
-        title: '/swarm：一個指令，直接啟動多代理人平行協作團隊',
-        sub: '2026 年 11 月最新實戰——「你出一張嘴，它們出一支專家軍隊」（協調、數據、風控、合規同步上工）',
-        source: '來源：The Antigravity Team（Nov 10, 2026）《Gemini 4 Carbon and /swarm》實戰範例',
-        notes: '這不是 2030 年的預言，就在 2026 年 11 月 10 日已經上線！只要敲一個 /swarm 指令，比如「評估 2026 年科技股與再生能源基金的配置與風險」，AI 立刻幫你拉出協調者、平行執行、量化數據分析、壓力測試風控與測試合規一整支團隊——你出一張嘴，它們出一支專家軍隊！',
+        title: '/swarm：一個指令，就能啟動多代理人平行協作團隊',
+        sub: '2026 年 11 月的實際進展——一個人負責提出方向與問題，背後由不同角色的代理人分工完成',
+        source: '來源：The Antigravity Team（Nov 10, 2026）《Gemini 4 Carbon and /swarm》',
+        notes: '這已經不是遙遠的未來想像。2026 年 11 月出現的 /swarm 工作流，只要下達一個研究指令（例如評估科技股與再生能源基金的配置與風險），系統就會自動派出協調者、數據分析、壓力測試與合規檢查等不同代理人平行處理。',
         html: () => `
           <div style="display:flex; flex-direction:column; gap:10px; flex:1; min-height:0;">
             <div style="display:flex; align-items:center; justify-content:space-between; background:#FFFFFF; border:2px solid var(--border); border-radius:14px; padding:8px 18px; flex-shrink:0;">
               <div style="display:flex; align-items:center; gap:14px;">
-                <span style="border:3px solid var(--red); color:var(--red); font-weight:900; font-size:20px; padding:3px 16px; border-radius:999px;">/swarm</span>
+                <span style="border:2.5px solid var(--red); color:var(--red); font-weight:900; font-size:19px; padding:3px 16px; border-radius:999px;">/swarm</span>
                 <img src="${IMG}/mfb/gemini-swarm-header.jpg" alt="Gemini 4 Carbon and /swarm" style="height:44px; width:auto; object-fit:contain;" />
               </div>
-              <span class="tag red" style="font-size:13.5px;">Nov 10, 2026 正式登場</span>
+              <span class="tag purple" style="font-size:13px;">Nov 10, 2026 實務案例</span>
             </div>
             <div style="flex:1; min-height:0; background:#1A1A1A; border-radius:16px; overflow:hidden; border:2.5px solid var(--ink); display:flex; align-items:center; justify-content:center;">
               <img src="${IMG}/mfb/gemini-swarm.jpg" alt="Gemini Swarm 多代理人協同系統" style="width:100%; height:100%; object-fit:contain; display:block;" />
@@ -845,32 +849,32 @@
         `,
       },
       {
-        section: 'Part A · 警鐘與多代理人爆發',
-        eyebrow: '05 Part A · 軟體工程第一槍',
+        section: 'Part A · 開場與技術演進',
+        eyebrow: '05 Part A · 軟體開發的轉折',
         eyebrowClass: 'red',
         time: '2 min',
-        title: '為什麼「寫程式」第一個被革掉？（驗證迴圈定律）',
-        sub: '短短一年，矽谷頂尖大神從「逐行審查程式碼」直接跨進「不再看 Code 的關燈工廠」',
-        source: '經濟規律：凡是能自動跑測試、客觀判定對錯（驗證迴圈最短）的工作，最先被 AI 吃掉',
-        notes: '大家常以為高薪工程師最安全，結果剛好相反！一年前大神還一行一行 Code Review；今年像 Claude Code 作者 Boris Cherny 與 Karpathy 都已進入「定義規格、跑自動化測試、不再手看程式碼」的階段。背後只有一條經濟學鐵律：驗證迴圈越短，取代越快！',
+        title: '為什麼「寫程式」最先被改寫？（驗證迴圈定律）',
+        sub: '短短一年間，許多頂尖工程師已從「逐行審查程式碼」轉為「專注定義規格與驗收測試」',
+        source: '核心觀察：凡是能自動測試、客觀判定對錯（驗證迴圈最短）的工作，最容易被 AI 接手',
+        notes: '過去我們以為高薪的軟體工程師最不容易被取代，結果剛好相反。一年前大神還會逐行看程式碼，今年像 Claude Code 作者 Boris Cherny 與 Karpathy 已經把大量實作交給模型。原因很單純：寫程式有編譯器與單元測試，對錯一跑就知道——驗證迴圈越短的工作，變化來得越早。',
         html: () => `
           <div class="grid-2" style="flex:1; margin-bottom:14px; min-height:0;">
             <div class="card soft" style="background:#FFFFFF; padding:16px 20px;">
-              <div style="font-size:12.5px; font-weight:900; color:var(--muted); margin-bottom:4px;">1 年前（2025）</div>
-              <h3 style="font-size:19px; margin-bottom:8px;">👨‍💻 人類當主駕駛（Copilot）</h3>
+              <div style="font-size:12.5px; font-weight:800; color:var(--muted); margin-bottom:4px;">約 1 年前（2025）</div>
+              <h3 style="font-size:19px; margin-bottom:8px;">人類仍是主要撰寫者（Copilot）</h3>
               <ul style="gap:6px;">
-                <li style="font-size:15.5px;">AI 幫忙補完幾行程式碼片段</li>
-                <li style="font-size:15.5px;">頂尖大神仍會<b>逐行閱讀、Code Review</b> 每段邏輯</li>
-                <li style="font-size:15.5px;">瓶頸仍在「人類手寫與審查的速度」</li>
+                <li style="font-size:15.5px;">AI 協助補完段落與查詢語法</li>
+                <li style="font-size:15.5px;">資深工程師仍會<b>逐行閱讀並審查（Code Review）</b>每段邏輯</li>
+                <li style="font-size:15.5px;">產出速度主要取決於人類閱讀與修改的節奏</li>
               </ul>
             </div>
             <div class="card red" style="padding:16px 20px;">
-              <div style="font-size:12.5px; font-weight:900; color:var(--red); margin-bottom:4px;">現在（2026）</div>
-              <h3 style="font-size:19px; margin-bottom:8px;">🏭 關燈軟體工廠（Agentic Coding）</h3>
+              <div style="font-size:12.5px; font-weight:800; color:var(--red); margin-bottom:4px;">現在（2026）</div>
+              <h3 style="font-size:19px; margin-bottom:8px;">規格與測試驅動（Agentic Coding）</h3>
               <ul style="gap:6px;">
-                <li style="font-size:15.5px;">大神只寫<b>規格、架構與驗收測試</b>，不再逐行讀 Code</li>
-                <li style="font-size:15.5px;">AI 代理人 24 小時自主寫程式 → 編譯 → 修 Bug → 提交</li>
-                <li style="font-size:15.5px;"><b>經濟鐵律</b>：編譯器與測試讓<b>驗證迴圈最短</b>，最先被革！</li>
+                <li style="font-size:15.5px;">工程師重心轉向<b>架構設計、需求規格與驗收標準</b></li>
+                <li style="font-size:15.5px;">AI 代理可自主撰寫、編譯、修錯並反覆跑測試</li>
+                <li style="font-size:15.5px;"><b>關鍵規律</b>：編譯器讓程式具備最短的「驗證迴圈」</li>
               </ul>
             </div>
           </div>
@@ -879,133 +883,133 @@
               <img src="${IMG}/people/boris-cherny.jpg" alt="Boris Cherny" />
               <div>
                 <div class="portrait-name">Boris Cherny｜Claude Code 創造者</div>
-                <div class="portrait-desc">公開分享個人近 100% 程式碼已交由 AI 撰寫，工程師重心轉向架構與驗證。</div>
+                <div class="portrait-desc">分享其近期個人專案幾乎全由 AI 撰寫程式碼，人類專注於系統設計與驗證。</div>
               </div>
             </div>
             <div class="portrait-card green">
               <img src="${IMG}/people/andrej-karpathy.jpg" alt="Andrej Karpathy" />
               <div>
                 <div class="portrait-name">Andrej Karpathy｜前 Tesla AI 總監</div>
-                <div class="portrait-desc">提出「Vibe Coding」：自然語言成為新程式語言，人類專注品味與目標定義。</div>
+                <div class="portrait-desc">提出「Vibe Coding」概念：以自然語言描述意圖，重點回到問題定義與品味。</div>
               </div>
             </div>
           </div>
         `,
       },
 
-      // === PART B: 第一層 存量替代 ===
+      // === PART B: 第一層 對既有工作的影響 ===
       {
-        section: 'Part B · 第一層：存量替代',
-        eyebrow: '06 Part B · 聯準會官方實證',
+        section: 'Part B · 第一層：對既有工作的影響',
+        eyebrow: '06 Part B · 聯準會與就業平台實證',
         eyebrowClass: 'blue',
-        time: '3 min',
-        title: '舊金山聯準會 × Indeed：誰加薪、誰被裁？',
-        sub: 'AI 不是無差別取代，而是把勞動市場撕成兩半：資深暴增、中初階率先萎縮',
-        source: '資料來源：Federal Reserve Bank of San Francisco × Indeed Hiring Lab 經濟學家對談實證',
-        notes: '看最權威的央行實證！舊金山聯準會近期與全球最大求職平台 Indeed 經濟學家對談，揭露軟體職缺出現極端分岔：資深工程師需求暴增 20~25%，但中階與初階職缺減少了 4%！',
+        time: '2.5 min',
+        title: '舊金山聯準會 × Indeed：資深與初階職缺的明顯分化',
+        sub: 'AI 並不是平均地減少所有工作，而是同時拉高資深需求、壓縮中初階職缺',
+        source: '資料來源：Federal Reserve Bank of San Francisco × Indeed Hiring Lab 經濟學家對談',
+        notes: '來看央行與求職平台的實證數據。舊金山聯準會近期與 Indeed 經濟學家對談指出，軟體工程師的招募出現明顯分化：有經驗的資深工程師需求增加 20% 到 25%，但中階與初階職缺反而減少了 4%。',
         html: () => `
           <div class="grid-2-wide" style="align-items:center;">
             <div class="card" style="height:100%; justify-content:center;">
-              <h3 style="margin-bottom:20px;">📊 軟體工程職缺年變動（SF Fed × Indeed）</h3>
+              <h3 style="margin-bottom:20px;">軟體工程職缺年變動（SF Fed × Indeed）</h3>
               <div class="hbar-row">
                 <div class="hbar-head">
                   <span>資深軟體工程師（Experienced）</span>
-                  <span style="color:var(--green); font-size:21px;">+20% ～ +25% ↑</span>
+                  <span style="color:var(--green); font-size:20px;">+20% ～ +25%</span>
                 </div>
                 <div class="hbar-track"><div class="hbar-fill" style="width:88%; background:var(--green);"></div></div>
               </div>
               <div class="hbar-row" style="margin-top:22px;">
                 <div class="hbar-head">
                   <span>中階與初階工程師（Intermediate & Beginner）</span>
-                  <span style="color:var(--red); font-size:21px;">−4% ↓</span>
+                  <span style="color:var(--red); font-size:20px;">−4%</span>
                 </div>
                 <div class="hbar-track"><div class="hbar-fill" style="width:20%; background:var(--red);"></div></div>
               </div>
               <div class="kv-box blue" style="margin-top:16px; margin-bottom:0;">
-                <div class="kv-label" style="color:var(--blue);">總經解讀（Harrod 勞動擴增 vs. 替代效應）</div>
-                <div class="kv-text">1 位資深專家 ＋ AI 代理人軍隊 ＝ 過去整組團隊產出；企業搶著找「會指揮與驗收的高手」，卻停招「需要帶的新手」。</div>
+                <div class="kv-label" style="color:var(--blue);">經濟學解讀（互補 vs. 替代）</div>
+                <div class="kv-text">對能定義問題與把關品質的資深者，AI 是放大產出的互補工具；對高度標準化的初階執行工作，AI 則產生明顯的替代壓力。</div>
               </div>
             </div>
             <div class="portrait-card blue" style="flex-direction:column; text-align:center; padding:24px; height:100%; justify-content:center;">
-              <img src="${IMG}/people/erik-brynjolfsson.jpg" alt="Erik Brynjolfsson" style="width:94px; height:94px;" />
-              <div class="portrait-name" style="font-size:20px; margin-top:8px;">Erik Brynjolfsson</div>
-              <div style="font-size:13.5px; font-weight:800; color:var(--blue); margin-bottom:10px;">Stanford 數位經濟實驗室主任</div>
+              <img src="${IMG}/people/erik-brynjolfsson.jpg" alt="Erik Brynjolfsson" style="width:92px; height:92px;" />
+              <div class="portrait-name" style="font-size:19.5px; margin-top:8px;">Erik Brynjolfsson</div>
+              <div style="font-size:13.5px; font-weight:700; color:var(--blue); margin-bottom:10px;">Stanford 數位經濟實驗室主任</div>
               <div class="portrait-desc" style="font-size:15.5px; color:var(--ink);">
-                「當 AI 作為<b>輔助工具</b>時，它放大高階人才的槓桿；當它直接<b>替代任務</b>時，衝擊最先落在可標準化的初階白領。」
+                「技術進步的方向決定了分配結果：當 AI 輔助高階判斷時，高階人才更具槓桿；當它直接取代標準任務時，衝擊最先落在初階職位。」
               </div>
             </div>
           </div>
         `,
       },
       {
-        section: 'Part B · 第一層：存量替代',
-        eyebrow: '07 Part B · 結構危機',
+        section: 'Part B · 第一層：對既有工作的影響',
+        eyebrow: '07 Part B · 結構課題',
         eyebrowClass: 'red',
-        time: '3 min',
-        title: '比裁員更深層的危機：職涯階梯斷裂 × 矽谷「自我蒸餾」',
-        sub: '如果企業不再招收初階新人來「邊做邊學」，五年後的資深專家要從哪裡誕生？',
-        source: '對應原 Ch10.3：人力資本 H 與「邊做邊學（Learning by Doing）」累積路徑中斷',
-        notes: '對大學生最有感的兩個真相：第一，底層練功的第 1、2 階被抽空；第二，資深工程師每天下 Prompt 修正 AI，正在不知不覺把自己的經驗「自我蒸餾」進模型裡。',
+        time: '2.5 min',
+        title: '值得留意的長期隱憂：職涯階梯斷裂與「自我蒸餾」',
+        sub: '當企業減少招募初階新人來「邊做邊學」，未來有經驗的資深人才要從哪裡培養？',
+        source: '對應原 Ch10.3：人力資本 H 與「邊做邊學（Learning by Doing）」的累積機制',
+        notes: '這對大學生是最切身的一題。過去大家進公司，是靠第 1 階、第 2 階的實作慢慢累積成資深專家；如果初階練功的台階被抽掉了，同時資深者在日常使用 AI 的過程中，又不斷把自己的判斷邏輯回饋給模型（自我蒸餾），大學四年的學習重心就必須提早調整。',
         html: () => `
           <div class="grid-2">
             <div class="card red">
-              <h3>🪜 職涯階梯斷裂（Career Ladder Crisis）</h3>
+              <h3>職涯階梯的斷層（Career Ladder）</h3>
               <div style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
                 <div style="background:var(--green-soft); border:2px solid var(--green); border-radius:12px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center;">
-                  <b>第 3 階｜資深專家／架構師</b>
-                  <span class="tag green">需求 +20~25% ↑</span>
+                  <b>第 3 階｜資深專家／系統架構</b>
+                  <span class="tag green">需求 +20~25%</span>
                 </div>
                 <div style="background:var(--red-soft); border:2px dashed var(--red); border-radius:12px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center;">
                   <b>第 2 階｜中階實作與模組整合</b>
-                  <span class="tag red">職缺壓縮 −4% ↓</span>
+                  <span class="tag red">職缺縮減 −4%</span>
                 </div>
                 <div style="background:#F3F1EC; border:2px dashed var(--red); border-radius:12px; padding:12px 16px; display:flex; justify-content:space-between; align-items:center; color:var(--muted);">
-                  <b>第 1 階｜新鮮人練功區（規則明確）</b>
-                  <span class="tag red">AI 優先替代</span>
+                  <b>第 1 階｜新鮮人基礎作業區</b>
+                  <span class="tag red">自動化優先替代</span>
                 </div>
               </div>
             </div>
             <div class="card blue">
-              <h3>🔄 矽谷悖論：「自我蒸餾（Self-Distillation）」</h3>
+              <h3>矽谷現象：「自我蒸餾（Self-Distillation）」</h3>
               <ul style="margin-top:6px;">
-                <li>資深工程師每天修改 AI 產出、寫下審查反饋，等於把十年的<b>隱性判斷持續餵回模型</b>。</li>
-                <li>單靠「年資＋重複操作」建立的護城河正加速蒸發。</li>
+                <li>專家每天修正 AI 產出、寫下回饋的過程，客觀上也在幫下一代模型累積判斷經驗。</li>
+                <li>只靠年資與熟悉固定流程建立的優勢，折舊速度正明顯加快。</li>
               </ul>
               <div class="kv-box yellow" style="margin-top:auto; margin-bottom:0; border:2px solid var(--yzu-yellow);">
-                <div class="kv-label" style="color:var(--yellow);">✋ 現場 1 分鐘舉手思考</div>
-                <div class="kv-text">你畢業後想做的第一份工作，有多少比例是「有標準答案的第 1 階作業」？</div>
+                <div class="kv-label" style="color:var(--yellow);">停下來想一分鐘</div>
+                <div class="kv-text">你原本想像畢業後的第一份工作裡，有多少比例屬於「規則明確、有標準答案」的任務？</div>
               </div>
             </div>
           </div>
         `,
       },
       {
-        section: 'Part B · 第一層：存量替代',
-        eyebrow: '08 Part B · 總經靈魂提問',
+        section: 'Part B · 第一層：對既有工作的影響',
+        eyebrow: '08 Part B · 經濟史對照',
         eyebrowClass: 'blue',
         time: '2.5 min',
-        title: '總經靈魂提問：AI 會像「ATM 機」，還是「汽車取代馬車夫」？',
-        sub: '技術進步一定會消滅工作嗎？經濟史上出現過兩種截然不同的結局',
-        source: '理論對接原 Ch10.3.1：Solow 中性技術（資本深化／替代）vs. Harrod 中性技術（勞動擴增）',
-        notes: '經濟學最經典的靈魂拷問！ATM 出現後銀行員沒失業反而變多，因為開分行變便宜、總產值擴大；汽車發明後馬車夫卻永遠歸零。我們馬上用台灣金融業 20 年數據檢驗！',
+        title: '總經經典問題：AI 會像「ATM 機」，還是「汽車取代馬車夫」？',
+        sub: '技術進步未必必然減少總就業，關鍵在於它是否擴大了整體經濟的餅',
+        source: '理論對接原 Ch10.3.1：Solow 中性技術（資本替代）vs. Harrod 中性技術（勞動擴增）',
+        notes: '經濟史給過我們兩種截然不同的劇本。ATM 出現後銀行櫃員沒有消失，因為開分行成本降低、銀行把人力轉向更高附加價值的理財服務；但汽車出現後，馬車夫確實永久退出歷史。接下來我們看台灣金融業過去 20 年的真實數據。',
         html: () => `
           <div class="grid-2" style="flex:1; margin-bottom:14px; min-height:0;">
             <div class="card green" style="padding:16px 20px;">
-              <div class="tag green" style="align-self:flex-start; margin-bottom:8px;">劇本 A｜需求彈性大・勞動擴增</div>
-              <h3 style="font-size:19px; margin-bottom:8px;">🏧 ATM 提款機劇本（1970s–2010s）</h3>
+              <div class="tag green" style="align-self:flex-start; margin-bottom:8px;">劇本 A｜需求擴大・職務轉型</div>
+              <h3 style="font-size:19px; margin-bottom:8px;">ATM 提款機的經驗（1970s–2010s）</h3>
               <ul style="gap:6px;">
-                <li style="font-size:15.5px;">單間分行所需櫃員減少 → <b>開分行成本暴跌</b></li>
-                <li style="font-size:15.5px;">銀行趁機增設分行，把人力轉向<b>高附加價值理專與財管</b></li>
-                <li style="font-size:15.5px;">結果：金融業總產值擴大，<b>就業總人數不減反增！</b></li>
+                <li style="font-size:15.5px;">單一分行所需現金櫃員減少，降低了設立分行的成本</li>
+                <li style="font-size:15.5px;">銀行擴展服務據點，並將人力轉向理財規劃與企業金融</li>
+                <li style="font-size:15.5px;">當整體金融產值擴大，從業總人數反而穩步成長</li>
               </ul>
             </div>
             <div class="card red" style="padding:16px 20px;">
-              <div class="tag red" style="align-self:flex-start; margin-bottom:8px;">劇本 B｜純替代・結構淘汰</div>
-              <h3 style="font-size:19px; margin-bottom:8px;">🚗 汽車取代馬車夫劇本（1900–1930）</h3>
+              <div class="tag red" style="align-self:flex-start; margin-bottom:8px;">劇本 B｜純粹替代・產業退場</div>
+              <h3 style="font-size:19px; margin-bottom:8px;">汽車取代馬車夫（1900–1930）</h3>
               <ul style="gap:6px;">
-                <li style="font-size:15.5px;">內燃機引擎全方位碾壓馬匹的運載效率與成本</li>
-                <li style="font-size:15.5px;">沒有產生「高階馬車顧問」新需求</li>
-                <li style="font-size:15.5px;">結果：馬車夫與馬廄產業在 20 年內<b>永久歸零</b></li>
+                <li style="font-size:15.5px;">內燃機在速度、成本與載重上全面超越馬匹</li>
+                <li style="font-size:15.5px;">沒有衍生出需要馬車夫承接的新型高階任務</li>
+                <li style="font-size:15.5px;">原職務在二十年間幾乎完全退出勞動市場</li>
               </ul>
             </div>
           </div>
@@ -1014,34 +1018,34 @@
               <img src="${IMG}/people/daron-acemoglu.jpg" alt="Daron Acemoglu" />
               <div>
                 <div class="portrait-name">Daron Acemoglu｜2024 諾貝爾經濟學獎</div>
-                <div class="portrait-desc">關鍵在於 AI 是用來「只省人力（So-so Automation）」還是創造「人類新任務」！</div>
+                <div class="portrait-desc">核心分野在於技術是「單純省人力（So-so Automation）」，還是創造了「需要人類的新任務」。</div>
               </div>
             </div>
             <div class="portrait-card yellow">
               <img src="${IMG}/people/robert-solow.jpg" alt="Robert Solow" />
               <div>
                 <div class="portrait-name">Robert Solow｜1987 諾貝爾經濟學獎</div>
-                <div class="portrait-desc">原 Ch10 核心：決定長期薪資的不是機器多強，而是技術能否提升人類的邊際產出。</div>
+                <div class="portrait-desc">長期工資與就業取決於技術進步能否提高人類勞動的邊際生產力。</div>
               </div>
             </div>
           </div>
         `,
       },
       {
-        section: 'Part B · 第一層：存量替代',
-        eyebrow: '09 台灣金融實證 · 金管會 × 主計總處',
+        section: 'Part B · 第一層：對既有工作的影響',
+        eyebrow: '09 台灣金融業實證 · 金管會 × 主計總處',
         eyebrowClass: 'green',
-        time: '3 min',
-        title: '台灣金融業 20 年鐵證：ATM 增 37%，人沒少反而變多！',
-        sub: '金融業總就業人數（37.7萬 → 43.5萬）與總產值（0.91兆 → 1.65兆）呈高度正相關（r = 0.92）',
-        source: '資料來源：主計總處《受僱員工薪資調查》與《國民所得統計》、金管會銀行局 ATM 裝設數（2005–2024）',
-        notes: '台灣最硬核的課堂證據！2005 到 2024 年台灣 ATM 增加 37% 且網銀普及，但因為金融總產值擴大到 1.65 兆，就業人數反而穩健成長到 43.5 萬人（相關係數高達 0.92）——證明只要把餅做大，總人數跟經濟產值高度相關！',
+        time: '2.5 min',
+        title: '台灣金融業 20 年觀察：ATM 增 37%，就業人數與產值同步成長',
+        sub: '2005–2024 年間，金融業就業人數（37.7萬 → 43.5萬）與名目產值（0.91兆 → 1.65兆）高度正相關（r = 0.92）',
+        source: '資料來源：主計總處《受僱員工薪資調查》《國民所得統計》、金管會銀行局 ATM 統計（2005–2024）',
+        notes: '台灣過去 20 年就是 ATM 劇本很好的檢驗：ATM 數量增加 37%，網銀與行動支付普及，但金融業人數並沒有萎縮，反而隨著整體金融產值成長 81% 而同步增加到 43.5 萬人（相關係數 0.92）。決定行業總人數的，往往不是機器變多，而是產業總產值有沒有繼續擴大。',
         html: () => `
           <div class="card" style="flex:1; justify-content:space-between; padding:20px 26px;">
             <div style="display:flex; justify-content:space-between; align-items:center;">
               <div style="display:flex; gap:18px; align-items:center; font-size:14.5px; font-weight:800;">
-                <span style="color:var(--blue);">━ 金融業就業人數（左軸：37.7萬 → 43.5萬人）</span>
-                <span style="color:var(--green);">━ 金融保險業名目 GDP（右軸：0.91兆 → 1.65兆元）</span>
+                <span style="color:var(--blue);">━ 金融業就業人數（37.7萬 → 43.5萬人）</span>
+                <span style="color:var(--green);">━ 金融保險業名目 GDP（0.91兆 → 1.65兆元）</span>
               </div>
               <span class="stat-pill green">相關係數 r = 0.92 · ATM +37%</span>
             </div>
@@ -1081,237 +1085,380 @@
               })()}
             </svg>
             <div class="takeaway" style="margin-top:0;">
-              總經鐵證：金融業人力並未因 ATM 與網銀消失，而是隨著「總經濟產值擴張（+81%）」同步轉型並增加！
+              實證啟示：單一職務會轉型，但產業總人數長期與「整體經濟產值」高度相關。
             </div>
           </div>
         `,
       },
 
-      // === PART C: 第二層 成本翻轉與四大企業專頁 ===
+      // === PART C: 第二層 成本門檻下移與企業案例（Palantir/AppLovin/Duolingo 各 2 頁！） ===
       {
-        section: 'Part C · 第二層：成本門檻翻轉',
-        eyebrow: '10 Part C · 從資安看第二層衝擊',
+        section: 'Part C · 第二層：成本門檻下移',
+        eyebrow: '10 Part C · 從資安理解成本翻轉',
         eyebrowClass: 'red',
         time: '2 min',
-        title: '第二層切入點：從「Security（資安）」看 AI 抹平成本牆',
-        sub: '資安的本質從來不是「數學上不可破解」，而是「讓攻擊成本遠大於經濟利益」',
-        source: '參考：2026 IBM X-Force 威脅情報（AI 加速自動化弱點探勘）× 熊彼特創造性破壞',
-        notes: '跨入第二層！資安本質是經濟學：只要讓駭客花 100 萬才能偷 10 萬，系統就安全。但 AI 讓攻擊邊際成本崩跌百倍，原本安全的經濟不等式一夕翻轉——同一把刀也把「過去不划算的長尾點子」全部變現！',
+        title: '第二層視角：從「資安（Security）」看經濟不等式如何改變',
+        sub: '資安設計的原則從來不是「絕對無法破解」，而是「讓破解的成本遠高於能獲得的利益」',
+        source: '參考：IBM X-Force 威脅情報 × 熊彼特創造性破壞概念（原 Ch10.1）',
+        notes: '現在進入第二層。資安本質上是一道經濟題：只要讓攻擊者投入的成本遠高於戰利品，系統在實務上就是安全的。AI 正在壓低自動化探勘與攻擊的邊際成本，抹平了過去這道保護牆——而同一套成本邏輯，也正在翻轉許多正當產業。',
         html: () => `
           <div class="grid-2" style="flex:1; margin-bottom:14px; min-height:0;">
             <div class="card blue">
-              <div class="tag blue" style="align-self:flex-start; margin-bottom:8px;">前 AI 時代的安全平衡</div>
-              <h3>🛡️ 攻擊成本 ≫ 經濟利益</h3>
-              <div style="background:var(--blue-soft); border-radius:14px; padding:15px; text-align:center; font-size:21px; font-weight:900; color:var(--blue); margin:10px 0;">
+              <div class="tag blue" style="align-self:flex-start; margin-bottom:8px;">過去的資安平衡</div>
+              <h3>攻擊成本 ＞ 潛在利益</h3>
+              <div style="background:var(--blue-soft); border-radius:14px; padding:15px; text-align:center; font-size:20px; font-weight:800; color:var(--blue); margin:10px 0;">
                 Cost(破解) ≫ Value(戰利品)
               </div>
-              <p>找 0-day 漏洞、寫客製釣魚信需要頂尖工程師花數週時間，對小目標「不划算」所以相對安全。</p>
+              <p>尋找漏洞與設計客製社交工程需要資深工程師投入數週時間，針對中小型目標往往不具經濟效益。</p>
             </div>
             <div class="card red">
-              <div class="tag red" style="align-self:flex-start; margin-bottom:8px;">AI 時代的經濟翻轉</div>
-              <h3>⚠️ AI 把攻擊邊際成本壓向零！</h3>
-              <div style="background:var(--red-soft); border-radius:14px; padding:15px; text-align:center; font-size:21px; font-weight:900; color:var(--red); margin:10px 0;">
-                Cost(AI 攻擊) ≪ Value(戰利品)
+              <div class="tag red" style="align-self:flex-start; margin-bottom:8px;">AI 改變後的成本結構</div>
+              <h3>自動化壓低了攻擊門檻</h3>
+              <div style="background:var(--red-soft); border-radius:14px; padding:15px; text-align:center; font-size:20px; font-weight:800; color:var(--red); margin:10px 0;">
+                Cost(AI 探勘) ≪ Value(戰利品)
               </div>
-              <p>AI 代理人 24 小時全自動掃描漏洞＋精準語音社交工程，過去不划算的長尾目標全面暴露！</p>
+              <p>當 AI 能全天候掃描弱點並生成逼真誘餌，過去因「不划算」而相對安全的長尾目標也開始暴露風險。</p>
             </div>
           </div>
           <div class="portrait-card dark">
             <img src="${IMG}/people/joseph-schumpeter.jpg" alt="Joseph Schumpeter" />
             <div>
-              <div class="portrait-name">Joseph Schumpeter（熊彼特）｜創造性破壞（原 Ch10.1）</div>
-              <div class="portrait-desc">同一把「邊際成本崩塌」的雙面刃：在暗面打破資安防線，在明面則引爆過去「點子早就存在，但過去做起來不划算」的龐大商機！</div>
+              <div class="portrait-name">Joseph Schumpeter（熊彼特）｜創造性破壞</div>
+              <div class="portrait-desc">同樣是「邊際成本下降」，在暗面打破原有的資安門檻，在明面則讓許多過去「有想法、但做起來太貴」的商業模式首次變得可行。</div>
             </div>
           </div>
         `,
       },
       {
-        section: 'Part C · 第二層：成本門檻翻轉',
-        eyebrow: '11 Part C · 商業轉折點',
+        section: 'Part C · 第二層：成本門檻下移',
+        eyebrow: '11 Part C · 缺失市場（Missing Markets）',
         eyebrowClass: 'green',
         time: '2 min',
-        title: '第二層大機會：點子早就存在，只是過去「不划算沒做」！',
-        sub: '總經 Missing Markets（缺失市場）：當 AI 把認知執行成本從 100% 砍到 5%，長尾藍海瞬間變現',
-        source: '經濟學原理：邊際成本曲線（MC）大幅下移，使原本 MC > P 的缺失市場轉正獲利',
-        notes: '接下來 5 年最大的商業機會，很多十年前就想過，只是以前雇人做的成本太高（MC > 願意支付價格）所以沒人做！現在 AI 把成本牆一刀砍掉，接下來一頁一家真企業看懂他們的商業模式圖！',
+        title: '第二層的商業機會：點子早就存在，只是過去不划算',
+        sub: '當認知與執行的邊際成本（MC）跌破市場願付價格，原本空白的長尾需求開始浮現',
+        source: '經濟學原理：邊際成本曲線大幅下移，使原本 MC > P 的缺失市場開始出現正利潤',
+        notes: '很多未來的機會並不是憑空發明的新點子，而是大家十年前就想過、但過去雇用人力來做完全不划算的生意。接下來我們不喊口號，而是仔細看四家真實企業：看他們怎麼賺錢，也誠實看他們的估值爭議與回檔風險。',
         html: () => `
           <div class="card" style="flex:1; justify-content:center; padding:22px 28px;">
             <div style="display:grid; grid-template-columns:1fr 116px 1fr; gap:18px; align-items:center;">
               <div class="card soft" style="background:var(--bg);">
-                <div class="tag red" style="align-self:flex-start; margin-bottom:8px;">過去（認知執行成本 = 100%）</div>
-                <h3 style="font-size:19px;">❌ 長尾需求卡在成本牆外</h3>
+                <div class="tag red" style="align-self:flex-start; margin-bottom:8px;">過去（人工執行成本高）</div>
+                <h3 style="font-size:19px;">需求存在，但算盤打不平</h3>
                 <ul style="font-size:15.5px;">
-                  <li>每家公司配頂級資料顧問？太貴</li>
-                  <li>每位學生配 1 對 1 真人外師？太貴</li>
-                  <li>小店量身訂做專屬 App？太貴</li>
-                  <li>百萬小遊戲毫秒優化廣告？做不到</li>
+                  <li>替企業量身串接所有內部資料：顧問費太高</li>
+                  <li>針對億級手遊玩家即時出價：人工顧不來</li>
+                  <li>給每位學習者 1 對 1 外師口說：收費太貴</li>
+                  <li>替小店家客製專屬小工具：外包太耗時</li>
                 </ul>
               </div>
               <div style="text-align:center;">
-                <div style="font-size:13px; font-weight:900; color:var(--green);">AI 成本下移</div>
-                <div style="font-size:36px; font-weight:900; color:var(--green); line-height:1.12;">100%<br/>↓<br/>5%</div>
+                <div style="font-size:13px; font-weight:800; color:var(--green);">邊際成本下移</div>
+                <div style="font-size:34px; font-weight:900; color:var(--green); line-height:1.15;">MC<br/>↓<br/>P</div>
               </div>
               <div class="card green" style="background:var(--green-soft);">
-                <div class="tag green" style="align-self:flex-start; margin-bottom:8px;">現在（MC 跌破商業門檻！）</div>
-                <h3 style="font-size:19px; color:var(--green);">✅ 四大長尾賽道變真實大生意</h3>
+                <div class="tag green" style="align-self:flex-start; margin-bottom:8px;">現在（逐一檢視正反面）</div>
+                <h3 style="font-size:19px; color:var(--green);">四家值得細看的真實案例</h3>
                 <ul style="font-size:15.5px;">
-                  <li><b>Palantir（PLTR）</b>：軟體化頂級顧問</li>
-                  <li><b>AppLovin（APP）</b>：毫秒自動化廣告</li>
-                  <li><b>Duolingo（DUOL）</b>：零成本 AI 家教</li>
-                  <li><b>Lovable / Cursor</b>：一人軟體工廠</li>
+                  <li><b>Palantir</b>：企業資料軟體化 × 散戶熱潮</li>
+                  <li><b>AppLovin</b>：手遊廣告競價 × 近期大跌原因</li>
+                  <li><b>Duolingo</b>：AI 課程與家教 × 轉型代價</li>
+                  <li><b>Lovable / Cursor</b>：軟體開發門檻下降</li>
                 </ul>
               </div>
             </div>
           </div>
-          <div class="takeaway">接下來 4 頁，一頁一家公司：直接看懂他們的「AI 商業模式圖」與真實股價／營收鐵證！</div>
+          <div class="takeaway">接下來我們不只看成功數字，也一起看這些公司面臨的爭議、競爭與回檔風險。</div>
         `,
       },
+
+      // --- Palantir (2 pages) ---
       {
-        section: 'Part C · 第二層：四大企業專頁',
-        eyebrow: '12 企業專頁 1 · 第二層真實案例',
+        section: 'Part C · 企業案例深度拆解',
+        eyebrow: '12 企業案例 1（上）· Palantir 商業模式',
         eyebrowClass: 'blue',
-        time: '2.5 min',
-        title: 'Palantir（PLTR）：把「百萬美元頂級顧問團隊」軟體化',
-        sub: '過去導入企業決策系統要養數百顧問駐點半年；AIP 平台讓 AI 代理人直接讀懂混亂資料並執行決策',
-        source: '股價參考：NASDAQ: PLTR（2023 底 $17.2 → 2024 底 $75.6 → 2025 底 $177.8 → 2026.12 ~$173，三年漲 10 倍）',
-        notes: '第一家真案例：Palantir！看右邊架構圖：把混亂的工廠、醫院、物流資料透過 AIP Ontology 轉成語意核心，AI 代理人幾天內就能上線做決策——從賣人頭變高毛利軟體，股價三年漲 10 倍！',
-        html: () => `
-          <div class="grid-2-biz">
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <div class="biz-header">
-                <div class="biz-brand">
-                  <div class="biz-logo-box"><img src="${IMG}/logos/palantir.svg" alt="Palantir" /></div>
-                  <div>
-                    <div class="biz-title">Palantir Technologies</div>
-                    <div class="biz-sub">NASDAQ: PLTR｜企業決策 AI 作業系統</div>
-                  </div>
-                </div>
-                <span class="stat-pill blue">3 年股價 10x</span>
-              </div>
-              <div class="kv-box red">
-                <div class="kv-label" style="color:var(--red);">以前為何不划算？</div>
-                <div class="kv-text">企業內部資料庫各自為政，想串接成即時決策系統，要花數百萬美元養顧問駐點開發數月。</div>
-              </div>
-              <div class="kv-box green">
-                <div class="kv-label" style="color:var(--green);">AI 怎麼改寫成本結構？</div>
-                <div class="kv-text">透過 <b>AIP Ontology</b> 讓 AI 代理人理解企業邏輯，從「賣顧問人頭」轉為「高毛利軟體平台」，Bootcamp 5 天上線！</div>
-              </div>
-              <div class="card soft" style="padding:10px 14px; margin-top:auto;">
-                <div style="font-size:12.5px; font-weight:800; color:var(--muted); margin-bottom:2px;">PLTR 真實股價走勢（美元）</div>
-                ${stockSvg([
-                  { y: '2023底', v: 17.2, l: '$17.2' },
-                  { y: '2024底', v: 75.6, l: '$75.6' },
-                  { y: '2025底', v: 177.8, l: '$177.8' },
-                  { y: '2026.12', v: 173, l: '~$173' },
-                ], { maxVal: 210, color: '#1E64D8', fillRgba: 'rgba(30,100,216,0.13)', highlightIdx: 2, height: 118 })}
-              </div>
-            </div>
-            <div class="biz-art-frame">
-              <img src="${IMG}/biz/palantir-biz.jpg" alt="Palantir AIP 架構圖" />
-              <div class="biz-art-cap">商業模式架構圖：混亂企業資料 → AIP Ontology 語意核心 → AI 代理人自動決策</div>
-            </div>
-          </div>
-        `,
-      },
-      {
-        section: 'Part C · 第二層：四大企業專頁',
-        eyebrow: '13 企業專頁 2 · 第二層真實案例',
-        eyebrowClass: 'green',
-        time: '2.5 min',
-        title: 'AppLovin（APP）：毫秒級自動化廣告投放引擎',
-        sub: '過去人類投手根本顧不來百萬款手遊長尾流量；Axon AI 引擎 1 毫秒完成出價與轉化飛輪',
-        source: '股價參考：NASDAQ: APP（2023 底 $39.9 → 2024 底 $323.8 → 2025 底 $673.8 → 2026.12 ~$400，最高漲 17 倍）',
-        notes: '第二家真案例：AppLovin！手機玩遊戲看到的廣告背後就是它。Axon AI 每 1 毫秒讀懂數億玩家訊號自動競價，投得越準、資料回流越多、模型越聰明，股價兩年最高暴衝 17 倍！',
-        html: () => `
-          <div class="grid-2-biz">
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              <div class="biz-header">
-                <div class="biz-brand">
-                  <div class="biz-logo-box"><img src="${IMG}/logos/applovin.png" alt="AppLovin" /></div>
-                  <div>
-                    <div class="biz-title">AppLovin</div>
-                    <div class="biz-sub">NASDAQ: APP｜行動廣告 AI 競價霸主</div>
-                  </div>
-                </div>
-                <span class="stat-pill green">最高暴漲 17x</span>
-              </div>
-              <div class="kv-box red">
-                <div class="kv-label" style="color:var(--red);">以前為何不划算？</div>
-                <div class="kv-text">人工廣告投手只能服務大客戶，根本無法針對全球億級手遊玩家的每一次開啟做客製化出價。</div>
-              </div>
-              <div class="kv-box green">
-                <div class="kv-label" style="color:var(--green);">AI 怎麼改寫成本結構？</div>
-                <div class="kv-text"><b>Axon AI 引擎</b>在 1 毫秒內自動預測誰會付費並精準出價，轉化數據再回流訓練模型，形成高利潤飛輪！</div>
-              </div>
-              <div class="card soft" style="padding:10px 14px; margin-top:auto;">
-                <div style="font-size:12.5px; font-weight:800; color:var(--muted); margin-bottom:2px;">APP 真實股價走勢（美元）</div>
-                ${stockSvg([
-                  { y: '2023底', v: 39.9, l: '$39.9' },
-                  { y: '2024底', v: 323.8, l: '$323.8' },
-                  { y: '2025底', v: 673.8, l: '$673.8' },
-                  { y: '2026.12', v: 400, l: '~$400' },
-                ], { maxVal: 780, color: '#1B8A5A', fillRgba: 'rgba(27,138,90,0.13)', highlightIdx: 2, height: 118 })}
-              </div>
-            </div>
-            <div class="biz-art-frame">
-              <img src="${IMG}/biz/applovin-biz.jpg" alt="AppLovin Axon AI 飛輪圖" />
-              <div class="biz-art-cap">商業模式飛輪圖：億級手遊訊號 → Axon AI 1ms 即時競價 → 精準轉化回流訓練</div>
-            </div>
-          </div>
-        `,
-      },
-      {
-        section: 'Part C · 第二層：四大企業專頁',
-        eyebrow: '14 企業專頁 3 · 第二層真實案例',
-        eyebrowClass: 'green',
         time: '2 min',
-        title: 'Duolingo（DUOL）：零邊際成本的一對一 AI 語言家教',
-        sub: '過去花 12 年才人工做出 100 門課；導入生成式 AI 後，1 年內就生出 148 門全新語言課程！',
-        source: '財報實證：Duolingo 2025–2026 財報（年營收破 $10.4 億美元、DAU 6,490 萬、付費訂戶 1,310 萬）',
-        notes: '第三家多鄰國 Duolingo！導入 AI 後不但推出 24 小時 1 對 1 視訊口說家教，還把過去要花十幾年研發的 148 門小眾語言課程一年內全部生成上線，年營收衝破 10.4 億美元！',
+        title: 'Palantir（PLTR）：把高門檻的企業資料顧問軟體化',
+        sub: '透過 AIP Ontology 將企業零散的工廠、物流與醫療資料轉成 AI 可理解的模型，縮短導入週期',
+        source: '企業業務整理：Palantir AIP（Artificial Intelligence Platform）與 Ontology 語意架構',
+        notes: '第一家看 Palantir。過去大企業或政府單位內部資料各自為政，想建立即時決策系統往往要養顧問團隊駐點半年。Palantir 把這套經驗抽象成 Ontology 語意層，讓 AI 代理能直接理解企業流程，透過幾天期的 Bootcamp 協助客戶上線，逐步從高人力服務轉向高毛利軟體平台。',
         html: () => `
           <div class="grid-2-biz">
             <div style="display:flex; flex-direction:column; gap:12px;">
               <div class="biz-header">
                 <div class="biz-brand">
-                  <div class="biz-logo-box"><img src="${IMG}/logos/duolingo.svg" alt="Duolingo" /></div>
+                  <div class="biz-logo-box"><img src="${IMG}/logos/palantir.svg" alt="Palantir" /></div>
                   <div>
-                    <div class="biz-title">Duolingo 多鄰國</div>
-                    <div class="biz-sub">NASDAQ: DUOL｜AI-First 語言學習平台</div>
+                    <div class="biz-title">Palantir Technologies</div>
+                    <div class="biz-sub">NASDAQ: PLTR｜企業與政府資料決策平台</div>
                   </div>
                 </div>
-                <span class="stat-pill green">1 年生 148 門課</span>
               </div>
               <div class="kv-box red">
-                <div class="kv-label" style="color:var(--red);">以前為何不划算？</div>
-                <div class="kv-text">人工編寫一門新語言課程耗時數年、小語種根本回不了本；真人 1 對 1 口說家教收費昂貴。</div>
+                <div class="kv-label" style="color:var(--red);">過去的瓶頸</div>
+                <div class="kv-text">企業的 ERP、工廠機台、倉儲與客服資料格式彼此不相通，想做跨部門自動決策，過去得靠昂貴的客製專案與駐點工程師花數月串接。</div>
               </div>
               <div class="kv-box green">
-                <div class="kv-label" style="color:var(--green);">AI 怎麼改寫成本結構？</div>
-                <div class="kv-text">轉型 <b>AI-First</b>：AI 自動生成 148 門長尾課程，並提供 24h 隨時開口的 AI 視訊家教，毛利與訂閱數雙爆發！</div>
+                <div class="kv-label" style="color:var(--green);">AIP 如何改變成本結構？</div>
+                <div class="kv-text">先用 <b>Ontology（本體論模型）</b> 定義公司裡的「訂單、庫存、產線」關係，再讓 AI 代理在權限範圍內即時分析與建議行動，大幅縮短部署時間。</div>
               </div>
-              <div class="kpi-grid" style="margin-top:auto;">
-                <div class="kpi-tile"><div class="kpi-val">$10.4億</div><div class="kpi-lbl">年營收規模</div></div>
-                <div class="kpi-tile"><div class="kpi-val" style="color:var(--blue);">6,490萬</div><div class="kpi-lbl">日活躍用戶 DAU</div></div>
-                <div class="kpi-tile"><div class="kpi-val" style="color:var(--yellow);">1,310萬</div><div class="kpi-lbl">付費訂閱人數</div></div>
+              <div class="kv-box blue" style="margin-top:auto; margin-bottom:0;">
+                <div class="kv-label" style="color:var(--blue);">主要客戶群</div>
+                <div class="kv-text">早期以美國國防與情報機構起家，近年快速拓展至美國商業客戶（航空製造、醫療體系、能源與大型零售供應鏈）。</div>
               </div>
             </div>
             <div class="biz-art-frame">
-              <img src="${IMG}/biz/duolingo-biz.jpg" alt="Duolingo AI 家教可愛意象圖" />
-              <div class="biz-art-cap">商業模式意象圖：AI 綠貓頭鷹 1 對 1 語言家教 × 零邊際成本量產長尾課程</div>
+              <img src="${IMG}/biz/palantir-biz.jpg" alt="Palantir AIP 架構圖" />
+              <div class="biz-art-cap">商業架構示意：分散的企業資料 → AIP Ontology 語意核心 → 協助即時決策</div>
             </div>
           </div>
         `,
       },
       {
-        section: 'Part C · 第二層：四大企業專頁',
-        eyebrow: '15 企業專頁 4 · 第二層真實案例',
+        section: 'Part C · 企業案例深度拆解',
+        eyebrow: '13 企業案例 1（下）· 市場定價與韓國散戶現象',
         eyebrowClass: 'blue',
+        time: '2 min',
+        title: 'Palantir 的另一面：股價十倍上漲與韓國散戶的狂熱',
+        sub: '一家偏 B2B 與國防的企業軟體公司，竟在首爾開潮牌快閃店、讓韓國散戶投入逾 58 億美元',
+        source: '資料來源：韓國預託結算院（KSD / SEIBro）、Korea Herald、Palantir 官方公告（2025–2026）',
+        notes: '看股票不能只看商業模式，也要看籌碼與市場情緒。Palantir 股價從 2023 底的 17 美元漲到 170 美元以上，背後有一股非常有意思的力量——韓國散戶（西學螞蟻）。根據韓國預託結算院 KSD 統計，韓國散戶持有 PLTR 金額突破 58.5 億美元，每逢回檔反而大舉逢低買進；Palantir 甚至兩度在首爾聖水洞、漢南洞開周邊快閃店，限量外套幾小時完售。這提醒我們：股價裡同時包含基本面，也包含極高的信仰溢價。',
+        html: () => `
+          <div class="grid-2">
+            <div class="card" style="justify-content:space-between;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <h3 style="margin:0;">PLTR 股價走勢（2023–2026）</h3>
+                  <span class="stat-pill blue">三年漲幅約 10 倍</span>
+                </div>
+                <div style="font-size:13.5px; color:var(--muted); font-weight:600; margin-bottom:10px;">商業營收加速成長，但本益比與市值也同步來到極高水位</div>
+              </div>
+              ${stockSvg([
+                { y: '2023底', v: 17.2, l: '$17.2' },
+                { y: '2024底', v: 75.6, l: '$75.6' },
+                { y: '2025底', v: 177.8, l: '$177.8' },
+                { y: '2026.12', v: 173, l: '~$173' },
+              ], { maxVal: 215, color: '#1E64D8', fillRgba: 'rgba(30,100,216,0.12)', highlightIdx: 2, height: 190 })}
+              <div class="kv-box yellow" style="margin-top:10px; margin-bottom:0;">
+                <div class="kv-label" style="color:var(--yellow);">投資思考</div>
+                <div class="kv-text">好公司不等於任何價格都便宜：當股價高度仰賴市場期待，估值波動風險也隨之放大。</div>
+              </div>
+            </div>
+            <div class="card blue" style="justify-content:space-between;">
+              <h3 style="color:var(--blue); margin-bottom:8px;">🇰🇷 韓國散戶「西學螞蟻」的具體證據</h3>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div class="kv-box blue" style="margin:0;">
+                  <div class="kv-label" style="color:var(--blue);">① KSD 持股金額突破 58.5 億美元</div>
+                  <div class="kv-text">據韓國預託結算院（KSD）統計，韓國個人投資人持有 Palantir 規模躍居海外熱門美股前段班，與 Tesla、Nvidia 並列核心愛股，每次市場拉回皆見大舉逢低承接。</div>
+                </div>
+                <div class="kv-box green" style="margin:0;">
+                  <div class="kv-label" style="color:var(--green);">② 首爾聖水洞快閃店（2025.10）</div>
+                  <div class="kv-text">Palantir 在首爾開設首間海外周邊快閃店，兩天吸引近 <b>5,000 人</b>朝聖，CEO Alex Karp 親自現身；韓國迅速成為美國以外第二大周邊市場。</div>
+                </div>
+                <div class="kv-box purple" style="margin:0;">
+                  <div class="kv-label" style="color:var(--purple);">③ 漢南洞二度快閃（2026.10）</div>
+                  <div class="kv-text">以「Sovereign AI」為題推出韓國限定外套與高爾夫風格周邊，開賣數小時即完售——罕見地把 B2B 軟體做成了粉絲經濟。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+      },
+
+      // --- AppLovin (2 pages) ---
+      {
+        section: 'Part C · 企業案例深度拆解',
+        eyebrow: '14 企業案例 2（上）· AppLovin 客戶與投放實景',
+        eyebrowClass: 'green',
+        time: '2 min',
+        title: 'AppLovin（APP）：它的客戶是誰？廣告實際投放在哪裡？',
+        sub: '你玩免費手機遊戲時為了多一條命看的 30 秒廣告，背後經常就是 AppLovin 的競價系統',
+        source: '業務架構：AppLovin MAX（流量聚合中介）＋ Axon AI（即時出價演算法）',
+        notes: '很多同學聽過 AppLovin 股價漲很多，卻不知道它到底賣什麼。看右邊三支手機畫面就懂了：當你玩免費消消樂或休閒手遊，想多領金幣而點開的 30 秒獎勵影片、過關跳出的迷你試玩廣告，以及近年新增的 App 內電商購物卡，就是它的實體投放場域。它把全球數十萬款 App 的零碎廣告版位聚合起來，用 Axon AI 在毫秒間幫廣告主找到最可能付費的人。',
+        html: () => `
+          <div class="grid-2-biz">
+            <div style="display:flex; flex-direction:column; gap:11px;">
+              <div class="biz-header">
+                <div class="biz-brand">
+                  <div class="biz-logo-box"><img src="${IMG}/logos/applovin.png" alt="AppLovin" /></div>
+                  <div>
+                    <div class="biz-title">AppLovin</div>
+                    <div class="biz-sub">NASDAQ: APP｜行動 App 廣告競價平台</div>
+                  </div>
+                </div>
+              </div>
+              <div class="kv-box green">
+                <div class="kv-label" style="color:var(--green);">誰付錢給它？（廣告主客戶）</div>
+                <div class="kv-text"><b>① 全球手遊與行動 App 開發商</b>（核心大宗，追求精準買到願意課金的玩家）；<b>② 電商與 D2C 消費品牌</b>（近年重點拓展的新客戶群）。</div>
+              </div>
+              <div class="kv-box blue">
+                <div class="kv-label" style="color:var(--blue);">廣告實際出現在哪裡？（版位來源）</div>
+                <div class="kv-text">透過自家 <b>MAX 中介平台</b>串接全球數十萬款免費休閒手遊與工具 App，把玩家過關或領獎勵時的零碎注意力，即時拍賣給出價最划算的廣告主。</div>
+              </div>
+              <div class="kv-box" style="margin-top:auto; margin-bottom:0; border:1.5px solid var(--border);">
+                <div class="kv-label" style="color:var(--ink);">AI 扮演的角色（Axon 引擎）</div>
+                <div class="kv-text">過去人工投手只顧得起大品牌；Axon AI 在毫秒內依裝置與行為訊號預測轉化率，自動出價並從結果持續微調。</div>
+              </div>
+            </div>
+            <div class="biz-art-frame">
+              <img src="${IMG}/biz/applovin-placements.jpg" alt="AppLovin 廣告實體投放場景" />
+              <div class="biz-art-cap">實際投放場景：免費手遊 30 秒獎勵影片、可互動試玩廣告（Playable Ad）、App 內電商購物卡</div>
+            </div>
+          </div>
+        `,
+      },
+      {
+        section: 'Part C · 企業案例深度拆解',
+        eyebrow: '15 企業案例 2（下）· AppLovin 近期大幅回檔的真實原因',
+        eyebrowClass: 'red',
         time: '2.5 min',
-        title: 'Lovable & Cursor：軟體開發進入「一人軍團」平權時代',
-        sub: '過去做一個客製 App 要花 50 萬找外包團隊；現在一句自然語言，幾分鐘就能上線！',
-        source: '市場實證：Lovable ARR 衝破 $6 億美元、Cursor（Anysphere）ARR 衝上 $40 億美元（2026）',
-        notes: '第四個案例看 Lovable 與 Cursor！以前小店或個人想做專屬軟體外包太貴，現在一個人對著電腦講想法，一群 AI 機器人幾分鐘把 App 做好——直接催生出人類史上成長最快的軟體公司！',
+        title: 'AppLovin 為什麼近期大跌？看懂 AI 明星股背後的四重風險',
+        sub: '股價從 $673.8 高點大幅回落至 ~$400——當一家公司利潤極高時，競爭、法務與信任檢驗也會跟著到來',
+        source: '資料來源：公開市場資訊、Muddy Waters 放空報告、舊金山法院裁決與 2025–2026 財經報導',
+        notes: '既然是大學總經課，我們不能只挑漲的講。AppLovin 從 2025 底的 673.8 美元大幅回落到 400 美元附近，背後有四個具體原因：第一，Meta 與 Unity 兩大對手正面夾擊；第二，AppLovin 控告 Unity 蒐集競價資料，但法院駁回緊急禁制令引發護城河疑慮；第三，先前的 Muddy Waters 放空報告質疑其資料追蹤合規與電商增量成效，加上 SEC 審查與集體訴訟；第四，漲多後的高 Beta 估值修正。',
+        html: () => `
+          <div class="grid-2">
+            <div class="card" style="justify-content:space-between;">
+              <div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                  <h3 style="margin:0;">APP 股價起落軌跡（美元）</h3>
+                  <span class="stat-pill red">自高點回檔約 40%</span>
+                </div>
+                <div style="font-size:13.5px; color:var(--muted); font-weight:600; margin-bottom:10px;">高利潤率曾推升估值急漲，但 2026 年面臨競爭與合規雙重考驗</div>
+              </div>
+              ${stockSvg([
+                { y: '2023底', v: 39.9, l: '$39.9' },
+                { y: '2024底', v: 323.8, l: '$323.8' },
+                { y: '2025底', v: 673.8, l: '$673.8' },
+                { y: '2026.12', v: 400, l: '~$400 ↓' },
+              ], { maxVal: 780, color: '#D93834', fillRgba: 'rgba(217,56,52,0.11)', highlightIdx: 3, height: 185 })}
+              <div class="kv-box" style="margin-top:10px; margin-bottom:0;">
+                <div class="kv-label" style="color:var(--ink);">公司方立場</div>
+                <div class="kv-text">管理層否認放空指控，強調核心手遊與電商營收及現金流仍維持高成長，多空雙方分歧劇烈。</div>
+              </div>
+            </div>
+            <div class="card red" style="justify-content:space-between;">
+              <h3 style="color:var(--red); margin-bottom:8px;">近期股價大幅回檔的四個主因</h3>
+              <div style="display:flex; flex-direction:column; gap:9px;">
+                <div class="kv-box red" style="margin:0; padding:9px 13px;">
+                  <div class="kv-label" style="color:var(--red);">① Meta 與 Unity 正面競爭加劇</div>
+                  <div class="kv-text">Meta 強化 iOS 廣告 AI 競價力道；對手 Unity 的 Vector 廣告平台快速成長，市場擔憂 AppLovin 的抽成率受壓。</div>
+                </div>
+                <div class="kv-box yellow" style="margin:0; padding:9px 13px;">
+                  <div class="kv-label" style="color:var(--yellow);">② 競價資料法律戰失利</div>
+                  <div class="kv-text">AppLovin 控告 Unity 透過 SDK 取得 MAX 拍賣價格資料，但舊金山法院駁回緊急禁制令，引發數據護城河鬆動擔憂。</div>
+                </div>
+                <div class="kv-box blue" style="margin:0; padding:9px 13px;">
+                  <div class="kv-label" style="color:var(--blue);">③ 放空報告與 SEC 監管陰影</div>
+                  <div class="kv-text">Muddy Waters 等機構曾質疑其跨平台追蹤合規性與電商真實增量（指逾半為再行銷），並伴隨 SEC 調查消息。</div>
+                </div>
+                <div class="kv-box" style="margin:0; padding:9px 13px;">
+                  <div class="kv-label" style="color:var(--ink);">④ 高估值遇上軟體股修正</div>
+                  <div class="kv-text">累計漲幅過大、高 Beta 體質在科技軟體族群轉弱時，面臨明顯的獲利了結賣壓。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+      },
+
+      // --- Duolingo (2 pages) ---
+      {
+        section: 'Part C · 企業案例深度拆解',
+        eyebrow: '16 企業案例 3（上）· Duolingo 具體 AI 產品',
+        eyebrowClass: 'green',
+        time: '2 min',
+        title: 'Duolingo（DUOL）：AI 實際改寫了哪些學習體驗？',
+        sub: '過去 12 年人工做出 100 門課，導入生成式 AI 後不到 1 年就建出 148 門新課程，並推出即時視訊口說',
+        source: '資料來源：Duolingo 產品發布與公開財報資料（2025–2026）',
+        notes: '第三家來看大家手機裡可能裝過的 Duolingo。我們講具體一點：它的 AI 應用不只是一個抽象口號，而是落在三個具體產品功能——跟角色 Lily 即時視訊練口說、答錯時即時拆解文法原因、以及用生成式 AI 在一年內做出 148 門過去根本回不了本的小語種課程。',
+        html: () => `
+          <div class="grid-2-biz">
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="biz-header">
+                <div class="biz-brand">
+                  <div class="biz-logo-box"><img src="${IMG}/logos/duolingo.svg" alt="Duolingo" /></div>
+                  <div>
+                    <div class="biz-title">Duolingo 多鄰國</div>
+                    <div class="biz-sub">NASDAQ: DUOL｜語言學習平台</div>
+                  </div>
+                </div>
+                <span class="stat-pill green">1 年新增 148 門課</span>
+              </div>
+              <div class="kv-box green">
+                <div class="kv-label" style="color:var(--green);">① Video Call with Lily（AI 即時視訊口說）</div>
+                <div class="kv-text">Duolingo Max 旗艦功能：讓用戶與經典角色 Lily 進行即時語音視訊對話，系統會依你的 CEFR 語言程度自然調整語速與難度。</div>
+              </div>
+              <div class="kv-box blue">
+                <div class="kv-label" style="color:var(--blue);">② Explain My Answer（即時文法拆解）</div>
+                <div class="kv-text">過去練習答錯只能看標準答案；導入 LLM 後，點一下就能針對你的具體錯句解釋背後語法邏輯，接近私人助教的回饋。</div>
+              </div>
+              <div class="kv-box yellow" style="margin-top:auto; margin-bottom:0;">
+                <div class="kv-label" style="color:var(--yellow);">③ 148 門長尾課程量產</div>
+                <div class="kv-text">過去 <b>12 年</b>靠人工團隊才累積 100 門課；改用 AI 生成題庫、翻譯與語音流程後，<b>不到 1 年就推出 148 門</b>新語種組合課程。</div>
+              </div>
+            </div>
+            <div class="biz-art-frame">
+              <img src="${IMG}/biz/duolingo-biz.jpg" alt="Duolingo AI 家教意象圖" />
+              <div class="biz-art-cap">產品演進意象：從單向選擇題 App，走向 1 對 1 口說互動與大量長尾課程生成</div>
+            </div>
+          </div>
+        `,
+      },
+      {
+        section: 'Part C · 企業案例深度拆解',
+        eyebrow: '17 企業案例 3（下）· Duolingo 財務表現與轉型代價',
+        eyebrowClass: 'green',
+        time: '2 min',
+        title: 'Duolingo 的另一面：營收破 10 億美元背後的成本與公關風波',
+        sub: 'AI 確實推高了營收與高階訂閱，但也同步帶來算力毛利壓力與用戶反彈——這才是真實的企業轉型',
+        source: '資料來源：Duolingo 公開財報、TechCrunch 報導（2025.04 AI-First 內部信爭議與毛利率變動）',
+        notes: '同樣我們看 Duolingo 的正反兩面。正面來看，營收突破 10.4 億美元、日活用戶 6,490 萬、付費訂戶 1,310 萬，高階方案 Max 拉高了客單價。但反面代價也很真實：第一，即時語音視訊的 AI 推論非常吃算力，讓毛利率一度從 73% 掉到 71.1%；第二，2025 年 4 月執行長發出 AI-first 宣言、宣布縮減外包人力與限制徵才，引發不少忠實用戶反感甚至退訂抗議。轉型從來不是只有好消息。',
+        html: () => `
+          <div style="display:flex; flex-direction:column; gap:16px; flex:1;">
+            <div class="kpi-grid" style="margin-top:0;">
+              <div class="kpi-tile" style="background:#FFFFFF; border:2px solid var(--green);">
+                <div class="kpi-val">$10.4 億</div>
+                <div class="kpi-lbl">年營收規模（美元）</div>
+              </div>
+              <div class="kpi-tile" style="background:#FFFFFF; border:2px solid var(--blue);">
+                <div class="kpi-val" style="color:var(--blue);">6,490 萬</div>
+                <div class="kpi-lbl">每日活躍用戶（DAU）</div>
+              </div>
+              <div class="kpi-tile" style="background:#FFFFFF; border:2px solid var(--yzu-yellow);">
+                <div class="kpi-val" style="color:var(--yellow);">1,310 萬</div>
+                <div class="kpi-lbl">付費訂閱用戶（含 Max 高階方案）</div>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="card yellow">
+                <h3 style="color:var(--yellow);">代價 ①：AI 推論成本壓抑短期毛利</h3>
+                <ul>
+                  <li>傳統選擇題 App 的邊際伺服器成本極低；但 <b>Video Call with Lily</b> 涉及即時語音辨識、模型對話與動畫生成，算力消耗明顯提高。</li>
+                  <li>財報顯示，Duolingo 毛利率曾由 <b>73.0% 短期下滑至 71.1%</b>，直到模型最佳化與降價後才逐步緩解。</li>
+                </ul>
+              </div>
+              <div class="card red">
+                <h3 style="color:var(--red);">代價 ②：「AI-First」宣言引發用戶反彈</h3>
+                <ul>
+                  <li>2025 年 4 月執行長 Luis von Ahn 公開宣布轉型「AI-first」，逐步以 AI 取代外包課程編寫並收緊增員。</li>
+                  <li>公告引發社群強烈批評，許多忠實用戶刻意中斷多年的連勝紀錄（Streak）並退訂抗議，公司事後也坦言溝通方式欠缺同理心。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+      },
+
+      // --- Lovable & Cursor ---
+      {
+        section: 'Part C · 企業案例深度拆解',
+        eyebrow: '18 企業案例 4 · 軟體開發平權',
+        eyebrowClass: 'blue',
+        time: '2 min',
+        title: 'Lovable & Cursor：當開發軟體的門檻大幅下降',
+        sub: '過去做一個客製小工具往往得外包數十萬元；現在個人用自然語言就能快速做出可用原型',
+        source: '市場數據：Lovable ARR 達 $6 億美元、Cursor（Anysphere）ARR 達 $40 億美元（2026）',
+        notes: '最後一組企業案例是 Lovable 與 Cursor。過去中小企業或個人有很多細碎的數位需求，卻請不起工程師開發；這類工具讓軟體製作門檻大幅下移，讓一人就能快速把想法變成能運行的產品，也因此創造出極快的訂閱營收成長。',
         html: () => `
           <div class="grid-2-biz">
             <div style="display:flex; flex-direction:column; gap:12px;">
@@ -1321,254 +1468,246 @@
                   <div class="biz-logo-box"><img src="${IMG}/logos/cursor.svg" alt="Cursor" /></div>
                   <div>
                     <div class="biz-title">Lovable & Cursor</div>
-                    <div class="biz-sub">AI 軟體生成雙雄｜史上最快 ARR 增速</div>
+                    <div class="biz-sub">AI 軟體生成與輔助開發工具代表</div>
                   </div>
                 </div>
               </div>
               <div class="kv-box red">
-                <div class="kv-label" style="color:var(--red);">以前為何不划算？</div>
-                <div class="kv-text">中小企業與個人有上億個微需求（預約、記帳、小工具），但雇工程師開發成本太高，市場長期空白。</div>
+                <div class="kv-label" style="color:var(--red);">過去的門檻</div>
+                <div class="kv-text">中小店家與個人有許多微小的流程痛點（預約、內部表單、分析工具），但外包開發費用高、維護更貴，長期只能靠手工處理。</div>
               </div>
               <div class="kv-box green">
-                <div class="kv-label" style="color:var(--green);">AI 怎麼改寫成本結構？</div>
-                <div class="kv-text"><b>Vibe Coding</b> 讓不懂程式的人也能當「產品總監」，1 個人指揮 AI 代理人軍團瞬間交付可用軟體！</div>
+                <div class="kv-label" style="color:var(--green);">Vibe Coding 帶來的改變</div>
+                <div class="kv-text">不懂寫程式的人也能透過自然語言描述需求、反覆修改，把開發原型的時間從幾個月壓縮到幾天甚至幾小時。</div>
               </div>
               <div class="card soft" style="padding:13px 16px; margin-top:auto;">
                 <div class="hbar-row" style="margin-bottom:10px;">
-                  <div class="hbar-head" style="font-size:14.5px;"><span>Lovable（無碼 AI 建站）</span><span style="color:var(--blue);">$6 億美元 ARR</span></div>
+                  <div class="hbar-head" style="font-size:14.5px;"><span>Lovable（無碼 AI 應用生成）</span><span style="color:var(--blue);">$6 億美元 ARR</span></div>
                   <div class="hbar-track" style="height:15px;"><div class="hbar-fill" style="width:18%; background:var(--blue);"></div></div>
                 </div>
                 <div class="hbar-row" style="margin-bottom:0;">
-                  <div class="hbar-head" style="font-size:14.5px;"><span>Cursor（AI 寫程式龍頭）</span><span style="color:var(--green);">$40 億美元 ARR</span></div>
+                  <div class="hbar-head" style="font-size:14.5px;"><span>Cursor（AI 程式開發環境）</span><span style="color:var(--green);">$40 億美元 ARR</span></div>
                   <div class="hbar-track" style="height:15px;"><div class="hbar-fill" style="width:100%; background:var(--green);"></div></div>
                 </div>
               </div>
             </div>
             <div class="biz-art-frame">
-              <img src="${IMG}/biz/vibe-coding-biz.jpg" alt="Vibe Coding 一人軍團意象圖" />
-              <div class="biz-art-cap">商業模式意象圖：1 個有靈感的創作者 ＋ 4 隻 AI 工程機器人 ＝ 即時軟體工廠</div>
+              <img src="${IMG}/biz/vibe-coding-biz.jpg" alt="Vibe Coding 一人團隊意象圖" />
+              <div class="biz-art-cap">開發方式轉變：一個人提出構想與規格，由多個 AI 助手分工完成介面與邏輯</div>
             </div>
           </div>
         `,
       },
 
-      // === 新篇幅：一人團隊時代 × 台灣總經大格局 ===
+      // === PART D: 一人團隊 × 台灣總經處境與同學的機會（已拿掉超額儲蓄！） ===
       {
-        section: '一人團隊 × 台灣總經大格局',
-        eyebrow: '16 進行式 · 全球與台灣一人公司爆發',
+        section: 'Part D · 一人團隊與台灣處境',
+        eyebrow: '19 進行式 · 一人公司的興起',
         eyebrowClass: 'purple',
-        time: '2.5 min',
-        title: '利用 AI，「一人創造一個 Team 的價值」已是進行式！',
-        sub: '美國千萬美元單人企業 2023–2025 成長近三倍；在台灣，Z 世代與 30 歲創業者也正靠一人公司破千萬！',
-        source: '來源：《天下雜誌》「一人公司」爆炸成長專題報導、台灣一人公司實戰案例（侯智薰）',
-        notes: '這就是前面 /swarm 加上 Vibe Coding 在真實世界引爆的結果！看左邊《天下雜誌》專題：在美國，營收突破千萬美元的單人企業短短兩年成長近三倍，創辦人多為 Z 世代；看右邊台灣在地案例侯智薰，不用養大辦公室，照樣打造營收破千萬的一人公司！',
+        time: '2 min',
+        title: '利用 AI，「一人創造一個 Team 的價值」已是進行式',
+        sub: '美國千萬美元單人企業 2023–2025 成長近三倍；在台灣，也有越來越多年輕人走向精悍的一人事業',
+        source: '來源：《天下雜誌》「一人公司」專題報導、台灣實戰案例（侯智薰）',
+        notes: '把前面看到的 /swarm 與低門檻開發工具合起來看，已經開始改變創業型態。《天下雜誌》整理指出，美國營收破千萬美元的單人企業兩年內成長近三倍，創辦人多為 Z 世代；在台灣也有像侯智薰這樣不靠大辦公室、靠系統與工具做到千萬營收的一人公司案例。',
         html: () => `
           <div class="grid-2" style="align-items:stretch;">
             <div class="card" style="padding:16px 18px; justify-content:space-between;">
-              <div class="tag red" style="align-self:flex-start; margin-bottom:8px;">《天下雜誌》專題直擊</div>
+              <div class="tag red" style="align-self:flex-start; margin-bottom:8px;">《天下雜誌》專題觀察</div>
               <div style="border:1.5px solid var(--border); border-radius:12px; overflow:hidden; background:#FFFFFF;">
-                <img src="${IMG}/mfb/cw-solopreneur.jpg" alt="天下雜誌 一人公司爆炸成長" style="width:100%; height:auto; display:block;" />
+                <img src="${IMG}/mfb/cw-solopreneur.jpg" alt="天下雜誌 一人公司報導" style="width:100%; height:auto; display:block;" />
               </div>
               <div class="kv-box blue" style="margin-top:12px; margin-bottom:0;">
-                <div class="kv-label" style="color:var(--blue);">全球總經訊號</div>
-                <div class="kv-text">美國營收破千萬美元單人企業 <b>2023–2025 成長近 3 倍</b>——創業不再需要先募資養 30 人團隊，門檻已被 AI 徹底打穿！</div>
+                <div class="kv-label" style="color:var(--blue);">值得關注的趨勢</div>
+                <div class="kv-text">美國營收突破千萬美元的單人企業在 <b>2023 至 2025 年成長近三倍</b>——不雇用大量員工也能建立具規模的事業，正在從例外變成常態。</div>
               </div>
             </div>
             <div class="card" style="padding:16px 18px; justify-content:space-between;">
-              <div class="tag green" style="align-self:flex-start; margin-bottom:8px;">台灣在地實證（非矽谷專利）</div>
+              <div class="tag green" style="align-self:flex-start; margin-bottom:8px;">台灣在地案例</div>
               <div style="border:1.5px solid var(--border); border-radius:12px; overflow:hidden; background:#FFFFFF; flex:1; display:flex; align-items:center;">
-                <img src="${IMG}/mfb/hou-solopreneur.jpg" alt="侯智薰 破千萬一人公司" style="width:100%; height:100%; object-fit:contain; display:block;" />
+                <img src="${IMG}/mfb/hou-solopreneur.jpg" alt="侯智薰 一人公司案例" style="width:100%; height:100%; object-fit:contain; display:block;" />
               </div>
-              <div style="font-size:14px; font-weight:700; color:var(--muted); margin-top:8px; text-align:center;">
-                把重複執行交給 AI 與自動化系統，一人就能撐起過去整個部門的產值！
+              <div style="font-size:14px; font-weight:600; color:var(--muted); margin-top:8px; text-align:center;">
+                把重複性流程交給工具與自動化，一個人也能承擔過去小型團隊的營運量。
               </div>
             </div>
           </div>
         `,
       },
       {
-        section: '一人團隊 × 台灣總經大格局',
-        eyebrow: '17 制度經濟學解密 · 寇斯奇點',
+        section: 'Part D · 一人團隊與台灣處境',
+        eyebrow: '20 制度經濟學視角 · 交易成本',
         eyebrowClass: 'green',
         time: '2 min',
-        title: '「寇斯奇點」：Cursor 為何只用 300 人就創下 40 億美元營收？',
-        sub: '當 AI 把企業內外的「交易與協調成本」壓向零，超級精悍小團隊的人均產值暴衝 26 倍！',
-        source: '制度經濟學對接：Ronald Coase《廠商的本質》（1937）× 2026 企業人均年產值實證',
-        notes: '用諾貝爾獎得主寇斯一句話解釋為什麼「一人公司」跟「超精悍團隊」會爆發：公司存在是因為外部協調的「交易成本」太高；當 AI 把交易成本壓向零，Cursor 只用 300 人就做到 40 億美元 ARR，人均產值 1,330 萬美元、足足是傳統財星 500 強的 26 倍！',
+        title: '用經濟學解釋：寇斯（Coase）的交易成本與人效變化',
+        sub: '當 AI 把內部溝通與外部協調成本大幅壓低，小而精的團隊開始創造驚人的人均產值',
+        source: '理論對接：Ronald Coase《廠商的本質》（1937）× 2026 企業人均年產值比較',
+        notes: '用 1991 年諾貝爾經濟學獎得主寇斯的理論來看就非常清楚：公司之所以存在，是因為去市場上找人簽約協調的「交易成本」太高。當 AI 把這層協調成本壓低，傳統大型組織的中層摩擦力反而成了負擔，像 Cursor 僅約 300 人就能支撐 40 億美元 ARR，人均產值達到傳統財星 500 強的 26 倍。',
         html: () => `
           <div style="display:flex; flex-direction:column; gap:16px; flex:1; justify-content:center;">
             <div class="portrait-card green">
               <img src="${IMG}/people/ronald-coase.jpg" alt="Ronald Coase" />
               <div>
                 <div class="portrait-name">Ronald Coase（寇斯）｜1991 諾貝爾經濟學獎《廠商的本質》</div>
-                <div class="portrait-desc">公司存在是因為外部簽約協調的「交易成本」太高；當 AI 把交易成本歸零，中間臃腫組織被掏空，裂解為「基礎設施巨頭 vs. 超精悍小團隊／一人公司」！</div>
+                <div class="portrait-desc">企業規模的邊界，取決於「內部管理成本」與「外部市場交易成本」的權衡；當 AI 壓低協調成本，精悍小團隊與一人公司便獲得前所未有的競爭空間。</div>
               </div>
             </div>
             <div class="card" style="padding:20px 26px;">
-              <h3 style="margin-bottom:16px;">📊 企業人效革命鐵證：每位員工年均產值比較</h3>
+              <h3 style="margin-bottom:16px;">每位員工年均產值對比（Revenue per Employee）</h3>
               <div class="hbar-row">
-                <div class="hbar-head"><span>傳統財星 500 強企業平均</span><span style="color:var(--muted);">~$50 萬美元 / 人</span></div>
+                <div class="hbar-head"><span>傳統財星 500 強企業平均</span><span style="color:var(--muted);">約 $50 萬美元 / 人</span></div>
                 <div class="hbar-track"><div class="hbar-fill" style="width:4%; background:#8E8A80;"></div></div>
               </div>
               <div class="hbar-row">
-                <div class="hbar-head"><span>Lovable（~146 人創 $4 億階段）</span><span style="color:var(--blue);">~$270 萬美元 / 人（5.4x）</span></div>
+                <div class="hbar-head"><span>Lovable（約 146 人創 $4 億階段）</span><span style="color:var(--blue);">約 $270 萬美元 / 人（5.4 倍）</span></div>
                 <div class="hbar-track"><div class="hbar-fill" style="width:20%; background:var(--blue);"></div></div>
               </div>
               <div class="hbar-row" style="margin-bottom:0;">
-                <div class="hbar-head"><span>Cursor（~300 人創 $40 億 ARR）</span><span style="color:var(--green); font-size:20px;">~$1,330 萬美元 / 人（26 倍！）</span></div>
+                <div class="hbar-head"><span>Cursor（約 300 人創 $40 億 ARR）</span><span style="color:var(--green); font-size:19.5px;">約 $1,330 萬美元 / 人（26 倍）</span></div>
                 <div class="hbar-track"><div class="hbar-fill" style="width:100%; background:var(--green);"></div></div>
               </div>
             </div>
           </div>
-          <div class="takeaway">震撼對比：過去做 40 億美元年營收要養 15,000 名員工；AI 時代 Cursor 只用 300 人！</div>
+          <div class="takeaway">對照過去：傳統軟體公司做到 40 億美元年營收往往需要上萬人；AI 時代的組織形態正在改寫。</div>
         `,
       },
       {
-        section: '一人團隊 × 台灣總經大格局',
-        eyebrow: '18 台灣總經大數字 #1 · 恆等式 S − I = X − M',
-        eyebrowClass: 'blue',
-        time: '3 min',
-        title: '台灣「超額儲蓄」飆上 9.37 兆元 — 錢真的流進台股了！',
-        sub: '不是台灣沒投資（實體投資 8.94 兆創高），而是 AI 出口順差賺太快——資金正瘋狂湧入台股與 ETF！',
-        source: '資料來源：主計總處（超額儲蓄與投資率）、投信投顧公會（ETF 規模）、中央銀行（證券劃撥存款）、證交所（開戶數）',
-        notes: '這頁是課本總經恆等式 S − I = X − M 最震撼的台灣現場！很多人誤以為超額儲蓄飆到 9.37 兆是沒人投資，錯——台灣 2026 國內投資 8.94 兆創歷史新高，單純是因為 AI 出口順差賺錢賺到國內蓋廠都花不完！而這些錢去了哪？看右邊三大官方鐵證：ETF 規模兩年從 6.38 兆飆破 11 兆、央行證券劃撥存款衝上 4.69 兆新高、台股開戶數破 1,486 萬人（占總人口 63% 且新增開戶 30 歲以下過半）——這也直接解釋了 Part 1 台灣高資產與財富管理市場為何錢滿為患！',
-        html: () => `
-          <div class="grid-2">
-            <div class="card blue" style="justify-content:space-between;">
-              <div>
-                <h3 style="color:var(--blue); margin-bottom:4px;">💰 台灣超額儲蓄暴衝（新台幣兆元）</h3>
-                <div style="font-size:13.5px; color:var(--muted); font-weight:700; margin-bottom:10px;">主計總處：2026 投資毛額 8.94 兆亦創高，AI 順差讓儲蓄率飆破 51%！</div>
-              </div>
-              <svg viewBox="0 0 500 220" style="width:100%; height:auto;">
-                <line x1="36" y1="184" x2="468" y2="184" stroke="#1A1A1A" stroke-width="2.5" />
-                ${[
-                  { y: '2025', v: '5.0 兆', h: 66, c: '#757575', sub: '站上 5 兆' },
-                  { y: '2026 (預估)', v: '9.37 兆', h: 124, c: '#1E64D8', sub: '年增 +87%!' },
-                  { y: '2027 (預估)', v: '11.68 兆', h: 155, c: '#E53935', sub: '超額率 >30%' },
-                ].map((d, i) => {
-                  const x = 76 + i * 136;
-                  const top = 184 - d.h;
-                  return `
-                    <rect x="${x}" y="${top}" width="78" height="${d.h}" rx="10" fill="${d.c}" />
-                    <text x="${x + 39}" y="${top - 8}" text-anchor="middle" font-size="16" font-weight="900" fill="${d.c}">${d.v}</text>
-                    <text x="${x + 39}" y="204" text-anchor="middle" font-size="14" font-weight="800" fill="#1A1A1A">${d.y}</text>
-                    <text x="${x + 39}" y="219" text-anchor="middle" font-size="12" font-weight="700" fill="#66635C">${d.sub}</text>
-                  `;
-                }).join('')}
-              </svg>
-            </div>
-            <div class="card green" style="justify-content:space-between;">
-              <h3 style="color:var(--green); margin-bottom:8px;">📈 資金湧入台股的三大官方鐵證</h3>
-              <div style="display:flex; flex-direction:column; gap:10px;">
-                <div class="kv-box green" style="margin:0;">
-                  <div class="kv-label" style="color:var(--green);">① 全體 ETF 規模暴衝（投信投顧公會）</div>
-                  <div class="kv-text">2024 底 <b>6.38 兆</b> → 2025 底 <b>7.54 兆</b> → 2026 底 <b>突破 11 兆元</b>（受益人次跨越 <b>2,100 萬</b>！）</div>
-                </div>
-                <div class="kv-box blue" style="margin:0;">
-                  <div class="kv-label" style="color:var(--blue);">② 證券劃撥存款餘額（中央銀行散戶風向球）</div>
-                  <div class="kv-text">2026 年 9 月創歷史新高 <b>4.69 兆元</b>（10 月劇震高檔仍達 <b>4.19 兆元</b>），資金蓄水池空前龐大！</div>
-                </div>
-                <div class="kv-box yellow" style="margin:0;">
-                  <div class="kv-label" style="color:var(--yellow);">③ 全民開戶年輕化（臺灣證券交易所）</div>
-                  <div class="kv-text">2026 年 11 月總開戶數達 <b>1,486.4 萬人</b>（逾 63% 總人口），每月新增開戶 <b>30 歲以下占過半</b>！</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="takeaway">串聯 Part 1 高資產管理：AI 出口順差 → 9.37 兆超額儲蓄 → 湧入 ETF、台股與財富管理市場！</div>
-        `,
-      },
-      {
-        section: '一人團隊 × 台灣總經大格局',
-        eyebrow: '19 台灣總經大數字 #2 · 台灣版荷蘭病',
+        section: 'Part D · 一人團隊與台灣處境',
+        eyebrow: '21 台灣結構觀察（一）· 荷蘭病與鮑莫成本病',
         eyebrowClass: 'red',
-        time: '3 min',
-        title: '「12% vs. 61%」的台灣版荷蘭病：為何人均破 4.5 萬美元卻無感？',
-        sub: '台灣人均 GDP 正式超車日韓、總規模首破 1 兆美元；但高度自動化的 AI 紅利只集中在 12% 勞動力！',
+        time: '2.5 min',
+        title: '「12% vs. 61%」的台灣結構：為何人均 GDP 走高，多數人卻無感？',
+        sub: '台灣人均 GDP 已超越日韓、邁向 4.5 萬美元，但高科技紅利與大多數就業人口之間存在明顯落差',
         source: '資料來源：主計總處《國民所得統計》《人力資源調查》《受僱員工薪資調查》（2025–2026）',
-        notes: '這組數據比枯燥的「平均 vs 中位數」震撼十倍！2025 台灣人均 GDP 達 3.95 萬美元超車日韓，2026 更衝上 4.5～4.6 萬美元。為什麼路上大部分人無感？因為撐起近 4 成 GDP 的電子 ICT 製造業高度自動化，只雇用了全台 12% 的勞動力（製造業總人數反而連 6 年微降）；而 61% 的台灣勞工留在低生產力增長的內需服務業——這就是總經課本裡的「荷蘭病」加上「鮑莫成本病」！',
+        notes: '把鏡頭拉回台灣。2025 年台灣人均 GDP 約 3.95 萬美元超越日韓，2026 年站上 4.5 至 4.6 萬美元。但為什麼多數人覺得無感？因為撐起近四成 GDP 的電子與 ICT 製造業高度自動化，只占約 12% 就業人口；而 61% 的台灣勞工在內需服務業。這正是經濟學裡經典的「荷蘭病」加上「鮑莫成本病」。',
         html: () => `
           <div class="grid-2-wide" style="align-items:stretch;">
             <div class="card" style="justify-content:space-between;">
               <div>
-                <h3 style="margin-bottom:4px;">⚖️ GDP 產出 vs. 全台就業人口的極端錯位</h3>
-                <div style="font-size:13.5px; color:var(--muted); font-weight:700; margin-bottom:14px;">台灣 2025 人均 GDP $3.95 萬超車日韓；2026 站上 $4.5～4.6 萬美元</div>
+                <h3 style="margin-bottom:4px;">GDP 貢獻與就業人數的結構落差</h3>
+                <div style="font-size:13.5px; color:var(--muted); font-weight:600; margin-bottom:14px;">2025 人均 GDP 約 $3.95 萬超車日韓；2026 站上 $4.5～4.6 萬美元</div>
               </div>
               <div class="hbar-row">
                 <div class="hbar-head">
-                  <span>🏭 電子零組件與 ICT 製造業（撐起 ~38.5% 製造 GDP）</span>
-                  <span style="color:var(--blue); font-size:19px;">僅占 12% 就業</span>
+                  <span>電子零組件與 ICT 製造業（製造業占 GDP 約 38.5%）</span>
+                  <span style="color:var(--blue); font-size:18.5px;">約占 12% 就業</span>
                 </div>
                 <div class="hbar-track" style="height:24px;"><div class="hbar-fill" style="width:12%; background:var(--blue);"></div></div>
-                <div style="font-size:13.5px; font-weight:700; color:var(--blue); margin-top:4px;">2025 全時年薪中位數：電子零組件 107.7 萬｜電腦光學 104.6 萬（製造業總人數連 6 年微縮）</div>
+                <div style="font-size:13.5px; font-weight:600; color:var(--blue); margin-top:5px;">2025 全時年薪中位數：電子零組件 107.7 萬｜電腦光學 104.6 萬（製造業總人數連 6 年微降）</div>
               </div>
               <div class="hbar-row" style="margin-top:16px; margin-bottom:0;">
                 <div class="hbar-head">
-                  <span>🏪 內需服務業（餐飲、零售、民生支援等）</span>
-                  <span style="color:var(--red); font-size:19px;">占高達 61% 就業</span>
+                  <span>內需服務業（餐飲、零售、民生與支援服務）</span>
+                  <span style="color:var(--red); font-size:18.5px;">占約 61% 就業</span>
                 </div>
                 <div class="hbar-track" style="height:24px;"><div class="hbar-fill" style="width:61%; background:var(--red);"></div></div>
-                <div style="font-size:13.5px; font-weight:700; color:var(--red); margin-top:4px;">2025 年薪中位數：服務業整體 57.7 萬｜住宿餐飲 47.6 萬（僅金融保險 114.3 萬破百萬）</div>
+                <div style="font-size:13.5px; font-weight:600; color:var(--red); margin-top:5px;">2025 年薪中位數：服務業整體 57.7 萬｜住宿餐飲 47.6 萬（僅金融保險 114.3 萬破百萬）</div>
               </div>
             </div>
             <div style="display:flex; flex-direction:column; gap:14px;">
               <div class="card red" style="flex:1; justify-content:center;">
-                <h3 style="color:var(--red); font-size:19px;">🌷 荷蘭病（Dutch Disease）</h3>
-                <p style="font-size:15px;">單一超級出口產業（半導體／AI 伺服器）吸乾資金、電力與頂尖人才，推高匯率與資產價格，拉大與其他產業的鴻溝。</p>
+                <h3 style="color:var(--red); font-size:18.5px;">荷蘭病（Dutch Disease）</h3>
+                <p style="font-size:15px;">單一強勢出口產業吸引大量資本、電力與頂尖人才，推升匯率與資產價格，使其他產業相對承壓。</p>
               </div>
               <div class="card yellow" style="flex:1; justify-content:center;">
-                <h3 style="color:var(--yellow); font-size:19px;">🎻 鮑莫成本病（Baumol's Cost Disease）</h3>
-                <p style="font-size:15px;">高科技製造業生產力狂飆，但 61% 勞工所在的餐飲與傳統服務業生產力提升慢——唯有靠 <b>第二層 AI 導入服務業</b> 才能破局！</p>
+                <h3 style="color:var(--yellow); font-size:18.5px;">鮑莫成本病（Baumol's Cost Disease）</h3>
+                <p style="font-size:15px;">製造業生產力快速提升，但 61% 勞工所在的傳統服務業效率改善緩慢——如何把 AI 導入服務業，是縮小落差的關鍵。</p>
               </div>
             </div>
           </div>
         `,
       },
       {
-        section: '一人團隊 × 台灣總經大格局',
-        eyebrow: '20 台灣總經大數字 #4 · 巴菲特指標深度思辨',
-        eyebrowClass: 'yellow',
-        time: '3.5 min',
-        title: '台股「巴菲特指標」飆至 380%～500% — 這指標還有效嗎？',
-        sub: '台股總市值破 140 兆元，是台灣一年 GDP 的 3.8～5 倍（全球主要國家第一）——是泡沫，還是指標過時？',
-        source: '資料來源：證交所、主計總處、台經社 2026 研究（台股市值 ÷ GDP 達 380%–500%，香港除外全球第一）',
-        notes: '這頁一定要跟同學做一場精彩的總經辯論！巴菲特 2001 年提出「總市值 ÷ GDP > 100% 就偏貴」，現在台灣直接飆到 380%～500% 全球第一！但別急著喊泡沫——先問同學：這個指標在台灣還有效嗎？左邊看為何可能失真（分子賺全世界 AI 錢、分母只算台灣島一年 GDP！口徑錯配），右邊看為何仍要警惕（單一產業與權值集中度逾 40%，回檔衝擊財富效應巨大）！',
+        section: 'Part D · 一人團隊與台灣處境',
+        eyebrow: '22 給元智同學的一封信 · Risk Capital 的 AI 解方',
+        eyebrowClass: 'green',
+        time: '3 min',
+        title: '台灣不容易拿到 Risk Capital，但在 AI 時代，你們有了新的路',
+        sub: '誠實面對台灣早期創投稀缺的現實——當開發與試錯成本驟降，你不必再等別人點頭才能開始',
+        source: '寫給大二同學：台灣資金結構偏保守，但 AI 第一次把「啟動門檻」拉到個人可負擔的範圍',
+        notes: '這一頁我想很真誠地跟大家聊一件事。很多有想法的台灣年輕人常覺得挫折：矽谷有很多願意陪你賠錢試錯的 Risk Capital（風險資本），但台灣資金習慣流向成熟硬體、房地產或高股息 ETF，早期創業確實很難募資。但這也是 AI 時代最讓人感到希望的地方——過去沒有三千萬你組不起團隊，現在一兩個人就能做出產品、直接用客戶現金流養活自己，甚至跨海對接全球市場。不要因為台灣環境保守，就先替自己畫地自限。',
         html: () => `
           <div style="display:flex; flex-direction:column; gap:14px; flex:1;">
-            <div class="card soft" style="padding:14px 22px; background:#FFFFFF;">
-              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; align-items:center;">
-                <div>
-                  <div style="font-size:13px; font-weight:800; color:var(--muted);">巴菲特 2001 經典門檻</div>
-                  <div style="font-size:28px; font-weight:900; color:#66635C;">100% <span style="font-size:14px;">(1x GDP)</span></div>
-                  <div class="hbar-track" style="height:12px; margin-top:4px;"><div class="hbar-fill" style="width:22%; background:#757575;"></div></div>
+            <div class="kv-box" style="background:#FFFFFF; border:2px solid var(--border); margin:0; padding:12px 18px;">
+              <div class="kv-label" style="color:var(--muted);">先誠實看見現實</div>
+              <div class="kv-text" style="font-size:15.5px;">台灣的資本文化偏向穩健配息、硬體製造與不動產，早期願意承擔高失敗率的 <b>Risk Capital（風險資本）</b> 確實比美國稀缺許多。</div>
+            </div>
+            <div class="grid-3">
+              <div class="card green">
+                <div class="tag green" style="align-self:flex-start; margin-bottom:8px;">解方 01</div>
+                <h3 style="font-size:18.5px;">把啟動成本降到接近零<br/>（靠現金流長大）</h3>
+                <p style="font-size:15px; margin-top:6px;">過去做產品得先募資養十人團隊；現在一兩個人善用 AI 工具就能完成原型與上線，用第一批付費用戶的營收養活自己（Bootstrapping），不再非靠創投不可。</p>
+              </div>
+              <div class="card blue">
+                <div class="tag blue" style="align-self:flex-start; margin-bottom:8px;">解方 02</div>
+                <h3 style="font-size:18.5px;">市場面向全球<br/>資本自然會跨海而來</h3>
+                <p style="font-size:15px; margin-top:6px;">軟體、跨境金流與網路社群沒有國界。當你的產品在海外已有真實付費用戶與成長曲線，就能直接對接 YC、國際天使或海外早期資本，不必受限本地池子。</p>
+              </div>
+              <div class="card yellow">
+                <div class="tag yellow" style="align-self:flex-start; margin-bottom:8px;">解方 03</div>
+                <h3 style="font-size:18.5px;">從身邊 61% 的服務業<br/>找到第一個真實客戶</h3>
+                <p style="font-size:15px; margin-top:6px;">台灣有滿滿還沒數位化的診所、餐飲、工廠與中小企業。不需要一開始就做宏大題目——先認真幫身邊一位老闆省下每天兩小時，就是最紮實的起點。</p>
+              </div>
+            </div>
+            <div class="takeaway warm" style="margin-top:0; font-size:15.8px;">
+              給在座各位：你們生在一個「不需要大資本、也能用好奇心與品味動手做東西」的年代——趁還在大學、試錯成本最低的時候，放心去試一次。
+            </div>
+          </div>
+        `,
+      },
+      {
+        section: 'Part D · 一人團隊與台灣處境',
+        eyebrow: '23 台灣結構觀察（二）· 巴菲特指標雙圖與思辨',
+        eyebrowClass: 'yellow',
+        time: '3.5 min',
+        title: '巴菲特指標（總市值 ÷ GDP）：台灣 vs. 美國，這套指標還有效嗎？',
+        sub: '台美兩地指標皆處於歷史高位（台灣約 380%+、美國約 235%），正好用來練習批判思考經濟指標的限制',
+        source: '資料來源：財經M平方（MacroMicro）、證交所、Wilshire 5000 / US BEA GDP 歷史數據（2000–2026）',
+        notes: '這頁把台灣與美國過去 26 年的巴菲特指標並排來看。傳統課本寫超過 100% 就偏貴，但你會發現 2020 年後台美雙雙遠超這條線，台灣甚至來到 380% 以上。課堂上我們不急著下結論，而是練習思考兩邊的論點：這指標在跨國供應鏈與 AI 時代是不是結構性失真了？或者它仍在提醒我們集中度與回檔的財富風險？',
+        html: () => `
+          <div style="display:flex; flex-direction:column; gap:12px; flex:1;">
+            <div class="grid-2" style="flex:0 0 auto;">
+              <div class="card soft" style="padding:12px 16px; background:#FFFFFF;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+                  <span style="font-size:15px; font-weight:800; color:var(--red);">🇹🇼 台灣巴菲特指標（總市值 ÷ 台灣 GDP）</span>
+                  <span class="tag red">2026 約 380%+</span>
                 </div>
-                <div>
-                  <div style="font-size:13px; font-weight:800; color:var(--blue);">美股歷史高檔區間</div>
-                  <div style="font-size:28px; font-weight:900; color:var(--blue);">~200% <span style="font-size:14px;">(2x GDP)</span></div>
-                  <div class="hbar-track" style="height:12px; margin-top:4px;"><div class="hbar-fill" style="width:44%; background:var(--blue);"></div></div>
+                ${stockSvg([
+                  { y: '2000', v: 75, l: '75%' },
+                  { y: '2008前', v: 180, l: '180%' },
+                  { y: '2015', v: 170, l: '170%' },
+                  { y: '2020', v: 245, l: '245%' },
+                  { y: '2023', v: 275, l: '275%' },
+                  { y: '2026', v: 385, l: '~385%' },
+                ], { maxVal: 450, color: '#D93834', fillRgba: 'rgba(217,56,52,0.11)', highlightIdx: 5, height: 144, refLine: 100, refLabel: '傳統 100% 參考線' })}
+              </div>
+              <div class="card soft" style="padding:12px 16px; background:#FFFFFF;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+                  <span style="font-size:15px; font-weight:800; color:var(--blue);">🇺🇸 美國巴菲特指標（Wilshire 5000 ÷ 美國 GDP）</span>
+                  <span class="tag blue">2026 約 235%</span>
                 </div>
-                <div>
-                  <div style="font-size:13px; font-weight:800; color:var(--red);">台灣 2026（全球主要國家 #1）</div>
-                  <div style="font-size:28px; font-weight:900; color:var(--red);">380%–500% <span style="font-size:14px;">(4–5x!)</span></div>
-                  <div class="hbar-track" style="height:12px; margin-top:4px;"><div class="hbar-fill" style="width:100%; background:var(--red);"></div></div>
-                </div>
+                ${stockSvg([
+                  { y: '2000', v: 148, l: '148%' },
+                  { y: '2008前', v: 110, l: '110%' },
+                  { y: '2015', v: 125, l: '125%' },
+                  { y: '2020', v: 195, l: '195%' },
+                  { y: '2024', v: 212, l: '212%' },
+                  { y: '2026', v: 235, l: '~235%' },
+                ], { maxVal: 450, color: '#1E64D8', fillRgba: 'rgba(30,100,216,0.11)', highlightIdx: 5, height: 144, refLine: 100, refLabel: '同軸 100% 參考線' })}
               </div>
             </div>
             <div class="grid-2">
-              <div class="card blue">
-                <h3 style="color:var(--blue); font-size:19px;">🤔 觀點 A：為何巴菲特指標在台灣「可能失真」？</h3>
-                <ul>
-                  <li><b>分子與分母口徑錯配</b>：分子（上市櫃市值）賺的是<b>全球跨國 AI 訂單現金流</b>，分母（GDP）只算台灣本島單年產出！</li>
-                  <li><b>提早折現未來十年紅利</b>：資本市場把 AI 高毛利折現到今天，讓資產端（K）遠快於當年薪資端（L）。</li>
-                  <li><b>內需 vs. 外銷體質差異</b>：2001 年美國以內需為主，直接套用出口占 GDP 逾七成的台灣會系統性高估。</li>
+              <div class="card blue" style="padding:14px 18px;">
+                <h3 style="color:var(--blue); font-size:17.5px; margin-bottom:7px;">觀點 A：為什麼這指標在今天「可能失真」？</h3>
+                <ul style="gap:5px;">
+                  <li style="font-size:14.5px;"><b>口徑錯配</b>：上市企業（尤其台積電與美股科技巨頭）賺的是<b>全球營收</b>，分母卻只算單一國家一年內的 GDP。</li>
+                  <li style="font-size:14.5px;"><b>折現與利潤結構改變</b>：資本市場提早折現 AI 未來現金流，且長期 QE 墊高了全球資產估值中樞。</li>
                 </ul>
               </div>
-              <div class="card red">
-                <h3 style="color:var(--red); font-size:19px;">⚠️ 觀點 B：為何這數字依然不能掉以輕心？</h3>
-                <ul>
-                  <li><b>極端集中度風險</b>：單一龍頭權值占大盤逾 40%、科技族群主導一切，缺乏分散緩衝。</li>
-                  <li><b>財富效應放大倍數</b>：當總市值是 GDP 的 4～5 倍，股市只要回檔 20%，蒸發的帳面財富就逼近台灣一整年 GDP！</li>
-                  <li><b>對接 Part 1 資產配置</b>：當單一市場估值處於歷史極值，全球多元分散與風險控管變得空前重要。</li>
+              <div class="card red" style="padding:14px 18px;">
+                <h3 style="color:var(--red); font-size:17.5px; margin-bottom:7px;">觀點 B：為什麼它依然有「風險提醒」價值？</h3>
+                <ul style="gap:5px;">
+                  <li style="font-size:14.5px;"><b>高度集中風險</b>：台股單一權值占比逾 40%，評價處於歷史相對高緣，對單一產業景氣循環極為敏感。</li>
+                  <li style="font-size:14.5px;"><b>財富效應放大</b>：當市值接近 GDP 的 4 倍，股市只要修正 20%，蒸發的帳面財富便逼近一整年 GDP。</li>
                 </ul>
               </div>
             </div>
@@ -1576,60 +1715,62 @@
         `,
       },
       {
-        section: '一人團隊 × 台灣總經大格局',
-        eyebrow: '21 台灣總經大數字 #5 · 軟硬結構大反差',
+        section: 'Part D · 一人團隊與台灣處境',
+        eyebrow: '24 台灣結構觀察（三）· 製造與軟體的落差',
         eyebrowClass: 'green',
-        time: '2.5 min',
-        title: '台灣的時代反差：我們賺硬體 38.5%，軟體溢價卻全是美國公司',
-        sub: '台灣把物理製造做到全球極致；但今日介紹的 AI 軟體明星股——Palantir、AppLovin、Duolingo、Cursor——無一在台灣',
-        source: '資料來源：主計總處（台灣製造業占 GDP 約 38.5%，相較美、英、法均低於 12%）',
-        notes: '這頁是我最想拋給元智商管與資訊大二生深思的一題！台灣製造業占 GDP 高達 38.5%，在已開發國家裡幾乎獨一無二，所以這波硬體賺得盆滿缽滿；但你看我們前面介紹的第二層高毛利軟體巨頭，100% 全是歐美公司！當 AI 把寫程式與建系統的門檻打穿，你們這一代台灣年輕人的破口在哪裡？',
+        time: '2 min',
+        title: '台灣的結構反差：製造業占 GDP 38.5%，但軟體案例多在歐美',
+        sub: '台灣在物理製造做到世界一流，而我們這堂課討論的 AI 應用與軟體企業，幾乎全數來自海外',
+        source: '資料來源：主計總處（台灣製造業占 GDP 約 38.5%，相較美、英、法等國均低於 12%）',
+        notes: '把今天的觀察做個對照：台灣製造業占 GDP 高達 38.5%，在已開發經濟體裡非常罕見，這是上一代累積下來的深厚實力。但回頭看今天聊的 Palantir、AppLovin、Duolingo、Lovable、Cursor，沒有一家在台灣。這正好指出了你們這一代可以著力的互補空間。',
         html: () => `
           <div class="grid-2" style="align-items:stretch;">
             <div class="card blue" style="justify-content:space-between;">
               <div>
-                <div class="tag blue" style="margin-bottom:10px;">台灣最硬的底牌（實體製造端）</div>
-                <h3>🏭 製造業占 GDP 高達 38.5%</h3>
-                <p style="margin-top:8px;">美、英、法等已開發國家製造業占比皆低於 <b>12%</b>；台灣憑藉極致工程紀律與資本密集製造，穩坐全球 AI 算力硬體心臟。</p>
+                <div class="tag blue" style="margin-bottom:10px;">台灣累積三十年的強項</div>
+                <h3>製造業占 GDP 約 38.5%</h3>
+                <p style="margin-top:8px;">美、英、法等經濟體的製造業占比多低於 <b>12%</b>；台灣靠著極高的工程紀律與資本投入，成為全球 AI 硬體供應鏈不可或缺的一環。</p>
               </div>
               <div class="kv-box blue" style="margin-bottom:0;">
-                <div class="kv-label" style="color:var(--blue);">優勢與天花板</div>
-                <div class="kv-text">需要巨額資本支出（CapEx）、土地、電力與 12% 頂尖工程人力，難以直接惠及 61% 內需服務業。</div>
+                <div class="kv-label" style="color:var(--blue);">結構上的限制</div>
+                <div class="kv-text">重資本製造高度仰賴廠房、電力與少數高階工程師，較難直接轉化為內需服務業的廣泛升級。</div>
               </div>
             </div>
             <div class="card green" style="justify-content:space-between;">
               <div>
-                <div class="tag green" style="margin-bottom:10px;">美國吃走的紅利（邊際成本歸零端）</div>
-                <h3>☁️ 第二層 AI 軟體巨頭 100% 在歐美</h3>
-                <p style="margin-top:8px;">Palantir、AppLovin、Duolingo、Lovable、Cursor 賺的是<b>「軟體規模化＋商業模式溢價」</b>——一份模型賣給全世界！</p>
+                <div class="tag green" style="margin-bottom:10px;">歐美吃下的另一塊拼圖</div>
+                <h3>第二層 AI 應用與軟體溢價</h3>
+                <p style="margin-top:8px;">Palantir、AppLovin、Duolingo、Lovable 與 Cursor 賺取的是「低邊際成本、面向全球用戶」的軟體與商業設計溢價。</p>
               </div>
               <div class="kv-box green" style="margin-bottom:0;">
-                <div class="kv-label" style="color:var(--green);">🚀 給元智大二生的時代機會</div>
-                <div class="kv-text">AI 把寫程式成本壓向零後，台灣下一代不必再拼百億建廠——真正的藍海是<b>「懂產業痛點＋Taste＋把 AI 帶進 61% 服務業與中小企業」</b>！</div>
+                <div class="kv-label" style="color:var(--green);">留給下一代的空間</div>
+                <div class="kv-text">當 AI 降低了寫程式與跨語言的門檻，台灣年輕人有機會在「產業理解、產品品味與服務業應用」走出第二條成長曲線。</div>
               </div>
             </div>
           </div>
-          <div class="takeaway">上一代台灣靠「極致物理製造」贏了 30 年；這一代靠「AI 應用品味 × 解決真實商業問題」破局！</div>
+          <div class="takeaway">上一代把實體製造做到極致；下一代的課題，是把 AI 應用帶進服務業與全球軟體市場。</div>
         `,
       },
+
+      // === 總結與附錄 ===
       {
-        section: '總結與課堂閉環',
-        eyebrow: '22 終極閉環 · 主計總處 30 年 GDP 分配面',
+        section: '總結與課本對照',
+        eyebrow: '25 分配面觀察 · 主計總處 30 年統計',
         eyebrowClass: 'red',
-        time: '2.5 min',
-        title: '終極閉環：台灣 GDP 30 年分配剪刀差 × AK 算力飛輪',
-        sub: 'AI 高度資本密集讓 GDP 分配呈現「營業盈餘↑、受僱報酬↓」——正式扣回貧富差距與高資產主線！',
+        time: '2 min',
+        title: '回到總經分配面：台灣 GDP 30 年勞動與資本份額的變化',
+        sub: '當經濟越傾向資本與算力密集，營業盈餘比重上升、受僱報酬比重趨緩——這也接回了 Part 1 的主題',
         source: '資料來源：行政院主計總處《國民所得統計》（1995–2024 受僱人員報酬 vs. 營業盈餘占 GDP 比重）',
-        notes: '用最後一張台灣 30 年真實總經圖把整學期的課收成閉環！1995 年台灣受僱報酬占 GDP 約 47%，到 2024 AI 爆發年降到 43.1% 歷史低檔，營業盈餘攀升至 35.1%！在 Solow 模型裡資本報酬遞減，但 AI 算力與數據呈現 AK 報酬不遞減——完美縫合 Part 1（高資產與貧富差距）與 Part 2（AI 經濟）！',
+        notes: '用主計總處 30 年的分配面數據，把 Part 1 與 Part 2 連起來。1995 年台灣受僱報酬占 GDP 約 47%，到 2024 年來到 43.1% 的相對低檔，而代表資本報酬的營業盈餘升至 35.1%。在 Solow 模型裡資本報酬會遞減，但 AI 算力與規模經濟讓資本端展現出接近 AK 模型的不遞減特性——這就是為什麼理解 AI 經濟，同時也是在理解貧富差距與資產配置。',
         html: () => `
           <div style="display:flex; flex-direction:column; gap:14px; flex:1;">
             <div class="card" style="flex:1; justify-content:space-between; padding:16px 24px;">
               <div style="display:flex; justify-content:space-between; align-items:center;">
                 <div style="display:flex; gap:20px; font-size:14.5px; font-weight:800;">
-                  <span style="color:var(--blue);">━ 受僱人員報酬（勞動份額：47.0% → 43.1%↓）</span>
-                  <span style="color:var(--red);">━ 營業盈餘（資本份額：32.0% → 35.1%↑）</span>
+                  <span style="color:var(--blue);">━ 受僱人員報酬（勞動份額：47.0% → 43.1%）</span>
+                  <span style="color:var(--red);">━ 營業盈餘（資本份額：32.0% → 35.1%）</span>
                 </div>
-                <span class="stat-pill red">2024 AI 年：勞動份額創低檔</span>
+                <span class="stat-pill red">2024 年勞動份額處於相對低檔</span>
               </div>
               <svg viewBox="0 0 1060 220" style="width:100%; height:auto;">
                 ${[30, 35, 40, 45, 50].map((tick) => {
@@ -1646,7 +1787,7 @@
                     { y: '2015', l: 44.2, c: 34.5 },
                     { y: '2020', l: 45.1, c: 34.8 },
                     { y: '2023', l: 44.4, c: 33.3 },
-                    { y: '2024 (AI)', l: 43.1, c: 35.1 },
+                    { y: '2024', l: 43.1, c: 35.1 },
                   ];
                   const toX = (i) => 115 + (855 * i) / 5;
                   const toY = (v) => 186 - ((v - 30) / 20) * 152;
@@ -1654,14 +1795,14 @@
                   const dc = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${toX(i)} ${toY(p.c)}`).join(' ');
                   return `
                     <path d="${dl}" fill="none" stroke="#1E64D8" stroke-width="4.5" stroke-linecap="round" />
-                    <path d="${dc}" fill="none" stroke="#E53935" stroke-width="4.5" stroke-linecap="round" />
+                    <path d="${dc}" fill="none" stroke="#D93834" stroke-width="4.5" stroke-linecap="round" />
                     ${pts.map((p, i) => {
                       const cx = toX(i), yl = toY(p.l), yc = toY(p.c), last = i === 5;
                       return `
                         <circle cx="${cx}" cy="${yl}" r="${last ? 7 : 5}" fill="#1E64D8" stroke="#FFFFFF" stroke-width="2" />
-                        <text x="${cx}" y="${yl - 12}" text-anchor="middle" font-size="${last ? 16 : 13.5}" font-weight="${last ? 900 : 700}" fill="#1E64D8">${p.l.toFixed(1)}%${last ? '↓' : ''}</text>
-                        <circle cx="${cx}" cy="${yc}" r="${last ? 7 : 5}" fill="#E53935" stroke="#FFFFFF" stroke-width="2" />
-                        <text x="${cx}" y="${i === 0 ? yc - 12 : yc + 21}" text-anchor="middle" font-size="${last ? 16 : 13.5}" font-weight="${last ? 900 : 700}" fill="#E53935">${p.c.toFixed(1)}%${last ? '↑' : ''}</text>
+                        <text x="${cx}" y="${yl - 12}" text-anchor="middle" font-size="${last ? 16 : 13.5}" font-weight="${last ? 900 : 700}" fill="#1E64D8">${p.l.toFixed(1)}%</text>
+                        <circle cx="${cx}" cy="${yc}" r="${last ? 7 : 5}" fill="#D93834" stroke="#FFFFFF" stroke-width="2" />
+                        <text x="${cx}" y="${i === 0 ? yc - 12 : yc + 21}" text-anchor="middle" font-size="${last ? 16 : 13.5}" font-weight="${last ? 900 : 700}" fill="#D93834">${p.c.toFixed(1)}%</text>
                         <text x="${cx}" y="210" text-anchor="middle" font-size="14" font-weight="${last ? 900 : 700}" fill="#1A1A1A">${p.y}</text>
                       `;
                     }).join('')}
@@ -1672,97 +1813,97 @@
             <div class="portrait-card dark" style="padding:12px 18px;">
               <img src="${IMG}/people/robert-solow.jpg" alt="Robert Solow" />
               <div>
-                <div class="portrait-name">從 Solow 報酬遞減 → AK 算力資本飛輪（貫穿全學期主線）</div>
-                <div class="portrait-desc">AI 與半導體高度資本密集，使經濟成長紅利更集中於資本端——這正是 Part 1（高資產與貧富差距）與 Part 2（AI 未來經濟）的一體兩面！</div>
+                <div class="portrait-name">從 Solow 報酬遞減到 AK 資本集中（串聯 Part 1 與 Part 2）</div>
+                <div class="portrait-desc">高度資本與技術密集的產業結構，讓成長果實更傾向資本端——這也是為什麼我們同時需要懂勞動轉型，也要懂資本市場與資產管理。</div>
               </div>
             </div>
           </div>
         `,
       },
       {
-        section: '總結與課堂閉環',
-        eyebrow: '23 課程總結 · 給大二生的羅盤',
+        section: '總結與課本對照',
+        eyebrow: '26 總結 · 給大二生的三個方向',
         eyebrowClass: 'yellow',
         time: '2 min',
-        title: '總結：當「執行成本」趨近於零，哪三件事反而變得更貴？',
-        sub: '首尾呼應 Jascha 的 Taste：不要跟 AI 比背得多、算得快，要站到稀缺性的這一側',
-        source: '核心收斂：品味（Taste）× 驗證責任（Verification）× 人際信任與資本複利',
-        notes: '最後做情感與格局收束！當執行越來越免費，這三件事最貴：品味與問題定義、敢簽字負責的驗證背書、以及模型蒸餾不走的人際信任與提早參與資本複利！',
+        title: '總結：當執行變得容易，哪些能力反而更值得花時間累積？',
+        sub: '回到開場 Jascha 提到的 Taste——不必焦慮於跟模型比速度，把力氣放在真正稀缺的地方',
+        source: '課堂收斂：品味（Taste）× 驗證與擔責 × 人際信任與長期資本觀念',
+        notes: '最後留給大家三個很務實的方向：第一，多觀察真實世界、培養發現好問題的品味；第二，練習檢查與驗證 AI 產出的能力，成為敢為結果負責的人；第三，珍惜人與人之間的信任，並提早建立正確的長期投資與資本觀念。',
         html: () => `
           <div class="grid-3" style="margin-bottom:16px;">
             <div class="card green">
-              <div class="tag green" style="align-self:flex-start; margin-bottom:10px;">01 稀缺資產</div>
-              <h3>🎨 品味與問題定義<br/>（Taste）</h3>
-              <p style="margin-top:8px;">AI 一秒給出 100 個標準答案，但「哪個問題值得解決？什麼產品直擊人性？」成為最高溢價來源。</p>
+              <div class="tag green" style="align-self:flex-start; margin-bottom:10px;">01 問題意識</div>
+              <h3>品味與判斷力<br/>（Taste）</h3>
+              <p style="margin-top:8px;">模型可以很快給出十種答案，但「哪個問題真正值得做？什麼設計真正體貼使用者？」依然高度依賴人類的經驗與感受。</p>
             </div>
             <div class="card blue">
-              <div class="tag blue" style="align-self:flex-start; margin-bottom:10px;">02 稀缺資產</div>
-              <h3>✅ 驗證與背書責任<br/>（Verification）</h3>
-              <p style="margin-top:8px;">AI 產出越多黑盒程式碼與分析，能設計驗收標準、抓出關鍵盲點並<b>簽字承擔責任</b>的人越無可取代。</p>
+              <div class="tag blue" style="align-self:flex-start; margin-bottom:10px;">02 品質把關</div>
+              <h3>驗證與承擔責任<br/>（Verification）</h3>
+              <p style="margin-top:8px;">當產出變得廉價，能設計檢核標準、看出隱蔽錯誤，並願意為最終結果簽字負責的人，會越來越受重用。</p>
             </div>
             <div class="card yellow">
-              <div class="tag yellow" style="align-self:flex-start; margin-bottom:10px;">03 稀缺資產</div>
-              <h3>🤝 人際信任 × 資本複利</h3>
-              <p style="margin-top:8px;">模型蒸餾不走的真實信任與談判整合；同時善用台灣資本市場與全球配置，提早站在 <b>AK 資本複利</b> 的這一側。</p>
+              <div class="tag yellow" style="align-self:flex-start; margin-bottom:10px;">03 長期累積</div>
+              <h3>人際信任與資本觀念</h3>
+              <p style="margin-top:8px;">真實的人際合作與信任無法被複製；同時在年輕時就建立紀律的理財與資本配置觀念，讓時間站在自己這一邊。</p>
             </div>
           </div>
           <div class="portrait-card green">
             <img src="${IMG}/people/jascha-sohl-dickstein.jpg" alt="Jascha Sohl-Dickstein" />
             <div>
-              <div class="portrait-name">首尾呼應 Jascha Sohl-Dickstein</div>
-              <div class="portrait-desc">別跟 AI 比誰背得多、寫得快、算得準——從大二開始，刻意練習當「定義問題的人（Taste）、指揮 /swarm 與驗收對錯的人，以及提早參與資本複利的人」！</div>
+              <div class="portrait-name">呼應開場：Jascha Sohl-Dickstein 的提醒</div>
+              <div class="portrait-desc">不必跟 AI 比誰背得多、寫得快——從大學時期開始，練習當提出好問題的人、懂驗證把關的人，也是願意動手解決身邊小問題的人。</div>
             </div>
           </div>
         `,
       },
       {
-        section: '附錄 · 原 Ch10 對照表',
-        eyebrow: '24 附錄 · 課本理論對照',
+        section: '總結與課本對照',
+        eyebrow: '27 附錄 · 原 Ch10 理論對照',
         eyebrowClass: 'blue',
         time: '附錄',
-        title: '附錄：這堂 AI 專題如何無痛對接原 Ch10《經濟成長理論》？',
-        sub: '保留原教案 100% 總經直覺與核心模型，省去繁瑣微積分推導，全面結合 2026 實戰與台灣官方數據',
-        source: '刻意捨棄（課本自修）：Harrod-Domar 刃鋒均衡推導、Peacock/Sato 微分方程、Solow Bernoulli 證明',
-        notes: '這頁供課後複習與教案對照：所有 Ch10 與總經核心直覺都完整保留在今天的 23 頁裡。',
+        title: '附錄：這堂 AI 專題與原 Ch10《經濟成長理論》對照表',
+        sub: '保留原教案的核心總經直覺與模型脈絡，將較繁瑣的微積分推導留給課本自修',
+        source: '留給課本自修：Harrod-Domar 刃鋒均衡推導、Peacock/Sato 政府投資微分方程、Solow Bernoulli 證明',
+        notes: '這頁方便大家課後複習與對照教科書章節，所有原 Ch10 的經濟直覺都已經融入今天討論的真實案例裡。',
         html: () => `
           <table class="clean-table">
             <thead>
               <tr>
-                <th style="width:31%;">今日 AI 專題實務內容</th>
-                <th style="width:30%;">對應原 Ch10 / 總經核心理論</th>
-                <th style="width:39%;">給大二生的一句話帶走（免微積分）</th>
+                <th style="width:31%;">課堂討論主題</th>
+                <th style="width:30%;">對應原 Ch10 / 總經理論</th>
+                <th style="width:39%;">核心經濟直覺（免微積分版）</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>1. /swarm 軍隊、寫程式先被革掉</td>
+                <td>1. /swarm 協作與寫程式轉型</td>
                 <td><span class="tag red">Schumpeter 創造性破壞（10.1）</span></td>
-                <td>驗證迴圈最短的白領工作最先洗牌，多代理人重塑工作流。</td>
+                <td>驗證迴圈最短的工作最先重組，舊流程逐步被新分工替代。</td>
               </tr>
               <tr>
-                <td>2. SF Fed × Indeed 與台灣金融業實證</td>
+                <td>2. SF Fed × Indeed 與台灣金融業數據</td>
                 <td><span class="tag blue">Harrod vs. Solow 中性技術（10.3.1）</span></td>
-                <td>對高手與產值擴張是勞動擴增；單純替代則傷及勞動份額。</td>
+                <td>技術若能擴大產值與互補，總就業可成長；純替代則壓縮勞動需求。</td>
               </tr>
               <tr>
-                <td>3. 職涯階梯斷裂與初階實作消失</td>
+                <td>3. 職涯階梯斷裂與初階實作減少</td>
                 <td><span class="tag yellow">人力資本 H & 邊做邊學（10.3.1–2）</span></td>
-                <td>初階學徒實作縮減，迫使大學與企業重塑人力資本路徑。</td>
+                <td>初階實作機會縮減，促使教育與企業重新設計人才養成路徑。</td>
               </tr>
               <tr>
-                <td>4. Security 倒塌 → 四大企業專頁</td>
-                <td><span class="tag green">邊際成本 MC → 0 & Missing Markets</span></td>
-                <td>認知成本跌破門檻，改寫攻防並引爆過去不划算的長尾生意。</td>
+                <td>4. 資安門檻翻轉與四家企業案例</td>
+                <td><span class="tag green">邊際成本下移 & Missing Markets</span></td>
+                <td>執行成本下降打開過去不划算的長尾市場，同時伴隨競爭與合規挑戰。</td>
               </tr>
               <tr>
-                <td>5. 一人公司爆發（天下／侯智薰／Cursor）</td>
+                <td>5. 一人公司與 Cursor 人均產值</td>
                 <td><span class="tag purple">Coase 交易成本理論（廠商本質）</span></td>
-                <td>AI 把協調成本壓向零，一人與超精悍團隊人效暴衝 26 倍。</td>
+                <td>內外部協調成本下降，讓精悍團隊與一人事業具備新的規模彈性。</td>
               </tr>
               <tr>
-                <td>6. 超額儲蓄／荷蘭病／巴菲特指標／GDP分配</td>
-                <td><span class="tag red">S−I=X−M × 荷蘭病 × AK 資本飛輪</span></td>
-                <td>AI 順差推升儲蓄與資產估值，資本份額上升串回高資產主線。</td>
+                <td>6. 荷蘭病、台美巴菲特指標與 GDP 分配</td>
+                <td><span class="tag red">結構失衡 × 估值思辨 × AK 模型</span></td>
+                <td>出口強勢與資本集中並存，同時檢視經濟指標在跨國時代的侷限。</td>
               </tr>
             </tbody>
           </table>

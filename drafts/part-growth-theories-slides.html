@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="only light" />
+  <meta name="supported-color-schemes" content="light" />
+  <meta name="darkreader-lock" />
+  <title>元智總經 Ch12｜四大經濟成長理論模組（Part T 獨立投影片版）</title>
+  <style>
+    :root {
+      color-scheme: only light;
+      forced-color-adjust: none;
+      --bg: #F8F7F4;
+      --dot: #D4D0C8;
+      --surface: #FFFFFF;
+      --sidebar-bg: #F1EFEA;
+      --border: #E2DED5;
+      --ink: #1A1A1A;
+      --muted: #66635C;
+      --yzu-blue: #004080;
+      --yzu-red: #E51B24;
+      --yzu-yellow: #F4B400;
+      --blue: #1E64D8;
+      --blue-soft: #EAF1FC;
+      --red: #E53935;
+      --red-soft: #FDECEC;
+      --green: #1B8A5A;
+      --green-soft: #E7F5EE;
+      --yellow: #B88200;
+      --yellow-soft: #FEF7E0;
+      --purple: #635BFF;
+      --purple-soft: #F1F0FF;
+      --font: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      color-scheme: only light;
+      forced-color-adjust: none;
+      font-family: var(--font);
+      background-color: #F8F7F4 !important;
+      color: #1A1A1A;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    html:fullscreen, body:fullscreen, :fullscreen::backdrop, :-webkit-full-screen::backdrop {
+      background-color: #F8F7F4 !important;
+      color-scheme: only light;
+    }
+
+    /* App Layout */
+    .app {
+      display: grid;
+      grid-template-columns: 276px 1fr;
+      grid-template-rows: 52px 1fr;
+      height: 100vh;
+      width: 100vw;
+    }
+    .app.sidebar-hidden { grid-template-columns: 1fr; }
+    .app.present-mode {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+    }
+    .app.present-mode .topbar,
+    .app.present-mode .sidebar,
+    .app.present-mode .notes-drawer { display: none !important; }
+
+    /* Topbar */
+    .topbar {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      z-index: 40;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 14.5px; }
+    .brand img { width: 24px; height: 24px; object-fit: contain; }
+    .brand span { color: var(--muted); font-weight: 600; font-size: 13px; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .btn:hover { background: #F5F3EE; border-color: #C7C1B5; }
+    .btn.primary { background: var(--yzu-blue); color: #FFFFFF; border-color: var(--yzu-blue); }
+    .btn.primary:hover { background: #003166; }
+
+    .counter-pill {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #F3F1EC;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 12px 10px 28px;
+    }
+    .app.sidebar-hidden .sidebar { display: none; }
+    .nav-section {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+      padding: 12px 10px 6px;
+      text-transform: uppercase;
+    }
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      text-align: left;
+      background: transparent;
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .nav-item:hover { background: #E9E6DE; }
+    .nav-item.active {
+      background: #FFFFFF;
+      border-color: var(--yzu-blue);
+      box-shadow: 0 3px 10px rgba(0, 64, 128, 0.08);
+    }
+    .nav-num {
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #E2DED5;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+    .nav-item.active .nav-num { background: var(--yzu-blue); color: #FFFFFF; }
+    .nav-title { font-size: 12.6px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+    .nav-time { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Stage Wrapper */
+    .main-area {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: #ECEAE4;
+      overflow: hidden;
+    }
+    .app.present-mode .main-area { background: var(--bg); }
+
+    .stage-viewport {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow: hidden;
+    }
+    .app.present-mode .stage-viewport { padding: 0; }
+
+    /* 16:9 Scaled Slide Canvas */
+    .slide-canvas {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      flex-shrink: 0;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--dot) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+      border-radius: 16px;
+      box-shadow: 0 18px 50px rgba(26, 26, 26, 0.12);
+      overflow: hidden;
+      padding: 38px 58px 54px;
+      display: flex;
+      flex-direction: column;
+      transform-origin: center center;
+    }
+    .app.present-mode .slide-canvas {
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    /* Slide Header */
+    .s-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+    .s-header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: var(--yzu-blue);
+    }
+    .eyebrow.red { background: var(--red); }
+    .eyebrow.green { background: var(--green); }
+    .eyebrow.blue { background: var(--blue); }
+    .eyebrow.yellow { background: var(--yzu-yellow); color: var(--ink); }
+    .eyebrow.purple { background: var(--purple); }
+    .eyebrow.ink { background: var(--ink); }
+
+    .plug-badge {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--yzu-blue);
+      background: var(--blue-soft);
+      border: 1.5px solid #B7D0F7;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .time-badge {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .s-title {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin: 0 0 6px;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .s-sub {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--muted);
+      margin: 0 0 14px;
+      line-height: 1.38;
+      flex-shrink: 0;
+    }
+
+    .s-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    /* Slide Footer: Yuan Ze Circular Logo + 3-Color Dots */
+    .s-footer {
+      position: absolute;
+      left: 58px;
+      right: 58px;
+      bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .slide-canvas.is-cover { padding-bottom: 84px; }
+    .slide-canvas.is-cover .s-footer { bottom: 18px; }
+    .slide-canvas.is-cover .yzu-brand-mark { gap: 16px; }
+    .slide-canvas.is-cover .yzu-brand-mark img { width: 56px; height: 56px; }
+    .slide-canvas.is-cover .yzu-dots { gap: 11px; }
+    .slide-canvas.is-cover .yzu-dots i { width: 14px; height: 14px; }
+
+    .yzu-brand-mark { display: inline-flex; align-items: center; gap: 10px; }
+    .yzu-brand-mark img { width: 26px; height: 26px; object-fit: contain; display: block; }
+    .yzu-dots { display: inline-flex; align-items: center; gap: 7px; }
+    .yzu-dots i { display: block; width: 9px; height: 9px; border-radius: 50%; }
+    .yzu-dots .d-blue { background: var(--yzu-blue); }
+    .yzu-dots .d-red { background: var(--yzu-red); }
+    .yzu-dots .d-yellow { background: var(--yzu-yellow); }
+    .footer-source { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+    /* Layout Primitives */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; flex: 1; min-height: 0; }
+    .grid-2-wide { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 22px; flex: 1; min-height: 0; }
+    .grid-2-left { display: grid; grid-template-columns: 0.86fr 1.14fr; gap: 22px; flex: 1; min-height: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; flex: 1; min-height: 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .card {
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 18px;
+      padding: 16px 20px;
+      box-shadow: 5px 5px 0 rgba(26, 26, 26, 0.08);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.soft { border-color: var(--border); box-shadow: none; }
+    .card.blue { border-color: var(--blue); border-top: 8px solid var(--blue); }
+    .card.red { border-color: var(--red); border-top: 8px solid var(--red); }
+    .card.green { border-color: var(--green); border-top: 8px solid var(--green); }
+    .card.yellow { border-color: var(--yzu-yellow); border-top: 8px solid var(--yzu-yellow); }
+    .card.purple { border-color: var(--purple); border-top: 8px solid var(--purple); }
+    .card.dark { background: var(--ink); color: #FFFFFF; border-color: var(--ink); }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+      font-weight: 900;
+      line-height: 1.28;
+    }
+    .card p, .card li {
+      font-size: 15px;
+      line-height: 1.52;
+      margin: 0;
+      font-weight: 500;
+    }
+    .card ul {
+      margin: 0;
+      padding-left: 19px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .takeaway {
+      margin-top: 12px;
+      background: var(--ink);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 11px 18px;
+      font-size: 15.5px;
+      font-weight: 800;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .takeaway.yellow { background: var(--yellow-soft); color: var(--ink); border: 2px solid var(--yzu-yellow); }
+
+    /* Formula Display */
+    .formula-box {
+      background: var(--bg);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 11px 16px;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", "Noto Serif TC", serif;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: var(--ink);
+    }
+    .formula-box.blue { background: var(--blue-soft); border-color: var(--blue); color: var(--yzu-blue); }
+    .formula-box.red { background: var(--red-soft); border-color: var(--red); color: #A61B1B; }
+    .formula-box.green { background: var(--green-soft); border-color: var(--green); color: #105A3B; }
+    .formula-box.purple { background: var(--purple-soft); border-color: var(--purple); color: #3D35B8; }
+    .formula-sub {
+      font-family: var(--font);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Portrait Card */
+    .portrait-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 14px;
+    }
+    .portrait-card img {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 3px solid var(--yzu-blue);
+      flex-shrink: 0;
+      background: #ECEAE4;
+    }
+    .portrait-card.red img { border-color: var(--red); }
+    .portrait-card.green img { border-color: var(--green); }
+    .portrait-card.yellow img { border-color: var(--yzu-yellow); }
+    .portrait-card.purple img { border-color: var(--purple); }
+    .portrait-name { font-size: 15px; font-weight: 900; margin-bottom: 2px; }
+    .portrait-desc { font-size: 13px; color: var(--muted); line-height: 1.38; font-weight: 600; }
+
+    .kv-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 9px 13px;
+      margin-bottom: 6px;
+    }
+    .kv-box.red { background: var(--red-soft); }
+    .kv-box.green { background: var(--green-soft); }
+    .kv-box.blue { background: var(--blue-soft); }
+    .kv-box.yellow { background: var(--yellow-soft); }
+    .kv-box.purple { background: var(--purple-soft); }
+    .kv-label { font-size: 12.5px; font-weight: 900; margin-bottom: 3px; letter-spacing: 0.2px; }
+    .kv-text { font-size: 14px; font-weight: 600; line-height: 1.44; color: var(--ink); }
+
+    .tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; }
+    .tag.red { background: var(--red-soft); color: var(--red); }
+    .tag.blue { background: var(--blue-soft); color: var(--blue); }
+    .tag.green { background: var(--green-soft); color: var(--green); }
+    .tag.yellow { background: var(--yellow-soft); color: var(--yellow); }
+    .tag.purple { background: var(--purple-soft); color: var(--purple); }
+
+    /* Interactive Controls */
+    .sim-ctrl {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 9px;
+    }
+    .sim-ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13.5px;
+      font-weight: 800;
+    }
+    .sim-val {
+      font-size: 15px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: var(--blue);
+    }
+    .sim-slider {
+      width: 100%;
+      accent-color: var(--yzu-blue);
+      cursor: pointer;
+      height: 6px;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .preset-btn {
+      border: 1.8px solid var(--ink);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .preset-btn:hover { background: var(--ink); color: #FFFFFF; }
+    .preset-btn.active { background: var(--yzu-blue); border-color: var(--yzu-blue); color: #FFFFFF; }
+
+    /* Clean Table */
+    .clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+      background: #FFFFFF;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+    }
+    .clean-table th {
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 9px 13px;
+      text-align: left;
+      font-weight: 800;
+    }
+    .clean-table td {
+      padding: 9px 13px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+      line-height: 1.4;
+      vertical-align: middle;
+    }
+    .clean-table tr:nth-child(even) td { background: #FAF9F6; }
+    .clean-table tr:last-child td { border-bottom: none; }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      padding: 11px 24px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #333;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      max-height: 92px;
+      overflow-y: auto;
+    }
+    .notes-drawer.hidden { display: none; }
+    .notes-tag {
+      flex-shrink: 0;
+      background: var(--yzu-blue);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    /* Tab Overview Modal */
+    .overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.9);
+      backdrop-filter: blur(12px);
+      z-index: 900;
+      display: none;
+      flex-direction: column;
+    }
+    .overview-modal.open { display: flex; }
+    .ov-header {
+      padding: 16px 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      color: #FFFFFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ov-header-left { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 800; }
+    .ov-header-left img { width: 28px; height: 28px; }
+    .ov-grid {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      align-content: start;
+    }
+    .ov-card {
+      background: #27272A;
+      border: 2px solid rgba(255,255,255,0.14);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: #FFFFFF;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: all 0.14s ease;
+    }
+    .ov-card:hover { transform: translateY(-2px); border-color: var(--yzu-yellow); }
+    .ov-card.current { border-color: #60A5FA; background: #1E293B; }
+    .ov-card.selected { border-color: var(--yzu-yellow); box-shadow: 0 0 0 3px rgba(244,180,0,0.45); }
+    .ov-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 12px; color: #A1A1AA; font-weight: 700; }
+    .ov-badge { background: var(--yzu-blue); color: #FFFFFF; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
+    .ov-card.current .ov-badge { background: var(--yzu-red); }
+    .ov-title { font-size: 15px; font-weight: 800; line-height: 1.4; margin-bottom: 6px; }
+    .ov-sub { font-size: 12.5px; color: #D4D4D8; line-height: 1.4; }
+
+    body.is-fs.cursor-idle, body.is-fs.cursor-idle * { cursor: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn" id="btn-sidebar">☰ 目錄</button>
+        <div class="brand">
+          <img id="topbar-logo" src="../public/images/logos/yzu-logo.png" alt="元智大學" />
+          元智總經 Ch12 <span>Part T · 四大經濟成長理論模組（10 頁獨立簡報）</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="counter-pill" id="counter">01 / 10</span>
+        <button class="btn" id="btn-prev">← 上一頁</button>
+        <button class="btn" id="btn-next">下一頁 →</button>
+        <button class="btn" id="btn-overview">⊞ 全頁預覽 (Tab)</button>
+        <button class="btn" id="btn-notes">📝 講稿 (N)</button>
+        <button class="btn primary" id="btn-fs">⛶ 全螢幕簡報 (F)</button>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main-area">
+      <div class="stage-viewport" id="stage-viewport">
+        <div class="slide-canvas" id="slide-canvas"></div>
+      </div>
+      <div class="notes-drawer" id="notes-drawer">
+        <span class="notes-tag">講者備忘錄</span>
+        <div id="notes-text"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Tab All-Page Overview Modal -->
+  <div class="overview-modal" id="overview-modal">
+    <div class="ov-header">
+      <div class="ov-header-left">
+        <img id="ov-logo" src="../public/images/logos/yzu-logo.png" alt="元智大學" />
+        <span>投影片總覽（共 10 頁 · 四大成長理論獨立模組）</span>
+      </div>
+      <div style="font-size:13px; color:#D4D4D8;">方向鍵選擇 · Enter 或點擊跳頁 · Tab / Esc 關閉</div>
+    </div>
+    <div class="ov-grid" id="ov-grid"></div>
+  </div>
+
+  <script>
+    const IMG = window.location.protocol.startsWith('http') ? '/images' : '../public/images';
+    document.getElementById('topbar-logo').src = `${IMG}/logos/yzu-logo.png`;
+    document.getElementById('ov-logo').src = `${IMG}/logos/yzu-logo.png`;
+
+    const SLIDES = [
+      // === 01: COVER ===
+      {
+        section: '總覽 · 理論演進地圖',
+        eyebrow: '01 獨立模組封面 · 總體經濟學 Ch10 / Ch12',
+        eyebrowClass: 'blue',
+        plug: '可拆頁嵌入 Part 1 / 2 / 3',
+        time: '1.5 min',
+        title: '四大經濟成長理論：80 年總經都在回答同一題',
+        sub: '一個國家（或一家公司）為什麼能持續變富？成長的天花板在哪裡？誰能打破天花板？',
+        source: '元智大學大二上・總體經濟學（對齊原《第十章ptx.pptx》｜Part T 獨立理論模組）',
+        notes: '這份獨立模組將課本第十章最核心的四個經濟成長模型，濃縮為各 2 頁的「看圖即懂」模組。它們是一場 80 年的理論接力賽：每一代都在修補前一代的盲點，而且每一組都標好可以直接插進 Part 1（高資產）、Part 2（AI 經濟）與 Part 3（霖宏復盤）的位置！',
+        html: () => `
+          <div class="grid-4" style="margin-top:10px; flex:1; align-items:stretch;">
+            <div class="card red" style="justify-content:space-between;">
+              <div>
+                <div style="font-size:12px; font-weight:900; color:var(--red); margin-bottom:5px;">MODEL 1 · 1939 / 1946</div>
+                <h3>Harrod-Domar</h3>
+                <p style="font-size:14.5px;">儲蓄率 ÷ 資本產出比決定成長；但固定比例讓經濟走在脆弱「刃鋒」上。</p>
+              </div>
+              <div style="margin-top:12px; padding-top:10px; border-top:1.5px dashed var(--border);">
+                <div style="font-family:Georgia,serif; font-weight:800; font-size:15px; color:var(--red); margin-bottom:5px;">g<sub>w</sub> = s / v = n</div>
+                <span class="tag red">→ 嵌入 Part 2 超額儲蓄</span>
+              </div>
+            </div>
+            <div class="card blue" style="justify-content:space-between;">
+              <div>
+                <div style="font-size:12px; font-weight:900; color:var(--blue); margin-bottom:5px;">MODEL 2 · 1956</div>
+                <h3>Solow-Swan</h3>
+                <p style="font-size:14.5px;">光靠砸資本會<b>報酬遞減</b>，終究撞上穩定狀態 k*；長期成長只能靠神祕 A。</p>
+              </div>
+              <div style="margin-top:12px; padding-top:10px; border-top:1.5px dashed var(--border);">
+                <div style="font-family:Georgia,serif; font-weight:800; font-size:15px; color:var(--blue); margin-bottom:5px;">k̇ = sAf(k) − (n+δ)k</div>
+                <span class="tag blue">→ 嵌入 Part 1 & Part 2</span>
+              </div>
+            </div>
+            <div class="card purple" style="justify-content:space-between;">
+              <div>
+                <div style="font-size:12px; font-weight:900; color:var(--purple); margin-bottom:5px;">MODEL 3 · 1980s–90s</div>
+                <h3>AK 內生模型</h3>
+                <p style="font-size:14.5px;">當資本邊際報酬固定不遞減，天花板消失——領先者永不收斂、複利拉開。</p>
+              </div>
+              <div style="margin-top:12px; padding-top:10px; border-top:1.5px dashed var(--border);">
+                <div style="font-family:Georgia,serif; font-weight:800; font-size:15px; color:var(--purple); margin-bottom:5px;">Y = AK ｜ g = sA − δ</div>
+                <span class="tag purple">→ 嵌入 Part 1 r&gt;g & Part 3</span>
+              </div>
+            </div>
+            <div class="card green" style="justify-content:space-between;">
+              <div>
+                <div style="font-size:12px; font-weight:900; color:var(--green); margin-bottom:5px;">MODEL 4 · 1990 → 2026</div>
+                <h3>知識經濟 & Romer</h3>
+                <p style="font-size:14.5px;">知識具非敵對與<b>報酬遞增</b>；研發人才、效率與 AI 把外生 A 變自我加速引擎。</p>
+              </div>
+              <div style="margin-top:12px; padding-top:10px; border-top:1.5px dashed var(--border);">
+                <div style="font-family:Georgia,serif; font-weight:800; font-size:15px; color:var(--green); margin-bottom:5px;">g<sub>A</sub> = θ · γ · N</div>
+                <span class="tag green">→ 嵌入 Part 2 AI 科研</span>
+              </div>
+            </div>
+          </div>
+          <div class="takeaway" style="margin-top:14px;">
+            80 年理論接力主軸：從「拼命存錢買機器」→「撞上報酬遞減牆」→「打破遞減」→「知識與 AI 打開黑盒子 A」
+          </div>
+        `,
+      },
+
+      // === 02: HARROD-DOMAR 1/2 ===
+      {
+        section: '1 · Harrod-Domar 模型',
+        eyebrow: '02 Harrod-Domar（1/2）· 課本 10.1',
+        eyebrowClass: 'red',
+        plug: '建議嵌入 Part 2 · 台灣超額儲蓄',
+        time: '2.5 min',
+        title: 'Harrod-Domar：高儲蓄衝成長，為何像走在「刀鋒」上？',
+        sub: '把凱因斯短期均衡推向長期：當機器與勞工固定比例，經濟只要偏離一絲就會失控',
+        source: '對齊課本 Ch10.1（Slides 03–09）：Leontief 固定比例生產函數、保證成長率 gw 與自然成長率 gn',
+        notes: 'Harrod（1939）與 Domar（1946）各自獨立推出同一條著名公式：保證成長率 gw = s / v。儲蓄率 s 越高、資本產出比 v 越低，資本就能長越快；但經濟要維持充分就業，必須「剛好」等於勞動人口成長率 gn = n。因為假設資本與勞動無法互相替代（像 1 台挖土機配 1 個司機），只要 gw ≠ gn，經濟就會像走在刀鋒上直接翻車！',
+        html: () => `
+          <div class="grid-2-left" style="align-items:stretch;">
+            <div style="display:flex; flex-direction:column; gap:11px;">
+              <div class="formula-box red">
+                g<sub>w</sub> = s / v &nbsp;=&nbsp; n = g<sub>n</sub>
+                <div class="formula-sub">s：儲蓄率 ｜ v = K/Y：資本產出比 ｜ n：勞動成長率</div>
+              </div>
+              <div class="card soft" style="background:#FFFFFF; flex:1; justify-content:center; padding:13px 16px;">
+                <h3 style="font-size:17px; margin-bottom:7px;">核心直覺：兩條速度必須「精準咬合」</h3>
+                <ul style="gap:6px;">
+                  <li style="font-size:14.5px;"><b>保證成長率 g<sub>w</sub> = s / v</b>：靠儲蓄累積新機器，讓所有產能剛好滿載的成長速度。</li>
+                  <li style="font-size:14.5px;"><b>自然成長率 g<sub>n</sub> = n</b>：人口與勞動力自然增加的速度上限。</li>
+                  <li style="font-size:14.5px;"><b>致命假設（Leontief）</b>：1 台機器死綁 1 個勞工，不能互相替代！</li>
+                </ul>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                <div class="portrait-card red" style="padding:8px 10px;">
+                  <img src="${IMG}/people/roy-harrod.jpg" alt="Sir Roy Harrod" style="width:48px; height:48px;" />
+                  <div>
+                    <div class="portrait-name" style="font-size:13.5px;">Roy Harrod</div>
+                    <div class="portrait-desc" style="font-size:11.8px;">牛津大學｜1939 提出 g<sub>w</sub> 與動態不穩定</div>
+                  </div>
+                </div>
+                <div class="portrait-card red" style="padding:8px 10px;">
+                  <img src="${IMG}/people/evsey-domar.jpg" alt="Evsey Domar" style="width:48px; height:48px;" />
+                  <div>
+                    <div class="portrait-name" style="font-size:13.5px;">Evsey Domar</div>
+                    <div class="portrait-desc" style="font-size:11.8px;">MIT｜1946 指出投資具需求與產能雙效</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="card" style="justify-content:space-between; padding:16px 20px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0; font-size:18.5px;">⚖️ 刃鋒平衡（Knife-Edge Problem）三種結局</h3>
+                <span class="tag red">無法自動修正！</span>
+              </div>
+              <svg viewBox="0 0 600 245" style="width:100%; height:auto; margin:6px 0;">
+                <!-- Knife-Edge Triangle -->
+                <polygon points="300,118 258,205 342,205" fill="#1A1A1A" />
+                <text x="300" y="186" text-anchor="middle" font-size="13" font-weight="900" fill="#FFFFFF">刀鋒均衡</text>
+                <text x="300" y="226" text-anchor="middle" font-size="14" font-weight="900" fill="#1B8A5A">g_w = g_n（s/v = n）：極度脆弱的滿載點</text>
+                <!-- Balance Beam -->
+                <line x1="88" y1="114" x2="512" y2="114" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round" />
+                <circle cx="300" cy="114" r="9" fill="#F4B400" stroke="#1A1A1A" stroke-width="3" />
+                <!-- Left Box (gw < gn) -->
+                <rect x="20" y="16" width="215" height="82" rx="14" fill="#EAF1FC" stroke="#1E64D8" stroke-width="2.5" />
+                <text x="127" y="42" text-anchor="middle" font-size="15" font-weight="900" fill="#1E64D8">左傾：g_w &lt; g_n</text>
+                <text x="127" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#1A1A1A">儲蓄投資追不上人口增加</text>
+                <text x="127" y="84" text-anchor="middle" font-size="13" font-weight="900" fill="#E53935">→ 長期結構性失業擴大</text>
+                <path d="M 127 98 L 127 110" stroke="#1E64D8" stroke-width="2.5" stroke-dasharray="4 3" />
+                <!-- Right Box (gw > gn) -->
+                <rect x="365" y="16" width="215" height="82" rx="14" fill="#FDECEC" stroke="#E53935" stroke-width="2.5" />
+                <text x="472" y="42" text-anchor="middle" font-size="15" font-weight="900" fill="#E53935">右傾：g_w &gt; g_n</text>
+                <text x="472" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="#1A1A1A">資本累積衝破勞動力天花板</text>
+                <text x="472" y="84" text-anchor="middle" font-size="13" font-weight="900" fill="#E53935">→ 缺工通膨或產能閒置</text>
+                <path d="M 472 98 L 472 110" stroke="#E53935" stroke-width="2.5" stroke-dasharray="4 3" />
+              </svg>
+              <div class="kv-box yellow" style="margin:0;">
+                <div class="kv-label" style="color:var(--yellow);">💡 為什麼這是成長理論的起點？</div>
+                <div class="kv-text">它第一次點破「<b>儲蓄率 s 決定投資與成長上限</b>」，但也因無法解釋為何資本主義沒天天崩潰，逼出 1956 年的 Solow 革命！</div>
+              </div>
+            </div>
+          </div>
+        `,
+      },
+
+      // === 03: HARROD-DOMAR 2/2 (INTERACTIVE) ===
+      {
+        section: '1 · Harrod-Domar 模型',
+        eyebrow: '03 Harrod-Domar（2/2）· 🎛️ Live 互動實驗室',
+        eyebrowClass: 'red',
+        plug: '建議嵌入 Part 2 · 超額儲蓄 × 少子化',
+        time: '2.5 min',
+        title: '互動刃鋒實驗室：拿台灣「高儲蓄 × 少子化」做壓力測試！',
+        sub: '拖動滑桿或點選台灣情境，看懂為什麼「超額儲蓄高」不代表自動繁榮，反而考驗資本替代',
+        source: '對照台灣 2025–2026 實況：超額儲蓄近 9.37 兆（高 s）、工作年齡人口轉負成長（n < 0）',
+        notes: '這頁是課堂互動亮點！先點「課本刃鋒均衡」讓學生看到天平水平；接著點「台灣 2026 情境」：儲蓄率 s 拉到 40%、勞動成長率 n 降到 -0.5%！天平瞬間劇烈右傾——在 Harrod-Domar 的固定比例世界裡，這代表嚴重缺工＋資金氾濫。現實中台灣靠的是 AI 自動化與資金外溢到台股／海外資產來化解，順勢帶出為什麼 Solow 必須放寬「固定比例」假設！',
+        html: () => `
+          <div class="grid-2-wide" style="align-items:stretch;">
+            <div class="card" data-interactive="true" style="justify-content:space-between; padding:16px 20px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                <h3 style="margin:0; font-size:18px;">🎛️ 即時刃鋒天平模擬（拖動下方參數）</h3>
+                <span id="hd-status-pill" class="tag red">右傾失衡：資金過剩 × 缺工</span>
+              </div>
+              <svg id="hd-svg" viewBox="0 0 620 206" style="width:100%; height:auto;">
+                <!-- Fulcrum -->
+                <polygon points="310,122 276,184 344,184" fill="#1A1A1A" />
+                <line x1="160" y1="184" x2="460" y2="184" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" />
+                <!-- Rotating Beam Group -->
+                <g id="hd-beam" transform="rotate(14, 310, 122)">
+                  <line x1="100" y1="122" x2="520" y2="122" stroke="#1A1A1A" stroke-width="6" stroke-linecap="round" />
+                  <!-- Left pan: gn -->
+                  <rect x="64" y="58" width="122" height="54" rx="12" fill="#EAF1FC" stroke="#1E64D8" stroke-width="2.5" />
+                  <text x="125" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="#1E64D8">自然成長 g_n</text>
+                  <text id="hd-gn-txt" x="125" y="102" text-anchor="middle" font-size="18" font-weight="900" fill="#1A1A1A">-0.5%</text>
+                  <!-- Right pan: gw -->
+                  <rect x="434" y="58" width="122" height="54" rx="12" fill="#FDECEC" stroke="#E53935" stroke-width="2.5" />
+                  <text x="495" y="80" text-anchor="middle" font-size="13" font-weight="800" fill="#E53935">保證成長 g_w</text>
+                  <text id="hd-gw-txt" x="495" y="102" text-anchor="middle" font-size="18" font-weight="900" fill="#1A1A1A">+10.0%</text>
+                </g>
+                <circle cx="310" cy="122" r="9" fill="#F4B400" stroke="#1A1A1A" stroke-width="3" />
+                <text id="hd-gap-txt" x="310" y="201" text-anchor="middle" font-size="13.5" font-weight="900" fill="#E53935">失衡缺口 (g_w − g_n)：+10.5 個百分點</text>
+              </svg>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px; background:var(--bg); padding:10px 14px; border-radius:12px; border:1.5px solid var(--border);">
+                <div class="sim-ctrl" style="margin:0;">
+                  <div class="sim-ctrl-head"><span>儲蓄率 s</span><span class="sim-val" id="hd-s-val">40%</span></div>
+                  <input id="hd-s" class="sim-slider" type="range" min="10" max="45" step="1" value="40" />
+                </div>
+                <div class="sim-ctrl" style="margin:0;">
+                  <div class="sim-ctrl-head"><span>資本產出比 v</span><span class="sim-val" id="hd-v-val">4.0</span></div>
+                  <input id="hd-v" class="sim-slider" type="range" min="2.0" max="6.0" step="0.2" value="4.0" />
+                </div>
+                <div class="sim-ctrl" style="margin:0;">
+                  <div class="sim-ctrl-head"><span>勞動成長 n</span><span class="sim-val" id="hd-n-val">-0.5%</span></div>
+                  <input id="hd-n" class="sim-slider" type="range" min="-1.0" max="4.0" step="0.1" value="-0.5" />
+                </div>
+              </div>
+              <div class="preset-row">
+                <button class="preset-btn active" data-hd-preset="tw">🇹🇼 台灣 2026（s=40%, v=4, n=-0.5%）</button>
+                <button class="preset-btn" data-hd-preset="eq">⚖️ 課本刃鋒均衡（s=12%, v=4, n=3.0%）</button>
+                <button class="preset-btn" data-hd-preset="dev">🌏 高人口開發中國家（s=14%, v=5, n=3.8%）</button>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div class="card red" style="padding:15px 18px;">
+                <h3 style="font-size:17.5px; color:var(--red);">🔍 總經即時診斷</h3>
+                <p id="hd-diag" style="font-size:14.5px; line-height:1.55;">
+                  <b>儲蓄過剩 × 少子化夾擊！</b>g<sub>w</sub> 遠高於 g<sub>n</sub>：龐大儲蓄找不到足夠新增勞動力配對，現實中要不是轉向 <b>AI 自動化替代人力</b>，就是湧進股市／房市推高資產價格（對照 Part 2 台灣 9.37 兆超額儲蓄！）。
+                </p>
+              </div>
+              <div class="card blue" style="flex:1; justify-content:center; padding:15px 18px;">
+                <h3 style="font-size:17.5px; color:var(--blue);">🔄 交棒給 Solow 的關鍵一步</h3>
+                <ul style="gap:7px;">
+                  <li style="font-size:14.2px;"><b>Harrod-Domar 的死穴</b>：假設 v = K/Y 寫死不變，機器不能取代人。</li>
+                  <li style="font-size:14.2px;"><b>現實世界的解方</b>：當缺工時，企業改用「更多機器＋更少人」（資本深化），v 會自動調整！</li>
+                  <li style="font-size:14.2px;"><b>下一頁看 Solow</b>：放寬固定比例後，刃鋒消失了，卻出現新的天花板——<b>報酬遞減</b>。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `,
+        onMount() {
+          const sEl = document.getElementById('hd-s');
+          const vEl = document.getElementById('hd-v');
+          const nEl = document.getElementById('hd-n');
+          const beam = document.getElementById('hd-beam');
+          const gnTxt = document.getElementById('hd-gn-txt');
+          const gwTxt = document.getElementById('hd-gw-txt');
+          const gapTxt = document.getElementById('hd-gap-txt');
+          const pill = document.getElementById('hd-status-pill');
+          const diag = document.getElementById('hd-diag');
+          const sVal = document.getElementById('hd-s-val');
+          const vVal = document.getElementById('hd-v-val');
+          const nVal = document.getElementById('hd-n-val');
+
+          function render() {
+            const s = Number(sEl.value);
+            const v = Number(vEl.value);
+            const n = Number(nEl.value);
+            const gw = s / v; // percentage
+            const gap = gw - n;
+            sVal.textContent = `${s}%`;
+            vVal.textContent = v.toFixed(1);
+            nVal.textContent = `${n >= 0 ? '+' : ''}${n.toFixed(1)}%`;
+            gnTxt.textContent = `${n >= 0 ? '+' : ''}${n.toFixed(1)}%`;
+            gwTxt.textContent = `+${gw.toFixed(1)}%`;
+            const deg = Math.max(-16, Math.min(16, gap * 1.8));
+            beam.setAttribute('transform', `rotate(${deg.toFixed(1)}, 310, 122)`);
+            gapTxt.textContent = `失衡缺口 (g_w − g_n)：${gap >= 0 ? '+' : ''}${gap.toFixed(1)} 個百分點`;
+
+            if (Math.abs(gap) <= 0.35) {
+              pill.className = 'tag green';
+              pill.textContent = '⚖️ 命中刀鋒均衡：g_w ≈ g_n';
+              gapTxt.setAttribute('fill', '#1B8A5A');
+              diag.innerHTML = '<b>奇蹟般的刃鋒均衡！</b>儲蓄轉化的產能增速剛好接住所有新增勞工，經濟滿載運行——但只要儲蓄率或生育率微調 0.5%，平衡立刻瓦解。';
+            } else if (gap > 0.35) {
+              pill.className = 'tag red';
+              pill.textContent = '右傾失衡：儲蓄過剩 × 缺工';
+              gapTxt.setAttribute('fill', '#E53935');
+              diag.innerHTML = '<b>儲蓄過剩 × 少子化夾擊！</b>g<sub>w</sub> 遠高於 g<sub>n</sub>：龐大資金找不到足夠新增勞工配對，現實中若未導入 <b>AI／自動化替代</b>，資金就會外溢推升股房資產價格（呼應 Part 2 台灣 9.37 兆超額儲蓄）。';
+            } else {
+              pill.className = 'tag blue';
+              pill.textContent = '左傾失衡：資本不足 × 結構失業';
+              gapTxt.setAttribute('fill', '#1E64D8');
+              diag.innerHTML = '<b>資本累積追不上人口增速！</b>g<sub>w</sub> &lt; g<sub>n</sub>：儲蓄與機器設備不夠消化年輕勞動力，造成長期結構性失業（常見於高生育率、低儲蓄的開發中國家）。';
+            }
+          }
+
+          [sEl, vEl, nEl].forEach((el) => {
+            el.addEventListener('input', () => {
+              document.querySelectorAll('[data-hd-preset]').forEach((b) => b.classList.remove('active'));
+              render();
+            });
+          });
+          const presets = {
+            tw: [40, 4.0, -0.5],
+            eq: [12, 4.0, 3.0],
+            dev: [14, 5.0, 3.8],
+          };
+          document.querySelectorAll('[data-hd-preset]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const [s, v, n] = presets[btn.dataset.hdPreset];
+              sEl.value = s; vEl.value = v; nEl.value = n;
+              document.querySelectorAll('[data-hd-preset]').forEach((b) => b.classList.toggle('active', b === btn));
+              render();
+            });
+          });
+          render();
+        },
+      },
+
+      // === 04: SOLOW-SWAN 1/2 (INTERACTIVE) ===
+      {
+        section: '2 · Solow-Swan 模型',
+        eyebrow: '04 Solow-Swan（1/2）· 🎛️ Live 課本圖 10-1 / 10-2',
+        eyebrowClass: 'blue',
+        plug: '建議嵌入 Part 1 儲蓄 / Part 2 天花板',
+        time: '3 min',
+        title: 'Solow 模型：光靠存錢買機器，為何最終成長率還是 0%？',
+        sub: '資本邊際報酬遞減讓經濟必然收斂到穩定狀態 k*——提高儲蓄率只有「水準效果」，唯有 A 能永續成長！',
+        source: '對齊課本 Ch10.2.1（Slides 12–21）：每人資本累積方程 dk/dt = sAf(k) − (n+δ)k、圖 10-1 與圖 10-2',
+        notes: '這是整學期最重要的一張圖！請同學看左邊互動圖：假設生產函數 y = A·k^0.4。先拖動儲蓄率 s 從 22% 拉到 38%：你會看到藍線 sy 往上旋，交點 k* 往右移到新均衡——人均產出確實變高了（這叫「水準效果 Level Effect」），但到達新交點後，斜率平掉、折舊追上，長期人均成長率再度歸零！接著點「AI 科技躍升 A↑」，整張圖的天花板才真正被掀開！',
+        html: () => `
+          <div class="grid-2-wide" style="align-items:stretch;">
+            <div class="card" data-interactive="true" style="justify-content:space-between; padding:15px 20px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0; font-size:18px;">📈 即時 Solow 圖解（拉動 s 與 A 觀察 k* 移動）</h3>
+                <span id="solow-k-pill" class="tag blue">k* = 1.94 ｜ y* = 1.30</span>
+              </div>
+              <svg id="solow-svg" viewBox="0 0 600 245" style="width:100%; height:auto;">
+                <!-- Axes -->
+                <line x1="56" y1="212" x2="568" y2="212" stroke="#1A1A1A" stroke-width="2.5" />
+                <line x1="56" y1="212" x2="56" y2="20" stroke="#1A1A1A" stroke-width="2.5" />
+                <text x="572" y="217" font-size="13.5" font-weight="900" fill="#1A1A1A">k</text>
+                <text x="48" y="15" font-size="13" font-weight="900" fill="#1A1A1A">y, sy</text>
+                <!-- Curves updated dynamically -->
+                <path id="solow-y-path" fill="none" stroke="#1A1A1A" stroke-width="3.2" stroke-linecap="round" />
+                <path id="solow-sy-path" fill="none" stroke="#1E64D8" stroke-width="3.8" stroke-linecap="round" />
+                <line id="solow-dep-line" stroke="#E53935" stroke-width="3" stroke-dasharray="7 5" />
+                <!-- Steady state vertical & consumption gap -->
+                <line id="solow-k-vline" stroke="#66635C" stroke-width="2" stroke-dasharray="4 4" />
+                <line id="solow-c-bar" stroke="#1B8A5A" stroke-width="5" stroke-linecap="round" />
+                <circle id="solow-dot-star" r="7" fill="#1E64D8" stroke="#FFFFFF" stroke-width="2.5" />
+                <circle id="solow-dot-y" r="5.5" fill="#1A1A1A" stroke="#FFFFFF" stroke-width="2" />
+                <!-- Dynamic Labels -->
+                <text id="solow-lbl-y" font-size="13" font-weight="900" fill="#1A1A1A">y = Af(k)</text>
+                <text id="solow-lbl-sy" font-size="13" font-weight="900" fill="#1E64D8">sy = sAf(k)</text>
+                <text id="solow-lbl-dep" font-size="13" font-weight="900" fill="#E53935">(n+δ)k</text>
+                <text id="solow-lbl-k" y="232" text-anchor="middle" font-size="13.5" font-weight="900" fill="#1E64D8">k*</text>
+                <text id="solow-lbl-c" font-size="12.5" font-weight="900" fill="#1B8A5A">人均消費 c*</text>
+              </svg>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; background:var(--bg); padding:9px 14px; border-radius:12px; border:1.5px solid var(--border);">
+                <div class="sim-ctrl" style="margin:0;">
+                  <div class="sim-ctrl-head"><span>儲蓄率 s（藍線上旋）</span><span class="sim-val" id="solow-s-val">25%</span></div>
+                  <input id="solow-s" class="sim-slider" type="range" min="12" max="45" step="1" value="25" />
+                </div>
+                <div class="sim-ctrl" style="margin:0;">
+                  <div class="sim-ctrl-head"><span>技術水準 A（整組起飛）</span><span class="sim-val" id="solow-a-val" style="color:var(--green);">1.00</span></div>
+                  <input id="solow-a" class="sim-slider" type="range" min="0.8" max="1.55" step="0.05" value="1.00" />
+                </div>
+              </div>
+              <div class="preset-row">
+                <button class="preset-btn active" data-solow-preset="base">基準均衡（s=25%, A=1.0）</button>
+                <button class="preset-btn" data-solow-preset="save">拼命存錢 s↑（s=42%, A=1.0）</button>
+                <button class="preset-btn" data-solow-preset="ai">🚀 AI 技術躍升 A↑（s=25%, A=1.45）</button>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:11px;">
+              <div class="formula-box blue" style="font-size:19px;">
+                dk / dt = sAf(k) − (n + δ)k
+                <div class="formula-sub">穩定狀態 k*：新儲蓄投資剛好只夠補折舊 δ 與新人口 n</div>
+              </div>
+              <div class="card blue" style="flex:1; justify-content:center; padding:13px 16px;">
+                <h3 style="font-size:17.5px; color:var(--blue); margin-bottom:7px;">三大必考直覺</h3>
+                <ul style="gap:7px;">
+                  <li style="font-size:14.2px;"><b>邊際報酬遞減</b>：第 1 台電腦讓產出暴衝，第 10 台只是佔位子 → 曲線越往右越平。</li>
+                  <li style="font-size:14.2px;"><b>儲蓄率陷阱（水準效果）</b>：拉高 s 能讓你「變有錢一點（k* 右移）」，但停在 k* 後<b>長期成長率依舊歸零</b>！</li>
+                  <li style="font-size:14.2px;"><b>唯一永續引擎</b>：只有持續拉升全要素生產力 <b>A（技術進步）</b>，才能把天花板永遠往上頂！</li>
+                </ul>
+              </div>
+              <div class="portrait-card blue">
+                <img src="${IMG}/people/robert-solow.jpg" alt="Robert Solow" />
+                <div>
+                  <div class="portrait-name">Robert Solow（索羅）</div>
+                  <div class="portrait-desc">MIT 教授・1987 諾貝爾經濟學獎｜開創現代成長理論與 Solow 剩餘</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+        onMount() {
+          const sEl = document.getElementById('solow-s');
+          const aEl = document.getElementById('solow-a');
+          const sVal = document.getElementById('solow-s-val');
+          const aVal = document.getElementById('solow-a-val');
+          const kPill = document.getElementById('solow-k-pill');
+          const yPath = document.getElementById('solow-y-path');
+          const syPath = document.getElementById('solow-sy-path');
+          const depLine = document.getElementById('solow-dep-line');
+          const kVline = document.getElementById('solow-k-vline');
+          const cBar = document.getElementById('solow-c-bar');
+          const dotStar = document.getElementById('solow-dot-star');
+          const dotY = document.getElementById('solow-dot-y');
+          const lblY = document.getElementById('solow-lbl-y');
+          const lblSy = document.getElementById('solow-lbl-sy');
+          const lblDep = document.getElementById('solow-lbl-dep');
+          const lblK = document.getElementById('solow-lbl-k');
+          const lblC = document.getElementById('solow-lbl-c');
+
+          const alpha = 0.42;
+          const nd = 0.16; // n + delta
+          const kMax = 10.5;
+          const yMax = 3.35;
+          const x0 = 56, x1 = 552, y0 = 212, y1 = 28;
+          const toX = (k) => x0 + (k / kMax) * (x1 - x0);
+          const toY = (v) => y0 - Math.min(v, yMax) / yMax * (y0 - y1);
+
+          function render() {
+            const s = Number(sEl.value) / 100;
+            const A = Number(aEl.value);
+            sVal.textContent = `${Math.round(s * 100)}%`;
+            aVal.textContent = A.toFixed(2);
+
+            // k* = (s*A / nd)^(1 / (1 - alpha))
+            const kStar = Math.pow((s * A) / nd, 1 / (1 - alpha));
+            const yStar = A * Math.pow(kStar, alpha);
+            const syStar = s * yStar;
+            const cStar = yStar - syStar;
+
+            kPill.textContent = `k* = ${kStar.toFixed(2)} ｜ y* = ${yStar.toFixed(2)} ｜ c* = ${cStar.toFixed(2)}`;
+
+            let dY = '', dSy = '';
+            const steps = 60;
+            for (let i = 0; i <= steps; i++) {
+              const k = (kMax * i) / steps;
+              const y = A * Math.pow(k, alpha);
+              const sy = s * y;
+              dY += `${i === 0 ? 'M' : 'L'} ${toX(k).toFixed(1)} ${toY(y).toFixed(1)} `;
+              dSy += `${i === 0 ? 'M' : 'L'} ${toX(k).toFixed(1)} ${toY(sy).toFixed(1)} `;
+            }
+            yPath.setAttribute('d', dY);
+            syPath.setAttribute('d', dSy);
+
+            depLine.setAttribute('x1', toX(0));
+            depLine.setAttribute('y1', toY(0));
+            depLine.setAttribute('x2', toX(kMax));
+            depLine.setAttribute('y2', toY(nd * kMax));
+
+            const kx = toX(Math.min(kStar, kMax - 0.3));
+            const syY = toY(syStar);
+            const yY = toY(yStar);
+
+            kVline.setAttribute('x1', kx); kVline.setAttribute('y1', syY);
+            kVline.setAttribute('x2', kx); kVline.setAttribute('y2', y0);
+
+            cBar.setAttribute('x1', kx); cBar.setAttribute('y1', yY + 5);
+            cBar.setAttribute('x2', kx); cBar.setAttribute('y2', syY - 5);
+
+            dotStar.setAttribute('cx', kx); dotStar.setAttribute('cy', syY);
+            dotY.setAttribute('cx', kx); dotY.setAttribute('cy', yY);
+
+            lblY.setAttribute('x', toX(kMax) - 70); lblY.setAttribute('y', Math.max(36, toY(A * Math.pow(kMax, alpha)) - 10));
+            lblSy.setAttribute('x', toX(kMax) - 78); lblSy.setAttribute('y', toY(s * A * Math.pow(kMax, alpha)) + 16);
+            lblDep.setAttribute('x', toX(kMax) - 54); lblDep.setAttribute('y', toY(nd * kMax) - 9);
+            lblK.setAttribute('x', kx);
+            lblC.setAttribute('x', kx + 10); lblC.setAttribute('y', (yY + syY) / 2 + 4);
+          }
+
+          [sEl, aEl].forEach((el) => {
+            el.addEventListener('input', () => {
+              document.querySelectorAll('[data-solow-preset]').forEach((b) => b.classList.remove('active'));
+              render();
+            });
+          });
+          const presets = {
+            base: [25, 1.0],
+            save: [42, 1.0],
+            ai: [25, 1.45],
+          };
+          document.querySelectorAll('[data-solow-preset]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              const [s, a] = presets[btn.dataset.solowPreset];
+              sEl.value = s; aEl.value = a;
+              document.querySelectorAll('[data-solow-preset]').forEach((b) => b.classList.toggle('active', b === btn));
+              render();
+            });
+          });
+          render();
+        },
+      },
+
+      // === 05: SOLOW-SWAN 2/2 ===
+      {
+        section: '2 · Solow-Swan 模型',
+        eyebrow: '05 Solow-Swan（2/2）· 課本 10.2.3 三大缺陷',
+        eyebrowClass: 'blue',
+        plug: '建議嵌入 Part 1 歐美vs亞洲 / Part 2 TFP',
+        time: '2.5 min',
+        title: 'Solow 剩餘（TFP）與「新古典三大現實打臉」',
+        sub: '模型把最強大的成長引擎 A 塞進外生黑盒子；更致命的是——全世界的熱錢根本沒流向窮國！',
+        source: '對齊課本 Ch10.2.1（Solow Residual）與 Ch10.2.3（Slides 26–31：三大缺陷與絕對 vs. 相對收斂）',
+        notes: '左邊先講 Solow 剩餘（全要素生產力 TFP）：扣掉資本 K 與勞動 N 的貢獻後，剩下佔成長最大塊的謎團就是技術進步 A——Solow 謙虛稱它是「我們無知的度量衡」。右邊則是課本 10.2.3 的三大缺陷，特別點出第二點 Lucas Paradox：照 Solow 理論，窮國資本少、報酬率應該超高，有錢人該把錢匯去孟加拉建廠；但看 Part 1 高資產真實流向，全球資金全往美股與科技龍頭跑！',
+        html: () => `
+          <div class="grid-2" style="align-items:stretch;">
+            <div class="card blue" style="justify-content:space-between;">
+              <div>
+                <span class="tag blue" style="margin-bottom:8px;">成長會計：打開外生黑盒子</span>
+                <h3>Solow 剩餘（全要素生產力 TFP）</h3>
+                <div class="formula-box blue" style="font-size:18px; margin:10px 0;">
+                  g<sub>Y</sub> = <span style="color:var(--red);">SR<sub>t</sub> (TFP)</span> + α·g<sub>K</sub> + (1−α)·g<sub>N</sub>
+                  <div class="formula-sub">扣掉「多買機器 g_K」與「多雇勞工 g_N」，剩下的就是技術進步 A</div>
+                </div>
+              </div>
+              <div style="background:var(--bg); border-radius:12px; padding:12px 14px; border:1.5px solid var(--border);">
+                <div style="font-size:13px; font-weight:900; margin-bottom:8px; color:var(--ink);">歷史長期人均產出成長來源拆解（美國實證概念）</div>
+                <div style="display:flex; height:28px; border-radius:999px; overflow:hidden; font-size:12px; font-weight:900; color:#FFFFFF;">
+                  <div style="width:55%; background:var(--red); display:flex; align-items:center; justify-content:center;">TFP 技術剩餘 A (~55%+)</div>
+                  <div style="width:30%; background:var(--blue); display:flex; align-items:center; justify-content:center;">資本 K (~30%)</div>
+                  <div style="width:15%; background:#66635C; display:flex; align-items:center; justify-content:center;">勞動 N</div>
+                </div>
+                <div style="font-size:13px; font-weight:600; color:var(--muted); margin-top:7px;">
+                  Solow 坦承 A 是「外生掉下來的禮物」——<b>Part 2 的 AI 革命</b>，正是史上最強一次拉升 A 的實戰現場！
+                </div>
+              </div>
+              <div class="portrait-card blue">
+                <img src="${IMG}/people/robert-lucas.jpg" alt="Robert Lucas" />
+                <div>
+                  <div class="portrait-name">Robert Lucas（盧卡斯）｜1995 諾貝爾獎</div>
+                  <div class="portrait-desc">提出著名 <b>Lucas Paradox</b>：為什麼富國資本不流向缺錢的窮國？</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card red" style="justify-content:space-between;">
+              <div>
+                <span class="tag red" style="margin-bottom:8px;">課本 10.2.3 · 現實世界的三大打臉</span>
+                <h3>新古典成長理論的三大缺陷</h3>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:10px; flex:1; justify-content:center;">
+                <div class="kv-box red" style="margin:0;">
+                  <div class="kv-label" style="color:var(--red);">① 跨國每人產出落差劇烈（十餘倍以上）</div>
+                  <div class="kv-text">課本舉例：富國（美國）每人產出超越窮國（孟加拉）十餘倍，與「各國共用同一個生產函數」嚴重衝突。</div>
+                </div>
+                <div class="kv-box blue" style="margin:0;">
+                  <div class="kv-label" style="color:var(--blue);">② 窮國並無高資本報酬率（Lucas Paradox）</div>
+                  <div class="kv-text">照報酬遞減推論，窮國 MPK 應最高並吸乾全球資金；現實卻相反——<b>Part 1 高資產資金全湧進成熟市場與美股龍頭！</b></div>
+                </div>
+                <div class="kv-box yellow" style="margin:0;">
+                  <div class="kv-label" style="color:var(--yellow);">③ 絕對收斂失敗 → 只存在「條件收斂」</div>
+                  <div class="kv-text">窮國不會自動追上富國！只有制度、教育、法治與技術門檻相當的國家，才會收斂到同一條富裕軌道。</div>
+                </div>
+              </div>
+              <div style="font-size:13.5px; font-weight:800; color:var(--ink); text-align:center; padding-top:6px;">
+                👉 既然現實「不收斂、強者資本報酬不遞減」，就需要下一代模型：<b>AK 模型</b>！
+              </div>
+            </div>
+          </div>
+        `,
+      },
+
+      // === 06: AK MODEL 1/2 ===
+      {
+        section: '3 · AK 內生模型',
+        eyebrow: '06 AK 模型（1/2）· 課本 10.3.2 (一)',
+        eyebrowClass: 'purple',
+        plug: '建議嵌入 Part 1 r>g / Part 3 護城河',
+        time: '2.5 min',
+        title: 'AK 模型：當曲線變直線，Y = AK 徹底打破天花板！',
+        sub: '只差一個次方，世界規則完全改寫：沒有報酬遞減、沒有穩定狀態、領先優勢永久複利放大',
+        source: '對齊課本 Ch10.3.2（Slide 39）：資本邊際生產力報酬固定 Y = AK，成長率 g = sA − δ（人均版 sA − (n+δ+λ)）',
+        notes: '這張雙聯圖讓大二生一秒看懂新古典（Solow）與內生成長（AK）的世紀分岔！左邊 Solow 的儲蓄曲線是向下彎的凹函數，早晚會撞到折舊紅線停在 k*；右邊 AK 模型的生產函數 Y = AK 是一條斜率固定為 A 的直線，只要 sA 大於折舊線 (n+δ)，兩條線就永遠不會相交、開口越張越大！這代表「儲蓄率 s」跟「投資效率 A」不再只是短暫水準效果，而是能拉高永久成長率！',
+        html: () => `
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div class="card soft" style="background:#FFFFFF; padding:14px 18px; justify-content:space-between;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0; font-size:17.5px; color:var(--muted);">Solow 世界：報酬遞減 → 必然封頂</h3>
+                <span class="tag blue">收斂到 k*</span>
+              </div>
+              <svg viewBox="0 0 460 205" style="width:100%; height:auto;">
+                <line x1="44" y1="176" x2="432" y2="176" stroke="#1A1A1A" stroke-width="2.2" />
+                <line x1="44" y1="176" x2="44" y2="18" stroke="#1A1A1A" stroke-width="2.2" />
+                <path d="M 44 176 Q 150 56 420 48" fill="none" stroke="#1E64D8" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="44" y1="176" x2="335" y2="23" stroke="#E53935" stroke-width="2.8" stroke-dasharray="6 5" />
+                <line x1="251" y1="67" x2="251" y2="176" stroke="#66635C" stroke-width="2" stroke-dasharray="4 4" />
+                <circle cx="251" cy="67" r="6.5" fill="#1E64D8" stroke="#FFFFFF" stroke-width="2" />
+                <text x="251" y="196" text-anchor="middle" font-size="13.5" font-weight="900" fill="#1E64D8">k*（成長停滯點）</text>
+                <text x="342" y="70" font-size="12.5" font-weight="900" fill="#1E64D8">sAf(k) 越來越平</text>
+                <text x="342" y="27" font-size="12.5" font-weight="900" fill="#E53935">(n+δ)k</text>
+                <text x="150" y="160" text-anchor="middle" font-size="12" font-weight="800" fill="#66635C">MPK 遞減 → 成長歸零</text>
+              </svg>
+              <div style="font-size:13.5px; font-weight:700; color:var(--muted); text-align:center;">
+                儲蓄率上升 → 只有一次性「水準效果」
+              </div>
+            </div>
+
+            <div class="card purple" style="padding:14px 18px; justify-content:space-between;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <h3 style="margin:0; font-size:17.5px; color:var(--purple);">AK 世界：報酬不遞減 → 永續起飛！</h3>
+                <span class="tag purple">Y = AK（永不相交）</span>
+              </div>
+              <svg viewBox="0 0 460 205" style="width:100%; height:auto;">
+                <line x1="44" y1="176" x2="432" y2="176" stroke="#1A1A1A" stroke-width="2.2" />
+                <line x1="44" y1="176" x2="44" y2="18" stroke="#1A1A1A" stroke-width="2.2" />
+                <!-- Shading gap between sAk and (n+delta)k -->
+                <polygon points="44,176 410,24 410,92" fill="rgba(99,91,255,0.12)" />
+                <line x1="44" y1="176" x2="410" y2="24" stroke="#635BFF" stroke-width="3.8" stroke-linecap="round" />
+                <line x1="44" y1="176" x2="410" y2="92" stroke="#E53935" stroke-width="2.8" stroke-dasharray="6 5" />
+                <!-- Expanding arrows -->
+                <line x1="210" y1="108" x2="210" y2="137" stroke="#1B8A5A" stroke-width="3" />
+                <line x1="335" y1="57" x2="335" y2="108" stroke="#1B8A5A" stroke-width="3.5" />
+                <text x="344" y="88" font-size="12.5" font-weight="900" fill="#1B8A5A">淨累積越拉越寬！</text>
+                <text x="342" y="24" font-size="13" font-weight="900" fill="#635BFF">sAk（斜率固定）</text>
+                <text x="364" y="114" font-size="12.5" font-weight="900" fill="#E53935">(n+δ)k</text>
+                <text x="235" y="196" text-anchor="middle" font-size="13.5" font-weight="900" fill="#635BFF">k 持續向右複利擴張 → ∞</text>
+              </svg>
+              <div style="font-size:13.5px; font-weight:800; color:var(--purple); text-align:center;">
+                g<sub>Y</sub> = g<sub>K</sub> = sA − δ ｜ 儲蓄與政策具「永久成長率效果」
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3" style="flex:0 0 auto;">
+            <div class="kv-box purple" style="margin:0;">
+              <div class="kv-label" style="color:var(--purple);">1. 資本報酬固定（MPK = A）</div>
+              <div class="kv-text">每多投 1 元資本，產出增量不縮水——打破新古典遞減魔咒。</div>
+            </div>
+            <div class="kv-box red" style="margin:0;">
+              <div class="kv-label" style="color:var(--red);">2. 沒有收斂、強者恆強</div>
+              <div class="kv-text">期初資本較高的國家或企業，差距永遠不會被追平，而是複利擴大！</div>
+            </div>
+            <div class="kv-box green" style="margin:0;">
+              <div class="kv-label" style="color:var(--green);">3. 制度與儲蓄決定命運</div>
+              <div class="kv-text">提升儲蓄率 s 或生產效率 A，會讓長期成長軌跡永遠更陡峭。</div>
+            </div>
+          </div>
+        `,
+      },
+
+      // === 07: AK MODEL 2/2 ===
+      {
+        section: '3 · AK 內生模型',
+        eyebrow: '07 AK 模型（2/2）· 當代三線實證',
+        eyebrowClass: 'purple',
+        plug: '橫跨 Part 1 / Part 2 / Part 3',
+        time: '2.5 min',
+        title: '為什麼 2026 的資本更像 AK？從 r > g 到 AI 算力飛輪',
+        sub: '當「資本 K」從生鏽機器升級為「算力 ＋ 資料 ＋ 軟體 ＋ 頂級人才」，贏家通吃成為數學必然',
+        source: '整合連結：Part 1（Piketty r > g）、Part 2（AI 算力飛輪）、Part 3（Ibiden / 欣興 vs. 霖宏）',
+        notes: '以前同學讀 AK 模型會懷疑：「怎麼可能有不會報酬遞減的資本？」2026 年的真實世界給了三個最鮮明的案例！只要把 K 廣義定義為「實體算力＋演算法＋專有資料＋頂級人力資本」，它就會出現自我強化的飛輪效應——完美串起我們這三節課的 Part 1 貧富差距、Part 2 AI 巨頭與 Part 3 欣興對決霖宏！',
+        html: () => `
+          <div class="grid-3" style="margin-bottom:13px;">
+            <div class="card red" style="justify-content:space-between; padding:15px 18px;">
+              <div>
+                <span class="tag red" style="margin-bottom:8px;">對應 Part 1 · 高資產與貧富差距</span>
+                <h3 style="font-size:18px;">Piketty 鐵律：r &gt; g</h3>
+                <p style="font-size:14.5px; margin-top:6px;">
+                  當頂級金融資本能配置全球科技龍頭與私募股權，資本報酬率 <b>r</b> 不會因部位變大而遞減，長期高於薪資成長 <b>g</b>。
+                </p>
+              </div>
+              <div class="kv-box red" style="margin:10px 0 0;">
+                <div class="kv-text" style="font-size:13.5px;"><b>台灣 66.9 倍財富差</b>與 <b>Yale Top 1%</b>，正是 AK 不收斂邏輯的真實寫照。</div>
+              </div>
+            </div>
+
+            <div class="card purple" style="justify-content:space-between; padding:15px 18px;">
+              <div>
+                <span class="tag purple" style="margin-bottom:8px;">對應 Part 2 · AI 科技平台</span>
+                <h3 style="font-size:18px;">算力 × 資料自我飛輪</h3>
+                <p style="font-size:14.5px; margin-top:6px;">
+                  GPU 叢集越大 → 模型越強 → 吸乾全球企業與開發者資料 → 現金流再投入下一代算力，<b>邊際複製成本趨近於零</b>！
+                </p>
+              </div>
+              <div class="kv-box purple" style="margin:10px 0 0;">
+                <div class="kv-text" style="font-size:13.5px;"><b>NVIDIA / Palantir / AppLovin</b> 展現 sA 遠大於折舊的指數起飛。</div>
+              </div>
+            </div>
+
+            <div class="card blue" style="justify-content:space-between; padding:15px 18px;">
+              <div>
+                <span class="tag blue" style="margin-bottom:8px;">對應 Part 3 · 台股 PCB 實戰</span>
+                <h3 style="font-size:18px;">龍頭 AK vs. 二線 Solow</h3>
+                <p style="font-size:14.5px; margin-top:6px;">
+                  <b>日本 Ibiden、台灣欣興</b>靠先進封裝載板認證與規模壁壘，毛利率逼近 <b>30%</b>、越做越賺。
+                </p>
+              </div>
+              <div class="kv-box blue" style="margin:10px 0 0;">
+                <div class="kv-text" style="font-size:13.5px;">反觀中下層 <b>霖宏（5464）</b>無定價權，毛利僅 3~8%，深陷傳統報酬遞減。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="flex:0 0 auto;">
+            <div class="portrait-card red">
+              <img src="${IMG}/people/thomas-piketty.jpg" alt="Thomas Piketty" />
+              <div>
+                <div class="portrait-name">Thomas Piketty（皮凱提）｜《21 世紀資本論》</div>
+                <div class="portrait-desc">實證百年財富史：當資本報酬不遞減（r &gt; g），財富集中將自我強化，不會自動收斂。</div>
+              </div>
+            </div>
+            <div class="portrait-card purple">
+              <img src="${IMG}/people/jensen-huang.jpg" alt="Jensen Huang" />
+              <div>
+                <div class="portrait-name">Jensen Huang（黃仁勳）｜NVIDIA 執行長</div>
+                <div class="portrait-desc">硬體算力＋CUDA 軟體生態結合成「廣義資本 K」，把半導體變成規模報酬遞增的 AI 工廠。</div>
+              </div>
+            </div>
+          </div>
+        `,
+      },
+
+      // === 08: KNOWLEDGE ECONOMY 1/2 ===
+      {
+        section: '4 · 知識經濟成長',
+        eyebrow: '08 知識經濟（1/2）· 課本圖 10-7 × 表 10-1',
+        eyebrowClass: 'green',
+        plug: '建議嵌入 Part 2 成本牆 / Part 3 金字塔',
+        time: '2.5 min',
+        title: '為什麼知識能打破遞減？傳統經濟 vs. 知識經濟',
+        sub: '從「賣一碗少一碗的有形資源」，跨越到「越用越值錢的無形知識與人力資本 H」',
+        source: '對齊課本 Ch10.3.1（Slides 32–34）：圖 10-7 知識價值回饋鏈、表 10-1 特質對照與熊彼特創造性破壞',
+        notes: '剛剛 AK 模型告訴我們「報酬不遞減就會起飛」，但底層原因到底是什麼？課本 10.3.1 直接拆開答案：知識經濟！上方是課本圖 10-7 的向量重繪——基礎知識透過「研究與發展」轉成應用技術，再透過「創新與商品」變現市場價值，賺到的錢又回饋基礎研發！下方對照課本表 10-1 最關鍵的四個維度，讓同學秒懂為什麼寫軟體、做 AI 跟開傳統工廠是完全不同的經濟法則。',
+        html: () => `
+          <div class="card soft" style="background:#FFFFFF; padding:12px 18px; margin-bottom:12px; flex:0 0 auto;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <span style="font-size:14.5px; font-weight:900; color:var(--green);">🔁 課本圖 10-7 重繪：基礎知識、應用技術與市場價值的正回饋循環</span>
+              <span class="tag green">知識愈用愈強・報酬遞增</span>
+            </div>
+            <svg viewBox="0 0 1100 112" style="width:100%; height:auto;">
+              <defs>
+                <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1A1A1A" />
+                </marker>
+                <marker id="arr-grn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#1B8A5A" />
+                </marker>
+              </defs>
+              <!-- Main top pills -->
+              <rect x="14" y="10" width="268" height="46" rx="23" fill="#EAF1FC" stroke="#1E64D8" stroke-width="2.5" />
+              <text x="148" y="39" text-anchor="middle" font-size="16" font-weight="900" fill="#004080">① 基礎知識（科學／演算法）</text>
+
+              <line x1="286" y1="33" x2="410" y2="33" stroke="#1A1A1A" stroke-width="2.8" marker-end="url(#arr-g)" />
+              <rect x="297" y="19" width="96" height="28" rx="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.8" />
+              <text x="345" y="38" text-anchor="middle" font-size="12.5" font-weight="900" fill="#1A1A1A">研究與發展</text>
+
+              <rect x="416" y="10" width="268" height="46" rx="23" fill="#F1F0FF" stroke="#635BFF" stroke-width="2.5" />
+              <text x="550" y="39" text-anchor="middle" font-size="16" font-weight="900" fill="#3D35B8">② 應用技術（專利／模型）</text>
+
+              <line x1="688" y1="33" x2="812" y2="33" stroke="#1A1A1A" stroke-width="2.8" marker-end="url(#arr-g)" />
+              <rect x="699" y="19" width="96" height="28" rx="14" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="1.8" />
+              <text x="747" y="38" text-anchor="middle" font-size="12.5" font-weight="900" fill="#1A1A1A">創新與商品</text>
+
+              <rect x="818" y="10" width="268" height="46" rx="23" fill="#E7F5EE" stroke="#1B8A5A" stroke-width="2.5" />
+              <text x="952" y="39" text-anchor="middle" font-size="16" font-weight="900" fill="#105A3B">③ 市場價值（全球變現）</text>
+
+              <!-- Feedback loop along bottom -->
+              <path d="M 952 58 L 952 94 L 148 94 L 148 62" fill="none" stroke="#1B8A5A" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#arr-grn)" />
+              <line x1="550" y1="94" x2="550" y2="62" stroke="#1B8A5A" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arr-grn)" />
+              <rect x="372" y="80" width="356" height="26" rx="13" fill="#E7F5EE" stroke="#1B8A5A" stroke-width="1.8" />
+              <text x="550" y="98" text-anchor="middle" font-size="13" font-weight="900" fill="#105A3B">市場利潤與資料回饋 → 擴大投入下一輪基礎研發與應用</text>
+            </svg>
+          </div>
+
+          <div class="grid-2-wide" style="align-items:stretch;">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th style="width:18%;">課本表 10-1</th>
+                  <th style="width:37%;">傳統實體經濟</th>
+                  <th style="width:45%; background:var(--green);">知識經濟（＋AI 時代）</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b>生產因素</b></td>
+                  <td>土地、廠房、機器、體力等有形投入</td>
+                  <td style="color:#105A3B; font-weight:800;">知識、演算法與人力資本 H 等無形投入</td>
+                </tr>
+                <tr>
+                  <td><b>因素報酬</b></td>
+                  <td>受「報酬遞減法則」限制</td>
+                  <td style="color:#105A3B; font-weight:800;">出現「規模報酬遞增」現象（邊際複製趨近 0）</td>
+                </tr>
+                <tr>
+                  <td><b>市場範圍</b></td>
+                  <td>受限國界、地域與時間，不易全球化</td>
+                  <td style="color:#105A3B; font-weight:800;">透過網路與雲端超越時空，無限延伸至全球</td>
+                </tr>
+                <tr>
+                  <td><b>利潤來源</b></td>
+                  <td>削價競爭，瓜分既有有限市場</td>
+                  <td style="color:#105A3B; font-weight:800;">開發新市場藍海（創新性壟斷與高附加價值）</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              <div class="card green" style="flex:1; justify-content:center; padding:13px 16px;">
+                <h3 style="font-size:17px; color:var(--green);">🏛️ 課本加碼：人力資本 H ＋ 制度</h3>
+                <p style="font-size:14px; line-height:1.5;">
+                  生產函數升級為 <b>Y = A·F(K, L, H)</b>！除了高階人才 H，<b>自由市場體系、政府決策與基建、地理位置</b>決定知識能否順利變現。
+                </p>
+              </div>
+              <div class="portrait-card green">
+                <img src="${IMG}/people/joseph-schumpeter.jpg" alt="Joseph Schumpeter" />
+                <div>
+                  <div class="portrait-name">Joseph Schumpeter（熊彼特）</div>
+                  <div class="portrait-desc">「創造性破壞」與「創新性壟斷」——知識經濟的利潤來自用新範式改寫舊市場！</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+      },
+
+      // === 09: KNOWLEDGE ECONOMY 2/2 (ROMER + AI) ===
+      {
+        section: '4 · 知識經濟成長',
+        eyebrow: '09 知識經濟（2/2）· 課本 10.3.2 Romer R&D',
+        eyebrowClass: 'green',
+        plug: '建議嵌入 Part 2 自動化科研 / 少子化',
+        time: '3 min',
+        title: 'Romer 內生研發模型：AI 如何把「外生 A」變自我加速引擎？',
+        sub: '想法具「非敵對性」＋「知識外溢」——當 AI 加入研發團隊，正式打破少子化的人口限制！',
+        source: '對齊課本 Ch10.3.2（Slides 40–42）：邊做邊學、知識外溢、專利保護與 Romer R&D 平衡成長三引擎',
+        notes: '2018 諾貝爾經濟學獎得主 Paul Romer 完成了這場 80 年接力賽的最後一棒！他指出「想法（Ideas）」跟「實體機器」本質不同：一顆 GPU 同時只能給一個人用，但一份論文、一套 AI 演算法可以讓全球 80 億人同時用（非敵對性），還會產生知識外溢！看課本的 Romer 成長公式 gA = θ · γ · N：過去大家擔心台灣少子化（N 縮小）會拖垮創新，但 2026 的 AI 自動化科研（如 Jeff Dean 談的 Discovery Loop 與 Isomorphic Labs）正把研發人力 γ 與效率 θ 放大百倍！',
+        html: () => `
+          <div class="grid-2-left" style="align-items:stretch;">
+            <div style="display:flex; flex-direction:column; gap:11px;">
+              <div class="formula-box green" style="font-size:21px;">
+                g<sub>A</sub> = θ · γ · N
+                <div class="formula-sub">技術成長率 ＝ 研發效率 θ × 研發人才比率 γ × 人口/市場規模 N</div>
+              </div>
+              <div class="card soft" style="background:#FFFFFF; flex:1; justify-content:center; padding:13px 16px;">
+                <h3 style="font-size:17px; color:var(--green); margin-bottom:7px;">🧠 知識的三大超能力（課本 10.3.2）</h3>
+                <ul style="gap:7px;">
+                  <li style="font-size:14.2px;"><b>非敵對性（Non-rival）</b>：一顆晶片同時只能給一家用；但一套演算法可讓全人類同時複製使用！</li>
+                  <li style="font-size:14.2px;"><b>邊做邊學與知識外溢</b>：個別廠商看來規模報酬固定，但全社會疊加出<b>總體規模報酬遞增</b>。</li>
+                  <li style="font-size:14.2px;"><b>政府政策（專利／租稅／研發）</b>：同時具備「水準效果」與「永久成長率效果」！</li>
+                </ul>
+              </div>
+              <div class="portrait-card green">
+                <img src="${IMG}/people/paul-romer.jpg" alt="Paul Romer" />
+                <div>
+                  <div class="portrait-name">Paul Romer（羅默）｜2018 諾貝爾經濟學獎</div>
+                  <div class="portrait-desc">內生成長理論奠基人：將技術進步 A 內生化為理性 R&D 與專利誘因的產物。</div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:11px;">
+              <div class="card green" style="flex:1; justify-content:center; gap:12px; padding:15px 18px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <h3 style="margin:0; font-size:18px; color:var(--green);">🚀 課本 Romer 三引擎 × 2026 AI 破局</h3>
+                  <span class="tag red">打開 Solow 黑盒子！</span>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:10px;">
+                  <div class="kv-box green" style="margin:0;">
+                    <div class="kv-label" style="color:var(--green);">① 研發勞動比率（γ）→ AI 代理人軍隊（/swarm）</div>
+                    <div class="kv-text">過去受限於頂尖博士人數；2026 起 1 位科學家可指揮 24 小時 AI 研發代理群，等於把有效 γ 倍增！</div>
+                  </div>
+                  <div class="kv-box blue" style="margin:0;">
+                    <div class="kv-label" style="color:var(--blue);">② 研發生產效率（θ）→ 自動化科研閉環</div>
+                    <div class="kv-text">從 AlphaFold 到 Isomorphic Labs，AI 把原本 10 年的新藥／材料試錯壓縮成數週，θ 指數躍升！</div>
+                  </div>
+                  <div class="kv-box yellow" style="margin:0;">
+                    <div class="kv-label" style="color:var(--yellow);">③ 總人口規模（N）→ 破解台灣少子化魔咒</div>
+                    <div class="kv-text">少子化讓台灣實體人口 N 下滑；但唯有透過 <b>AI 放大 γ × θ</b> 並輸出全球市場，才能穩住 g<sub>A</sub> 成長！</div>
+                  </div>
+                </div>
+              </div>
+              <div class="portrait-card blue">
+                <img src="${IMG}/people/jeff-dean.jpg" alt="Jeff Dean" />
+                <div>
+                  <div class="portrait-name">Jeff Dean｜Google 首席科學家・自動化科研先驅</div>
+                  <div class="portrait-desc">「當 AI 開始設計更好的 AI 晶片與演算法，技術進步率 g<sub>A</sub> 本身將進入自我加速閉環！」</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `,
+      },
+
+      // === 10: SUMMARY & PLACEMENT MAP ===
+      {
+        section: '總結 · 跨 Part 嵌入指南',
+        eyebrow: '10 總結速查 · 四大成長理論 × 三大專題對照',
+        eyebrowClass: 'ink',
+        plug: '全課理論總收斂與嵌入地圖',
+        time: '2 min',
+        title: '一張表打通四大成長模型，隨時拆頁插入各 Part！',
+        sub: '期中期末考一次背熟四套邏輯；實務上看懂台灣高儲蓄、貧富差距、AI 革命與台股護城河',
+        source: '元智大學總體經濟學 Ch12｜本模組（Part T）可獨立講授，亦可依右側欄位拆入 Part 1 / Part 2 / Part 3',
+        notes: '最後這張總表有兩個超實用功能：對學生來說，期中期末考前把這四列背熟，整個第十章《經濟成長理論》的脈絡就完全打通；對我們後續整合投影片來說，最右欄已經把每一組模型（各 2 頁）對應到 Part 1、Part 2、Part 3 的最佳嵌入點標出來了，隨時可以無痛合併！',
+        html: () => `
+          <div style="flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <table class="clean-table" style="font-size:14.2px;">
+              <thead>
+                <tr>
+                  <th style="width:17%;">成長理論（代表學者）</th>
+                  <th style="width:18%;">核心公式</th>
+                  <th style="width:16%;">資本報酬特性</th>
+                  <th style="width:22%;">長期預測（收斂 vs. 發散）</th>
+                  <th style="width:27%; background:var(--yzu-blue);">建議插入其他 Part 的位置</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><b style="color:var(--red);">1. Harrod-Domar</b><br><span style="font-size:12px; color:var(--muted);">Harrod &amp; Domar</span></td>
+                  <td style="font-family:Georgia,serif; font-weight:800;">g<sub>w</sub> = s / v = n</td>
+                  <td><span class="tag red">固定比例</span><br><span style="font-size:12px;">不能替代</span></td>
+                  <td><b>刃鋒不穩定</b>：稍偏即失業或過熱缺工</td>
+                  <td><b>Part 2（台灣總經）</b>：詮釋 9.37 兆超額儲蓄 × 少子化缺工矛盾</td>
+                </tr>
+                <tr>
+                  <td><b style="color:var(--blue);">2. Solow-Swan</b><br><span style="font-size:12px; color:var(--muted);">Solow（1987 諾獎）</span></td>
+                  <td style="font-family:Georgia,serif; font-weight:800;">k̇ = sAf(k)−(n+δ)k</td>
+                  <td><span class="tag blue">報酬遞減</span><br><span style="font-size:12px;">MPK 越來越低</span></td>
+                  <td><b>收斂至 k*</b>：儲蓄僅水準效果；長期靠外生 A</td>
+                  <td><b>Part 1（歐美 vs. 亞洲）</b>Lucas Paradox；<b>Part 2</b> 解讀 AI 拉升 TFP</td>
+                </tr>
+                <tr>
+                  <td><b style="color:var(--purple);">3. AK 內生模型</b><br><span style="font-size:12px; color:var(--muted);">Rebelo / 廣義資本</span></td>
+                  <td style="font-family:Georgia,serif; font-weight:800;">Y = AK<br>g = sA − δ</td>
+                  <td><span class="tag purple">報酬固定</span><br><span style="font-size:12px;">不遞減</span></td>
+                  <td><b>永不收斂（發散）</b>：儲蓄具成長率效果、強者恆強</td>
+                  <td><b>Part 1（錢的流動）</b>Piketty r&gt;g；<b>Part 3</b> 欣興/Ibiden vs. 霖宏護城河</td>
+                </tr>
+                <tr>
+                  <td><b style="color:var(--green);">4. 知識經濟 &amp; Romer</b><br><span style="font-size:12px; color:var(--muted);">Romer（2018 諾獎）</span></td>
+                  <td style="font-family:Georgia,serif; font-weight:800;">g<sub>A</sub> = θ · γ · N</td>
+                  <td><span class="tag green">規模報酬遞增</span><br><span style="font-size:12px;">非敵對＋外溢</span></td>
+                  <td><b>內生永續成長</b>：研發人力、效率與專利驅動飛輪</td>
+                  <td><b>Part 2（成本牆與 Frontier）</b>自動化科研、AI 商業模式與少子化破局</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="takeaway" style="margin-top:14px; font-size:16px;">
+              帶走一句話：光砸有形資本終究會撞上遞減天花板（Solow）；唯有把資本升級為知識、研發與 AI 生產力 A（AK × Romer），才能進入複利起飛軌道！
+            </div>
+          </div>
+        `,
+      },
+    ];
+
+    // === Engine ===
+    const appEl = document.getElementById('app');
+    const sidebarEl = document.getElementById('sidebar');
+    const stageVpEl = document.getElementById('stage-viewport');
+    const canvasEl = document.getElementById('slide-canvas');
+    const counterEl = document.getElementById('counter');
+    const notesTextEl = document.getElementById('notes-text');
+    const notesDrawerEl = document.getElementById('notes-drawer');
+    const ovModalEl = document.getElementById('overview-modal');
+    const ovGridEl = document.getElementById('ov-grid');
+
+    let currentIdx = 0;
+    let ovOpen = false;
+    let ovSel = 0;
+    let cursorTimer = null;
+
+    function buildSidebar() {
+      let lastSection = '';
+      let html = '';
+      SLIDES.forEach((s, i) => {
+        if (s.section !== lastSection) {
+          lastSection = s.section;
+          html += `<div class="nav-section">${s.section}</div>`;
+        }
+        html += `
+          <button class="nav-item" data-idx="${i}">
+            <span class="nav-num">${String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <div class="nav-title">${s.title}</div>
+              <div class="nav-time">${s.time} · ${s.plug}</div>
+            </div>
+          </button>
+        `;
+      });
+      sidebarEl.innerHTML = html;
+      sidebarEl.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.addEventListener('click', () => goTo(Number(btn.dataset.idx)));
+      });
+    }
+
+    function fitCanvas() {
+      const rect = stageVpEl.getBoundingClientRect();
+      const pad = appEl.classList.contains('present-mode') ? 0 : 28;
+      const scale = Math.min((rect.width - pad) / 1280, (rect.height - pad) / 720);
+      canvasEl.style.transform = `scale(${Math.max(0.2, scale)})`;
+    }
+
+    function goTo(idx) {
+      currentIdx = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      const s = SLIDES[currentIdx];
+      canvasEl.classList.toggle('is-cover', currentIdx === 0);
+      canvasEl.innerHTML = `
+        <div class="s-header">
+          <span class="eyebrow ${s.eyebrowClass || ''}">${s.eyebrow}</span>
+          <div class="s-header-right">
+            <span class="plug-badge">📌 ${s.plug}</span>
+            <span class="time-badge">${s.time}</span>
+          </div>
+        </div>
+        <h1 class="s-title">${s.title}</h1>
+        <p class="s-sub">${s.sub}</p>
+        <div class="s-body">${s.html()}</div>
+        <div class="s-footer">
+          <div class="yzu-brand-mark">
+            <img src="${IMG}/logos/yzu-logo.png" alt="元智大學校徽" />
+            <div class="yzu-dots">
+              <i class="d-blue"></i><i class="d-red"></i><i class="d-yellow"></i>
+            </div>
+          </div>
+          <div class="footer-source">${s.source}</div>
+        </div>
+      `;
+
+      // Prevent interactive controls from bubbling click/key navigation
+      canvasEl.querySelectorAll('[data-interactive="true"]').forEach((el) => {
+        el.addEventListener('click', (e) => e.stopPropagation());
+        el.addEventListener('keydown', (e) => e.stopPropagation());
+      });
+
+      if (typeof s.onMount === 'function') s.onMount();
+
+      counterEl.textContent = `${String(currentIdx + 1).padStart(2, '0')} / ${String(SLIDES.length).padStart(2, '0')}`;
+      notesTextEl.textContent = s.notes;
+      sidebarEl.querySelectorAll('.nav-item').forEach((el, i) => {
+        el.classList.toggle('active', i === currentIdx);
+        if (i === currentIdx) el.scrollIntoView({ block: 'nearest' });
+      });
+
+      try {
+        history.replaceState(null, '', `#s=${currentIdx + 1}`);
+        sessionStorage.setItem('yz_growth_slide', String(currentIdx));
+      } catch {}
+      fitCanvas();
+    }
+
+    // === Tab Overview ===
+    function openOverview() {
+      ovOpen = true;
+      ovSel = currentIdx;
+      ovGridEl.innerHTML = SLIDES.map((s, i) => `
+        <button class="ov-card ${i === currentIdx ? 'current' : ''} ${i === ovSel ? 'selected' : ''}" data-idx="${i}">
+          <div class="ov-meta">
+            <span class="ov-badge">Slide ${String(i + 1).padStart(2, '0')}</span>
+            <span>${s.time}</span>
+          </div>
+          <div class="ov-title">${s.title}</div>
+          <div class="ov-sub">${s.sub}</div>
+        </button>
+      `).join('');
+      ovGridEl.querySelectorAll('.ov-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          closeOverview();
+          goTo(Number(btn.dataset.idx));
+        });
+      });
+      ovModalEl.classList.add('open');
+      updateOvSelection(currentIdx);
+    }
+
+    function closeOverview() {
+      ovOpen = false;
+      ovModalEl.classList.remove('open');
+    }
+
+    function updateOvSelection(idx) {
+      ovSel = Math.max(0, Math.min(SLIDES.length - 1, idx));
+      ovGridEl.querySelectorAll('.ov-card').forEach((el, i) => {
+        el.classList.toggle('selected', i === ovSel);
+        if (i === ovSel) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      });
+    }
+
+    // === Fullscreen Presentation Mode ===
+    function isFs() {
+      return Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+
+    function toggleFullscreen() {
+      if (!isFs()) {
+        appEl.classList.add('present-mode');
+        const root = document.documentElement;
+        const p = root.requestFullscreen
+          ? root.requestFullscreen({ navigationUI: 'hide' })
+          : root.webkitRequestFullscreen?.();
+        Promise.resolve(p).catch(() => {});
+        setTimeout(fitCanvas, 60);
+      } else {
+        const p = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen?.();
+        Promise.resolve(p).catch(() => {});
+      }
+    }
+
+    function onFsChange() {
+      const active = isFs();
+      document.body.classList.toggle('is-fs', active);
+      appEl.classList.toggle('present-mode', active);
+      if (!active) document.body.classList.remove('cursor-idle');
+      setTimeout(fitCanvas, 40);
+    }
+    document.addEventListener('fullscreenchange', onFsChange);
+    document.addEventListener('webkitfullscreenchange', onFsChange);
+    window.addEventListener('mousemove', () => {
+      if (!isFs()) return;
+      document.body.classList.remove('cursor-idle');
+      clearTimeout(cursorTimer);
+      cursorTimer = setTimeout(() => {
+        if (isFs() && !ovOpen) document.body.classList.add('cursor-idle');
+      }, 2400);
+    });
+
+    // === Controls & Shortcuts ===
+    document.getElementById('btn-prev').addEventListener('click', () => goTo(currentIdx - 1));
+    document.getElementById('btn-next').addEventListener('click', () => goTo(currentIdx + 1));
+    document.getElementById('btn-overview').addEventListener('click', () => (ovOpen ? closeOverview() : openOverview()));
+    document.getElementById('btn-fs').addEventListener('click', toggleFullscreen);
+    document.getElementById('btn-sidebar').addEventListener('click', () => {
+      appEl.classList.toggle('sidebar-hidden');
+      setTimeout(fitCanvas, 30);
+    });
+    document.getElementById('btn-notes').addEventListener('click', () => {
+      notesDrawerEl.classList.toggle('hidden');
+      setTimeout(fitCanvas, 30);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (e.code === 'Tab') {
+        e.preventDefault();
+        ovOpen ? closeOverview() : openOverview();
+        return;
+      }
+      if (ovOpen) {
+        const cols = Math.max(1, Math.floor((ovGridEl.clientWidth - 56) / 276));
+        if (e.code === 'Escape') { e.preventDefault(); closeOverview(); }
+        else if (e.code === 'ArrowRight') { e.preventDefault(); updateOvSelection(ovSel + 1); }
+        else if (e.code === 'ArrowLeft') { e.preventDefault(); updateOvSelection(ovSel - 1); }
+        else if (e.code === 'ArrowDown') { e.preventDefault(); updateOvSelection(ovSel + cols); }
+        else if (e.code === 'ArrowUp') { e.preventDefault(); updateOvSelection(ovSel - cols); }
+        else if (e.code === 'Enter' || e.code === 'Space') {
+          e.preventDefault();
+          const target = ovSel;
+          closeOverview();
+          goTo(target);
+        }
+        return;
+      }
+      if (e.code === 'ArrowRight' || e.code === 'Space' || e.code === 'PageDown') {
+        e.preventDefault();
+        goTo(currentIdx + 1);
+      } else if (e.code === 'ArrowLeft' || e.code === 'PageUp') {
+        e.preventDefault();
+        goTo(currentIdx - 1);
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        toggleFullscreen();
+      } else if (e.key === 'n' || e.key === 'N') {
+        e.preventDefault();
+        notesDrawerEl.classList.toggle('hidden');
+        setTimeout(fitCanvas, 30);
+      } else if (e.code === 'Home') {
+        e.preventDefault();
+        goTo(0);
+      } else if (e.code === 'End') {
+        e.preventDefault();
+        goTo(SLIDES.length - 1);
+      }
+    });
+
+    window.addEventListener('resize', fitCanvas);
+
+    // Expose tiny test hook for Playwright QA
+    window.__GROWTH_DECK__ = { goTo, count: SLIDES.length };
+
+    // Boot & Restore Position
+    buildSidebar();
+    let initIdx = 0;
+    const hm = window.location.hash.match(/s=(\d+)/);
+    if (hm) initIdx = Number(hm[1]) - 1;
+    else {
+      try {
+        const sv = sessionStorage.getItem('yz_growth_slide');
+        if (sv !== null) initIdx = Number(sv);
+      } catch {}
+    }
+    goTo(initIdx);
+  </script>
+</body>
+</html>

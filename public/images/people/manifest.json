@@ -248,5 +248,25 @@
     "source_url": "https://en.wikipedia.org/wiki/Raj_Chetty",
     "image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Raj_Chetty_recieving_the_2019_A.SK_Social_Science_Award.png/330px-Raj_Chetty_recieving_the_2019_A.SK_Social_Science_Award.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "status": "ok"
+  },
+  {
+    "slug": "roy-harrod",
+    "name": "Sir Roy Harrod（羅伊・哈羅德）",
+    "role": "原 Ch10｜Harrod-Domar 成長模型（保證成長率 gw 與刃鋒平衡）",
+    "file": "roy-harrod.jpg",
+    "size_kb": 4.2,
+    "source_url": "https://www.hetwebsite.net/het/profiles/harrod.htm",
+    "image_url": "https://www.hetwebsite.net/het/profiles/image/harrod.jpg",
+    "status": "ok"
+  },
+  {
+    "slug": "evsey-domar",
+    "name": "Evsey Domar（艾夫塞・多馬）",
+    "role": "原 Ch10｜Harrod-Domar 成長模型（投資雙重效果：需求與產能）",
+    "file": "evsey-domar.jpg",
+    "size_kb": 4.7,
+    "source_url": "https://www.hetwebsite.net/het/profiles/domar.htm",
+    "image_url": "https://www.hetwebsite.net/het/profiles/image/domar.jpg",
+    "status": "ok"
   }
 ]

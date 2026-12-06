@@ -1,0 +1,211 @@
+import gsap from 'gsap';
+import {
+  THEME,
+  createBrandDots,
+  createStageSvg,
+  prepareDrawPath,
+} from './components.js';
+
+export const IMG_BASE = './images';
+
+/**
+ * Shared stock/trend SVG line chart helper (with data-draw="1" so GSAP draws the path natively!)
+ */
+export function renderStockSvg(
+  points,
+  { maxVal, color = THEME.blue, fillRgba = 'rgba(30,100,216,0.12)', highlightIdx = points.length - 1, height = 176, drawStep = '1' } = {},
+) {
+  const w = 680;
+  const h = height;
+  const pL = 62;
+  const pR = w - 62;
+  const pT = 38;
+  const pB = h - 34;
+  const toX = (i) => pL + ((pR - pL) * i) / Math.max(1, points.length - 1);
+  const toY = (v) => pB - (v / (maxVal || 1)) * (pB - pT);
+  const areaPts =
+    `${toX(0)},${pB} ` +
+    points.map((d, i) => `${toX(i).toFixed(1)},${toY(d.v).toFixed(1)}`).join(' ') +
+    ` ${toX(points.length - 1)},${pB}`;
+  const lineD = points
+    .map((d, i) => `${i === 0 ? 'M' : 'L'} ${toX(i).toFixed(1)} ${toY(d.v).toFixed(1)}`)
+    .join(' ');
+  const dots = points
+    .map((d, i) => {
+      const cx = toX(i);
+      const cy = toY(d.v);
+      const hl = i === highlightIdx;
+      return `
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${hl ? 8.5 : 6.5}" fill="${color}" stroke="#FFFFFF" stroke-width="3" />
+        <text x="${i === points.length - 1 ? cx - 8 : cx}" y="${cy - 14}" text-anchor="middle" font-size="${hl ? 20 : 18}" font-weight="${hl ? 900 : 700}" fill="${hl ? color : '#1A1A1A'}">${d.l}</text>
+        <text x="${cx.toFixed(1)}" y="${pB + 24}" text-anchor="middle" font-size="17" font-weight="${hl ? 800 : 600}" fill="${hl ? '#1A1A1A' : '#66635C'}">${d.y}</text>
+      `;
+    })
+    .join('');
+
+  return `
+    <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;">
+      <line x1="${pL - 18}" y1="${pB}" x2="${pR + 18}" y2="${pB}" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" />
+      <polygon points="${areaPts}" fill="${fillRgba}" />
+      <path d="${lineD}" data-draw="${drawStep}" fill="none" stroke="${color}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+      ${dots}
+    </svg>
+  `;
+}
+
+/**
+ * Factory for a 1920×1080 seamless whiteboard slide:
+ * - Full-stage SVG hosting Magic-Move Yuan Ze circular logo + 3-color dots (enlarged on cover, corner on inner pages)
+ * - Locked 1920×1080 .slide-board inside safe bounds (x: 124..1796, y: 100..960)
+ * - Single GSAP 3 timeline with automatic step-0 / step-1 / step-2 reveals + native SVG path drawing
+ */
+export function createBoardSlide({
+  id,
+  title,
+  eyebrow = '',
+  eyebrowClass = 'blue',
+  badgeRight = '',
+  time = '',
+  subtitle = '',
+  source = '',
+  isCover = false,
+  notes = {},
+  bodyHtml = '',
+  onMount = null,
+  renderSvgOverlay = null,
+}) {
+  const normalizedNotes =
+    typeof notes === 'string'
+      ? { 'step-0': notes, 'step-1': notes, 'step-2': notes }
+      : notes;
+
+  return {
+    id,
+    title,
+    notes: normalizedNotes,
+    mount(container) {
+      // 1. Background/overlay 1920x1080 SVG (hosts Magic-Move Yuan Ze brand mark + optional Rough.js accents)
+      const svg = createStageSvg(`svg-${id}`);
+      container.appendChild(svg);
+
+      const brandDots = createBrandDots(svg, {
+        id: `${id}-brand-dots`,
+        x: 132,
+        y: isCover ? 940 : 956,
+        r: isCover ? 11 : 7,
+        gap: isCover ? 32 : 22,
+        showLogo: true,
+      });
+      brandDots.setAttribute('data-morph-id', 'brand-dots');
+      brandDots.setAttribute('data-morph-type', 'group');
+
+      if (typeof renderSvgOverlay === 'function') {
+        renderSvgOverlay(svg);
+      }
+
+      // 2. Locked 1920x1080 structured whiteboard layout (strictly inside safe area)
+      const board = document.createElement('div');
+      board.className = `slide-board${isCover ? ' is-cover' : ''}`;
+      board.innerHTML = `
+        <div class="sb-header">
+          <span class="sb-eyebrow ${eyebrowClass}">${eyebrow}</span>
+          <div class="sb-header-right">
+            ${badgeRight ? `<span class="sb-plug-badge">${badgeRight}</span>` : ''}
+            ${time ? `<span class="sb-time-badge">${time}</span>` : ''}
+          </div>
+        </div>
+        <h1 class="sb-title">${title}</h1>
+        ${subtitle ? `<p class="sb-sub">${subtitle}</p>` : ''}
+        <div class="sb-body">${bodyHtml}</div>
+        <div class="sb-footer-source">${source}</div>
+      `;
+      container.appendChild(board);
+
+      // Protect interactive widgets from triggering slide navigation
+      board.querySelectorAll('[data-interactive="true"]').forEach((el) => {
+        el.addEventListener('click', (e) => e.stopPropagation());
+        el.addEventListener('keydown', (e) => e.stopPropagation());
+      });
+
+      let resetFn = () => {};
+      if (typeof onMount === 'function') {
+        const res = onMount(board, svg);
+        if (typeof res === 'function') resetFn = res;
+        else if (res && typeof res.reset === 'function') resetFn = res.reset;
+      }
+
+      // 3. Build single GSAP 3 timeline for progressive step reveals
+      const step1Els = [...board.querySelectorAll('[data-step="1"]'), ...svg.querySelectorAll('[data-step="1"]')];
+      const step2Els = [...board.querySelectorAll('[data-step="2"]'), ...svg.querySelectorAll('[data-step="2"]')];
+      const draw1Paths = [...board.querySelectorAll('path[data-draw="1"]'), ...svg.querySelectorAll('path[data-draw="1"]')];
+      const draw2Paths = [...board.querySelectorAll('path[data-draw="2"]'), ...svg.querySelectorAll('path[data-draw="2"]')];
+
+      const prepPaths = (list) =>
+        list
+          .map((p) => {
+            try {
+              return prepareDrawPath(p);
+            } catch {
+              return null;
+            }
+          })
+          .filter(Boolean);
+
+      const d1 = prepPaths(draw1Paths);
+      const d2 = prepPaths(draw2Paths);
+
+      if (step1Els.length) gsap.set(step1Els, { opacity: 0, y: 26 });
+      if (step2Els.length) gsap.set(step2Els, { opacity: 0, y: 24 });
+
+      const tl = gsap.timeline({ paused: true });
+      tl.addLabel('step-0', 0);
+
+      const labels = ['step-0'];
+
+      if (step1Els.length || d1.length) {
+        if (step1Els.length) {
+          tl.to(
+            step1Els,
+            { opacity: 1, y: 0, duration: 0.52, stagger: 0.08, ease: 'power2.out' },
+            'step-0+=0.04',
+          );
+        }
+        if (d1.length) {
+          tl.to(
+            d1.map((x) => x.pathEl),
+            { strokeDashoffset: 0, duration: 0.72, stagger: 0.08, ease: 'power2.out' },
+            'step-0+=0.14',
+          );
+        }
+        tl.addLabel('step-1');
+        labels.push('step-1');
+      }
+
+      if (step2Els.length || d2.length) {
+        const anchor = labels[labels.length - 1];
+        if (step2Els.length) {
+          tl.to(
+            step2Els,
+            { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power2.out' },
+            `${anchor}+=0.04`,
+          );
+        }
+        if (d2.length) {
+          tl.to(
+            d2.map((x) => x.pathEl),
+            { strokeDashoffset: 0, duration: 0.7, stagger: 0.08, ease: 'power2.out' },
+            `${anchor}+=0.1`,
+          );
+        }
+        tl.addLabel('step-2');
+        labels.push('step-2');
+      }
+
+      return {
+        timeline: tl,
+        labels,
+        reset: resetFn,
+      };
+    },
+  };
+}

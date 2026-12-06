@@ -9,11 +9,13 @@
 
 老師可直接編輯以下三份 **Master Spec Markdown 文件**；定稿後三個 Part **各自獨立成一份簡報檔**（不合併為單一巨型檔案，方便分節講授）：
 
-| 模組 | 時長 | 主題範圍 | 可編輯底稿（Master Spec） | Mac 投影片預覽檔 | 狀態與獨立成檔規劃 |
+| 模組 | 時長 | 主題範圍 | 可編輯底稿（Master Spec） | 獨立無縫簡報檔（離線單檔 HTML） | 狀態 |
 | :--- | :---: | :--- | :--- | :--- | :--- |
-| **Part 1** | **70 min** | **高資產客戶市場與總經影響**（美台差距 × Yale Top 1% → 錢的流動 → 高資產世界與 12.3 萬人 → 成長/防禦/傳承 → 歐美 vs 亞洲 → 2B 從業人樣 → 7~8% vs Alpha → 股市/PE → Arthur Brooks × 巴菲特） | [docs/part1-hnw-70min-script.md](./docs/part1-hnw-70min-script.md) | [drafts/part1-hnw-70min-review.html](./drafts/part1-hnw-70min-review.html) | ✅ 獨立檔案 1（底稿就緒） |
-| **Part 2** | **50 min** | **AI 如何影響未來經濟**（26 頁一頁一焦點：Jascha 1~5 年 AGI & Taste → 寫程式先被革掉 → SF Fed/Indeed → ATM vs 馬車夫＋台灣金融業 20 年實證 → 資安成本翻轉 → 8 家企業專頁含 AI 商業模式圖 → 人口懸崖／AI 用電／GDP 分配閉環） | [docs/part2-ai-50min-script.md](./docs/part2-ai-50min-script.md) | [drafts/part2-ai-50min-v2-slides.html](./drafts/part2-ai-50min-v2-slides.html) | ✅ 獨立檔案 2（26 頁投影片版審閱中） |
-| **Part 3** | **15 min** | **收尾實戰復盤：霖宏（5464）近期股價與 2027 展望**（PCB 產業金字塔 → 霖宏 vs. 欣興 vs. Ibiden 三聯比較圖 → 月營收與外溢效果拆解 → 11 月板塊急殺與高 Beta 壓力測試 → 老師坦誠復盤認錯 → 美國期中選舉後一年 19 戰 19 勝與「別純信我」） | [docs/part3-linhong-15min-script.md](./docs/part3-linhong-15min-script.md) | [drafts/part3-linhong-15min-review.html](./drafts/part3-linhong-15min-review.html) | ✅ 獨立檔案 3（底稿就緒） |
+| **Part 1** | **70 min**（17 頁） | **高資產客戶市場與總經影響**（美台差距 × Yale Top 1% → 錢的流動 → 高資產世界與 12.3 萬人 → 成長/防禦/傳承 → 歐美 vs 亞洲 → 2B 從業人樣 → 7~8% vs Alpha → 股市/PE → Arthur Brooks × 巴菲特） | [docs/part1-hnw-70min-script.md](./docs/part1-hnw-70min-script.md) | [dist/part1-hnw.html](./dist/part1-hnw.html) | ✅ 獨立無縫單檔已建置並通過 QA |
+| **Part 2** | **50 min**（27 頁） | **AI 如何影響未來經濟**（台灣 AI 出口 39.2% → Jascha 1~5 年 AGI × `/swarm` → SF Fed/Indeed → ATM vs 馬車夫＋台灣金融業 20 年 → 資安互動滑桿 → Palantir / AppLovin / Duolingo / Lovable & Cursor → 一人公司 × 荷蘭病 × Risk Capital × 巴菲特指標 × 30 年 GDP 份額） | [docs/part2-ai-50min-script.md](./docs/part2-ai-50min-script.md) | [dist/part2-ai.html](./dist/part2-ai.html) | ✅ 獨立無縫單檔已建置並通過 QA |
+| **Part 3** | **15 min**（7 頁） | **收尾實戰復盤：霖宏（5464）近期股價與 2027 展望**（PCB 產業金字塔 → 霖宏 vs. 欣興 vs. Ibiden 三聯比較圖 → 月營收與外溢效果拆解 → 11 月板塊急殺與高 Beta 互動壓力測試 → 老師坦誠復盤認錯 → 美國期中選舉後一年 19 戰 19 勝與「別純信我」） | [docs/part3-linhong-15min-script.md](./docs/part3-linhong-15min-script.md) | [dist/part3-linhong.html](./dist/part3-linhong.html) | ✅ 獨立無縫單檔已建置並通過 QA |
+| **Part T（總經補充）** | **24 min**（10 頁） | **四大經濟成長理論快譯模組**（Harrod-Domar 刃鋒平衡＋台灣高儲蓄互動模擬 → Solow-Swan 穩定狀態 $k^*$ 模擬器與三大缺陷 → AK 模型 $Y=AK$ 曲線對決與 $r>g$/AI 飛輪 → 知識經濟圖 10-7/表 10-1 與 Romer 研發三引擎；每組皆標註可嵌入 Part 1/2/3 位置） | [docs/part-growth-theories-script.md](./docs/part-growth-theories-script.md) | [dist/part-growth.html](./dist/part-growth.html) | ✅ 獨立無縫單檔已建置並通過 QA |
+| **全套總入口** | — | **四份獨立簡報離線入口頁**（一鍵切換各 Part） | — | [dist/index.html](./dist/index.html) | ✅ 已生成 |
 | **彈性 Q&A** | **15 min** | **全課綜合 Q&A、課堂討論與緩衝時間** | — | — | 🟢 預留緩衝 |
 
 ---
